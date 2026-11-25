@@ -23,9 +23,9 @@ export default function DashboardProfileSidebar({
   const canEditPhoto = Boolean(onPhotoChange) && photoInputRef != null;
   const joinedDate = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString('en-IN', {
-        month: 'long',
-        year: 'numeric',
-      })
+      month: 'long',
+      year: 'numeric',
+    })
     : '';
 
   const openPhotoModal = () => {
@@ -71,27 +71,13 @@ export default function DashboardProfileSidebar({
           <ProfileAvatar user={user} name={name} alt={name} fallback={name.charAt(0).toUpperCase()} />
 
           {canEditPhoto && (
-            <>
-              <input
-                ref={photoInputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                hidden
-                onChange={onPhotoChange}
-              />
-              <button
-                type="button"
-                className="profile-image-upload-button profile-photo-upload-button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  openPhotoModal();
-                }}
-                aria-label="Edit profile photo"
-                title="Edit profile photo"
-              >
-                <i className="bi bi-camera" />
-              </button>
-            </>
+            <input
+              ref={photoInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+              onChange={onPhotoChange}
+            />
           )}
         </div>
 
