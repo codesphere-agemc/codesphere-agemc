@@ -96,6 +96,9 @@ export default function AvatarUpload({ className = '' }) {
         aria-label={label}
       >
         <ProfileAvatar user={user} name={user.name} />
+        <span className="profile-photo-hover-overlay is-compact" aria-hidden="true">
+          <i className={`bi ${busy ? 'bi-hourglass-split' : 'bi-pencil-fill'}`} />
+        </span>
       </button>
       <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={pick} />
       <ProfilePhotoModal

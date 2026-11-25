@@ -71,13 +71,19 @@ export default function DashboardProfileSidebar({
           <ProfileAvatar user={user} name={name} alt={name} fallback={name.charAt(0).toUpperCase()} />
 
           {canEditPhoto && (
-            <input
-              ref={photoInputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              hidden
-              onChange={onPhotoChange}
-            />
+            <>
+              <span className="profile-photo-hover-overlay" aria-hidden="true">
+                <i className="bi bi-pencil-fill" />
+                <span>Edit</span>
+              </span>
+              <input
+                ref={photoInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+                onChange={onPhotoChange}
+              />
+            </>
           )}
         </div>
 

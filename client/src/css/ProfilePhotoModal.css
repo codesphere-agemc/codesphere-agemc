@@ -148,3 +148,41 @@
 .student-avatar.is-interactive {
   cursor: pointer;
 }
+
+.profile-photo-hover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.56);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.profile-photo-hover-overlay i {
+  font-size: 0.95rem;
+}
+
+.profile-photo-hover-overlay.is-compact {
+  font-size: 0.65rem;
+}
+
+.profile-photo-hover-overlay.is-compact i {
+  font-size: 0.8rem;
+}
+
+.student-avatar.is-interactive:hover .profile-photo-hover-overlay,
+.student-avatar.is-interactive:focus-visible .profile-photo-hover-overlay,
+.avatar-upload-btn:hover .profile-photo-hover-overlay,
+.avatar-upload-btn:focus-visible .profile-photo-hover-overlay {
+  opacity: 1;
+}
