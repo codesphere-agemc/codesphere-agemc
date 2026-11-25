@@ -1541,6 +1541,32 @@ export default function Profile({
     }
   };
 
+  const handlePhotoDelete = async () => {
+    try {
+      if (preview) {
+        setProfile((current) => ({ ...current, profileImage: { url: '', fileId: '' } }));
+      } else {
+        await apiRequest('/users/profile/image', { method: 'DELETE' });
+        const emptyImage = { url: '', fileId: '' };
+        setProfile((current) => ({ ...current, profileImage: emptyImage }));
+        updateUser({ profileImage: emptyImage });
+      }
+      showNotice({
+        tone: 'success',
+        kicker: 'Profile photo',
+        title: 'Profile photo removed',
+        message: 'Your profile photo has been deleted.',
+      });
+    } catch (deleteError) {
+      showNotice({
+        tone: 'error',
+        kicker: 'Profile photo',
+        title: "Couldn't delete your photo",
+        message: deleteError.message || 'Unable to remove your profile photo.',
+      });
+    }
+  };
+
   const loadProfile = async (signal) => {
     setLoading(true);
     setError('');
@@ -2040,6 +2066,7 @@ export default function Profile({
                   completion={completion}
                   photoInputRef={photoInputRef}
                   onPhotoChange={(event) => handleImageChange(event, 'Profile photo')}
+                  onPhotoDelete={handlePhotoDelete}
                   showBadges={!preview}
                 />
 

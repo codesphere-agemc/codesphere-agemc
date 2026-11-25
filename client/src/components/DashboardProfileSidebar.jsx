@@ -1,26 +1,52 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import BadgeStrip from './BadgeStrip';
 import ProfileAvatar from './ProfileAvatar';
 import BadgeLeaderboard from './BadgeLeaderboard';
+import ProfilePhotoModal from './ProfilePhotoModal';
 
 export default function DashboardProfileSidebar({
   user,
   completion,
   photoInputRef,
   onPhotoChange,
+  onPhotoDelete,
   // The single CodeSphere banner (client/public) used for every member.
   defaultBanner = '/default-profile-banner.webp',
   showBadges = false,
   showLeaderboard = false,
 }) {
+  const [photoModalOpen, setPhotoModalOpen] = useState(false);
+  const [deletingPhoto, setDeletingPhoto] = useState(false);
+
   const name = user?.name || 'Member';
   const username = user?.username;
+  const canEditPhoto = Boolean(onPhotoChange) && photoInputRef != null;
   const joinedDate = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString('en-IN', {
         month: 'long',
         year: 'numeric',
       })
     : '';
+
+  const openPhotoModal = () => {
+    if (canEditPhoto) setPhotoModalOpen(true);
+  };
+
+  const handleUpdateClick = () => {
+    setPhotoModalOpen(false);
+    photoInputRef.current?.click();
+  };
+
+  const handleDeleteClick = async () => {
+    if (!onPhotoDelete) return;
+    setDeletingPhoto(true);
+    try {
+      await onPhotoDelete();
+      setPhotoModalOpen(false);
+    } finally {
+      setDeletingPhoto(false);
+    }
+  };
 
   return (
     <aside className="student-profile-sidebar">
@@ -29,10 +55,22 @@ export default function DashboardProfileSidebar({
           className="student-cover"
           style={{ backgroundImage: `url("${encodeURI(defaultBanner)}")` }}
         />
-        <div className="student-avatar">
+        <div
+          className={`student-avatar${canEditPhoto ? ' is-interactive' : ''}`}
+          onClick={canEditPhoto ? openPhotoModal : undefined}
+          onKeyDown={canEditPhoto ? (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openPhotoModal();
+            }
+          } : undefined}
+          role={canEditPhoto ? 'button' : undefined}
+          tabIndex={canEditPhoto ? 0 : undefined}
+          aria-label={canEditPhoto ? 'View, update, or delete profile photo' : undefined}
+        >
           <ProfileAvatar user={user} name={name} alt={name} fallback={name.charAt(0).toUpperCase()} />
 
-          {photoInputRef && onPhotoChange && (
+          {canEditPhoto && (
             <>
               <input
                 ref={photoInputRef}
@@ -44,15 +82,27 @@ export default function DashboardProfileSidebar({
               <button
                 type="button"
                 className="profile-image-upload-button profile-photo-upload-button"
-                onClick={() => photoInputRef.current?.click()}
-                aria-label="Change profile photo"
-                title="Change profile photo"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  openPhotoModal();
+                }}
+                aria-label="Edit profile photo"
+                title="Edit profile photo"
               >
                 <i className="bi bi-camera" />
               </button>
             </>
           )}
         </div>
+
+        <ProfilePhotoModal
+          open={photoModalOpen}
+          onClose={() => setPhotoModalOpen(false)}
+          user={user}
+          onUpdate={handleUpdateClick}
+          onDelete={handleDeleteClick}
+          busy={deletingPhoto}
+        />
 
         <div className="student-identity-content">
           <h2>{name}</h2>
