@@ -12,11 +12,11 @@
 
 .profile-photo-modal {
   width: min(520px, 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(21, 54, 83, 0.12);
   border-radius: 12px;
-  background: #1d2226;
-  color: #f3f6f9;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  background: #ffffff;
+  color: #153653;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
   overflow: hidden;
 }
 
@@ -31,7 +31,7 @@
   margin: 0;
   font-size: 1.15rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #153653;
 }
 
 .profile-photo-modal-close {
@@ -43,19 +43,19 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
+  color: #475569;
   font-size: 1.05rem;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .profile-photo-modal-close:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: rgba(21, 54, 83, 0.08);
+  color: #153653;
 }
 
 .profile-photo-modal-close:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid #153653;
   outline-offset: 2px;
 }
 
@@ -75,7 +75,7 @@
   overflow: hidden;
   background: #fff2e9;
   color: #c25517;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 28px rgba(21, 54, 83, 0.16);
 }
 
 .profile-photo-modal-img {
@@ -99,7 +99,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 28px 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(21, 54, 83, 0.12);
 }
 
 .profile-photo-modal-action {
@@ -113,7 +113,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.9);
+  color: #153653;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 500;
@@ -126,13 +126,13 @@
 }
 
 .profile-photo-modal-action:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: rgba(21, 54, 83, 0.08);
+  color: #0f2942;
 }
 
 .profile-photo-modal-action.is-delete:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.16);
-  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
 }
 
 .profile-photo-modal-action:disabled {
@@ -141,7 +141,7 @@
 }
 
 .profile-photo-modal-action:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid #153653;
   outline-offset: 2px;
 }
 
