@@ -11,28 +11,20 @@
 }
 
 .profile-photo-modal {
-  --accent: #4fb3ff;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   width: min(520px, 100%);
-  padding: clamp(18px, 3vw, 28px);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: clamp(22px, 3vw, 32px);
-  background:
-    radial-gradient(ellipse at 30% 40%, rgba(40, 117, 168, 0.35), transparent 60%),
-    linear-gradient(160deg, #0a1626 0%, #0d1f35 55%, #120f2a 100%);
-  box-shadow:
-    0 30px 80px rgba(6, 14, 26, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  color: #fff;
+  border-radius: 12px;
+  background: #1d2226;
+  color: #f3f6f9;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
 }
 
 .profile-photo-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 4px 12px;
+  padding: 16px 20px;
 }
 
 .profile-photo-modal-header h2 {
@@ -79,12 +71,11 @@
   place-items: center;
   width: min(230px, 62vw);
   height: min(230px, 62vw);
-  border: 2px solid rgba(79, 179, 255, 0.28);
   border-radius: 50%;
   overflow: hidden;
   background: #fff2e9;
   color: #c25517;
-  box-shadow: 0 14px 36px rgba(6, 14, 26, 0.5);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .profile-photo-modal-img {
@@ -107,7 +98,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px 2px;
+  padding: 12px 28px 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -120,7 +111,7 @@
   min-width: 72px;
   padding: 8px 14px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
   color: rgba(255, 255, 255, 0.9);
   font-family: inherit;
@@ -135,8 +126,8 @@
 }
 
 .profile-photo-modal-action:hover:not(:disabled) {
-  background: rgba(79, 179, 255, 0.14);
-  color: var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .profile-photo-modal-action.is-delete:hover:not(:disabled) {
