@@ -62,6 +62,7 @@ const aptitudeTestRoutes = require('./routes/aptitudeTestRoutes');
 const aptitudeProgressRoutes = require('./routes/aptitudeProgressRoutes');
 const aptitudeDailyRoutes = require('./routes/aptitudeDailyRoutes');
 const aptitudeAdminRoutes = require('./routes/aptitudeAdminRoutes');
+const buildChallengeRoutes = require('./routes/buildChallengeRoutes');
 const shareRoutes = require('./routes/shareRoutes');
 const { startProjectSync } = require('./utils/projectSync');
 const { startHackathonSync } = require('./utils/hackathonSync');
@@ -91,6 +92,7 @@ app.use('/api/newsletter', newsletterRoutes);
 app.use('/api/guides', guideRoutes);
 app.use('/api/hackathons', hackathonRoutes);
 app.use('/api/host', hostRoutes);
+app.use('/api/projects/challenges', buildChallengeRoutes); // before the /api/projects /:slug catch-all
 app.use('/api/projects', projectTeamRoutes); // before projectRoutes (it has a /:slug catch-all)
 app.use('/api/projects', projectRoutes);
 app.use('/api/github', githubRoutes);
