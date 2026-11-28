@@ -1478,8 +1478,7 @@ export default function Profile({
     }
   };
 
-  const handleImageChange = async (event, imageLabel) => {
-    const file = event.target.files?.[0];
+  const uploadProfilePhotoFile = async (file, imageLabel = 'Profile photo') => {
     if (!file) return;
 
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
@@ -1489,7 +1488,6 @@ export default function Profile({
         title: 'Unsupported image format',
         message: 'Please select a JPG, PNG, or WebP image.',
       });
-      event.target.value = '';
       return;
     }
 
@@ -1500,7 +1498,6 @@ export default function Profile({
         title: 'Image is too large',
         message: 'Please select an image smaller than 5 MB.',
       });
-      event.target.value = '';
       return;
     }
 
@@ -1510,8 +1507,11 @@ export default function Profile({
         setProfile((current) => ({ ...current, profileImage: { url: imageData } }));
       } else {
         const body = new FormData();
-        body.append('profileImage', file);
-        await apiRequest('/users/profile/image', { method: 'POST', body });
+        body.append('profileImage', file, file.name);
+        const uploaded = await apiRequest('/users/profile/image', { method: 'POST', body });
+        if (uploaded?.profileImage) {
+          updateUser({ profileImage: uploaded.profileImage });
+        }
         const refreshed = await loadProfile();
         if (!refreshed) {
           showNotice({
@@ -1536,6 +1536,13 @@ export default function Profile({
         title: "Couldn't upload your photo",
         message: uploadError.message || `Unable to upload ${imageLabel.toLowerCase()}.`,
       });
+    }
+  };
+
+  const handleImageChange = async (event, imageLabel) => {
+    const file = event.target.files?.[0];
+    try {
+      await uploadProfilePhotoFile(file, imageLabel);
     } finally {
       event.target.value = '';
     }
@@ -2066,6 +2073,7 @@ export default function Profile({
                   completion={completion}
                   photoInputRef={photoInputRef}
                   onPhotoChange={(event) => handleImageChange(event, 'Profile photo')}
+                  onPhotoUpload={(file) => uploadProfilePhotoFile(file, 'Profile photo')}
                   onPhotoDelete={handlePhotoDelete}
                   showBadges={!preview}
                 />

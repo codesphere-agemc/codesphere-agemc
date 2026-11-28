@@ -18,9 +18,7 @@ export default function AvatarUpload({ className = '' }) {
   const [modalOpen, setModalOpen] = useState(false);
   if (!user) return null;
 
-  const pick = async (event) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
+  const uploadFile = async (file) => {
     if (!file) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
       showNotice({
@@ -56,6 +54,12 @@ export default function AvatarUpload({ className = '' }) {
     } finally {
       setBusy(false);
     }
+  };
+
+  const pick = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    await uploadFile(file);
   };
 
   const handleDelete = async () => {
@@ -110,6 +114,7 @@ export default function AvatarUpload({ className = '' }) {
           inputRef.current?.click();
         }}
         onDelete={handleDelete}
+        onSaveEdited={uploadFile}
         busy={busy}
       />
     </span>

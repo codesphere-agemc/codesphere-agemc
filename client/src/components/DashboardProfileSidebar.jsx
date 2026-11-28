@@ -9,6 +9,7 @@ export default function DashboardProfileSidebar({
   completion,
   photoInputRef,
   onPhotoChange,
+  onPhotoUpload,
   onPhotoDelete,
   // The single CodeSphere banner (client/public) used for every member.
   defaultBanner = '/default-profile-banner.webp',
@@ -16,7 +17,7 @@ export default function DashboardProfileSidebar({
   showLeaderboard = false,
 }) {
   const [photoModalOpen, setPhotoModalOpen] = useState(false);
-  const [deletingPhoto, setDeletingPhoto] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
 
   const name = user?.name || 'Member';
   const username = user?.username;
@@ -39,12 +40,22 @@ export default function DashboardProfileSidebar({
 
   const handleDeleteClick = async () => {
     if (!onPhotoDelete) return;
-    setDeletingPhoto(true);
+    setPhotoBusy(true);
     try {
       await onPhotoDelete();
       setPhotoModalOpen(false);
     } finally {
-      setDeletingPhoto(false);
+      setPhotoBusy(false);
+    }
+  };
+
+  const handleSaveEdited = async (file) => {
+    if (!onPhotoUpload) return;
+    setPhotoBusy(true);
+    try {
+      await onPhotoUpload(file);
+    } finally {
+      setPhotoBusy(false);
     }
   };
 
@@ -93,7 +104,8 @@ export default function DashboardProfileSidebar({
           user={user}
           onUpdate={handleUpdateClick}
           onDelete={handleDeleteClick}
-          busy={deletingPhoto}
+          onSaveEdited={onPhotoUpload ? handleSaveEdited : undefined}
+          busy={photoBusy}
         />
 
         <div className="student-identity-content">

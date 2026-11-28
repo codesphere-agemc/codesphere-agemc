@@ -20,6 +20,10 @@
   overflow: hidden;
 }
 
+.profile-photo-modal.is-editor {
+  width: min(820px, 100%);
+}
+
 .profile-photo-modal-header {
   display: flex;
   align-items: center;
@@ -100,6 +104,12 @@
   justify-content: space-between;
   padding: 12px 28px 14px;
   border-top: 1px solid rgba(21, 54, 83, 0.12);
+}
+
+.profile-photo-modal-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .profile-photo-modal-action {
@@ -185,4 +195,268 @@
 .avatar-upload-btn:hover .profile-photo-hover-overlay,
 .avatar-upload-btn:focus-visible .profile-photo-hover-overlay {
   opacity: 1;
+}
+
+/* =========================================
+   IMAGE EDITOR (Crop / Filter / Adjust)
+   ========================================= */
+
+.photo-editor {
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-editor-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 1fr);
+  border-top: 1px solid rgba(21, 54, 83, 0.12);
+}
+
+.photo-editor-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 20px;
+  background: #8a8f94;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.photo-editor-stage:active {
+  cursor: grabbing;
+}
+
+.photo-editor-status {
+  margin: 0;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.photo-editor-crop-frame {
+  position: relative;
+  width: min(290px, 68vw);
+  height: min(290px, 68vw);
+  overflow: hidden;
+  background: #1f2937;
+}
+
+.photo-editor-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-editor-circle-guide {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+.photo-editor-controls {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-left: 1px solid rgba(21, 54, 83, 0.12);
+}
+
+.photo-editor-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid rgba(21, 54, 83, 0.12);
+}
+
+.photo-editor-tab {
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.photo-editor-tab:hover {
+  color: #153653;
+}
+
+.photo-editor-tab.is-active {
+  color: #153653;
+  border-bottom-color: #153653;
+}
+
+.photo-editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.photo-editor-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo-editor-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(21, 54, 83, 0.15);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #153653;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.photo-editor-icon-btn:hover {
+  background: rgba(21, 54, 83, 0.06);
+}
+
+.photo-editor-icon-btn.is-active {
+  background: #153653;
+  border-color: #153653;
+  color: #ffffff;
+}
+
+.photo-editor-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.photo-editor-slider-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.photo-editor-slider-group input[type="range"] {
+  width: 100%;
+  accent-color: #153653;
+  cursor: pointer;
+}
+
+.photo-editor-filters {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.photo-editor-filter-btn {
+  padding: 9px 10px;
+  border: 1px solid rgba(21, 54, 83, 0.16);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #153653;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.photo-editor-filter-btn:hover {
+  background: rgba(21, 54, 83, 0.06);
+}
+
+.photo-editor-filter-btn.is-active {
+  background: #153653;
+  border-color: #153653;
+  color: #ffffff;
+}
+
+.photo-editor-reset {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #df542f;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.photo-editor-reset:hover {
+  text-decoration: underline;
+}
+
+.photo-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(21, 54, 83, 0.12);
+  background: #ffffff;
+}
+
+.photo-editor-back {
+  padding: 8px 16px;
+  border: 1px solid rgba(21, 54, 83, 0.22);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #153653;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.photo-editor-back:hover:not(:disabled) {
+  background: rgba(21, 54, 83, 0.06);
+}
+
+.photo-editor-save {
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #0a66c2;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.photo-editor-save:hover:not(:disabled) {
+  background: #004182;
+}
+
+.photo-editor-save:disabled,
+.photo-editor-back:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .photo-editor-body {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-editor-stage {
+    min-height: 250px;
+  }
+
+  .photo-editor-controls {
+    border-left: 0;
+    border-top: 1px solid rgba(21, 54, 83, 0.12);
+  }
 }
