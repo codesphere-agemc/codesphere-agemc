@@ -34,8 +34,8 @@ function IntentCards({ stats }) {
       key: 'build', icon: 'bi-rocket-takeoff-fill', title: 'Build',
       text: 'Guided projects and graded build challenges.',
       stat: stats ? `${fmt(stats.guidedProjects)} guided · ${fmt(stats.projects)} shipped` : null,
-      to: '/projects', cta: 'Start building',
-      links: [{ to: '/playground', label: 'Playground' }],
+      to: '/projects?tab=guided', cta: 'Guided projects',
+      links: [{ to: '/projects?tab=challenges', label: 'Challenges' }, { to: '/playground', label: 'Playground' }],
     },
     {
       key: 'learn', icon: 'bi-journal-bookmark-fill', title: 'Learn',
