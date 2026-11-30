@@ -272,7 +272,7 @@
   padding: 0 14px;
   border: 1px solid currentColor;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .9);
+  background: transparent;
   font-size: .85rem;
   font-weight: 700;
   text-decoration: none;
@@ -300,9 +300,7 @@
   border: 1px solid rgba(21, 54, 83, .1);
   border-left: 5px solid currentColor;
   border-radius: 18px;
-  background: rgba(255, 255, 255, .55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: transparent;
   scroll-margin-top: 90px;
 }
 .events-phase-head { margin-bottom: 18px; }
@@ -331,8 +329,9 @@
 .events-phase-empty {
   margin: 0;
   padding: 18px;
-  border: 1px dashed rgba(21, 54, 83, .2);
+  border: 1px dashed rgba(21, 54, 83, .25);
   border-radius: 12px;
+  background: transparent;
   color: #4b5c6e;
   text-align: center;
 }
