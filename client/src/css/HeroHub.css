@@ -402,3 +402,6 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   .hx-card-cta:hover, .hx-board-tabs a:hover, .hx-whatsapp:hover, .hx-card:hover,
   .hx-board-list li:hover, .hx-today-item:hover .hx-today-go, .hx-today-item:hover .hx-today-icon { transform: none; }
 }
+
+.hx-panel-note { color: #aab8c7; font-size: .76rem; font-weight: 600; }
+.hx-board-tabs a { display: flex; align-items: center; justify-content: center; gap: 6px; }

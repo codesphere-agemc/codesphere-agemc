@@ -72,9 +72,9 @@ function ProgressChip({ me, daily }) {
       {me && (
         <>
           <span className="hx-progress-item">
-            <span aria-hidden="true">{me.level?.emoji}</span> {me.level?.name} · <strong>{fmt(me.xp)}</strong> XP
+            <span aria-hidden="true">⚡</span> <strong>{fmt(me.xp)}</strong> XP this week
           </span>
-          <Link to="/leaderboard" className="hx-progress-item">Rank <strong>#{me.rank}</strong></Link>
+          <Link to="/leaderboard" className="hx-progress-item">Weekly rank <strong>#{me.rank}</strong></Link>
         </>
       )}
     </div>
@@ -143,8 +143,8 @@ function MiniLeaderboard({ board, loading }) {
   return (
     <section className="hx-panel hx-board" aria-labelledby="hx-board-title">
       <header className="hx-panel-head">
-        <h2 id="hx-board-title"><i className="bi bi-trophy-fill" aria-hidden="true" /> Leaderboard</h2>
-        <Link to="/leaderboard" className="hx-panel-link">View all</Link>
+        <h2 id="hx-board-title"><i className="bi bi-trophy-fill" aria-hidden="true" /> This week</h2>
+        <span className="hx-panel-note">Last 7 days</span>
       </header>
       {loading ? (
         <ol className="hx-board-list" aria-busy="true">
@@ -164,7 +164,7 @@ function MiniLeaderboard({ board, loading }) {
           ))}
         </ol>
       ) : (
-        <p className="hx-board-empty">Be the first on the board. Solve today's bug!</p>
+        <p className="hx-board-empty">No XP earned this week yet. Solve today's bug to top the board!</p>
       )}
       {me && me.rank > 3 && (
         <p className="hx-board-me">
@@ -173,8 +173,7 @@ function MiniLeaderboard({ board, loading }) {
         </p>
       )}
       <div className="hx-board-tabs">
-        <Link to="/leaderboard">Overall</Link>
-        <Link to="/aptitude/leaderboard">Aptitude</Link>
+        <Link to="/leaderboard">Overall leaderboard <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
       </div>
     </section>
   );
@@ -203,7 +202,7 @@ const Hero = () => {
   useEffect(() => {
     let alive = true;
     load('/aptitude/daily').then((d) => alive && setDaily(d));
-    load('/leaderboard?sort=xp').then((d) => alive && setBoard(d));
+    load('/leaderboard/weekly').then((d) => alive && setBoard(d));
     return () => { alive = false; };
   }, [user?._id, user?.id]);
 

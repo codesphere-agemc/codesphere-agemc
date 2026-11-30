@@ -181,4 +181,88 @@ router.get('/', optionalAuth, async (req, res) => {
   }
 });
 
+
+// GET /api/leaderboard/weekly: XP earned in the last 7 days across every
+// section (debug arena, challenges, reverse coding, aptitude, build
+// challenges and guided projects). Cached for 2 minutes.
+const WEEK_MS = 7 * 86400000;
+const WEEKLY_CACHE_MS = 2 * 60 * 1000;
+let weeklyCache = null;
+
+async function weeklyScores(since) {
+  const { ReverseAttempt } = require('../models/Reverse');
+  const { AptitudeAttempt, AptitudeTestAttempt, AptitudeDailyAttempt } = require('../models/Aptitude');
+  const { BuildSubmission } = require('../models/BuildChallenge');
+  const { Project } = require('../models/Project');
+  const GUIDED_XP = { Beginner: 50, Intermediate: 100, Advanced: 150 };
+  const recent = { $gte: since };
+  const none = () => [];
+
+  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, builds, guided] = await Promise.all([
+    DebugProgress.find({ 'completed.completedAt': recent }).select('user completed').lean().catch(none),
+    ChallengeProgress.find({ 'solved.solvedAt': recent }).select('user solved').lean().catch(none),
+    // Reverse XP is the best score per challenge, so count only the gain this week.
+    ReverseAttempt.aggregate([
+      { $match: { kind: 'submit' } },
+      { $group: {
+        _id: { user: '$user', challenge: '$challenge' },
+        before: { $max: { $cond: [{ $lt: ['$createdAt', since] }, '$score', 0] } },
+        week: { $max: { $cond: [{ $gte: ['$createdAt', since] }, '$score', 0] } },
+      } },
+      { $project: { gain: { $max: [0, { $subtract: ['$week', '$before'] }] } } },
+      { $group: { _id: '$_id.user', xp: { $sum: '$gain' } } },
+    ]).catch(none),
+    AptitudeAttempt.aggregate([{ $match: { createdAt: recent } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
+    AptitudeTestAttempt.aggregate([{ $match: { submittedAt: recent } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
+    AptitudeDailyAttempt.aggregate([{ $match: { submittedAt: recent } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
+    BuildSubmission.aggregate([{ $match: { status: 'passed', reviewedAt: recent } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
+    Project.aggregate([
+      { $match: { status: 'published', guided: { $ne: null }, publishedAt: recent } },
+      { $lookup: { from: 'guidedprojects', localField: 'guided', foreignField: '_id', as: 'g', pipeline: [{ $project: { level: 1 } }] } },
+      { $unwind: '$g' },
+      { $group: { _id: { owner: '$owner', guided: '$guided' }, level: { $first: '$g.level' } } },
+    ]).catch(none),
+  ]);
+
+  const scores = new Map();
+  const add = (id, xp) => {
+    if (!xp) return;
+    const key = String(id);
+    scores.set(key, (scores.get(key) || 0) + xp);
+  };
+  debugDocs.forEach((d) => add(d.user, debugXpTotal({ completed: d.completed.filter((e) => e.completedAt >= since) }, levelOf)));
+  challengeDocs.forEach((d) => add(d.user, challengeXpTotal({ solved: d.solved.filter((e) => e.solvedAt >= since) })));
+  [...reverse, ...practice, ...tests, ...dailies, ...builds].forEach((r) => add(r._id, r.xp));
+  guided.forEach((r) => add(r._id.owner, GUIDED_XP[r.level] || 0));
+  return scores;
+}
+
+router.get('/weekly', optionalAuth, async (req, res) => {
+  try {
+    if (!weeklyCache || Date.now() - weeklyCache.at > WEEKLY_CACHE_MS) {
+      const since = new Date(Date.now() - WEEK_MS);
+      const [users, scores] = await Promise.all([
+        User.find({ role: 'user' }).select('name username profileImage').lean(),
+        weeklyScores(since),
+      ]);
+      const rows = users
+        .map((u) => ({ id: String(u._id), name: u.name, username: u.username || '', avatar: u.profileImage?.url || '', xp: scores.get(String(u._id)) || 0 }))
+        .filter((r) => r.xp > 0)
+        .sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
+      assignRanks(rows, 'xp');
+      rows.forEach((r) => { r.rank = r.ranks.xp; delete r.ranks; });
+      weeklyCache = { at: Date.now(), since, rows };
+    }
+    const isGuest = !req.user;
+    const myId = req.user ? String(req.user._id) : null;
+    const pub = (r) => ({ ...r, id: undefined, name: displayName(r.name, isGuest), initials: initials(r.name), isMe: r.id === myId });
+    const { rows, since } = weeklyCache;
+    const me = myId ? rows.find((r) => r.id === myId) : null;
+    return res.json({ period: 'week', since, total: rows.length, rows: rows.slice(0, 20).map(pub), me: me ? pub(me) : null });
+  } catch (error) {
+    console.error('Weekly leaderboard error:', error);
+    return res.status(500).json({ message: 'Could not load the weekly leaderboard.' });
+  }
+});
+
 module.exports = router;
