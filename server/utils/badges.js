@@ -12,7 +12,7 @@ const Attendance = require('../models/Attendance');
 const { BUGS } = require('../data/debugBugs');
 const { BADGES, BADGE_GROUPS, LEVELS, MAX_SHOWCASE } = require('../data/badges');
 const { debugXpTotal, challengeXpTotal } = require('./progress');
-const { reverseSummary, forumSummary, aptitudeSummary } = require('./activity');
+const { reverseSummary, forumSummary, aptitudeSummary, projectSummary } = require('./activity');
 
 const bugsById = new Map(BUGS.map((bug) => [bug.id, bug]));
 const badgesById = new Map(BADGES.map((badge) => [badge.id, badge]));
@@ -41,7 +41,7 @@ function levelFor(xp) {
  * null), attendance: [{ category }] for events attended, user: { profileComplete },
  * reverse: { xp, solved } (Reverse Coding), forum: { posts, acceptedAnswers }.
  */
-function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}, forum = {}, aptitude = {} }) {
+function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}, forum = {}, aptitude = {}, projects = {} }) {
   const completed = debug?.completed || [];
   const fixed = completed.filter((e) => e.correct);
   const levelOf = (bugId) => bugsById.get(bugId)?.level;
@@ -83,7 +83,12 @@ function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}
   const reverseXp = reverse.xp || 0;
 
   return {
-    xp: debugXp + challengeXp + reverseXp + (aptitude.xp || 0),
+    xp: debugXp + challengeXp + reverseXp + (aptitude.xp || 0) + (projects.xp || 0),
+    projectXp: projects.xp || 0,
+    buildsPassed: projects.passed || 0,
+    debugBuildsPassed: projects.debugging || 0,
+    designBuildsPassed: projects.systemDesign || 0,
+    guidedApproved: projects.guided || 0,
     aptitudeXp: aptitude.xp || 0,
     aptitudeSolved: aptitude.solved || 0,
     aptitudeBestStreak: aptitude.bestStreak || 0,
@@ -152,7 +157,7 @@ function evaluateBadges(stats, savedBadges) {
 
 async function loadStats(userId) {
   const id = new mongoose.Types.ObjectId(String(userId));
-  const [debug, challenge, attendance, user, reverse, forum, aptitude] = await Promise.all([
+  const [debug, challenge, attendance, user, reverse, forum, aptitude, projects] = await Promise.all([
     DebugProgress.findOne({ user: id }).lean(),
     ChallengeProgress.findOne({ user: id }).lean(),
     Attendance.find({ user: id, status: 'present' }).populate('event', 'category').lean(),
@@ -160,6 +165,7 @@ async function loadStats(userId) {
     reverseSummary([id]),
     forumSummary([id]),
     aptitudeSummary([id]),
+    projectSummary([id]),
   ]);
   return buildStats({
     debug,
@@ -169,6 +175,7 @@ async function loadStats(userId) {
     reverse: reverse.get(String(id)) || {},
     forum: forum.get(String(id)) || {},
     aptitude: aptitude.get(String(id)) || {},
+    projects: projects.get(String(id)) || {},
   });
 }
 
@@ -211,7 +218,7 @@ async function badgeLeaderboard(currentUserId, limit = 10) {
     return { leaderboard: [], currentUser: null, totalUsers: 0 };
   }
 
-  const [debugProgress, challengeProgress, reverse, aptitude, badgeCounts] = await Promise.all([
+  const [debugProgress, challengeProgress, reverse, aptitude, projects, badgeCounts] = await Promise.all([
     DebugProgress.find({ user: { $in: userIds } })
       .select('user completed.bugId completed.correct completed.xp')
       .lean(),
@@ -220,6 +227,7 @@ async function badgeLeaderboard(currentUserId, limit = 10) {
       .lean(),
     reverseSummary(userIds),
     aptitudeSummary(userIds),
+    projectSummary(userIds),
     UserBadge.aggregate([
       { $match: { user: { $in: userIds }, badgeId: { $in: [...badgesById.keys()] } } },
       { $group: { _id: '$user', count: { $sum: 1 } } },
@@ -235,7 +243,8 @@ async function badgeLeaderboard(currentUserId, limit = 10) {
       debugXpTotal(debugByUser.get(id), (bugId) => bugsById.get(bugId)?.level) +
       challengeXpTotal(challengeByUser.get(id)) +
       (reverse.get(id)?.xp || 0) +
-      (aptitude.get(id)?.xp || 0);
+      (aptitude.get(id)?.xp || 0) +
+      (projects.get(id)?.xp || 0);
 
     return {
       id,

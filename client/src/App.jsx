@@ -57,6 +57,7 @@ import AptitudeMistakes from './pages/AptitudeMistakes';
 import AptitudeDaily from './pages/AptitudeDaily';
 import AptitudeLeaderboard from './pages/AptitudeLeaderboard';
 import AdminAptitude from './pages/AdminAptitude';
+import BuildChallenge from './pages/BuildChallenge';
 import AdminMaterials from './pages/AdminMaterials';
 import Hackathons from './pages/Hackathons';
 import HackathonDetail from './pages/HackathonDetail';
@@ -236,6 +237,7 @@ function AppRoutes() {
       <Route path="/projects" element={<ProtectedRoute anyRole><ProjectHub /></ProtectedRoute>} />
       <Route path="/projects/new" element={<ProtectedRoute anyRole><ProjectEditor /></ProtectedRoute>} />
       <Route path="/projects/guided/:slug" element={<ProtectedRoute anyRole><GuidedProject /></ProtectedRoute>} />
+      <Route path="/projects/challenges/:slug" element={<ProtectedRoute anyRole><BuildChallenge /></ProtectedRoute>} />
       <Route path="/projects/:id/edit" element={<ProtectedRoute anyRole><ProjectEditor /></ProtectedRoute>} />
       <Route path="/projects/:slug" element={<ProtectedRoute anyRole><ProjectDetail /></ProtectedRoute>} />
       {/* Recruitment & Interviews: open to read and share; applying and posting need sign-in. */}
