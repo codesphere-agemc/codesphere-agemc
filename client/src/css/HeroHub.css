@@ -8,7 +8,7 @@
   --hx-accent: #f2551d;
   --hx-card: rgba(255, 255, 255, .86);
   --hx-line: rgba(21, 54, 83, .12);
-  --hx-dark: rgba(16, 28, 44, .9);
+  --hx-dark: rgba(16, 28, 44, .38);
   min-height: auto;
   padding: clamp(92px, 14vw, 120px) 0 clamp(36px, 6vw, 64px);
 }
@@ -162,10 +162,10 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 18px;
   background: var(--hx-dark);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   color: #e8eef5;
-  box-shadow: 0 18px 40px rgba(10, 20, 35, .25);
+  box-shadow: 0 18px 40px rgba(10, 20, 35, .12);
 }
 .hx-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .hx-panel-head h2 {
@@ -205,7 +205,7 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   min-height: 56px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, .05);
+  background: rgba(255, 255, 255, .08);
   color: #fff;
   text-decoration: none;
   transition: background .2s ease;
@@ -250,7 +250,7 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   min-height: 48px;
   padding: 6px 10px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, .05);
+  background: rgba(255, 255, 255, .08);
 }
 .hx-board-list li.is-me { outline: 1px solid var(--hx-accent); }
 .hx-board-medal { font-size: 1.15rem; text-align: center; }
