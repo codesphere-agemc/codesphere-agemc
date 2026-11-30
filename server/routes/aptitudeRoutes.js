@@ -369,3 +369,5 @@ module.exports.summaryFor = summaryFor;
 module.exports.liveStreak = liveStreak;
 module.exports.afterAnswer = afterAnswer;
 module.exports.newBadgesFor = newBadgesFor;
+module.exports.DAILY_GOALS = DAILY_GOALS;
+module.exports.STREAK_BONUS = STREAK_BONUS;

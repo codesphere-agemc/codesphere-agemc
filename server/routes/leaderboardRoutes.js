@@ -191,14 +191,18 @@ let weeklyCache = null;
 
 async function weeklyScores(since) {
   const { ReverseAttempt } = require('../models/Reverse');
-  const { AptitudeAttempt, AptitudeTestAttempt, AptitudeDailyAttempt } = require('../models/Aptitude');
+  const { AptitudeAttempt, AptitudeTestAttempt, AptitudeDailyAttempt, AptitudeProgress } = require('../models/Aptitude');
+  const { DAILY_GOALS, STREAK_BONUS } = require('./aptitudeRoutes');
+  const goalXp = new Map(DAILY_GOALS.map((g) => [g.key, g.xp]));
+  // Goal keys look like 2026-11-30:answered5, so the day is in the key.
+  const sinceDay = since.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   const { BuildSubmission } = require('../models/BuildChallenge');
   const { Project } = require('../models/Project');
   const GUIDED_XP = { Beginner: 50, Intermediate: 100, Advanced: 150 };
   const recent = { $gte: since };
   const none = () => [];
 
-  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, builds, guided] = await Promise.all([
+  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, builds, guided, aptGoals] = await Promise.all([
     DebugProgress.find({ 'completed.completedAt': recent }).select('user completed').lean().catch(none),
     ChallengeProgress.find({ 'solved.solvedAt': recent }).select('user solved').lean().catch(none),
     // Reverse XP is the best score per challenge, so count only the gain this week.
@@ -222,6 +226,7 @@ async function weeklyScores(since) {
       { $unwind: '$g' },
       { $group: { _id: { owner: '$owner', guided: '$guided' }, level: { $first: '$g.level' } } },
     ]).catch(none),
+    AptitudeProgress.find({ 'goalsClaimed.0': { $exists: true } }).select('user goalsClaimed').lean().catch(none),
   ]);
 
   const scores = new Map();
@@ -234,6 +239,12 @@ async function weeklyScores(since) {
   challengeDocs.forEach((d) => add(d.user, challengeXpTotal({ solved: d.solved.filter((e) => e.solvedAt >= since) })));
   [...reverse, ...practice, ...tests, ...dailies, ...builds].forEach((r) => add(r._id, r.xp));
   guided.forEach((r) => add(r._id.owner, GUIDED_XP[r.level] || 0));
+  // Aptitude daily-goal and streak bonuses claimed this week.
+  aptGoals.forEach((p) => p.goalsClaimed.forEach((key) => {
+    const [day, goal] = String(key).split(':');
+    if (!goal || day < sinceDay) return;
+    add(p.user, goal.startsWith('streak') ? STREAK_BONUS.xp : goalXp.get(goal) || 0);
+  }));
   return scores;
 }
 
