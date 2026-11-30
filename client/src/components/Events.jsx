@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { apiRequest } from '../lib/api';
 import '../css/Events.css';
 import brand from '../assets/logo.png';
+import { EVENT_PHASES, eventPhase, groupEvents } from '../utils/eventPhase';
 
 export default function Events() {
   const [events, setEvents] = useState([]);
@@ -19,11 +20,9 @@ export default function Events() {
         const list = Array.isArray(data) ? data : data.events || [];
 
         if (!cancelled) {
-          setEvents(
-            [...list].sort(
-              (a, b) => new Date(b.date) - new Date(a.date)
-            )
-          );
+          // Same order as the events page: live, upcoming, then past.
+          const g = groupEvents(list);
+          setEvents([...g.live, ...g.upcoming, ...g.ended]);
         }
       } catch {
         if (!cancelled) {
@@ -99,13 +98,18 @@ function getDescriptionPreview(html = '') {
 }
 
 export function EventCard({ event }) {
+  const phase = eventPhase(event);
   return (
     <Link
       to={`/events/${event.slug}`}
       aria-label={`View ${event.title}`}
     >
-      <article className="published-event-card">
+      <article className={`published-event-card is-${phase}`}>
         <div className="published-event-banner">
+          <span className={`event-phase-badge phase-${phase}`}>
+            <span className="event-phase-dot" aria-hidden="true" />
+            {EVENT_PHASES[phase].short}
+          </span>
           <div className="published-event-banner-date-badge">
             <p className="month m-0">
               {new Date(event.date).toLocaleString('en-GB', {
