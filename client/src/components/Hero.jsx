@@ -49,8 +49,7 @@ function IntentCards({ stats }) {
     <div className="hx-cards" role="list">
       {cards.map((c) => (
         <article key={c.key} className={`hx-card hx-card-${c.key}`} role="listitem">
-          <span className="hx-card-icon"><i className={`bi ${c.icon}`} aria-hidden="true" /></span>
-          <h2>{c.title}</h2>
+          <h2><i className={`bi ${c.icon}`} aria-hidden="true" /> {c.title}</h2>
           <p>{c.text}</p>
           {c.stat !== null && <span className="hx-card-stat">{c.stat}</span>}
           <Link to={c.to} className="hx-card-cta">
