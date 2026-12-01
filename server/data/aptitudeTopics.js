@@ -31,7 +31,8 @@ const CATEGORIES = [
       'Number Series', 'Alphabet Series', 'Coding and Decoding', 'Blood Relations', 'Direction Sense',
       'Seating Arrangement', 'Puzzles', 'Syllogism', 'Statement and Conclusion', 'Statement and Assumption',
       'Analogy', 'Classification', 'Odd One Out', 'Ranking and Ordering', 'Calendar', 'Clock', 'Venn Diagrams',
-      'Logical Sequence', 'Data Sufficiency', 'Non-Verbal Reasoning',
+      'Logical Sequence', 'Data Sufficiency', 'Non-Verbal Reasoning', 'Cubes and Dice',
+      'Mirror and Water Images', 'Paper Folding and Cutting',
     ]),
   },
   {
