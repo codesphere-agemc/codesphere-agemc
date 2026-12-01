@@ -139,11 +139,6 @@ const userSchema = new mongoose.Schema(
       default: '',
     },
 
-    technicalInterests: {
-      type: [String],
-      default: [],
-    },
-
     skillDetails: {
       type: [{
         name: { type: String, trim: true, required: true },
@@ -176,11 +171,6 @@ const userSchema = new mongoose.Schema(
       default: [],
     },
 
-    learningGoals: {
-      type: [String],
-      default: [],
-    },
-
     // Self-reported by the Profile page when the profile reaches 100%.
     profileComplete: {
       type: Boolean,
@@ -195,7 +185,7 @@ const userSchema = new mongoose.Schema(
     // moderator (forum), news-editor (Tech News), challenge-editor (Reverse Coding).
     staffRoles: {
       type: [String],
-      enum: ['moderator', 'news-editor', 'challenge-editor', 'hackathon-organizer', 'project-reviewer'],
+      enum: ['moderator', 'news-editor', 'challenge-editor', 'hackathon-organizer', 'project-reviewer', 'aptitude-editor'],
       default: [],
     },
     // GitHub OAuth identity for Project Hub verification; separate from the profile URL.

@@ -1,23 +1,64 @@
+import { useState } from 'react';
 import BadgeStrip from './BadgeStrip';
 import ProfileAvatar from './ProfileAvatar';
+import BadgeLeaderboard from './BadgeLeaderboard';
+import ProfilePhotoModal from './ProfilePhotoModal';
 
 export default function DashboardProfileSidebar({
   user,
   completion,
   photoInputRef,
   onPhotoChange,
+  onPhotoUpload,
+  onPhotoDelete,
   // The single CodeSphere banner (client/public) used for every member.
   defaultBanner = '/default-profile-banner.webp',
   showBadges = false,
+  showLeaderboard = false,
+  showCompleteButton = false,
 }) {
+  const [photoModalOpen, setPhotoModalOpen] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
+
   const name = user?.name || 'Member';
   const username = user?.username;
+  const canEditPhoto = Boolean(onPhotoChange) && photoInputRef != null;
   const joinedDate = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString('en-IN', {
-        month: 'long',
-        year: 'numeric',
-      })
+      month: 'long',
+      year: 'numeric',
+    })
     : '';
+
+  const openPhotoModal = () => {
+    if (canEditPhoto) setPhotoModalOpen(true);
+  };
+
+  const handleUpdateClick = () => {
+    setPhotoModalOpen(false);
+    photoInputRef.current?.click();
+  };
+
+  const handleDeleteClick = async () => {
+    if (!onPhotoDelete) return;
+    setPhotoBusy(true);
+    try {
+      await onPhotoDelete();
+      setPhotoModalOpen(false);
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
+
+  const handleSaveEdited = async (file) => {
+    if (!onPhotoUpload) return;
+    setPhotoBusy(true);
+    try {
+      await onPhotoUpload(file);
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
 
   return (
     <aside className="student-profile-sidebar">
@@ -26,11 +67,27 @@ export default function DashboardProfileSidebar({
           className="student-cover"
           style={{ backgroundImage: `url("${encodeURI(defaultBanner)}")` }}
         />
-        <div className="student-avatar">
+        <div
+          className={`student-avatar${canEditPhoto ? ' is-interactive' : ''}`}
+          onClick={canEditPhoto ? openPhotoModal : undefined}
+          onKeyDown={canEditPhoto ? (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openPhotoModal();
+            }
+          } : undefined}
+          role={canEditPhoto ? 'button' : undefined}
+          tabIndex={canEditPhoto ? 0 : undefined}
+          aria-label={canEditPhoto ? 'View, update, or delete profile photo' : undefined}
+        >
           <ProfileAvatar user={user} name={name} alt={name} fallback={name.charAt(0).toUpperCase()} />
 
-          {photoInputRef && onPhotoChange && (
+          {canEditPhoto && (
             <>
+              <span className="profile-photo-hover-overlay" aria-hidden="true">
+                <i className="bi bi-pencil-fill" />
+                <span>Edit</span>
+              </span>
               <input
                 ref={photoInputRef}
                 type="file"
@@ -38,18 +95,19 @@ export default function DashboardProfileSidebar({
                 hidden
                 onChange={onPhotoChange}
               />
-              <button
-                type="button"
-                className="profile-image-upload-button profile-photo-upload-button"
-                onClick={() => photoInputRef.current?.click()}
-                aria-label="Change profile photo"
-                title="Change profile photo"
-              >
-                <i className="bi bi-camera" />
-              </button>
             </>
           )}
         </div>
+
+        <ProfilePhotoModal
+          open={photoModalOpen}
+          onClose={() => setPhotoModalOpen(false)}
+          user={user}
+          onUpdate={handleUpdateClick}
+          onDelete={handleDeleteClick}
+          onSaveEdited={onPhotoUpload ? handleSaveEdited : undefined}
+          busy={photoBusy}
+        />
 
         <div className="student-identity-content">
           <h2>{name}</h2>
@@ -67,7 +125,7 @@ export default function DashboardProfileSidebar({
       </section>
 
       {completion !== undefined && (
-        <section className="profile-sidebar-card">
+        <section className="profile-sidebar-card profile-completion-card">
           <h3>Profile completion</h3>
 
           <div className="profile-completion-top">
@@ -90,6 +148,18 @@ export default function DashboardProfileSidebar({
           </div>
 
           <p>A complete profile helps the community discover your work.</p>
+
+          {showCompleteButton && (
+            <Link to="/user/profile" className="profile-complete-action-button">
+              Complete Profile <i className="bi bi-arrow-right" aria-hidden="true" />
+            </Link>
+          )}
+        </section>
+      )}
+
+      {showLeaderboard && (
+        <section className="profile-sidebar-card profile-sidebar-leaderboard-card">
+          <BadgeLeaderboard />
         </section>
       )}
     </aside>

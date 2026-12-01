@@ -8,6 +8,8 @@ import { CATEGORIES, LEVELS, categoryOf } from '../lib/projects';
 import { timeAgo } from '../lib/time';
 import ProjectCard from '../components/ProjectCard';
 import GithubConnect from '../components/GithubConnect';
+import ChallengeCard from '../components/ChallengeCard';
+import { CHALLENGE_TYPES, CHALLENGE_DIFFICULTIES, MY_STATUS } from '../lib/buildChallenges';
 import '../css/Projects.css';
 
 const GUIDED_PAGE = 24;
@@ -42,12 +44,16 @@ export default function ProjectHub() {
   const category = params.get('category') || '';
   const level = params.get('level') || '';
   const q = params.get('q') || '';
+  const ctype = params.get('type') || '';
+  const difficulty = params.get('difficulty') || '';
+  const mystatus = params.get('status') || '';
   const [search, setSearch] = useState(q);
   const [showcase, setShowcase] = useState(null);
   const [featured, setFeatured] = useState([]);
   const [guided, setGuided] = useState(null);
   const [guidedShown, setGuidedShown] = useState(GUIDED_PAGE);
   const [mine, setMine] = useState(null);
+  const [challenges, setChallenges] = useState(null);
   const [error, setError] = useState('');
 
   const update = (changes) => {
@@ -86,17 +92,25 @@ export default function ProjectHub() {
         setGuided(r.items);
         setGuidedShown(GUIDED_PAGE);
       }).catch((e) => !cancelled && setError(e.message));
+    } else if (tab === 'challenges') {
+      const cq = new URLSearchParams();
+      if (q) cq.set('q', q);
+      if (ctype) cq.set('type', ctype);
+      if (difficulty) cq.set('difficulty', difficulty);
+      if (mystatus) cq.set('status', mystatus);
+      apiRequest(`/projects/challenges?${cq}`).then((r) => !cancelled && setChallenges(r)).catch((e) => !cancelled && setError(e.message));
     } else if (tab === 'mine' && user) {
       apiRequest('/projects/mine').then((r) => !cancelled && setMine(r)).catch((e) => !cancelled && setError(e.message));
     }
     return () => {
       cancelled = true;
     };
-  }, [tab, category, level, q, user]);
+  }, [tab, category, level, q, ctype, difficulty, mystatus, user]);
 
   const tabs = [
     { id: 'showcase', label: 'Showcase', icon: 'bi-grid-3x3-gap' },
     { id: 'guided', label: 'Guided projects', icon: 'bi-signpost-split' },
+    { id: 'challenges', label: 'Challenges', icon: 'bi-lightning-charge' },
     ...(user ? [{ id: 'mine', label: 'My projects', icon: 'bi-person-workspace' }] : []),
   ];
 
@@ -144,20 +158,37 @@ export default function ProjectHub() {
             </div>
             {tab !== 'mine' && (
               <div className="ph-filters">
-                {(tab === 'showcase' || tab === 'guided') && (
+                {(tab === 'showcase' || tab === 'guided' || tab === 'challenges') && (
                   <form role="search" onSubmit={(e) => { e.preventDefault(); update({ q: search.trim() }); }} className="ph-search">
                     <i className="bi bi-search" aria-hidden="true" />
-                    <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={tab === 'guided' ? 'Search guided projects, topics…' : 'Search projects, stacks…'} aria-label="Search projects" maxLength={80} />
+                    <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={tab === 'guided' ? 'Search guided projects, topics…' : tab === 'challenges' ? 'Search challenges, topics…' : 'Search projects, stacks…'} aria-label="Search projects" maxLength={80} />
                   </form>
                 )}
-                <select value={category} onChange={(e) => update({ category: e.target.value })} aria-label="Domain">
-                  <option value="">All domains</option>
-                  {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
-                </select>
-                <select value={level} onChange={(e) => update({ level: e.target.value })} aria-label="Level">
-                  <option value="">All levels</option>
-                  {LEVELS.map((l) => <option key={l}>{l}</option>)}
-                </select>
+                {tab === 'challenges' ? (
+                  <>
+                    <select value={difficulty} onChange={(e) => update({ difficulty: e.target.value })} aria-label="Difficulty">
+                      <option value="">All difficulties</option>
+                      {CHALLENGE_DIFFICULTIES.map((d) => <option key={d}>{d}</option>)}
+                    </select>
+                    {user && (
+                      <select value={mystatus} onChange={(e) => update({ status: e.target.value })} aria-label="My status">
+                        <option value="">Any status</option>
+                        {Object.entries(MY_STATUS).map(([k, v]) => <option key={k} value={k}>{v.label.split(':')[0]}</option>)}
+                      </select>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <select value={category} onChange={(e) => update({ category: e.target.value })} aria-label="Domain">
+                      <option value="">All domains</option>
+                      {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+                    </select>
+                    <select value={level} onChange={(e) => update({ level: e.target.value })} aria-label="Level">
+                      <option value="">All levels</option>
+                      {LEVELS.map((l) => <option key={l}>{l}</option>)}
+                    </select>
+                  </>
+                )}
               </div>
             )}
           </div>
@@ -193,6 +224,34 @@ export default function ProjectHub() {
                 )
           )}
 
+          {tab === 'challenges' && (
+            <section aria-label="Build challenges">
+              <p className="bc-intro">
+                Short, real-world builds like the ones in technical interviews: build or fix something in about an hour,
+                push it to GitHub and submit. A reviewer scores it against the rubric; pass to earn XP and badges.
+              </p>
+              <div className="bc-type-chips" role="group" aria-label="Challenge type">
+                <button type="button" className={!ctype ? 'active' : ''} aria-pressed={!ctype} onClick={() => update({ type: '' })}>All</button>
+                {CHALLENGE_TYPES.map((t) => (
+                  <button key={t.id} type="button" className={ctype === t.id ? 'active' : ''} aria-pressed={ctype === t.id} onClick={() => update({ type: t.id })}>
+                    <i className={`bi ${t.icon}`} aria-hidden="true" /> {t.label}
+                  </button>
+                ))}
+              </div>
+              {!challenges ? <div className="ph-grid">{[1, 2, 3].map((i) => <div key={i} className="ph-card ph-skeleton" />)}</div>
+                : challenges.items.length === 0 ? <div className="ph-empty"><p>No challenges match.</p></div>
+                  : (
+                    <>
+                      <p className="ph-muted">
+                        {challenges.items.length} challenge{challenges.items.length === 1 ? '' : 's'}
+                        {user && challenges.passed > 0 ? ` · you've passed ${challenges.passed}` : ''}
+                      </p>
+                      <div className="ph-grid">{challenges.items.map((c) => <ChallengeCard key={c.id} c={c} />)}</div>
+                    </>
+                  )}
+            </section>
+          )}
+
           {tab === 'mine' && user && (
             !mine ? <div className="ph-card ph-skeleton" /> : (
               <>
@@ -212,7 +271,7 @@ export default function ProjectHub() {
                 {mine.projects.length === 0
                   ? <div className="ph-empty"><p>Nothing yet. Import a project from GitHub or add one manually.</p></div>
                   : (
-                    <div className="ph-mine">
+                    <div className="ph-grid ph-mine">
                       {mine.projects.map((p) => (
                         <div key={p.id} className="ph-mine-row">
                           <ProjectCard p={p} showStatus />
