@@ -57,6 +57,12 @@ const statsRoutes = require('./routes/statsRoutes');
 const recruitmentRoutes = require('./routes/recruitmentRoutes');
 const resultRoutes = require('./routes/resultRoutes');
 const pushRoutes = require('./routes/pushRoutes');
+const aptitudeRoutes = require('./routes/aptitudeRoutes');
+const aptitudeTestRoutes = require('./routes/aptitudeTestRoutes');
+const aptitudeProgressRoutes = require('./routes/aptitudeProgressRoutes');
+const aptitudeDailyRoutes = require('./routes/aptitudeDailyRoutes');
+const aptitudeAdminRoutes = require('./routes/aptitudeAdminRoutes');
+const buildChallengeRoutes = require('./routes/buildChallengeRoutes');
 const shareRoutes = require('./routes/shareRoutes');
 const { startProjectSync } = require('./utils/projectSync');
 const { startHackathonSync } = require('./utils/hackathonSync');
@@ -86,12 +92,18 @@ app.use('/api/newsletter', newsletterRoutes);
 app.use('/api/guides', guideRoutes);
 app.use('/api/hackathons', hackathonRoutes);
 app.use('/api/host', hostRoutes);
+app.use('/api/projects/challenges', buildChallengeRoutes); // before the /api/projects /:slug catch-all
 app.use('/api/projects', projectTeamRoutes); // before projectRoutes (it has a /:slug catch-all)
 app.use('/api/projects', projectRoutes);
 app.use('/api/github', githubRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/recruitments', recruitmentRoutes);
 app.use('/api/results', resultRoutes);
+app.use('/api/aptitude/admin', aptitudeAdminRoutes);
+app.use('/api/aptitude/tests', aptitudeTestRoutes);
+app.use('/api/aptitude', aptitudeProgressRoutes);
+app.use('/api/aptitude', aptitudeDailyRoutes);
+app.use('/api/aptitude', aptitudeRoutes);
 app.use('/api/push', pushRoutes); // admin: email any item to everyone
 app.use('/api/share', shareRoutes);
 

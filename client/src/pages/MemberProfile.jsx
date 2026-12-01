@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar';
 import BadgeStrip from '../components/BadgeStrip';
 import CodingStats from '../components/CodingStats';
 import ProfileAvatar from '../components/ProfileAvatar';
+import { photoUrlOf } from '../lib/avatar';
 import ProjectCard from '../components/ProjectCard';
 import '../css/MemberProfile.css';
 
@@ -73,6 +74,7 @@ export default function MemberProfile({
   const [member, setMember] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [photoOpen, setPhotoOpen] = useState(false);
   const profileMatchesRoute =
     member?.username?.toLowerCase() === username?.toLowerCase();
 
@@ -112,6 +114,19 @@ export default function MemberProfile({
       controller.abort();
     };
   }, [username]);
+
+  const profilePhotoUrl = photoUrlOf(member);
+
+  useEffect(() => {
+    if (!photoOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setPhotoOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [photoOpen]);
 
   const joinedDate = member?.createdAt
     ? new Date(member.createdAt).toLocaleDateString('en-IN', {
@@ -242,9 +257,20 @@ export default function MemberProfile({
           <>
             <section className="member-profile-hero">
               <div className="member-profile-hero-body">
-                <div className="member-profile-avatar">
-                  <ProfileAvatar user={member} name={member.name} alt={member.name} />
-                </div>
+                {profilePhotoUrl ? (
+                  <button
+                    type="button"
+                    className="member-profile-avatar is-clickable"
+                    onClick={() => setPhotoOpen(true)}
+                    aria-label={`View ${member.name}'s profile photo`}
+                  >
+                    <ProfileAvatar user={member} name={member.name} alt={member.name} />
+                  </button>
+                ) : (
+                  <div className="member-profile-avatar">
+                    <ProfileAvatar user={member} name={member.name} alt={member.name} />
+                  </div>
+                )}
 
                 <div className="member-profile-identity">
                   <h1>{member.name}</h1>
@@ -489,6 +515,40 @@ export default function MemberProfile({
           </>
         )}
       </main>
+
+      {photoOpen && profilePhotoUrl && (
+        <div
+          className="member-photo-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${member.name}'s profile photo`}
+          onClick={() => setPhotoOpen(false)}
+        >
+          <div
+            className="member-photo-lightbox-bar"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="member-photo-lightbox-user">
+              <strong>{member.name}</strong>
+              {member.username && <span>@{member.username}</span>}
+            </div>
+            <button
+              type="button"
+              className="member-photo-lightbox-close"
+              onClick={() => setPhotoOpen(false)}
+              aria-label="Close profile photo"
+            >
+              <i className="bi bi-x-lg" aria-hidden="true" />
+            </button>
+          </div>
+          <div
+            className="member-photo-lightbox-stage"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img src={profilePhotoUrl} alt={member.name} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -618,3 +618,48 @@
     width: 100%;
   }
 }
+
+/* Event status: green = live, orange = upcoming, grey = ended. */
+.event-phase-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.phase-live { color: #16a34a; }
+.phase-upcoming { color: #f2551d; }
+.phase-ended { color: #6b7785; }
+.phase-live .event-phase-dot { animation: event-live-pulse 1.6s infinite; }
+@keyframes event-live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .55); }
+  70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.event-phase-badge {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 4px 12px rgba(16, 36, 58, .15);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+.published-event-card.is-live { box-shadow: 0 0 0 2px rgba(22, 163, 74, .55), 0 12px 30px rgba(22, 163, 74, .18); }
+.published-event-card.is-ended .published-event-banner-image { filter: grayscale(.55); }
+.published-event-card.is-ended { opacity: .9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .phase-live .event-phase-dot { animation: none; }
+}

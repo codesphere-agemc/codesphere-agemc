@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { photoUrlOf } from '../lib/avatar';
 
 function initialsOf(name = '') {
   return name
@@ -9,17 +10,6 @@ function initialsOf(name = '') {
     .map((part) => part[0])
     .join('')
     .toUpperCase() || '?';
-}
-
-function photoUrlOf(source) {
-  if (!source) return '';
-  if (typeof source === 'string') return source;
-  if (source.url) return source.url;
-  if (source.profileImage) return photoUrlOf(source.profileImage);
-  if (source.image) return photoUrlOf(source.image);
-  if (source.avatarUrl) return source.avatarUrl;
-  if (source.avatar) return source.avatar;
-  return '';
 }
 
 export default function ProfileAvatar({

@@ -6,6 +6,8 @@ import { categoryOf } from '../lib/projects';
 import { timeAgo } from '../lib/time';
 import ProjectAnalytics from '../components/ProjectAnalytics';
 import GuidedEditor from '../components/GuidedEditor';
+import ChallengeReviews from '../components/ChallengeReviews';
+import ChallengeEditor from '../components/ChallengeEditor';
 import BroadcastOptions from '../components/BroadcastOptions';
 import PushEmailButton from '../components/PushEmailButton';
 import MemberLink from '../components/MemberLink';
@@ -21,6 +23,8 @@ const TABS = [
   ['archived', 'Unpublished', 'bi-archive'],
   ['analytics', 'Analytics', 'bi-bar-chart'],
   ['guided', 'Guided Projects', 'bi-mortarboard'],
+  ['challenge-reviews', 'Challenge Reviews', 'bi-clipboard-check'],
+  ['challenges', 'Challenges', 'bi-lightning-charge'],
 ];
 const QUEUE_TABS = ['pending_review', 'published', 'changes_requested', 'rejected', 'archived'];
 
@@ -487,6 +491,8 @@ export default function AdminProjects() {
 
           {tab === 'analytics' && <ProjectAnalytics />}
           {tab === 'guided' && <GuidedEditor />}
+          {tab === 'challenge-reviews' && <ChallengeReviews />}
+          {tab === 'challenges' && <ChallengeEditor />}
 
           {QUEUE_TABS.includes(tab) && (
             <>

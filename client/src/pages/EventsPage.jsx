@@ -6,13 +6,10 @@ import Footer from '../components/Footer';
 import VideoBackground from '../components/VideoBackground';
 import { apiRequest } from '../lib/api';
 import { EventCard } from '../components/Events';
+import { groupEvents } from '../utils/eventPhase';
 import { useAuth } from '../context/AuthContext';
 import '../css/EventsPage.css';
 import '../css/Host.css';
-
-function isValidDate(value) {
-  return value && !Number.isNaN(new Date(value).getTime());
-}
 
 export default function EventsPage() {
   const { user } = useAuth();
@@ -72,19 +69,16 @@ export default function EventsPage() {
           .toLowerCase();
 
         return searchableText.includes(query);
-      })
-      .sort((a, b) => {
-        const dateA = isValidDate(a.date)
-          ? new Date(a.date).getTime()
-          : 0;
-
-        const dateB = isValidDate(b.date)
-          ? new Date(b.date).getTime()
-          : 0;
-
-        return dateB - dateA;
       });
   }, [events, searchQuery, selectedCategory]);
+
+  const groups = useMemo(() => groupEvents(visibleEvents), [visibleEvents]);
+
+  const sections = [
+    { key: 'live', title: 'Happening now', note: 'Running right now. Jump in!', empty: 'Nothing is live at the moment.' },
+    { key: 'upcoming', title: 'Featured events', note: 'Coming up next. Register early.', empty: 'No upcoming events yet. Check back soon.' },
+    { key: 'ended', title: 'Past events', note: 'Catch up on what you missed.', empty: 'No past events yet.' },
+  ];
 
   return (
     <>
@@ -213,11 +207,39 @@ export default function EventsPage() {
               </p>
             </div>
           ) : (
-            <div className="events-cards-grid events-page-grid">
-              {visibleEvents.map((event) => (
-                <EventCard key={event._id} event={event} />
+            <>
+              <nav className="events-phase-legend" aria-label="Jump to section">
+                {sections.map((s) => (
+                  <a key={s.key} href={`#events-${s.key}`} className={`events-phase-chip phase-${s.key}`}>
+                    <span className="event-phase-dot" aria-hidden="true" />
+                    {s.title}
+                    <strong>{groups[s.key].length}</strong>
+                  </a>
+                ))}
+              </nav>
+
+              {sections.map((s) => (
+                <section key={s.key} id={`events-${s.key}`} className={`events-phase-section phase-${s.key}`} aria-labelledby={`events-${s.key}-title`}>
+                  <header className="events-phase-head">
+                    <h2 id={`events-${s.key}-title`}>
+                      <span className="event-phase-dot" aria-hidden="true" />
+                      {s.title}
+                      <span className="events-phase-count">{groups[s.key].length}</span>
+                    </h2>
+                    <p>{s.note}</p>
+                  </header>
+                  {groups[s.key].length ? (
+                    <div className="events-cards-grid events-page-grid">
+                      {groups[s.key].map((event) => (
+                        <EventCard key={event._id} event={event} />
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="events-phase-empty">{s.empty}</p>
+                  )}
+                </section>
               ))}
-            </div>
+            </>
           )}
         </div>
       </main>
