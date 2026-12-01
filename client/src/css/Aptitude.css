@@ -19,11 +19,13 @@
 
 .apt-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px;
-  border: 1px solid var(--apt-line); border-radius: 11px; background: #fff; color: var(--apt-navy);
+  border: 1px solid #cbd5e1; border-radius: 11px; background: #fff; color: var(--apt-navy);
   font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: border-color .15s, background .15s, box-shadow .15s;
 }
+.apt-btn:hover { border-color: #94a3b8; background: #f8fafc; color: var(--apt-navy); }
 .apt-btn-primary { border-color: transparent; background: linear-gradient(135deg, #ff7a52, var(--apt-orange)); color: #fff; }
-.apt-btn-primary:hover { color: #fff; }
+.apt-btn-primary:hover { border-color: transparent; background: linear-gradient(135deg, #ff6c42, var(--apt-orange)); color: #fff; }
 
 /* Hero */
 .apt-hero {
@@ -240,7 +242,7 @@ a.apt-quick:hover { color: var(--apt-navy); border-color: var(--apt-orange); tra
   .apt-statement { font-size: 1rem; }
 }
 
-.apt-topic-cta { display: flex; flex-wrap: wrap; gap: 8px; }
+.apt-topic-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
 /* ---------- Mock tests ---------- */
 .apt-test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
