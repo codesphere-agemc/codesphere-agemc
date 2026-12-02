@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import BadgeStrip from './BadgeStrip';
 import ProfileAvatar from './ProfileAvatar';
 import BadgeLeaderboard from './BadgeLeaderboard';
