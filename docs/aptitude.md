@@ -63,8 +63,8 @@ Guests can browse the dashboard, topics, test list, daily challenge summary and 
 
 | File | Role |
 |---|---|
-| `data/aptitudeTopics.js` | The 4 categories and 65 topics, placement tracks and difficulty levels. Topic slugs are the keys used everywhere. |
-| `data/aptitudeQuestions/` | The built-in question bank (`batch1.js`, `batch2.js`, `batch3.json`, `batch4.js`). `batch3.json` is a curated 1,268-question selection from a 100,000-question template set: repeats, mislabelled questions and wrong answers were removed, every computable answer was recomputed, and each topic is capped at 40. `index.js` shuffles option order per question, so the correct answer isn't always A. |
+| `data/aptitudeTopics.js` | The 4 categories and 68 topics, placement tracks and difficulty levels. Topic slugs are the keys used everywhere. |
+| `data/aptitudeQuestions/` | The built-in question bank (`batch1.js`, `batch2.js`, `batch3.json`, `batch4.js`, `batch5.js`). `batch3.json` is a curated 1,268-question selection from a 100,000-question template set: repeats, mislabelled questions and wrong answers were removed, every computable answer was recomputed, and each topic is capped at 40. `index.js` shuffles option order per question, so the correct answer isn't always A. |
 | `data/aptitudeTests.js` | The 4 sample mock tests loaded by the seed script. |
 | `models/Aptitude.js` | All aptitude collections (below). |
 | `routes/aptitudeRoutes.js` | Catalog, topics, dashboard summary, practice, hints, reveal, bookmarks, answering, streaks and daily goals. |
@@ -138,7 +138,7 @@ New questions from the panel or import start as **draft**, so nothing reaches st
 
 ## Known limitations
 
-- **Question bank size and variety.** 1,551 questions (783 quantitative, 360 logical, 142 verbal, 266 data interpretation). Many batch 3 questions are number-swapped versions of the same template, and their difficulty labels are rough. Verbal is still the thinnest section; batch 4 (written for the club) filled the topics batch 3 couldn't, such as partnership, mixtures, number series, syllogisms, statements, data sufficiency, reading comprehension and grammar.
+- **Question bank size and variety.** 1,657 questions (822 quantitative, 427 logical, 142 verbal, 266 data interpretation). Many batch 3 questions are number-swapped versions of the same template, and their difficulty labels are rough. Verbal is still the thinnest section; batch 4 (written for the club) filled the topics batch 3 couldn't, such as partnership, mixtures, number series, syllogisms, statements, data sufficiency, reading comprehension and grammar. Batch 5 (also original) added 106 questions on calendar, clocks, arithmetic, blood relations, coding, directions, arrangements, ranking, puzzles and Venn diagrams, plus three spatial topics: cubes and dice, mirror and water images, and paper folding and cutting. Spatial questions are text-only, since questions can't show figures yet.
 - **Data interpretation** questions are text tables only. There are no chart images in questions yet.
 - **Tests are multiple choice only.** No numeric-entry questions.
 - **Badges earned in a mock test** are saved, but the test result page doesn't announce them.

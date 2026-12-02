@@ -20,6 +20,7 @@ const BADGE_GROUPS = [
   { id: 'events', label: 'Events', icon: 'bi-calendar-event' },
   { id: 'reverse', label: 'Reverse Coding', icon: 'bi-arrow-repeat' },
   { id: 'aptitude', label: 'Aptitude', icon: 'bi-calculator' },
+  { id: 'projects', label: 'Projects', icon: 'bi-kanban' },
   { id: 'opensource', label: 'Open source', icon: 'bi-github' },
   { id: 'community', label: 'Community', icon: 'bi-people' },
 ];
@@ -83,6 +84,13 @@ const BADGES = [
   { id: 'daily-solver', group: 'aptitude', emoji: '☀️', name: 'Daily Solver', tier: 'bronze', type: 'auto', metric: 'aptitudeDailies', target: 7, how: 'Finish 7 daily aptitude challenges.' },
   { id: 'perfect-day', group: 'aptitude', emoji: '💯', name: 'Perfect Day', tier: 'silver', type: 'auto', metric: 'aptitudePerfectDailies', target: 1, how: 'Get every question right in a daily aptitude challenge.' },
   { id: 'aptitude-streak', group: 'aptitude', emoji: '🔥', name: 'Aptitude Streak', tier: 'gold', type: 'auto', metric: 'aptitudeBestStreak', target: 14, how: 'Practise aptitude 14 days in a row.' },
+
+  // Project Hub: Build Challenges (reviewer-passed) and approved guided projects
+  { id: 'first-build', group: 'projects', emoji: '🧱', name: 'First Build', tier: 'bronze', type: 'auto', metric: 'buildsPassed', target: 1, how: 'Pass your first Build Challenge.' },
+  { id: 'bug-squasher', group: 'projects', emoji: '🪲', name: 'Bug Squasher', tier: 'silver', type: 'auto', metric: 'debugBuildsPassed', target: 3, how: 'Pass 3 Debugging challenges.' },
+  { id: 'systems-thinker', group: 'projects', emoji: '🏗️', name: 'Systems Thinker', tier: 'silver', type: 'auto', metric: 'designBuildsPassed', target: 3, how: 'Pass 3 System Design challenges.' },
+  { id: 'serial-builder', group: 'projects', emoji: '🚀', name: 'Serial Builder', tier: 'gold', type: 'auto', metric: 'buildsPassed', target: 10, how: 'Pass 10 Build Challenges.' },
+  { id: 'guided-graduate', group: 'projects', emoji: '🎓', name: 'Guided Graduate', tier: 'bronze', type: 'auto', metric: 'guidedApproved', target: 1, how: 'Finish a guided project and get it approved for the Showcase.' },
 
   // Open source (not tracked yet)
   { id: 'first-merge', group: 'opensource', emoji: '🌟', name: 'First Merge', type: 'coming-soon', how: 'Get your first pull request merged into CodeSphere.' },
