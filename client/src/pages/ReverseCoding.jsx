@@ -51,6 +51,7 @@ export default function ReverseCoding() {
   const tab = params.get('tab') || 'All';
   const topic = params.get('topic') || '';
   const language = params.get('language') || '';
+  const status = isLoggedIn && tab !== 'Completed' ? (params.get('status') || '') : '';
 
   const update = (changes) => {
     const next = new URLSearchParams(params);
@@ -78,9 +79,15 @@ export default function ReverseCoding() {
     };
   }, [tab, topic, language]);
 
-  const list = data?.challenges || [];
-  const featured = tab === 'All' && !topic && !language ? list.find((c) => c.featured) : null;
-  const starter = tab === 'All' && !topic && !language ? list.filter((c) => c.level === 'Beginner' && !c.solved).slice(0, 3) : [];
+  const rawList = data?.challenges || [];
+  const filteredList = status === 'unsolved'
+    ? rawList.filter((c) => !c.solved)
+    : status === 'solved'
+      ? rawList.filter((c) => c.solved)
+      : rawList;
+  const list = [...filteredList].sort((a, b) => Number(Boolean(a.solved)) - Number(Boolean(b.solved)));
+  const featured = tab === 'All' && !topic && !language && !status ? rawList.find((c) => c.featured) : null;
+  const starter = tab === 'All' && !topic && !language && !status ? rawList.filter((c) => c.level === 'Beginner' && !c.solved).slice(0, 3) : [];
 
   return (
     <>
@@ -143,6 +150,13 @@ export default function ReverseCoding() {
               ))}
             </div>
             <div className="rc-filters">
+              {isLoggedIn && tab !== 'Completed' && (
+                <select value={status} onChange={(e) => update({ status: e.target.value })} aria-label="Status">
+                  <option value="">All statuses</option>
+                  <option value="unsolved">Unsolved only</option>
+                  <option value="solved">Solved only</option>
+                </select>
+              )}
               <select value={topic} onChange={(e) => update({ topic: e.target.value })} aria-label="Topic">
                 <option value="">All topics</option>
                 {data?.topics.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -160,7 +174,15 @@ export default function ReverseCoding() {
             <div className="rc-empty">
               <span aria-hidden="true">🧩</span>
               <h3>No challenges match</h3>
-              <p>{tab === 'Completed' ? 'Solve a challenge and it will appear here.' : tab === 'Bookmarked' ? 'Bookmark challenges to come back to them later.' : 'Try another filter.'}</p>
+              <p>
+                {tab === 'Completed'
+                  ? 'Solve a challenge and it will appear here.'
+                  : tab === 'Bookmarked'
+                    ? 'Bookmark challenges to come back to them later.'
+                    : status === 'unsolved'
+                      ? 'Every challenge in this filter is solved!'
+                      : 'Try another filter.'}
+              </p>
             </div>
           )}
           <div className="rc-grid">{list.map((c) => <ChallengeCard key={c.slug} c={c} />)}</div>
