@@ -9,6 +9,16 @@ import '../css/Reverse.css';
 
 const TABS = ['All', 'Beginner', 'Intermediate', 'Advanced', 'Completed', 'Bookmarked'];
 const LANG_LABEL = Object.fromEntries(LANGUAGES.map((l) => [l.id, l.label]));
+const STATUS_STORAGE_KEY = 'codesphere_rc_status';
+
+function getSavedStatus() {
+  try {
+    const saved = localStorage.getItem(STATUS_STORAGE_KEY);
+    return saved === 'unsolved' || saved === 'solved' ? saved : '';
+  } catch {
+    return '';
+  }
+}
 
 export function LevelPill({ level }) {
   return <span className={`rc-pill level-${level.toLowerCase()}`}>{level}</span>;
@@ -51,12 +61,26 @@ export default function ReverseCoding() {
   const tab = params.get('tab') || 'All';
   const topic = params.get('topic') || '';
   const language = params.get('language') || '';
-  const status = isLoggedIn && tab !== 'Completed' ? (params.get('status') || '') : '';
+  const [savedStatus, setSavedStatus] = useState(getSavedStatus);
+  const urlStatus = params.get('status');
+  const rawStatus = urlStatus !== null ? urlStatus : savedStatus;
+  const status = isLoggedIn && tab !== 'Completed' ? rawStatus : '';
 
   const update = (changes) => {
     const next = new URLSearchParams(params);
     Object.entries(changes).forEach(([k, v]) => (v ? next.set(k, v) : next.delete(k)));
     setParams(next);
+  };
+
+  const updateStatus = (nextStatus) => {
+    setSavedStatus(nextStatus);
+    try {
+      if (nextStatus) localStorage.setItem(STATUS_STORAGE_KEY, nextStatus);
+      else localStorage.removeItem(STATUS_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors.
+    }
+    update({ status: nextStatus });
   };
 
   useEffect(() => {
@@ -151,7 +175,7 @@ export default function ReverseCoding() {
             </div>
             <div className="rc-filters">
               {isLoggedIn && tab !== 'Completed' && (
-                <select value={status} onChange={(e) => update({ status: e.target.value })} aria-label="Status">
+                <select value={status} onChange={(e) => updateStatus(e.target.value)} aria-label="Status">
                   <option value="">All statuses</option>
                   <option value="unsolved">Unsolved only</option>
                   <option value="solved">Solved only</option>
