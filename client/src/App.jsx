@@ -82,8 +82,10 @@ import ResultEditor from './pages/ResultEditor';
 import UserDashboard from './pages/UserDashboard';
 import { AdminToolLayout } from './components/AdminNav';
 import { rememberPage } from './lib/returnTo';
+import { useSeo } from './lib/seo';
 
 function HomePage() {
+  useSeo({ path: '/' });
   return (
     <>
       <VideoBackground />

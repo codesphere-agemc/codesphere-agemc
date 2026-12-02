@@ -7,6 +7,7 @@ import { apiRequest } from '../lib/api';
 import { formatDuration } from '../lib/aptitude';
 import AptitudeResources from '../components/AptitudeResources';
 import '../css/Aptitude.css';
+import { useSeo } from '../lib/seo';
 
 // Quick-access cards. Sections still being built are marked and not clickable.
 const QUICK = [
@@ -44,6 +45,7 @@ function QuickCard({ card }) {
 }
 
 export default function Aptitude() {
+  useSeo({ title: 'Aptitude Preparation for Placements', description: 'Free aptitude practice for campus placements: quantitative aptitude, logical reasoning, verbal ability and data interpretation with step-by-step solutions, mock tests and a daily challenge.', path: '/aptitude' });
   const { user } = useAuth();
   const [catalog, setCatalog] = useState(null);
   const [summary, setSummary] = useState(null);
