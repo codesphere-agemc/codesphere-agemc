@@ -98,6 +98,10 @@ function Results({ result, kind, nextChallenge }) {
 
 export default function ReverseChallenge() {
   const { slug } = useParams();
+  return <ReverseChallengeView key={slug} slug={slug} />;
+}
+
+function ReverseChallengeView({ slug }) {
   const { user, token } = useAuth();
   const { showNotice } = useNotice();
   const isLoggedIn = Boolean(user && token);
