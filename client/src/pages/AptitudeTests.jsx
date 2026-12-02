@@ -5,12 +5,14 @@ import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import '../css/Aptitude.css';
+import { useSeo } from '../lib/seo';
 
 const marking = (t) => `+${t.marksPerQuestion} / ${t.negativeMarks ? `−${t.negativeMarks}` : 'no negative'}`;
 const formatDate = (d) => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 // Mock tests, plus the student's previous attempts.
 export default function AptitudeTests() {
+  useSeo({ title: 'Aptitude Mock Tests', description: 'Timed aptitude mock tests with negative marking, like TCS NQT, Infosys and other placement exams. Full solutions and topic-wise analysis after every test.', path: '/aptitude/tests' });
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

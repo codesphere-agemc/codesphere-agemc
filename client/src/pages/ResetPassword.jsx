@@ -3,8 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import '../css/Register.css';
+import { useSeo } from '../lib/seo';
 
 export default function ResetPassword() {
+  useSeo({ title: 'Reset Password', path: '/reset-password', noindex: true });
   const {
     forgotPassword,
     verifyResetOtp,
