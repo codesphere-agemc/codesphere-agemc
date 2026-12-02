@@ -7,8 +7,10 @@ const batch2 = require('./batch2');
 // at most 40 per topic. See docs/aptitude.md.
 const batch3 = require('./batch3.json');
 const batch4 = require('./batch4');
+// Original questions for calendar, clocks, arithmetic, reasoning and the spatial topics.
+const batch5 = require('./batch5');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4];
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5];
 
 function seededShuffle(items, seedText) {
   let seed = 0;
