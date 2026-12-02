@@ -11,6 +11,7 @@ import { apiRequest } from '../lib/api';
 import { daysLeft, formatDateTime, formatDay, STATUS_LABEL, TYPE_LABEL } from '../lib/recruitments';
 import MemberLink from '../components/MemberLink';
 import '../css/Recruitments.css';
+import { useSeo } from '../lib/seo';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -123,6 +124,12 @@ export default function RecruitmentDetail() {
       cancelled = true;
     };
   }, [slug, version]);
+  const seoPost = data?.recruitment;
+  useSeo({
+    title: seoPost ? `${seoPost.title} at ${seoPost.organization}` : 'Recruitment',
+    description: seoPost ? (seoPost.summary || `${seoPost.organization} is hiring: ${seoPost.title}. Apply through CodeSphere.`) : undefined,
+    path: `/recruitments/${slug}`,
+  });
 
   if (error) {
     return (

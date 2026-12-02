@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { DIFFICULTY, formatDuration } from '../lib/aptitude';
 import '../css/Aptitude.css';
+import { useSeo } from '../lib/seo';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const STATUSES = [
@@ -35,6 +36,7 @@ function useTimer(running, resetKey) {
 }
 
 export default function AptitudePractice() {
+  useSeo({ title: 'Aptitude Practice Questions', description: 'Practise aptitude questions topic by topic with hints, step-by-step solutions and shortcuts.', path: '/aptitude/practice' });
   const { user } = useAuth();
   const location = useLocation();
   const [params, setParams] = useSearchParams();
