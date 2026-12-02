@@ -13,7 +13,7 @@ const STATUS_STORAGE_KEY = 'codesphere_rc_status';
 
 function getSavedStatus() {
   try {
-    const saved = localStorage.getItem(STATUS_STORAGE_KEY);
+    const saved = sessionStorage.getItem(STATUS_STORAGE_KEY);
     return saved === 'unsolved' || saved === 'solved' ? saved : '';
   } catch {
     return '';
@@ -75,8 +75,8 @@ export default function ReverseCoding() {
   const updateStatus = (nextStatus) => {
     setSavedStatus(nextStatus);
     try {
-      if (nextStatus) localStorage.setItem(STATUS_STORAGE_KEY, nextStatus);
-      else localStorage.removeItem(STATUS_STORAGE_KEY);
+      if (nextStatus) sessionStorage.setItem(STATUS_STORAGE_KEY, nextStatus);
+      else sessionStorage.removeItem(STATUS_STORAGE_KEY);
     } catch {
       // Ignore storage errors.
     }
