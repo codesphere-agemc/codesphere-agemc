@@ -1050,3 +1050,124 @@ button.member-profile-home-button {
     padding-bottom: 42px;
   }
 }
+
+/* =========================================
+   WHATSAPP-STYLE PROFILE PHOTO LIGHTBOX
+   ========================================= */
+
+.member-profile-avatar.is-clickable {
+  padding: 0;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.member-profile-avatar.is-clickable:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.42),
+    0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.member-profile-avatar.is-clickable:focus-visible {
+  outline: 3px solid #df542f;
+  outline-offset: 3px;
+}
+
+.member-photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 20, 26, 0.94);
+  backdrop-filter: blur(8px);
+  animation: memberPhotoFadeIn 180ms ease;
+}
+
+.member-photo-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  color: #ffffff;
+}
+
+.member-photo-lightbox-user {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.member-photo-lightbox-user strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-photo-lightbox-user span {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.member-photo-lightbox-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.member-photo-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.06);
+}
+
+.member-photo-lightbox-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 16px 24px 36px;
+  min-height: 0;
+}
+
+.member-photo-lightbox-stage img {
+  max-width: min(92vw, 540px);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: memberPhotoZoomIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes memberPhotoFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes memberPhotoZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

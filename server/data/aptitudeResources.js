@@ -65,6 +65,8 @@ const TOPICS = {
   'logical-sequence': [IB('verbal-reasoning/logical-sequence-of-words'), IB('verbal-reasoning/series-completion')],
   'data-sufficiency': [IB('verbal-reasoning/data-sufficiency')],
   'non-verbal-reasoning': [IB('verbal-reasoning/cube-and-cuboid'), IB('verbal-reasoning/dice'), GFG('non-verbal-reasoning-paper-folding')],
+  'cubes-and-dice': [IB('verbal-reasoning/cube-and-cuboid'), IB('verbal-reasoning/dice')],
+  'paper-folding-and-cutting': [GFG('non-verbal-reasoning-paper-folding')],
 
   // Verbal ability
   'reading-comprehension': [IB('verbal-ability/comprehension'), GFG('reading-comprehension-solved-questions-and-answers')],

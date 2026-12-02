@@ -41,7 +41,7 @@ const jwt = req('jsonwebtoken');
   let r = await get('/catalog');
   const quant = r.data.categories.find((c) => c.slug === 'quantitative');
   const pct = quant.topics.find((t) => t.slug === 'percentage');
-  check('catalog lists 4 categories, 65 topics', r.data.categories.length === 4 && r.data.categories.reduce((s, c) => s + c.topics.length, 0) === 65);
+  check('catalog lists 4 categories, 68 topics', r.data.categories.length === 4 && r.data.categories.reduce((s, c) => s + c.topics.length, 0) === 68);
   check('counts only published questions', pct.questions === 2 && quant.questions === 3, `percentage ${pct.questions}, quant ${quant.questions}`);
   check('placement tracks listed', r.data.tracks.length === 8);
   r = await get('/topics/percentage');
