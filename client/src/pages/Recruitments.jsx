@@ -6,9 +6,11 @@ import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { daysLeft, formatDay, TYPE_LABEL } from '../lib/recruitments';
 import '../css/Recruitments.css';
+import { useSeo } from '../lib/seo';
 
 // Recruitment drives and interview sessions from the club and the community.
 export default function Recruitments() {
+  useSeo({ title: 'Recruitments & Interviews', description: 'Open roles, internships and interview drives shared with the CodeSphere AGEMC student community. Apply before the deadline.', path: '/recruitments' });
   const { user } = useAuth();
   const [items, setItems] = useState(null);
   const [type, setType] = useState('');
