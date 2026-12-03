@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import '../css/Aptitude.css';
+import { useSeo } from '../lib/seo';
 
 const PERIODS = [['week', 'This week'], ['all', 'All time']];
 const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
@@ -16,6 +17,7 @@ function Avatar({ row }) {
 
 // Aptitude XP rankings: the last 7 days, or all time.
 export default function AptitudeLeaderboard() {
+  useSeo({ title: 'Aptitude Leaderboard', description: 'Weekly and all-time aptitude rankings of the CodeSphere community.', path: '/aptitude/leaderboard' });
   const { user } = useAuth();
   const [period, setPeriod] = useState('week');
   const [data, setData] = useState(null);

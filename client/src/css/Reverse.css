@@ -164,7 +164,10 @@
 
 .rc-tabs button.active { background: var(--navy); color: #fff; }
 
-.rc-filters { display: flex; gap: 8px; }
+.rc-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.rc-next-wrap { margin: 10px 0 12px; }
+.rc-next-btn { display: inline-flex; align-items: center; gap: 8px; }
 
 .rc-filters select,
 .rc-editor-bar select {

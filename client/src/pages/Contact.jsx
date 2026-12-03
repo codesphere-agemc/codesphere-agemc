@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
+import { useSeo } from '../lib/seo';
 import '../css/Contact.css'
 
 // Replace these with your actual CodeSphere contact details.
@@ -19,6 +20,7 @@ const initialForm = {
 };
 
 export default function Contact() {
+  useSeo({ title: 'Contact Us', description: 'Get in touch with CodeSphere, the AGEMC student developer community: questions, collaborations, events and sponsorships.', path: '/contact' });
   const { showNotice } = useNotice();
   const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);

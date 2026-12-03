@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /user
+Disallow: /api/
+Disallow: /reset-password
+Disallow: /aptitude/exam/
+Disallow: /aptitude/results/
+
+Sitemap: https://codesphereagemc.vercel.app/sitemap.xml

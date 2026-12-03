@@ -4,6 +4,7 @@ import { returnPath } from '../lib/returnTo';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import '../css/Register.css';
+import { useSeo } from '../lib/seo';
 
 const DEFAULT_COLLEGE = 'ALIPURDUAR GOVERNMENT ENGINEERING AND MANAGEMENT COLLEGE';
 
@@ -20,6 +21,7 @@ const GRADUATION_YEARS = Array.from(
 );
 
 export default function Register() {
+  useSeo({ title: 'Join CodeSphere', description: 'Create your free CodeSphere account to join events, hackathons, coding challenges, aptitude practice and projects.', path: '/register' });
   const { user, sendOtp, verifyOtp, register } = useAuth();
   const { showNotice } = useNotice();
   const navigate = useNavigate();

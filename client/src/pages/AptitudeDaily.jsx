@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { DIFFICULTY, formatDuration } from '../lib/aptitude';
 import '../css/Aptitude.css';
+import { useSeo } from '../lib/seo';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const weekday = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short' });
@@ -24,6 +25,7 @@ function readDraft(day, n) {
 
 // Five questions a day, five minutes, one go. The server holds the clock.
 export default function AptitudeDaily() {
+  useSeo({ title: 'Daily Aptitude Challenge', description: 'Five fresh aptitude questions every day in five minutes. Keep your streak and climb the leaderboard.', path: '/aptitude/daily' });
   const { user } = useAuth();
   const [info, setInfo] = useState(null);
   const [error, setError] = useState('');

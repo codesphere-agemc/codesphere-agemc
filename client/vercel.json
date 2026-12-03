@@ -2,12 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
       "source": "/",
       "has": [
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(?:facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|Pinterestbot|redditbot|Applebot|Googlebot|bingbot|DuckDuckBot|YandexBot|Baiduspider|Embedly|Quora link preview|SkypeUriPreview|vkShare|W3C_Validator|Iframely|Mastodon|Bluesky|Cardyb).*"
+          "value": ".*(?:facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|Pinterestbot|redditbot|Embedly|Quora link preview|SkypeUriPreview|vkShare|W3C_Validator|Iframely|Mastodon|Bluesky|Cardyb).*"
         }
       ],
       "destination": "/api/meta?path=/"
@@ -18,7 +22,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(?:facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|Pinterestbot|redditbot|Applebot|Googlebot|bingbot|DuckDuckBot|YandexBot|Baiduspider|Embedly|Quora link preview|SkypeUriPreview|vkShare|W3C_Validator|Iframely|Mastodon|Bluesky|Cardyb).*"
+          "value": ".*(?:facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|Pinterestbot|redditbot|Embedly|Quora link preview|SkypeUriPreview|vkShare|W3C_Validator|Iframely|Mastodon|Bluesky|Cardyb).*"
         }
       ],
       "destination": "/api/meta?path=/$1"

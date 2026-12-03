@@ -3,8 +3,10 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { returnPath } from '../lib/returnTo';
 import { useNotice } from '../context/NoticeContext';
+import { useSeo } from '../lib/seo';
 
 export default function Login() {
+  useSeo({ title: 'Sign In', path: '/login', noindex: true });
   const { user, login } = useAuth();
   const { showNotice } = useNotice();
   const navigate = useNavigate();

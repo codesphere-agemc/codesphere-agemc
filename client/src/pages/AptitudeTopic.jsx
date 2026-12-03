@@ -6,6 +6,7 @@ import { apiRequest } from '../lib/api';
 import { DIFFICULTY, formatDuration } from '../lib/aptitude';
 import AptitudeResources from '../components/AptitudeResources';
 import '../css/Aptitude.css';
+import { useSeo } from '../lib/seo';
 
 // One aptitude topic: how many questions at each difficulty, and its siblings.
 export default function AptitudeTopic() {
@@ -27,6 +28,11 @@ export default function AptitudeTopic() {
   const data = current ? loaded.data : null;
   const error = current ? loaded.error : '';
   const t = data?.topic;
+  useSeo({
+    title: t ? `${t.name} Aptitude Questions` : 'Aptitude Topic',
+    description: t ? `Practise ${t.name} aptitude questions (${t.categoryName}) with hints, step-by-step solutions and shortcuts. Free placement preparation on CodeSphere.` : undefined,
+    path: `/aptitude/topics/${slug}`,
+  });
 
   return (
     <>

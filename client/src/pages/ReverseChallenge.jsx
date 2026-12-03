@@ -43,7 +43,7 @@ function Block({ label, value }) {
   );
 }
 
-function Results({ result, kind }) {
+function Results({ result, kind, nextChallenge }) {
   const verdict = VERDICTS[result.verdict] || VERDICTS['system-error'];
   const firstError = result.results.find((r) => r.error)?.error;
   return (
@@ -57,6 +57,13 @@ function Results({ result, kind }) {
         {kind === 'submit' && <span className="rc-score">{result.score} pts</span>}
       </div>
       <p>{verdict.text}</p>
+      {kind === 'submit' && result.verdict === 'accepted' && nextChallenge && (
+        <div className="rc-next-wrap">
+          <Link to={`/reverse-coding/${nextChallenge.slug}`} className="btn btn-gold rc-next-btn">
+            Next challenge: {nextChallenge.title} <i className="bi bi-arrow-right" aria-hidden="true" />
+          </Link>
+        </div>
+      )}
       {kind === 'submit' && result.verdict !== 'accepted' && result.score > 0 && (
         <p className="rc-muted">Partial credit: {result.score} points for the tests you passed. Your best score counts.</p>
       )}
@@ -103,6 +110,7 @@ export default function ReverseChallenge() {
   const [result, setResult] = useState(null);
   const [panel, setPanel] = useState('results');
   const [editorial, setEditorial] = useState(null);
+  const [nextChallenge, setNextChallenge] = useState(null);
 
   const storageKey = (lang) => `codesphere_rc_${slug}_${lang}`;
   const starterFor = (challenge, lang) => challenge.starterCode?.[lang] || STARTERS[lang] || '';
@@ -153,6 +161,14 @@ export default function ReverseChallenge() {
         if (r.editorial) setEditorial(r.editorial);
         celebrateBadges(r.newBadges);
         load().then((fresh) => setData((d) => ({ ...d, challenge: { ...fresh.challenge, editorial: fresh.challenge.editorial || r.editorial }, history: fresh.history }))).catch(() => {});
+        if (r.verdict === 'accepted') {
+          apiRequest('/reverse')
+            .then((listRes) => {
+              const next = (listRes?.challenges || []).find((ch) => !ch.solved && ch.slug !== slug);
+              setNextChallenge(next || null);
+            })
+            .catch(() => {});
+        }
       }
     } catch (e) {
       showNotice({
@@ -309,7 +325,7 @@ export default function ReverseChallenge() {
             </div>
 
             {panel === 'results' && (result
-              ? <Results result={result} kind={result.kind} />
+              ? <Results result={result} kind={result.kind} nextChallenge={nextChallenge} />
               : <p className="rc-muted">Run your code on the sample tests, then Submit to check it against the hidden tests.</p>)}
 
             {panel === 'history' && (
