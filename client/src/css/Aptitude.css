@@ -152,10 +152,10 @@ a.apt-quick:hover { color: var(--apt-navy); border-color: var(--apt-orange); tra
 
 /* ---------- Practice ---------- */
 .apt-practice { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; align-items: start; }
-.apt-filters { position: sticky; top: 90px; display: grid; gap: 12px; padding: 18px; border: 1px solid var(--apt-line); border-radius: 18px; background: #fff; }
+.apt-filters { position: sticky; top: 90px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; padding: 18px; border: 1px solid var(--apt-line); border-radius: 18px; background: #fff; }
 .apt-filters h1 { margin: 0; font-size: 1.5rem; font-weight: 800; }
-.apt-filters label { display: grid; gap: 5px; color: var(--apt-muted); font-size: .82rem; font-weight: 700; }
-.apt-filters select { padding: 9px 10px; border: 1px solid var(--apt-line); border-radius: 10px; color: var(--apt-navy); font: inherit; font-size: .9rem; background: #fff; }
+.apt-filters label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; min-width: 0; color: var(--apt-muted); font-size: .82rem; font-weight: 700; }
+.apt-filters select { width: 100%; max-width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--apt-line); border-radius: 10px; color: var(--apt-navy); font: inherit; font-size: .9rem; background: #fff; text-overflow: ellipsis; }
 .apt-back.dark { margin: 0; color: var(--apt-muted); }
 .apt-link { justify-self: start; padding: 0; border: 0; background: none; color: #2875a8; font-weight: 700; cursor: pointer; }
 .small { font-size: .84rem; }
@@ -228,13 +228,13 @@ a.apt-quick:hover { color: var(--apt-navy); border-color: var(--apt-orange); tra
 }
 
 @media (max-width: 900px) {
-  .apt-practice { grid-template-columns: 1fr; }
-  .apt-filters { position: static; grid-template-columns: 1fr 1fr; }
+  .apt-practice { grid-template-columns: minmax(0, 1fr); }
+  .apt-filters { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .apt-filters h1, .apt-filters .apt-back, .apt-filters > p, .apt-filters > .apt-link { grid-column: 1 / -1; }
 }
 @media (max-width: 575.98px) {
   .apt-qcard { padding: 16px; }
-  .apt-filters { grid-template-columns: 1fr; }
+  .apt-filters { grid-template-columns: minmax(0, 1fr); }
   .apt-qactions, .apt-qactions-left, .apt-qactions-right { width: 100%; }
   .apt-qactions-right .apt-btn { flex: 1; }
   .apt-statement { font-size: 1rem; }
