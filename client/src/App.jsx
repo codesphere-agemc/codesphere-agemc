@@ -168,6 +168,16 @@ function ScrollToTop() {
   }, [pathname, search, hash]);
 
   useEffect(() => {
+    if (pathname !== '/reverse-coding' && !pathname.startsWith('/reverse-coding/')) {
+      try {
+        sessionStorage.removeItem('codesphere_rc_status');
+      } catch {
+        // Ignore storage errors.
+      }
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     window.scrollTo({
       top: 0,
       left: 0,

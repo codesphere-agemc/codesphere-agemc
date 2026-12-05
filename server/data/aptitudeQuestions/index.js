@@ -9,8 +9,10 @@ const batch3 = require('./batch3.json');
 const batch4 = require('./batch4');
 // Original questions for calendar, clocks, arithmetic, reasoning and the spatial topics.
 const batch5 = require('./batch5');
+const batch6Verbal = require('./batch6_verbal.json');
+const batch6Di = require('./batch6_di.json');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5];
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di];
 
 function seededShuffle(items, seedText) {
   let seed = 0;
