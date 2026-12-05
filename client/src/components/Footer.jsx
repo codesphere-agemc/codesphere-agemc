@@ -30,6 +30,11 @@ const socialLinks = [
     url: 'https://www.instagram.com/codesphereagemc/',
   },
   {
+    name: 'Threads',
+    icon: 'bi-threads',
+    url: 'https://www.threads.net/@codesphereagemc',
+  },
+  {
     name: 'GitHub',
     icon: 'bi-github',
     url: 'https://github.com/codesphere-agemc',
