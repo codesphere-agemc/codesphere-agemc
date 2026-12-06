@@ -1,0 +1,1113 @@
+[
+  {
+    "code": "B9-QA-VER-001",
+    "topic": "synonyms",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the word that is closest in meaning to 'laconic'.",
+    "options": [
+      "Verbose",
+      "Concise",
+      "Ambiguous",
+      "Emotional"
+    ],
+    "answer": 1,
+    "explanation": "'Laconic' means using very few words; concise is the closest synonym.",
+    "hint": "Look for a word describing brevity.",
+    "shortcut": "A laconic response is brief but meaningful.",
+    "tags": [
+      "vocabulary",
+      "synonyms",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-002",
+    "topic": "antonyms",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Choose the antonym of 'obdurate'.",
+    "options": [
+      "Stubborn",
+      "Inflexible",
+      "Yielding",
+      "Callous"
+    ],
+    "answer": 2,
+    "explanation": "'Obdurate' means stubbornly refusing to change; yielding is its opposite.",
+    "hint": "Find the option that suggests willingness to give way.",
+    "shortcut": "Yielding implies flexibility, unlike obdurate.",
+    "tags": [
+      "vocabulary",
+      "antonyms",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-003",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 50,
+    "statement": "Select the grammatically correct sentence.",
+    "options": [
+      "Neither of the proposals are acceptable.",
+      "Neither of the proposals is acceptable.",
+      "Neither proposals is acceptable.",
+      "Neither of proposal are acceptable."
+    ],
+    "answer": 1,
+    "explanation": "'Neither' is singular in this construction, so it takes 'is'.",
+    "hint": "Check subject–verb agreement with 'neither'.",
+    "shortcut": "Treat 'neither' as singular when it stands alone.",
+    "tags": [
+      "grammar",
+      "subject-verb-agreement",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-004",
+    "topic": "sentence-improvement",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Choose the best replacement for the underlined phrase: 'Hardly had the train left the station than it began to rain.'",
+    "options": [
+      "Hardly had the train left the station when",
+      "Hardly the train had left the station than",
+      "Hardly did the train left the station when",
+      "No improvement"
+    ],
+    "answer": 0,
+    "explanation": "The correct correlative construction is 'hardly...when', with inversion after 'hardly'.",
+    "hint": "Recall the pair used with 'hardly'.",
+    "shortcut": "Use 'Hardly had + subject + past participle + when'.",
+    "tags": [
+      "sentence-improvement",
+      "grammar",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-005",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Arrange the sentences into a coherent paragraph: P. This makes urban trees valuable infrastructure. Q. They also reduce surface temperatures. R. Trees provide shade on hot days. S. Their benefits therefore extend beyond appearance.",
+    "options": [
+      "R-Q-S-P",
+      "Q-R-P-S",
+      "S-P-R-Q",
+      "R-P-Q-S"
+    ],
+    "answer": 0,
+    "explanation": "R introduces shade, Q adds another benefit, S generalizes the benefits, and P concludes with their infrastructure value.",
+    "hint": "Find the sentence that introduces the subject.",
+    "shortcut": "R-Q-S-P gives a logical progression from examples to conclusion.",
+    "tags": [
+      "para-jumble",
+      "coherence",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-006",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Identify the assumption underlying the argument: 'The city should expand its cycle-lane network because doing so will reduce traffic congestion.'",
+    "options": [
+      "All commuters own bicycles.",
+      "A meaningful number of drivers will switch to cycling if safe lanes are available.",
+      "Road expansion never reduces congestion.",
+      "Cycling is faster than every other mode of transport."
+    ],
+    "answer": 1,
+    "explanation": "The conclusion depends on enough drivers switching modes for congestion to fall.",
+    "hint": "What must happen for cycle lanes to reduce the number of cars?",
+    "shortcut": "The argument requires a mode shift by at least some current drivers.",
+    "tags": [
+      "critical-reasoning",
+      "assumption",
+      "UPSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-007",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correctly spelt word.",
+    "options": [
+      "Accomodation",
+      "Acommodation",
+      "Accommodation",
+      "Accommadation"
+    ],
+    "answer": 2,
+    "explanation": "The correct spelling is 'accommodation', with double c and double m.",
+    "hint": "Check the consonants after the first 'a'.",
+    "shortcut": "Remember: ac-com-mo-da-tion.",
+    "tags": [
+      "spelling",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-008",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Choose the option that best expresses the meaning of: 'To throw down the gauntlet'.",
+    "options": [
+      "To surrender without protest",
+      "To issue a challenge",
+      "To avoid a confrontation",
+      "To accept an apology"
+    ],
+    "answer": 1,
+    "explanation": "The idiom means to challenge someone to a contest or dispute.",
+    "hint": "Think of a formal challenge.",
+    "shortcut": "Throwing down the gauntlet means openly challenging someone.",
+    "tags": [
+      "idioms",
+      "SSC",
+      "UPSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-009",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 50,
+    "statement": "Fill in the blank: The committee's findings were so ______ that even its strongest critics accepted the evidence.",
+    "options": [
+      "speculative",
+      "compelling",
+      "peripheral",
+      "tentative"
+    ],
+    "answer": 1,
+    "explanation": "'Compelling' means convincing, which fits the acceptance of the evidence.",
+    "hint": "Choose a word meaning persuasive.",
+    "shortcut": "Compelling evidence is convincing evidence.",
+    "tags": [
+      "fill-in-the-blanks",
+      "vocabulary",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-010",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Select the sentence with the correct use of a modifier.",
+    "options": [
+      "Walking to the office, the rain began to fall.",
+      "Walking to the office, Mira noticed the rain beginning to fall.",
+      "Walking to the office, the buildings looked familiar to Mira.",
+      "Walking to the office, the traffic became heavier."
+    ],
+    "answer": 1,
+    "explanation": "The introductory phrase must modify the subject that follows; Mira is the person walking.",
+    "hint": "Who is doing the walking?",
+    "shortcut": "Avoid a dangling modifier by placing the actor immediately after the phrase.",
+    "tags": [
+      "modifiers",
+      "grammar",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-011",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the word that best completes the analogy: Ephemeral : Permanent :: Scarce : ______",
+    "options": [
+      "Rare",
+      "Abundant",
+      "Limited",
+      "Insufficient"
+    ],
+    "answer": 1,
+    "explanation": "Ephemeral and permanent are opposites; scarce and abundant are also opposites.",
+    "hint": "Identify the relationship in the first pair.",
+    "shortcut": "The analogy is based on antonymy.",
+    "tags": [
+      "analogy",
+      "vocabulary",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-VER-012",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Which statement most weakens the claim that introducing recorded lectures alone will improve learning outcomes in every course?",
+    "options": [
+      "Students can replay difficult sections.",
+      "Some courses require supervised laboratory practice and immediate feedback.",
+      "Recorded lectures can be accessed outside class hours.",
+      "Students may pause videos to take notes."
+    ],
+    "answer": 1,
+    "explanation": "The statement identifies course requirements that recordings alone cannot provide.",
+    "hint": "Look for evidence that the proposed solution is insufficient in some settings.",
+    "shortcut": "Laboratory practice and feedback show why recordings alone may not work universally.",
+    "tags": [
+      "critical-reasoning",
+      "weaken-argument",
+      "UPSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-002",
+    "topic": "seating-arrangement",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Six people A, B, C, D, E and F sit in a row facing north. A is immediately left of D. B is at one end. C sits immediately right of B. E is not adjacent to D. F sits to the right of E. Which arrangement is possible?",
+    "options": [
+      "B C A D E F",
+      "B C E F A D",
+      "A D B C E F",
+      "B C D A F E"
+    ],
+    "answer": 1,
+    "explanation": "In B-C-E-F-A-D, A is immediately left of D, B is at an end, C is next to B, E is not next to D, and F is right of E.",
+    "hint": "Place B and C first, then enforce the A-D pair.",
+    "shortcut": "Option 2 satisfies all five conditions.",
+    "tags": [
+      "seating-arrangement",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-003",
+    "topic": "number-series",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Find the next number: 3, 8, 18, 38, 78, ?",
+    "options": [
+      "148",
+      "156",
+      "158",
+      "160"
+    ],
+    "answer": 2,
+    "explanation": "Each term is twice the previous term plus 2: 78×2+2=158.",
+    "hint": "Check whether each term is obtained by multiplying and adding a constant.",
+    "shortcut": "The recurrence is ×2 + 2.",
+    "tags": [
+      "number-series",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-004",
+    "topic": "syllogism",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Statements: All analysts are readers. Some readers are designers. No designer is careless. Conclusions: I. Some readers are not careless. II. No analyst is careless. Which follows?",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "answer": 0,
+    "explanation": "Some readers are designers, and no designer is careless, so those readers are not careless. There is no definite relation between analysts and designers.",
+    "hint": "Use only the guaranteed overlap between readers and designers.",
+    "shortcut": "Conclusion I follows; II does not.",
+    "tags": [
+      "syllogism",
+      "UPSC",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-005",
+    "topic": "direction-sense",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "A person walks 8 km north, turns right and walks 6 km, then turns right and walks 8 km. Where is the person relative to the starting point?",
+    "options": [
+      "6 km east",
+      "6 km west",
+      "8 km south",
+      "14 km east"
+    ],
+    "answer": 0,
+    "explanation": "The north and south movements cancel, leaving 6 km east.",
+    "hint": "Track the horizontal and vertical movements separately.",
+    "shortcut": "The final position is directly east of the start.",
+    "tags": [
+      "directions",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-006",
+    "topic": "calendar",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "If 1 January 2024 was a Monday, what day was 1 March 2024? (2024 is a leap year.)",
+    "options": [
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "answer": 1,
+    "explanation": "January has 31 days, shifting by 3 days to Thursday 1 February. February has 29 days, shifting by 1 day to Friday 1 March.",
+    "hint": "Count the number of days in each complete month.",
+    "shortcut": "31 mod 7 = 3 and 29 mod 7 = 1; Monday advances to Friday.",
+    "tags": [
+      "calendar",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-007",
+    "topic": "alphabet-series",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Find the missing term: AZ, BY, CX, DW, ?",
+    "options": [
+      "EV",
+      "FU",
+      "EW",
+      "FV"
+    ],
+    "answer": 0,
+    "explanation": "The first letters move forward A, B, C, D, E while the second letters move backward Z, Y, X, W, V.",
+    "hint": "Observe the two letter sequences independently.",
+    "shortcut": "The next pair is EV.",
+    "tags": [
+      "letter-series",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-008",
+    "topic": "blood-relations",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "In a family, P is the mother of Q. R is the brother of P. S is the father of R. How is S related to Q?",
+    "options": [
+      "Father",
+      "Maternal grandfather",
+      "Paternal grandfather",
+      "Uncle"
+    ],
+    "answer": 1,
+    "explanation": "S is the father of P's brother R, so S is also P's father; therefore he is Q's maternal grandfather.",
+    "hint": "Trace the relation from Q through P.",
+    "shortcut": "S is the father of Q's mother.",
+    "tags": [
+      "blood-relations",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-009",
+    "topic": "classification",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the odd one out.",
+    "options": [
+      "27",
+      "64",
+      "125",
+      "196"
+    ],
+    "answer": 3,
+    "explanation": "27, 64 and 125 are cubes (3³, 4³, 5³); 196 is not a perfect cube.",
+    "hint": "Test whether each number is a perfect cube.",
+    "shortcut": "196 is the only non-cube.",
+    "tags": [
+      "classification",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-010",
+    "topic": "ranking-and-ordering",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "A is taller than B. C is shorter than D but taller than A. E is taller than D. Who is the second tallest?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 3,
+    "explanation": "The order is E > D > C > A > B, so D is second tallest.",
+    "hint": "Combine the inequalities into one chain.",
+    "shortcut": "E > D > C > A > B.",
+    "tags": [
+      "ordering",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-011",
+    "topic": "coding-and-decoding",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 50,
+    "statement": "If the word 'GATE' is written as 'FZSD', using the same rule, how is 'MIND' written?",
+    "options": [
+      "LHMC",
+      "NJOF",
+      "LJMC",
+      "MHMC"
+    ],
+    "answer": 0,
+    "explanation": "Each letter is shifted one position backward: M→L, I→H, N→M, D→C.",
+    "hint": "Compare each letter with its coded counterpart.",
+    "shortcut": "The rule is a backward shift of one.",
+    "tags": [
+      "coding-decoding",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-012",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "A statement is followed by two arguments. Statement: Public libraries should remain open on weekends. Argument I: Many students and working people have more free time on weekends. Argument II: Every public service must operate seven days a week. Which argument is strong?",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "answer": 0,
+    "explanation": "Argument I gives a relevant access-based reason. Argument II is an unjustified universal claim.",
+    "hint": "Check whether the argument directly supports weekend opening.",
+    "shortcut": "Only the practical access argument is strong.",
+    "tags": [
+      "argument-evaluation",
+      "UPSC"
+    ]
+  },
+  {
+    "code": "B9-QA-LOG-013",
+    "topic": "venn-diagrams",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Among 120 applicants, 70 know Excel, 55 know Python, and 30 know both. How many know neither?",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "35"
+    ],
+    "answer": 1,
+    "explanation": "At least one = 70+55−30 = 95. Neither = 120−95 = 25.",
+    "hint": "Use inclusion–exclusion to calculate the number who know at least one skill.",
+    "shortcut": "Subtract the union (95) from the total (120).",
+    "tags": [
+      "set-theory",
+      "GATE",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-001",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "A college recorded the following enrolments: CSE 240, ECE 180, ME 150, CE 130. What percentage of total enrolment is in ECE?",
+    "options": [
+      "25%",
+      "27%",
+      "30%",
+      "32%"
+    ],
+    "answer": 0,
+    "explanation": "Total = 700. ECE share = 180/700 × 100 ≈ 25.71%; closest listed option is 25%.",
+    "hint": "Find the total before calculating the share.",
+    "shortcut": "180 divided by 700 is approximately 25.7%; choose the nearest option.",
+    "tags": [
+      "tables",
+      "percentages",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-002",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A firm's quarterly revenue (₹ lakh) was Q1 80, Q2 96, Q3 108 and Q4 126. What was the percentage increase from Q1 to Q4?",
+    "options": [
+      "52.5%",
+      "55%",
+      "57.5%",
+      "60%"
+    ],
+    "answer": 2,
+    "explanation": "Increase = 126−80 = 46. Percentage increase = 46/80 ×100 = 57.5%.",
+    "hint": "Use the initial quarter as the denominator.",
+    "shortcut": "The increase relative to Q1 is 57.5%.",
+    "tags": [
+      "tables",
+      "percentage-change",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-003",
+    "topic": "caselet-based-questions",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "A survey of 500 people found that 220 prefer bus, 160 prefer metro, 70 prefer cycling and the rest prefer walking. What percentage prefer walking?",
+    "options": [
+      "8%",
+      "10%",
+      "12%",
+      "14%"
+    ],
+    "answer": 1,
+    "explanation": "Walking = 500−(220+160+70)=50. Share = 50/500×100 = 10%.",
+    "hint": "Subtract the three stated groups from the total.",
+    "shortcut": "50 respondents represent 10% of 500.",
+    "tags": [
+      "survey",
+      "percentages",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-004",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A company's profit was ₹8 lakh in 2024 and ₹10 lakh in 2025. If revenue in 2025 was ₹50 lakh, what was the 2025 profit margin?",
+    "options": [
+      "16%",
+      "18%",
+      "20%",
+      "25%"
+    ],
+    "answer": 2,
+    "explanation": "Profit margin = profit/revenue ×100 = 10/50×100 = 20%.",
+    "hint": "Profit margin uses revenue, not cost, as the denominator.",
+    "shortcut": "The margin is one-fifth of revenue.",
+    "tags": [
+      "profit-margin",
+      "tables",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-005",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Five teams scored 42, 56, 48, 64 and 40 points. What is the average score?",
+    "options": [
+      "48",
+      "50",
+      "52",
+      "54"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 250; average = 250/5 = 50. Correct option: 50.",
+    "hint": "Add all scores and divide by five.",
+    "shortcut": "The mean is 50.",
+    "tags": [
+      "averages",
+      "tables",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-006",
+    "topic": "pie-charts",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A department's budget is ₹12 lakh. Salaries take 35%, equipment 25%, training 15%, and the remainder is operations. How much is allocated to operations?",
+    "options": [
+      "₹2.4 lakh",
+      "₹2.8 lakh",
+      "₹3 lakh",
+      "₹3.2 lakh"
+    ],
+    "answer": 2,
+    "explanation": "Allocated share = 100−35−25−15 = 25%. Operations = 25% of 12 = ₹3 lakh.",
+    "hint": "Find the unallocated percentage first.",
+    "shortcut": "One-quarter of ₹12 lakh is ₹3 lakh.",
+    "tags": [
+      "budget",
+      "percentages",
+      "UPSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-007",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "A vehicle travels 90 km at 45 km/h and another 90 km at 60 km/h. What is its average speed for the full 180 km?",
+    "options": [
+      "50 km/h",
+      "51.43 km/h",
+      "52.5 km/h",
+      "55 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Time taken = 90/45 + 90/60 = 2+1.5 = 3.5 hours. Average speed = 180/3.5 ≈ 51.43 km/h.",
+    "hint": "Calculate total time for both equal-distance parts.",
+    "shortcut": "Average speed = total distance divided by total time.",
+    "tags": [
+      "average-speed",
+      "GATE",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-008",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A store sold 120, 150, 135 and 195 units over four weeks. By what percentage did sales in week 4 exceed the average weekly sales?",
+    "options": [
+      "20%",
+      "25%",
+      "30%",
+      "35%"
+    ],
+    "answer": 2,
+    "explanation": "Average = (120+150+135+195)/4 = 150. Week 4 excess = 45; 45/150×100 = 30%.",
+    "hint": "Calculate the four-week average first.",
+    "shortcut": "Week 4 is 45 units above an average of 150.",
+    "tags": [
+      "averages",
+      "percentage-comparison",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-009",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "In a class, the ratio of boys to girls is 7:5 and there are 48 students. How many girls are there?",
+    "options": [
+      "18",
+      "20",
+      "24",
+      "28"
+    ],
+    "answer": 1,
+    "explanation": "Total parts = 12; each part = 48/12 = 4. Girls = 5×4 = 20.",
+    "hint": "Add ratio parts and find the value of one part.",
+    "shortcut": "Girls account for five of the twelve equal parts.",
+    "tags": [
+      "ratio",
+      "tables",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-010",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A machine produces 1,200 units per day. Output rises by 15% after an upgrade, but 8% of the upgraded output is rejected. How many usable units remain?",
+    "options": [
+      "1,214.4",
+      "1,242",
+      "1,269.6",
+      "1,320"
+    ],
+    "answer": 2,
+    "explanation": "Upgraded output = 1200×1.15 = 1380. Usable output = 1380×0.92 = 1269.6 units.",
+    "hint": "Apply the increase first, then the rejection rate.",
+    "shortcut": "The rejection is calculated on the upgraded output.",
+    "tags": [
+      "multi-step-percentages",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-011",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A company's workforce has 600 employees. 40% work in operations, 25% in sales, 15% in finance and the rest in technology. How many work in technology?",
+    "options": [
+      "100",
+      "110",
+      "120",
+      "130"
+    ],
+    "answer": 2,
+    "explanation": "Technology share = 100−40−25−15 = 20%. Employees = 20% of 600 = 120.",
+    "hint": "Find the percentage remaining after the three departments.",
+    "shortcut": "One-fifth of 600 employees is 120.",
+    "tags": [
+      "percentages",
+      "tables",
+      "UPSC"
+    ]
+  },
+  {
+    "code": "B9-QA-DI-012",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "The mean of 8 observations is 24. If one observation, 18, is replaced by 34, what is the new mean?",
+    "options": [
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "answer": 1,
+    "explanation": "Original sum = 8×24 = 192. New sum = 192−18+34 = 208. New mean = 208/8 = 26. Correct option: 26.",
+    "hint": "Update the total before dividing by the unchanged count.",
+    "shortcut": "The new mean is 26.",
+    "tags": [
+      "mean",
+      "data-analysis",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-001",
+    "topic": "simple-interest",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "A sum becomes ₹6,600 in 2 years at 10% simple interest per annum. What was the principal?",
+    "options": [
+      "₹5,000",
+      "₹5,200",
+      "₹5,500",
+      "₹6,000"
+    ],
+    "answer": 2,
+    "explanation": "Amount = P(1+RT/100)=1.2P. Thus P=6600/1.2=₹5,500.",
+    "hint": "Under simple interest, amount is principal multiplied by 1 + rate×time/100.",
+    "shortcut": "Divide the amount by 1.2.",
+    "tags": [
+      "simple-interest",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-002",
+    "topic": "time-and-work",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A can complete a task in 12 days and B in 18 days. Working together at constant rates, how many days will they take?",
+    "options": [
+      "6.2",
+      "7.2",
+      "8",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "Combined rate = 1/12+1/18 = 5/36 task per day. Time = 36/5 = 7.2 days.",
+    "hint": "Add their daily work rates, not the number of days.",
+    "shortcut": "The reciprocal of the combined rate is 7.2 days.",
+    "tags": [
+      "time-and-work",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-003",
+    "topic": "trains",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "A 180 m train crosses a pole in 12 seconds. What is its speed in km/h?",
+    "options": [
+      "45",
+      "48",
+      "54",
+      "60"
+    ],
+    "answer": 2,
+    "explanation": "Speed = 180/12 = 15 m/s. Convert to km/h: 15×18/5 = 54 km/h.",
+    "hint": "Crossing a pole means the train covers its own length.",
+    "shortcut": "Convert metres per second by multiplying by 18/5.",
+    "tags": [
+      "speed-distance-time",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-004",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "If x + 1/x = 5, where x is non-zero, find x² + 1/x².",
+    "options": [
+      "21",
+      "23",
+      "25",
+      "27"
+    ],
+    "answer": 1,
+    "explanation": "Squaring gives x²+2+1/x²=25, so x²+1/x²=23.",
+    "hint": "Square the given expression and isolate the required terms.",
+    "shortcut": "Subtract 2 from 25.",
+    "tags": [
+      "algebra",
+      "identities",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-005",
+    "topic": "mensuration",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "The sides of a triangle are 13 cm, 14 cm and 15 cm. Find its area.",
+    "options": [
+      "72 cm²",
+      "78 cm²",
+      "84 cm²",
+      "90 cm²"
+    ],
+    "answer": 2,
+    "explanation": "By Heron's formula, s=(13+14+15)/2=21. Area=√[21×8×7×6]=√7056=84 cm².",
+    "hint": "Use Heron's formula with the semiperimeter.",
+    "shortcut": "The product under the square root is 84².",
+    "tags": [
+      "mensuration",
+      "geometry",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-006",
+    "topic": "mixtures-and-alligation",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A vessel contains milk and water in the ratio 5:3. If 16 litres of mixture are removed and replaced with water, the ratio becomes 5:7. What was the initial volume?",
+    "options": [
+      "32 L",
+      "40 L",
+      "48 L",
+      "64 L"
+    ],
+    "answer": 2,
+    "explanation": "Let initial volume be V. Milk initially = 5V/8. After removing 16 L, milk left = (5V/8)(1−16/V). In the final 5:7 mixture, milk is 5/12 of V. Solving gives V=48 L.",
+    "hint": "The removed mixture has the same composition as the original.",
+    "shortcut": "Equating remaining milk to 5V/12 gives V=48 L.",
+    "tags": [
+      "mixture",
+      "ratio",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-007",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "The roots of x²−7x+10=0 are:",
+    "options": [
+      "1 and 10",
+      "2 and 5",
+      "−2 and −5",
+      "−1 and −10"
+    ],
+    "answer": 1,
+    "explanation": "Factorization gives (x−2)(x−5)=0, so the roots are 2 and 5.",
+    "hint": "Find two numbers with product 10 and sum 7.",
+    "shortcut": "The factor pair is 2 and 5.",
+    "tags": [
+      "quadratic-equations",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-008",
+    "topic": "profit-and-loss",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A shopkeeper marks an item 40% above cost price and gives a discount of 15% on the marked price. What is the profit percentage?",
+    "options": [
+      "15%",
+      "17%",
+      "19%",
+      "21%"
+    ],
+    "answer": 2,
+    "explanation": "Let CP=100. MP=140. Selling price=140×0.85=119. Profit=19%.",
+    "hint": "Assume a convenient cost price of 100.",
+    "shortcut": "After discount, the selling price is 119 against cost 100.",
+    "tags": [
+      "profit-loss",
+      "discount",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-009",
+    "topic": "mensuration",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "The radius of a circle is increased by 20%. By what percentage does its area increase?",
+    "options": [
+      "20%",
+      "40%",
+      "44%",
+      "48%"
+    ],
+    "answer": 2,
+    "explanation": "Area is proportional to r². New area factor = 1.2² = 1.44, so the increase is 44%.",
+    "hint": "Area depends on the square of the radius.",
+    "shortcut": "Square the scale factor 1.2.",
+    "tags": [
+      "mensuration",
+      "percentages",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-010",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A 30-litre solution contains 40% acid. How much pure acid must be added to make the solution 50% acid?",
+    "options": [
+      "4 L",
+      "5 L",
+      "6 L",
+      "8 L"
+    ],
+    "answer": 2,
+    "explanation": "Initial acid = 12 L. Let x litres pure acid be added: (12+x)/(30+x)=0.5. Solving gives x=6 L.",
+    "hint": "The final total volume also increases by the amount added.",
+    "shortcut": "Solve 12+x=15+0.5x; x=6.",
+    "tags": [
+      "mixtures",
+      "algebra",
+      "SSC"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-011",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "If 3x−2y=7 and 2x+y=8, find x+y.",
+    "options": [
+      "33/7",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "From 2x+y=8, y=8−2x. Substitute: 3x−2(8−2x)=7, so 7x=23, x=23/7 and y=10/7; therefore x+y=33/7.",
+    "hint": "Solve the simultaneous equations and verify the options.",
+    "shortcut": "The exact value is 33/7.",
+    "tags": [
+      "linear-equations",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-012",
+    "topic": "number-system",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A number leaves remainder 5 when divided by 8. What remainder will its square leave when divided by 8?",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Write n=8k+5. Then n²=(8k+5)²=64k²+80k+25, which is congruent to 1 modulo 8.",
+    "hint": "Square the expression 8k+5 and examine the remainder modulo 8.",
+    "shortcut": "25 leaves remainder 1 when divided by 8.",
+    "tags": [
+      "number-system",
+      "modular-arithmetic",
+      "GATE"
+    ]
+  },
+  {
+    "code": "B9-QA-QNT-013",
+    "topic": "average",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "The average of 6 numbers is 18. If one number, 24, is removed, what is the average of the remaining five numbers?",
+    "options": [
+      "16.2",
+      "16.8",
+      "17",
+      "17.2"
+    ],
+    "answer": 1,
+    "explanation": "Original sum=6×18=108. Remaining sum=108−24=84. New average=84/5=16.8.",
+    "hint": "Find the original total, then remove the specified value.",
+    "shortcut": "84 divided by 5 equals 16.8.",
+    "tags": [
+      "averages",
+      "SSC"
+    ]
+  }
+]
