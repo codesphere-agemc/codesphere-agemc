@@ -11,8 +11,9 @@ const batch4 = require('./batch4');
 const batch5 = require('./batch5');
 const batch6Verbal = require('./batch6_verbal.json');
 const batch6Di = require('./batch6_di.json');
+const batch7Extracted = require('./batch7_extracted.json');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di];
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7Extracted];
 
 function seededShuffle(items, seedText) {
   let seed = 0;
