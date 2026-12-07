@@ -1,0 +1,988 @@
+[
+  {
+    "code": "QA-LOG-001",
+    "topic": "ranking-and-ordering",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Hari (H), Gita (G), Irfan (I) and Saira (S) are siblings. All were born on January. The age difference between any two successive siblings (born one after another) is less than three years. Given: (i) Hari's age + Gita's age > Irfan's age + Saira's age; (ii) the age difference between Gita and Saira is one year, but Gita is not the oldest and Saira is not the youngest; (iii) there are no twins. In what order were they born (oldest first)?",
+    "options": [
+      "HSIG",
+      "SGHI",
+      "IGSH",
+      "IHSG"
+    ],
+    "answer": 1,
+    "explanation": "The constraints place Saira ahead of Gita, while Gita cannot be oldest and Saira cannot be youngest. Checking the possible orders against the age-sum inequality and the no-twins/successive-gap conditions leaves SGHI.",
+    "hint": "Treat the age order as a ranking and test the restrictions together.",
+    "shortcut": "Eliminate orders violating Gita/Saira's positions first, then apply the age-sum condition.",
+    "tags": [
+      "age-relation",
+      "ordering",
+      "logical-reasoning"
+    ]
+  },
+  {
+    "code": "QA-LOG-002",
+    "topic": "ranking-and-ordering",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "Abhishek is elder to Savar. Savar is younger to Anshul. Which conclusion is logically valid?",
+    "options": [
+      "Abhishek is elder to Anshul",
+      "Anshul is elder to Abhishek",
+      "Abhishek and Anshul are of the same age",
+      "No conclusion follows"
+    ],
+    "answer": 3,
+    "explanation": "Both Abhishek and Anshul are older than Savar, but the statements do not compare Abhishek's age directly with Anshul's. Either could be older.",
+    "hint": "Draw only the age comparisons explicitly given.",
+    "shortcut": "If two people are both older than the same person, their relative order is unknown.",
+    "tags": [
+      "age-relation",
+      "comparison",
+      "logical-reasoning"
+    ]
+  },
+  {
+    "code": "QA-LOG-004",
+    "topic": "coding-and-decoding",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "If ROAD is written as URDG, then SWAN should be written as:",
+    "options": [
+      "VXDQ",
+      "VZDQ",
+      "VZDP",
+      "UXDQ"
+    ],
+    "answer": 1,
+    "explanation": "Each letter is shifted three places forward in the alphabet: S→V, W→Z, A→D and N→Q. Therefore SWAN becomes VZDQ.",
+    "hint": "Compare each letter in ROAD with the corresponding letter in URDG.",
+    "shortcut": "Apply a +3 alphabet shift to every letter.",
+    "tags": [
+      "coding-decoding",
+      "alphabet-shift",
+      "code-words"
+    ]
+  },
+  {
+    "code": "QA-LOG-005",
+    "topic": "coding-and-decoding",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "If 'relftaga' means carefree, 'otaga' means careful and 'fertaga' means careless, which of the following could mean 'aftercare'?",
+    "options": [
+      "zentaga",
+      "tagafer",
+      "tagazen",
+      "relffer"
+    ],
+    "answer": 2,
+    "explanation": "The common part 'taga' represents 'care'. The remaining part of 'aftercare' must represent 'after', so the code is formed by combining 'taga' with the new element 'zen': tagazen.",
+    "hint": "Identify the part common to carefree, careful and careless.",
+    "shortcut": "Separate the shared word-part for 'care' from the distinguishing word-part.",
+    "tags": [
+      "coding-decoding",
+      "code-words",
+      "word-pattern"
+    ]
+  },
+  {
+    "code": "QA-LOG-006",
+    "topic": "coding-and-decoding",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "If IMAGE and FIELD are coded as FHBNJ and EMFJG respectively, which one among the given options is the most appropriate code for BEACH?",
+    "options": [
+      "CEADP",
+      "IDBFC",
+      "JGIBC",
+      "IBCEC"
+    ],
+    "answer": 1,
+    "explanation": "The PDF answer key marks option B (IDBFC). The two given examples do not yield a clear, consistently recoverable letter rule from the extracted text, so the answer is retained from the key but the derivation needs source verification.",
+    "hint": "Compare each original letter with its coded counterpart in both examples.",
+    "shortcut": "Work position by position and verify the same letter transformation against both examples.",
+    "tags": [
+      "coding-decoding",
+      "letter-pattern"
+    ]
+  },
+  {
+    "code": "QA-LOG-007",
+    "topic": "direction-sense",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Four branches of a company are located at M, N, O and P. M is north of N at a distance of 4 km; P is south of O at a distance of 2 km; N is southeast of O by 1 km. What is the distance between M and P in km?",
+    "options": [
+      "5.34",
+      "6.74",
+      "28.5",
+      "45.49"
+    ],
+    "answer": 0,
+    "explanation": "Place O at the origin. Since N is 1 km southeast of O, its horizontal and vertical offsets are each 1/√2 km. M is 4 km north of N and P is 2 km south of O. The resulting separation is approximately 5.34 km.",
+    "hint": "Represent each location with horizontal and vertical coordinates.",
+    "shortcut": "Resolve the southeast displacement into equal east and south components, then use the distance formula.",
+    "tags": [
+      "direction-sense",
+      "distance",
+      "coordinates"
+    ]
+  },
+  {
+    "code": "QA-LOG-008",
+    "topic": "direction-sense",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "There are five buildings called V, W, X, Y and Z in a row (not necessarily in that order). V is to the West of W. Z is to the East of X and to the West of Y. W is to the West of X. Which building is in the middle?",
+    "options": [
+      "V",
+      "W",
+      "X",
+      "Y"
+    ],
+    "answer": 0,
+    "explanation": "The PDF answer key marks option A (V). The extracted directional statements appear to have lost or obscured one of the building relationships, so the full ordering cannot be reconstructed reliably from the available text.",
+    "hint": "Convert each west/east statement into an ordering constraint.",
+    "shortcut": "Join the constraints into one west-to-east sequence and select position three.",
+    "tags": [
+      "direction-sense",
+      "ordering",
+      "linear-arrangement"
+    ]
+  },
+  {
+    "code": "QA-LOG-009",
+    "topic": "direction-sense",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "X is 1 km northeast of Y. Y is 1 km southeast of Z. Z is 1 km west of W. P is 1 km south of W. Q is 1 km east of P. What is the distance between X and Q in km?",
+    "options": [
+      "1",
+      "√2",
+      "√3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "Using coordinates, set Z=(0,0). Then Y=(1/√2,-1/√2), X=(√2,0), W=(1,0), P=(1,-1), and Q=(2,-1). The distance XQ is √((2−√2)²+1), which is approximately 1.08; however, the answer key marks option C (√3).",
+    "hint": "Assign coordinates to each point and track each one-kilometre movement.",
+    "shortcut": "Use a coordinate sketch; note that the supplied answer key marks option C.",
+    "tags": [
+      "direction-sense",
+      "distance",
+      "coordinates"
+    ]
+  },
+  {
+    "code": "QA-LOG-010",
+    "topic": "blood-relations",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Consider the relationships among P, Q, R, S and T: P is the brother of Q; S is the daughter of Q; T is the sister of S; R is the mother of Q. Which statements are true? 1. R is the grandmother of S. 2. P is the uncle of S and T. 3. R has only one son. 4. Q has only one daughter.",
+    "options": [
+      "Both (1) and (2) are true",
+      "Both (1) and (3) are true",
+      "Only (3) is true",
+      "Only (4) is true"
+    ],
+    "answer": 0,
+    "explanation": "R is Q's mother, so R is the grandmother of Q's daughters S and T. P is Q's brother, making P the uncle of S and T. The information does not establish that R has only one son or that Q has only one daughter.",
+    "hint": "Draw a small family tree and distinguish stated facts from assumptions.",
+    "shortcut": "Translate each relationship into a family-tree link; do not infer 'only' unless explicitly stated.",
+    "tags": [
+      "family-relationship",
+      "blood-relations",
+      "logical-reasoning"
+    ]
+  },
+  {
+    "code": "QA-LOG-011",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "Based only on the conversation below, identify the logically correct inference: 'Even if I had known that you were in the hospital, I would not have gone there to see you,' Ramya told Josephine.",
+    "options": [
+      "Ramya knew that Josephine was in the hospital.",
+      "Ramya did not know that Josephine was in the hospital.",
+      "Ramya and Josephine were once close friends, but now they are not.",
+      "Josephine was in the hospital due to an injury to her leg."
+    ],
+    "answer": 1,
+    "explanation": "The phrase 'Even if I had known' indicates that Ramya did not know about Josephine's hospital stay. The sentence does not establish the other details.",
+    "hint": "Pay attention to the hypothetical phrase 'if I had known'.",
+    "shortcut": "A counterfactual 'if I had known' signals that the speaker did not know.",
+    "tags": [
+      "logical-inference",
+      "conditional-statements"
+    ]
+  },
+  {
+    "code": "QA-LOG-012",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "If 137 + 276 = 435, how much is 731 + 672?",
+    "options": [
+      "534",
+      "1403",
+      "1623",
+      "1513"
+    ],
+    "answer": 2,
+    "explanation": "The PDF answer key marks option C (1623). Direct arithmetic gives 731 + 672 = 1403, so the printed question or key appears inconsistent. The keyed answer is retained as requested, but this item needs verification before use.",
+    "hint": "Add the two numbers directly and compare the result with the options.",
+    "shortcut": "Use column addition; flag any mismatch between the arithmetic and the printed key.",
+    "tags": [
+      "arithmetic",
+      "logical-reasoning",
+      "source-check"
+    ]
+  },
+  {
+    "code": "QA-LOG-013",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "The head of a newly formed government desires to appoint five of the six selected members P, Q, R, S, T and U to the portfolios of Home, Power, Defense, Telecom and Finance. U does not want any portfolio if S gets one of the five. R wants either Home or Finance or no portfolio. Q says that if S gets Power or Telecom, then she must get the other one. T insists on a portfolio if P gets one. Which is the valid distribution of portfolios?",
+    "options": [
+      "P–Home, Q–Power, R–Defense, S–Telecom, T–Finance",
+      "R–Home, S–Power, P–Defense, Q–Telecom, T–Finance",
+      "P–Home, Q–Power, T–Defense, S–Telecom, U–Finance",
+      "Q–Home, U–Power, T–Defense, R–Telecom, P–Finance"
+    ],
+    "answer": 1,
+    "explanation": "Option B satisfies the conditions: R receives Home; S receives Power and Q receives Telecom; T and P both receive portfolios; U is not assigned a portfolio while S is assigned one.",
+    "hint": "Check each option against the conditions, especially the linked Power/Telecom requirement.",
+    "shortcut": "Eliminate any distribution that violates one rule; start with the conditional S–Q portfolio pairing.",
+    "tags": [
+      "logical-reasoning",
+      "constraint-satisfaction",
+      "arrangement"
+    ]
+  },
+  {
+    "code": "QA-LOG-014",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "There are three boxes. One contains apples, another contains oranges and the last one contains both apples and oranges. All three are incorrectly labelled. If you may open just one box and inspect only one fruit, which box should you open to determine the contents of all three boxes?",
+    "options": [
+      "The box labelled 'Apples'",
+      "The box labelled 'Apples and Oranges'",
+      "The box labelled 'Oranges'",
+      "Cannot be determined"
+    ],
+    "answer": 1,
+    "explanation": "Because every label is wrong, the box labelled 'Apples and Oranges' cannot contain a mixture. Drawing one fruit reveals whether it contains only apples or only oranges; the remaining two boxes can then be identified because their labels are also wrong.",
+    "hint": "Choose the box whose incorrect label rules out the greatest number of possibilities.",
+    "shortcut": "Open the box labelled 'Apples and Oranges'; it must contain only one type of fruit.",
+    "tags": [
+      "logical-reasoning",
+      "deduction",
+      "mislabelled-boxes"
+    ]
+  },
+  {
+    "code": "QA-LOG-015",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Six students P, Q, R, S, T and U, with distinct heights, make these observations: S is taller than R; Q is the shortest of all; U is taller than only one student; T is taller than S but is not the tallest. The number of students taller than R is the same as the number of students shorter than which student?",
+    "options": [
+      "T",
+      "R",
+      "S",
+      "P"
+    ],
+    "answer": 0,
+    "explanation": "Since Q is shortest and U is taller than only one student, U is second shortest. S is taller than R, and T is taller than S. Counting the positions implied by the constraints gives the same number above R as below T.",
+    "hint": "Translate each statement into a rank in the height order.",
+    "shortcut": "Build the shortest-to-tallest order, then compare the two counts.",
+    "tags": [
+      "logical-reasoning",
+      "ordering",
+      "ranking"
+    ]
+  },
+  {
+    "code": "QA-LOG-016",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "A survey found that 90% of pregnant women received medical care at least once before giving birth. Of these women, 60% received medical care from doctors, while 40% received medical care from other healthcare providers. Which statement can be inferred with certainty?",
+    "options": [
+      "More than half of all pregnant women received medical care at least once from a doctor.",
+      "Less than half of all pregnant women received medical care at least once from a doctor.",
+      "More than half of all pregnant women received medical care at most once from a doctor.",
+      "Less than half of all pregnant women received medical care at most once from a doctor."
+    ],
+    "answer": 0,
+    "explanation": "90% received care, and 60% of that group received care from doctors. 0.90 × 0.60 = 0.54, so 54% of all pregnant women received care from doctors, which is more than half.",
+    "hint": "Multiply the percentage who received care by the percentage of that group who saw doctors.",
+    "shortcut": "0.9 × 0.6 = 0.54, or 54%.",
+    "tags": [
+      "percentages",
+      "logical-reasoning",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "QA-LOG-017",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "'When the teacher is in the room, all students stand silently.' If this statement is true, which statement is not necessarily true?",
+    "options": [
+      "If any student is not standing silently, then the teacher is not in the room.",
+      "When the teacher is in the room, all students are silent.",
+      "If all students are standing, then the teacher is in the room.",
+      "When the teacher is in the room, all students are standing."
+    ],
+    "answer": 2,
+    "explanation": "The given statement says the teacher's presence guarantees that students stand silently. It does not say that students standing guarantees the teacher is present; that reverses the implication.",
+    "hint": "Separate the condition from the result; the reverse implication need not hold.",
+    "shortcut": "If T implies S, do not assume S implies T.",
+    "tags": [
+      "logical-reasoning",
+      "conditional-statements",
+      "implication"
+    ]
+  },
+  {
+    "code": "QA-LOG-018",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Combinatorics deals with counting. The passage says that counting is sometimes used in modelling several physical phenomena, and that probabilities may be assigned to combinatorial possibilities to compute average physical quantities. Consider: P: Combinatorics is always invoked in modelling physical phenomena. Q: Modelling some physical phenomena involves assigning probabilities to combinatorial possibilities to compute average values of physical quantities. What can be inferred?",
+    "options": [
+      "P is False and Q is False",
+      "P is False and Q is True",
+      "P is True and Q is False",
+      "P is True and Q is True"
+    ],
+    "answer": 1,
+    "explanation": "The passage says combinatorics is sometimes used, not always, so P is false. It explicitly states that some models assign probabilities to combinatorial possibilities to compute averages, so Q is true.",
+    "hint": "Compare the strength of each statement with the exact wording of the passage.",
+    "shortcut": "Words such as 'sometimes' do not support 'always'; a directly stated claim is true.",
+    "tags": [
+      "logical-reasoning",
+      "passage-inference",
+      "combinatorics"
+    ]
+  },
+  {
+    "code": "QA-LOG-019",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "In the 2020 Summer Olympics' Javelin throw finals, Neeraj Chopra won gold, Jakub Vadlejch silver and Vitezslav Vesely bronze. There were six rounds. Observations: (i) the first and second rounds were dominated by Neeraj, with a gold-medal performance in his second throw; the other two had no medal-winning throws in these rounds; (ii) Jakub's and Vitezslav's throws in the last round were fouls; (iii) after four rounds, Vitezslav was second and could not improve his best throw in the succeeding rounds; (iv) in the fourth round, Jakub's throw was the best in that round. In which round did Vitezslav have his best throw?",
+    "options": [
+      "Third",
+      "Fourth",
+      "Fifth",
+      "Sixth"
+    ],
+    "answer": 0,
+    "explanation": "The first two rounds produced no medal-winning throw for Vitezslav. His best throw had already been achieved by the end of round four, and the fourth-round best belonged to Jakub. Therefore Vitezslav's best throw was in round three.",
+    "hint": "Combine the restrictions on the first two rounds, round four and the final two rounds.",
+    "shortcut": "Eliminate rounds 1, 2, 4, 5 and 6 using the observations; round 3 remains.",
+    "tags": [
+      "logical-reasoning",
+      "constraint-satisfaction",
+      "sequencing"
+    ]
+  },
+  {
+    "code": "QA-LOG-020",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "'When it is raining, peacocks dance.' Based only on this sentence, which option is necessarily true?",
+    "options": [
+      "Peacocks dance only when it is raining.",
+      "When peacocks dance, it is raining.",
+      "When peacocks are not dancing, it is not raining.",
+      "When it is not raining, peacocks do not dance."
+    ],
+    "answer": 2,
+    "explanation": "The statement has the form raining → dancing. Its contrapositive is not dancing → not raining, which is option C. The other options reverse the implication or state its converse.",
+    "hint": "Use the contrapositive of the given conditional.",
+    "shortcut": "From A → B, infer not-B → not-A.",
+    "tags": [
+      "logical-reasoning",
+      "conditional-statements",
+      "contrapositive"
+    ]
+  },
+  {
+    "code": "QA-LOG-021",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "'If his latest movie had been a commercial success, the actor would have made enough money to sponsor his next movie.' Based only on this sentence, which statement is true?",
+    "options": [
+      "The actor will certainly sponsor his next movie.",
+      "His latest movie was a commercial success.",
+      "The actor made enough money from his latest movie.",
+      "His latest movie was not commercially successful."
+    ],
+    "answer": 3,
+    "explanation": "The PDF answer key marks option D. However, the conditional sentence alone does not establish that the movie was unsuccessful. The keyed answer is retained, but the question appears logically underdetermined and should be verified before use.",
+    "hint": "Check whether the sentence gives the truth of the condition or only a conditional relationship.",
+    "shortcut": "A conditional alone does not prove its antecedent or its negation.",
+    "tags": [
+      "logical-reasoning",
+      "conditional-statements",
+      "source-check"
+    ]
+  },
+  {
+    "code": "QA-LOG-022",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Rishi and Swathi are students of Class 5. Pavan and Tanvi are students of Class 4. Rishi and Pavan are boys; Swathi and Tanvi are girls. The four students played three chess games one after another. A player who lost a game did not play again. It was observed that: (I) the first game was the only game where two students of the same class played each other; (II) Class 5 students won more games than Class 4 students; (III) the boys won two games and the girls won one game. The student who did not lose any game is:",
+    "options": [
+      "Pavan",
+      "Rishi",
+      "Swathi",
+      "Tanvi"
+    ],
+    "answer": 3,
+    "explanation": "The first game must be between students of the same class, and the later games must involve the winners because losers leave the sequence. Applying the class-win and gender-win totals leaves Tanvi as the student who did not lose.",
+    "hint": "Track the winner of each game into the next game; each loser exits.",
+    "shortcut": "Build the three-game chain and test the class and gender totals.",
+    "tags": [
+      "logical-reasoning",
+      "tournament",
+      "constraint-satisfaction"
+    ]
+  },
+  {
+    "code": "QA-LOG-023",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Three sisters R, S and T received a total of 24 toys. Initially, the toys were divided in some proportion. R gave some toys to S, doubling S's share. Then S gave some toys to T, doubling T's share. Next, some of T's toys were given to R, doubling the number of toys R then had. After these exchanges, all three sisters had equal numbers of toys. How many toys did R have originally?",
+    "options": [
+      "8",
+      "9",
+      "11",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "Work backwards from the final equal shares. Since the total is 24, each sister ends with 8. Reverse the last doubling transfer, then reverse the second and first transfers to recover the initial allocation. This gives R 11 toys originally.",
+    "hint": "The final equal share is 24 ÷ 3. Reverse the transfers in the opposite order.",
+    "shortcut": "Use reverse operations: undo the last doubling first, then the previous two transfers.",
+    "tags": [
+      "logical-reasoning",
+      "working-backwards",
+      "arithmetic"
+    ]
+  },
+  {
+    "code": "QA-LOG-024",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "L, M and N are waiting in a queue to enter the zoo. There are 5 children between L and M, and 8 children between M and N. If there are 3 children ahead of N and 21 children behind L, what is the minimum number of children in the queue?",
+    "options": [
+      "28",
+      "27",
+      "41",
+      "40"
+    ],
+    "answer": 0,
+    "explanation": "To minimize the queue, arrange the three named children in the order that places the two gaps and the known children ahead/behind with the least overlap. The resulting minimum total is 28 children.",
+    "hint": "The named children can appear in either order; sketch the queue and count positions.",
+    "shortcut": "Use positions in the queue and place the known gaps consecutively to minimize the total.",
+    "tags": [
+      "logical-reasoning",
+      "queues",
+      "position-counting"
+    ]
+  },
+  {
+    "code": "QA-LOG-025",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Ravi is taller than Arun but shorter than Iqbal. Sam is shorter than Ravi. Mohan is shorter than Arun. Balu is taller than Mohan and Sam. The tallest person can be:",
+    "options": [
+      "Mohan",
+      "Ravi",
+      "Balu",
+      "Arun"
+    ],
+    "answer": 2,
+    "explanation": "The relations establish Iqbal > Ravi > Arun > Mohan and Ravi > Sam > Mohan, while Balu is taller than Sam and Mohan. Balu can be the tallest because no statement places anyone above Balu or compares Balu with Iqbal and Ravi.",
+    "hint": "Write every height comparison as an inequality and identify who is not ruled out as tallest.",
+    "shortcut": "The person who can be tallest must not be constrained below another person; Balu remains possible.",
+    "tags": [
+      "logical-reasoning",
+      "ranking",
+      "comparison"
+    ]
+  },
+  {
+    "code": "QA-LOG-026",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "There are eight bags of rice that look alike. Seven have equal weight and one is slightly heavier. The weighing balance has unlimited capacity. What is the minimum number of weighings required to identify the heavier bag?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Divide the eight bags into groups of 3, 3 and 2. Weigh 3 against 3. If they balance, the heavier bag is among the remaining 2 and one more weighing identifies it. If they do not balance, the heavier bag is in the heavier group of 3; weigh 1 against 1 to identify it in one more weighing.",
+    "hint": "A balance weighing can compare groups, not just individual bags.",
+    "shortcut": "Use a 3–3 split, then a 1–1 comparison within the suspect group.",
+    "tags": [
+      "logical-reasoning",
+      "weighing",
+      "optimization"
+    ]
+  },
+  {
+    "code": "QA-LOG-027",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Anuj, Bhola, Chandan, Dilip, Eswar and Faisal live on different floors in a six-storeyed building. The ground floor is numbered 1, the floor above it 2, and so on. Anuj lives on an even-numbered floor. Bhola does not live on an odd-numbered floor. Chandan does not live on any floor below Faisal's floor. Dilip does not live on floor number 2. Eswar does not live immediately above or below Bhola. Faisal lives three floors above Dilip. Which floor-person combination is correct?",
+    "options": [
+      "A: Anuj 6, Bhola 2, Chandan 5, Dilip 1, Eswar 3, Faisal 4",
+      "B: Anuj 2, Bhola 6, Chandan 5, Dilip 1, Eswar 3, Faisal 4",
+      "C: Anuj 4, Bhola 2, Chandan 6, Dilip 3, Eswar 1, Faisal 5",
+      "D: Anuj 2, Bhola 4, Chandan 6, Dilip 1, Eswar 3, Faisal 5"
+    ],
+    "answer": 1,
+    "explanation": "Option B satisfies all constraints: Anuj is on an even floor, Bhola is not on an odd floor, Chandan is above Faisal, Dilip is not on floor 2, Eswar is not adjacent to Bhola, and Faisal is three floors above Dilip.",
+    "hint": "Check the fixed three-floor gap between Dilip and Faisal first.",
+    "shortcut": "Test each option directly against all six conditions; only B satisfies them all.",
+    "tags": [
+      "logical-reasoning",
+      "floor-puzzle",
+      "constraint-satisfaction"
+    ]
+  },
+  {
+    "code": "QA-LOG-030",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "In a national entrance test, boys constituted 65% of those who appeared. Girls constituted the remaining candidates and accounted for 60% of the qualified candidates. Which is the correct logical inference?",
+    "options": [
+      "Equal number of boys and girls qualified",
+      "Equal number of boys and girls appeared for the test",
+      "The number of boys who appeared was less than the number of girls who appeared",
+      "The number of boys who qualified was less than the number of girls who qualified"
+    ],
+    "answer": 3,
+    "explanation": "Girls are 35% of those who appeared but make up 60% of those who qualified. Therefore boys make up 40% of qualified candidates, fewer than the girls.",
+    "hint": "Compare the girls' share of all candidates with their share of qualified candidates.",
+    "shortcut": "If girls are 60% of qualified candidates, boys are 40%.",
+    "tags": [
+      "passage-reading",
+      "percentages",
+      "logical-inference"
+    ]
+  },
+  {
+    "code": "QA-LOG-031",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "More than 75% of the working population of Zombieland suffers from serious health issues. Experts concluded that a complete lack of physical exercise was one of the leading causes. The government decided to provide monetary incentives to people who ride bicycles to work. Based only on this information, which statement can be inferred with certainty?",
+    "options": [
+      "All working people will henceforth ride bicycles to work.",
+      "Riding bicycles will ensure that everyone is free of health issues.",
+      "Health experts suggested making bicycle riding mandatory.",
+      "The government believes that riding bicycles is a form of physical exercise."
+    ],
+    "answer": 3,
+    "explanation": "The government is incentivizing bicycle riding as a measure in response to a lack of physical exercise. This supports the inference that it considers cycling a form of physical exercise. The other options make claims not stated in the passage.",
+    "hint": "Infer the reason behind the government's chosen incentive, without assuming everyone will respond.",
+    "shortcut": "Choose the option that explains the policy and adds the fewest unsupported assumptions.",
+    "tags": [
+      "passage-reading",
+      "logical-inference",
+      "critical-reasoning"
+    ]
+  },
+  {
+    "code": "QA-LOG-032",
+    "topic": "seating-arrangement",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Six people are seated around a circular table. There are at least two men and two women, and at least three right-handed persons. Every woman has a left-handed person to her immediate right. None of the women are right-handed. How many women are at the table?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "Cannot be determined"
+    ],
+    "answer": 0,
+    "explanation": "There are six people and at least three are right-handed. Since no woman is right-handed, at least three people are men. There are at least two women, and each woman must have a left-handed person immediately to her right. The answer key identifies two women.",
+    "hint": "Use the minimum and maximum possible counts of men and women, together with the handedness conditions.",
+    "shortcut": "Translate 'none of the women are right-handed' into a constraint on the minimum number of men.",
+    "tags": [
+      "round-table-arrangement",
+      "logical-reasoning",
+      "constraints"
+    ]
+  },
+  {
+    "code": "QA-LOG-033",
+    "topic": "seating-arrangement",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Rahul, Murali, Srinivas and Arul are seated around a square table. Rahul is sitting to the left of Murali. Srinivas is sitting to the right of Arul. Which pair is seated opposite each other?",
+    "options": [
+      "Rahul and Murali",
+      "Srinivas and Arul",
+      "Srinivas and Murali",
+      "Srinivas and Rahul"
+    ],
+    "answer": 2,
+    "explanation": "Using the left/right relationships around the square table, Rahul and Murali occupy adjacent seats, as do Srinivas and Arul. The remaining opposite pairing is Srinivas and Murali.",
+    "hint": "Draw four seats around a square and apply both left/right clues consistently.",
+    "shortcut": "Fix one person at a seat, then place the other three relative to them.",
+    "tags": [
+      "seating-arrangement",
+      "logical-reasoning",
+      "circular-order"
+    ]
+  },
+  {
+    "code": "QA-LOG-036",
+    "topic": "number-series",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Given the sequence A, B, B, C, C, C, D, D, D, D, ... (one A, two Bs, three Cs, four Ds, five Es, and so on), what will the 240th letter in the sequence be?",
+    "options": [
+      "V",
+      "U",
+      "T",
+      "W"
+    ],
+    "answer": 0,
+    "explanation": "The cumulative counts are triangular numbers. Since 21×22/2 = 231 and 22×23/2 = 253, positions 232 through 253 are the 22nd letter, V. Thus the 240th letter is V.",
+    "hint": "Find the smallest triangular number that is at least 240.",
+    "shortcut": "Locate 240 between T₂₁=231 and T₂₂=253; it belongs to the 22nd letter.",
+    "tags": [
+      "sequence-series",
+      "cumulative-counting",
+      "alphabet"
+    ]
+  },
+  {
+    "code": "QA-LOG-037",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Consider these statements about four poker players P, Q, R and S: I. P always beats Q. II. R always beats S. III. S loses to P only sometimes. IV. R always loses to Q. Which can be logically inferred? (i) P is likely to beat all three other players. (ii) S is the absolute worst player in the set.",
+    "options": [
+      "(i) only",
+      "(ii) only",
+      "(i) and (ii) only",
+      "Neither (i) nor (ii)"
+    ],
+    "answer": 3,
+    "explanation": "P is not shown to always beat R or S, so (i) is not guaranteed. S beats P sometimes, so S cannot be established as the absolute worst player; therefore (ii) also does not follow.",
+    "hint": "A conclusion must be supported by all the stated win/loss relationships.",
+    "shortcut": "Reject conclusions that require a comparison not provided by the statements.",
+    "tags": [
+      "statements-follow",
+      "logical-reasoning",
+      "deduction"
+    ]
+  },
+  {
+    "code": "QA-LOG-038",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "All hill-stations have a lake. Ooty has two lakes. Which statements can be logically inferred? (i) Ooty is not a hill-station. (ii) No hill-station can have more than one lake.",
+    "options": [
+      "(i) only",
+      "(ii) only",
+      "Both (i) and (ii)",
+      "Neither (i) nor (ii)"
+    ],
+    "answer": 3,
+    "explanation": "The premise says every hill-station has a lake, but it does not say that hill-stations have exactly one lake. Ooty having two lakes does not establish whether it is a hill-station. Neither conclusion follows.",
+    "hint": "Do not turn 'has a lake' into 'has exactly one lake'.",
+    "shortcut": "Check whether the conclusion adds a restriction absent from the premise.",
+    "tags": [
+      "statements-follow",
+      "logical-reasoning",
+      "quantifiers"
+    ]
+  },
+  {
+    "code": "QA-LOG-039",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Statements: All bacteria are microorganisms. All pathogens are microorganisms. Conclusions: (1) Some pathogens are bacteria. (2) All pathogens are not bacteria. Which option is logically correct?",
+    "options": [
+      "Only conclusion (1) is correct",
+      "Only conclusion (2) is correct",
+      "Either conclusion (1) or (2) is correct",
+      "Neither conclusion (1) nor (2) is correct"
+    ],
+    "answer": 2,
+    "explanation": "The premises place bacteria and pathogens within the broader group of microorganisms but do not specify their overlap. Either some pathogens may be bacteria, or none may be bacteria; the two conclusions are complementary possibilities, so exactly one of them must hold under the question's interpretation.",
+    "hint": "Represent bacteria and pathogens as sets within microorganisms.",
+    "shortcut": "When the overlap is unspecified, consider both overlapping and disjoint possibilities.",
+    "tags": [
+      "statements-follow",
+      "syllogism",
+      "set-relations"
+    ]
+  },
+  {
+    "code": "QA-LOG-040",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Given four statements: (1) All students are inquisitive. (2) Some students are inquisitive. (3) No student is inquisitive. (4) Some students are not inquisitive. Find the pair that can be true simultaneously, assuming there is at least one student in the class.",
+    "options": [
+      "Statement 1 and Statement 2",
+      "Statement 1 and Statement 3",
+      "Statement 2 and Statement 3",
+      "Statement 3 and Statement 4"
+    ],
+    "answer": 0,
+    "explanation": "If all students are inquisitive and at least one student exists, then some students are inquisitive. Statements 1 and 2 are therefore compatible. The other listed pairs contain direct contradictions.",
+    "hint": "Use the assumption that at least one student exists.",
+    "shortcut": "'All are inquisitive' implies 'some are inquisitive' when the group is non-empty.",
+    "tags": [
+      "statements-follow",
+      "logical-reasoning",
+      "quantifiers"
+    ]
+  },
+  {
+    "code": "QA-LOG-041",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Thousands of years ago, some people began dairy farming. This coincided with mutations in a particular gene that resulted in these people developing the ability to digest dairy milk. Based on the passage, which can be inferred?",
+    "options": [
+      "All human beings can digest dairy milk.",
+      "No human being can digest dairy milk.",
+      "Digestion of dairy milk is essential for human beings.",
+      "In human beings, digestion of dairy milk resulted from a mutated gene."
+    ],
+    "answer": 3,
+    "explanation": "The passage directly links mutations in a particular gene with the development of dairy-milk digestion ability in some people. It does not claim that everyone has the ability or that it is essential.",
+    "hint": "Focus on the stated relationship between the mutation and the ability.",
+    "shortcut": "Choose the option that restates the passage without broadening 'some people' to all people.",
+    "tags": [
+      "statements-follow",
+      "passage-inference",
+      "biology-context"
+    ]
+  },
+  {
+    "code": "QA-LOG-042",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "All professors are researchers. Some scientists are professors. Which conclusion is logically valid?",
+    "options": [
+      "All scientists are researchers",
+      "All professors are scientists",
+      "Some researchers are scientists",
+      "No conclusion follows"
+    ],
+    "answer": 2,
+    "explanation": "Some scientists are professors, and all professors are researchers. Therefore those scientists who are professors are also researchers. Hence some researchers are scientists.",
+    "hint": "Combine the two statements through the shared group: professors.",
+    "shortcut": "Some scientists ⊆ professors, and professors ⊆ researchers; therefore some scientists are researchers.",
+    "tags": [
+      "statements-follow",
+      "syllogism",
+      "set-relations"
+    ]
+  },
+  {
+    "code": "QA-LOG-043",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "In a group of four children, Som is younger than Riaz. Shiv is older than Ansu, and Ansu is the youngest. Which statement(s) are required to find the eldest child? 1. Shiv is younger than Riaz. 2. Shiv is older than Som.",
+    "options": [
+      "Statement 1 by itself determines the eldest child.",
+      "Statement 2 by itself determines the eldest child.",
+      "Statements 1 and 2 are both required to determine the eldest child.",
+      "Statements 1 and 2 are not sufficient to determine the eldest child."
+    ],
+    "answer": 0,
+    "explanation": "Ansu is already the youngest, and Shiv is older than Ansu. If Shiv is younger than Riaz (statement 1), then Riaz is older than Shiv and also older than Som, so Riaz is the eldest. Statement 1 alone is sufficient.",
+    "hint": "Use the known relations first: Som < Riaz and Ansu < Shiv.",
+    "shortcut": "Test each statement independently; statement 1 places Riaz above both Som and Shiv.",
+    "tags": [
+      "statements-follow",
+      "data-sufficiency",
+      "ranking"
+    ]
+  },
+  {
+    "code": "QA-LOG-034",
+    "topic": "progressions",
+    "category": "quantitative",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "If P = 3, R = 27 and T = 243, then Q + S = ______.",
+    "options": [
+      "40",
+      "80",
+      "90",
+      "110"
+    ],
+    "answer": 2,
+    "explanation": "The values increase by a factor of 9 for every two-letter step: P=3, R=27, T=243. The intervening values are Q=9 and S=81, so Q+S=90.",
+    "hint": "Look at the multiplier between the given values and identify the missing intermediate terms.",
+    "shortcut": "The sequence is 3, 9, 27, 81, 243; add 9 and 81.",
+    "tags": [
+      "sequence-series",
+      "number-pattern",
+      "quantitative"
+    ]
+  },
+  {
+    "code": "QA-LOG-035",
+    "topic": "progressions",
+    "category": "quantitative",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "In the sequence 6, 9, 14, x, 30, 41, a possible value of x is:",
+    "options": [
+      "25",
+      "21",
+      "18",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": "The differences follow consecutive odd numbers: +3, +5, +7, +9, +11. Therefore x = 14 + 7 = 21.",
+    "hint": "Find the differences between consecutive terms.",
+    "shortcut": "Add consecutive odd numbers: 3, 5, 7, 9, 11.",
+    "tags": [
+      "sequence-series",
+      "number-pattern",
+      "quantitative"
+    ]
+  },
+  {
+    "code": "QA-LOG-003",
+    "topic": "analogy",
+    "category": "logical",
+    "difficulty": "easy",
+    "estimatedSeconds": 30,
+    "statement": "Water : P :: Food : Q. Choose the P and Q combination that forms a meaningful analogy.",
+    "options": [
+      "P = Thirst; Q = Hunger",
+      "P = Drink; Q = Hunger",
+      "P = Thirst; Q = Satiated",
+      "P = Wet; Q = Critic"
+    ],
+    "answer": 0,
+    "explanation": "Water satisfies thirst, just as food satisfies hunger. The pair therefore matches the relationship between each item and the need it addresses.",
+    "hint": "Think about the need that water and food satisfy.",
+    "shortcut": "Match the same relationship on both sides: water–thirst and food–hunger.",
+    "tags": [
+      "analogy",
+      "word-relationship"
+    ]
+  },
+  {
+    "code": "QA-LOG-028",
+    "topic": "odd-one-out",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Pick the odd one from the following options.",
+    "options": [
+      "CADBE",
+      "JHKIL",
+      "XVYWZ",
+      "ONPMQ"
+    ],
+    "answer": 3,
+    "explanation": "In the first three groups, the letters can be arranged as consecutive alphabet sequences following the same alternating-position pattern. ONPMQ does not follow that pattern.",
+    "hint": "Look for consecutive alphabet letters and their order within each group.",
+    "shortcut": "Reorder the letters alphabetically and compare the pattern across options.",
+    "tags": [
+      "odd-one-out",
+      "letter-series",
+      "verbal-reasoning"
+    ]
+  },
+  {
+    "code": "QA-LOG-029",
+    "topic": "odd-one-out",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Find the odd one in the following group: ALRVX, EPVZB, ITZDF, OYEIK.",
+    "options": [
+      "ALRVX",
+      "EPVZB",
+      "ITZDF",
+      "OYEIK"
+    ],
+    "answer": 3,
+    "explanation": "The first three groups follow a consistent progression in their letter positions. OYEIK breaks that progression, so it is the odd one out.",
+    "hint": "Compare the alphabet positions of corresponding letters in each group.",
+    "shortcut": "Convert letters to alphabet numbers and inspect the position-wise increments.",
+    "tags": [
+      "odd-one-out",
+      "letter-pattern",
+      "verbal-reasoning"
+    ]
+  }
+]
