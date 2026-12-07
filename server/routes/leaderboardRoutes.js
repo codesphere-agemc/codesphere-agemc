@@ -286,22 +286,28 @@ const OS_MAX_PAGES = 10;
 const POINTS_PER_MERGED_PR = 10;
 let osCache = null;
 
-async function fetchRepoPulls() {
+// Reads every page of a GitHub list endpoint (up to OS_MAX_PAGES).
+async function fetchAllPages(path) {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'CodeSphere-Leaderboard', 'X-GitHub-Api-Version': '2022-11-28' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const pulls = [];
+  const items = [];
   for (let page = 1; page <= OS_MAX_PAGES; page += 1) {
     const response = await fetch(
-      `https://api.github.com/repos/${OS_REPO}/pulls?state=all&per_page=100&page=${page}`,
+      `https://api.github.com/repos/${OS_REPO}/${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`,
       { headers, signal: AbortSignal.timeout(10000) },
     );
+    if (response.status === 204) break; // empty repo
     if (!response.ok) throw new Error(`GitHub responded ${response.status}`);
     const batch = await response.json();
-    pulls.push(...batch);
+    items.push(...batch);
     if (batch.length < 100) break;
   }
-  return pulls;
+  return items;
 }
+
+const fetchRepoPulls = () => fetchAllPages('pulls?state=all');
+// Commits per author on the default branch.
+const fetchRepoContributors = () => fetchAllPages('contributors');
 
 // "https://github.com/Asha-R/" -> "asha-r"
 function githubHandle(value) {
@@ -311,8 +317,9 @@ function githubHandle(value) {
 }
 
 async function openSourceBoard() {
-  const [pulls, users] = await Promise.all([
+  const [pulls, contributors, users] = await Promise.all([
     fetchRepoPulls(),
+    fetchRepoContributors().catch(() => []),
     User.find({ role: 'user' }).select('name username profileImage github githubConnection').lean(),
   ]);
 
@@ -323,10 +330,11 @@ async function openSourceBoard() {
   });
 
   const byAuthor = new Map();
+  const blank = (login) => ({ github: login, mergedPRs: 0, openPRs: 0, totalPRs: 0, commits: 0, lastMergedAt: null });
   pulls.forEach((pr) => {
     const login = pr.user?.login;
     if (!login || pr.user.type === 'Bot') return;
-    const entry = byAuthor.get(login) || { github: login, mergedPRs: 0, openPRs: 0, totalPRs: 0, lastMergedAt: null };
+    const entry = byAuthor.get(login) || blank(login);
     entry.totalPRs += 1;
     if (pr.merged_at) {
       entry.mergedPRs += 1;
@@ -335,6 +343,12 @@ async function openSourceBoard() {
       entry.openPRs += 1;
     }
     byAuthor.set(login, entry);
+  });
+  contributors.forEach((c) => {
+    if (!c.login || c.type === 'Bot') return;
+    const entry = byAuthor.get(c.login) || blank(c.login);
+    entry.commits = c.contributions || 0;
+    byAuthor.set(c.login, entry);
   });
 
   const rows = [...byAuthor.values()]
@@ -350,8 +364,8 @@ async function openSourceBoard() {
         points: entry.mergedPRs * POINTS_PER_MERGED_PR,
       };
     })
-    .filter((row) => row.totalPRs > 0)
-    .sort((a, b) => b.points - a.points || b.totalPRs - a.totalPRs || a.github.localeCompare(b.github));
+    .filter((row) => row.totalPRs > 0 || row.commits > 0)
+    .sort((a, b) => b.points - a.points || b.commits - a.commits || b.totalPRs - a.totalPRs || a.github.localeCompare(b.github));
   assignRanks(rows, 'points');
   rows.forEach((r) => { r.rank = r.ranks.points; delete r.ranks; });
   return rows;
@@ -381,6 +395,7 @@ router.get('/opensource', optionalAuth, async (req, res) => {
         contributors: rows.length,
         mergedPRs: rows.reduce((s, r) => s + r.mergedPRs, 0),
         totalPRs: rows.reduce((s, r) => s + r.totalPRs, 0),
+        commits: rows.reduce((s, r) => s + r.commits, 0),
         points: rows.reduce((s, r) => s + r.points, 0),
       },
       rows: rows.slice(0, MAX_ROWS).map(pub),
