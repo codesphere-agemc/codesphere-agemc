@@ -11,8 +11,11 @@ const batch4 = require('./batch4');
 const batch5 = require('./batch5');
 const batch6Verbal = require('./batch6_verbal.json');
 const batch6Di = require('./batch6_di.json');
+// Placement-prep set (110k template questions): verified by recomputation, repeats and
+// ambiguous antonyms removed, at most 60 per topic. Adds the Technical category.
+const batch7 = require('./batch7_placement.json');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di];
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7];
 
 function seededShuffle(items, seedText) {
   let seed = 0;
