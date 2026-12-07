@@ -10,9 +10,10 @@ const SECONDS_PER_CARD = 6;
 // How often the open page checks for new updates.
 const REFRESH_MS = 2 * 60 * 1000;
 
-// "Recent updates": the latest 6 items from every section (events, hackathons,
-// recruitments, announcements, projects, guides, puzzles, guided projects and
-// the Tech Brief), as a continuously gliding strip of banner cards.
+// "Recent updates": ongoing/upcoming events, hackathons and recruitments stay
+// here until they end; new questions show as one banner per section ("5 new
+// questions added in Aptitude"), plus this week's announcements, results and
+// Tech Brief. Built by GET /api/stats/recent.
 const KIND = {
   event: { icon: 'bi-calendar-event', tone: 'blue' },
   hackathon: { icon: 'bi-trophy', tone: 'purple' },
