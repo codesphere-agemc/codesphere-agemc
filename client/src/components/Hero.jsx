@@ -81,7 +81,13 @@ function ProgressChip({ me, daily }) {
   );
 }
 
-function TodayPanel({ daily, nextEvent, loggedIn }) {
+const TODAY_LOOK = {
+  event: { icon: '📅', tone: 'orange', go: 'Join' },
+  aptitude: { icon: '📝', tone: 'blue', go: 'Start' },
+  hackathon: { icon: '🚀', tone: 'red', go: 'Open' },
+};
+
+function TodayPanel({ daily, nextEvent, today, loggedIn }) {
   const dailyLabel = !daily
     ? 'Loading…'
     : !daily.available
@@ -96,6 +102,18 @@ function TodayPanel({ daily, nextEvent, loggedIn }) {
         <h2 id="hx-today-title"><span className="hx-live" /> Today on CodeSphere</h2>
       </header>
       <ul className="hx-today-list">
+        {today.slice(0, 3).map((item) => {
+          const look = TODAY_LOOK[item.type] || TODAY_LOOK.event;
+          return (
+            <li key={`${item.type}-${item.to}-${item.title}`}>
+              <Link to={item.to} className="hx-today-item">
+                <span className={`hx-today-icon hx-tone-${look.tone}`} aria-hidden="true">{look.icon}</span>
+                <span className="hx-today-text"><strong>{item.title}</strong><small>{item.label}</small></span>
+                <span className="hx-today-go">{look.go} <i className="bi bi-arrow-right" aria-hidden="true" /></span>
+              </Link>
+            </li>
+          );
+        })}
         <li>
           <Link to="/playground#debugging-arena" className="hx-today-item">
             <span className="hx-today-icon hx-tone-red" aria-hidden="true">🐞</span>
@@ -110,6 +128,7 @@ function TodayPanel({ daily, nextEvent, loggedIn }) {
             <span className="hx-today-go">{daily?.state === 'done' ? 'Review' : 'Play'} <i className="bi bi-arrow-right" aria-hidden="true" /></span>
           </Link>
         </li>
+        {!today.some((item) => item.type === 'event') && (
         <li>
           {nextEvent ? (
             <Link to={`/events/${nextEvent.slug}`} className="hx-today-item">
@@ -125,6 +144,7 @@ function TodayPanel({ daily, nextEvent, loggedIn }) {
             </a>
           )}
         </li>
+        )}
       </ul>
       {!loggedIn && (
         <Link to="/login" className="hx-panel-foot">Sign in to save streaks and earn XP <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
@@ -184,11 +204,13 @@ const Hero = () => {
   const [stats, setStats] = useState(null);
   const [daily, setDaily] = useState(null);
   const [nextEvent, setNextEvent] = useState(null);
+  const [today, setToday] = useState([]);
   // undefined = still loading, null = failed.
   const [board, setBoard] = useState(undefined);
 
   useEffect(() => {
     let alive = true;
+    load('/today').then((d) => alive && d?.items && setToday(d.items));
     load('/stats/landing').then((d) => alive && d?.stats && setStats(d.stats));
     load('/events').then((d) => {
       if (!alive || !d?.events) return;
@@ -239,7 +261,7 @@ const Hero = () => {
         </div>
 
         <div className="hx-side">
-          <TodayPanel daily={daily} nextEvent={nextEvent} loggedIn={Boolean(user)} />
+          <TodayPanel daily={daily} nextEvent={nextEvent} today={today} loggedIn={Boolean(user)} />
           <MiniLeaderboard board={board} loading={board === undefined} />
         </div>
       </div>
