@@ -1,0 +1,332 @@
+[
+  {
+    "slug": "rc6-inverted-star-triangle",
+    "title": "Inverted Star Triangle",
+    "format": "pattern",
+    "level": "Beginner",
+    "topic": "Loops",
+    "tags": ["patterns", "loops"],
+    "points": 10,
+    "estMinutes": 5,
+    "languages": ["python"],
+    "statement": "Study the input-output pairs and write a program that prints the exact inverted triangle of '*' characters for any positive integer n.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "n lines forming the pattern.",
+    "constraints": "1 <= n <= 25",
+    "examples": [
+      { "input": "4", "output": "****\n***\n**\n*" },
+      { "input": "2", "output": "**\n*" }
+    ],
+    "hints": [
+      "Row i (from n down to 1) has i asterisks.",
+      "In Python, '*' * i prints i asterisks."
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in range(n, 0, -1):\n    print('*' * i)\n```",
+    "tests": [
+      { "input": "4", "output": "****\n***\n**\n*", "hidden": false },
+      { "input": "2", "output": "**\n*", "hidden": false },
+      { "input": "1", "output": "*", "hidden": true },
+      { "input": "3", "output": "***\n**\n*", "hidden": true },
+      { "input": "5", "output": "*****\n****\n***\n**\n*", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in range(n, 0, -1):\n    print('*' * i)\n"
+  },
+  {
+    "slug": "rc6-number-staircase",
+    "title": "Incremental Number Triangle",
+    "format": "pattern",
+    "level": "Beginner",
+    "topic": "Loops",
+    "tags": ["patterns", "loops", "numbers"],
+    "points": 10,
+    "estMinutes": 5,
+    "languages": ["python"],
+    "statement": "Inspect the examples and reproduce the exact n-row number triangle.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "n lines of space-separated integers.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      { "input": "4", "output": "1\n1 2\n1 2 3\n1 2 3 4" },
+      { "input": "1", "output": "1" }
+    ],
+    "hints": [
+      "Row i (1-indexed) prints integers from 1 up to i separated by spaces.",
+      "Use print(*range(1, i + 1))."
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in range(1, n + 1):\n    print(*range(1, i + 1))\n```",
+    "tests": [
+      { "input": "4", "output": "1\n1 2\n1 2 3\n1 2 3 4", "hidden": false },
+      { "input": "1", "output": "1", "hidden": false },
+      { "input": "2", "output": "1\n1 2", "hidden": true },
+      { "input": "3", "output": "1\n1 2\n1 2 3", "hidden": true },
+      { "input": "5", "output": "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in range(1, n + 1):\n    print(*range(1, i + 1))\n"
+  },
+  {
+    "slug": "rc6-floyds-triangle",
+    "title": "Floyd's Number Triangle",
+    "format": "pattern",
+    "level": "Beginner",
+    "topic": "Loops",
+    "tags": ["patterns", "loops", "numbers"],
+    "points": 15,
+    "estMinutes": 6,
+    "languages": ["python"],
+    "statement": "Determine how consecutive integers are arranged across n rows in the output.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "n lines of space-separated integers.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      { "input": "4", "output": "1\n2 3\n4 5 6\n7 8 9 10" },
+      { "input": "2", "output": "1\n2 3" }
+    ],
+    "hints": [
+      "Row i contains i consecutive numbers.",
+      "Keep a running counter starting at 1 and increment it after printing each number."
+    ],
+    "editorial": "```python\nn = int(input())\ncur = 1\nfor i in range(1, n + 1):\n    row = list(range(cur, cur + i))\n    cur += i\n    print(*row)\n```",
+    "tests": [
+      { "input": "4", "output": "1\n2 3\n4 5 6\n7 8 9 10", "hidden": false },
+      { "input": "2", "output": "1\n2 3", "hidden": false },
+      { "input": "1", "output": "1", "hidden": true },
+      { "input": "3", "output": "1\n2 3\n4 5 6", "hidden": true },
+      { "input": "5", "output": "1\n2 3\n4 5 6\n7 8 9 10\n11 12 13 14 15", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\ncur = 1\nfor i in range(1, n + 1):\n    row = list(range(cur, cur + i))\n    cur += i\n    print(*row)\n"
+  },
+  {
+    "slug": "rc6-right-aligned-triangle",
+    "title": "Right-Aligned Star Triangle",
+    "format": "pattern",
+    "level": "Beginner",
+    "topic": "Loops",
+    "tags": ["patterns", "loops"],
+    "points": 15,
+    "estMinutes": 6,
+    "languages": ["python"],
+    "statement": "Reproduce the exact right-aligned n-row star triangle shown in the examples.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "n lines forming the right-aligned triangle.",
+    "constraints": "1 <= n <= 25",
+    "examples": [
+      { "input": "4", "output": "   *\n  **\n ***\n****" },
+      { "input": "1", "output": "*" }
+    ],
+    "hints": [
+      "Row i (1-indexed) starts with (n - i) leading spaces followed by i '*' characters.",
+      "Leading spaces matter!"
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in range(1, n + 1):\n    print(' ' * (n - i) + '*' * i)\n```",
+    "tests": [
+      { "input": "4", "output": "   *\n  **\n ***\n****", "hidden": false },
+      { "input": "1", "output": "*", "hidden": false },
+      { "input": "2", "output": " *\n**", "hidden": true },
+      { "input": "3", "output": "  *\n **\n***", "hidden": true },
+      { "input": "5", "output": "    *\n   **\n  ***\n ****\n*****", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in range(1, n + 1):\n    print(' ' * (n - i) + '*' * i)\n"
+  },
+  {
+    "slug": "rc6-centered-star-pyramid",
+    "title": "Centered Star Pyramid",
+    "format": "pattern",
+    "level": "Intermediate",
+    "topic": "Loops",
+    "tags": ["patterns", "loops"],
+    "points": 20,
+    "estMinutes": 8,
+    "languages": ["python"],
+    "statement": "Observe how each row of the pyramid is centered and grows in width.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "n lines forming a centered pyramid of '*'.",
+    "constraints": "1 <= n <= 25",
+    "examples": [
+      { "input": "4", "output": "   *\n  ***\n *****\n*******" },
+      { "input": "2", "output": " *\n***" }
+    ],
+    "hints": [
+      "Row i (1-indexed) has (n - i) leading spaces and (2 * i - 1) stars.",
+      "Do not add trailing spaces at the end of a line."
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in range(1, n + 1):\n    print(' ' * (n - i) + '*' * (2 * i - 1))\n```",
+    "tests": [
+      { "input": "4", "output": "   *\n  ***\n *****\n*******", "hidden": false },
+      { "input": "2", "output": " *\n***", "hidden": false },
+      { "input": "1", "output": "*", "hidden": true },
+      { "input": "3", "output": "  *\n ***\n*****", "hidden": true },
+      { "input": "5", "output": "    *\n   ***\n  *****\n *******\n*********", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in range(1, n + 1):\n    print(' ' * (n - i) + '*' * (2 * i - 1))\n"
+  },
+  {
+    "slug": "rc6-diamond-stars",
+    "title": "Star Diamond",
+    "format": "pattern",
+    "level": "Intermediate",
+    "topic": "Loops",
+    "tags": ["patterns", "loops"],
+    "points": 25,
+    "estMinutes": 10,
+    "languages": ["python"],
+    "statement": "Reproduce the symmetric diamond pattern of height 2n - 1 for a given integer n.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "2n - 1 lines forming a diamond of '*'.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      { "input": "3", "output": "  *\n ***\n*****\n ***\n  *" },
+      { "input": "1", "output": "*" }
+    ],
+    "hints": [
+      "Print an upper pyramid of n rows, then mirror rows n - 1 down to 1.",
+      "Row i (1-indexed) has (n - i) leading spaces and (2 * i - 1) stars."
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in list(range(1, n + 1)) + list(range(n - 1, 0, -1)):\n    print(' ' * (n - i) + '*' * (2 * i - 1))\n```",
+    "tests": [
+      { "input": "3", "output": "  *\n ***\n*****\n ***\n  *", "hidden": false },
+      { "input": "1", "output": "*", "hidden": false },
+      { "input": "2", "output": " *\n***\n *", "hidden": true },
+      { "input": "4", "output": "   *\n  ***\n *****\n*******\n *****\n  ***\n   *", "hidden": true },
+      { "input": "5", "output": "    *\n   ***\n  *****\n *******\n*********\n *******\n  *****\n   ***\n    *", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in list(range(1, n + 1)) + list(range(n - 1, 0, -1)):\n    print(' ' * (n - i) + '*' * (2 * i - 1))\n"
+  },
+  {
+    "slug": "rc6-number-palindrome-pyramid",
+    "title": "Palindromic Number Pyramid",
+    "format": "pattern",
+    "level": "Intermediate",
+    "topic": "Loops",
+    "tags": ["patterns", "loops", "numbers"],
+    "points": 25,
+    "estMinutes": 10,
+    "languages": ["python"],
+    "statement": "Study the digit symmetry in each row and reproduce the pyramid for any n.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "n lines of centered palindromic digit sequences.",
+    "constraints": "1 <= n <= 9",
+    "examples": [
+      { "input": "4", "output": "   1\n  121\n 12321\n1234321" },
+      { "input": "2", "output": " 1\n121" }
+    ],
+    "hints": [
+      "Row i (1-indexed) has (n - i) leading spaces.",
+      "Follow with digits 1..i and then i-1..1 concatenated together."
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in range(1, n + 1):\n    inc = ''.join(str(d) for d in range(1, i + 1))\n    dec = ''.join(str(d) for d in range(i - 1, 0, -1))\n    print(' ' * (n - i) + inc + dec)\n```",
+    "tests": [
+      { "input": "4", "output": "   1\n  121\n 12321\n1234321", "hidden": false },
+      { "input": "2", "output": " 1\n121", "hidden": false },
+      { "input": "1", "output": "1", "hidden": true },
+      { "input": "3", "output": "  1\n 121\n12321", "hidden": true },
+      { "input": "5", "output": "    1\n   121\n  12321\n 1234321\n123454321", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in range(1, n + 1):\n    inc = ''.join(str(d) for d in range(1, i + 1))\n    dec = ''.join(str(d) for d in range(i - 1, 0, -1))\n    print(' ' * (n - i) + inc + dec)\n"
+  },
+  {
+    "slug": "rc6-hollow-pyramid",
+    "title": "Hollow Star Pyramid",
+    "format": "pattern",
+    "level": "Intermediate",
+    "topic": "Loops",
+    "tags": ["patterns", "loops"],
+    "points": 25,
+    "estMinutes": 10,
+    "languages": ["python"],
+    "statement": "Inspect the examples to reproduce the exact hollow pyramid of '*' characters.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "n lines forming the hollow pyramid.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      { "input": "4", "output": "   *\n  * *\n *   *\n*******" },
+      { "input": "1", "output": "*" }
+    ],
+    "hints": [
+      "Row 1 has a single '*'; row n has (2 * n - 1) '*' characters.",
+      "Any middle row i (2 <= i < n) has (n - i) leading spaces, '*', (2 * i - 3) inner spaces, and '*'."
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in range(1, n + 1):\n    lead = ' ' * (n - i)\n    if i == 1:\n        print(lead + '*')\n    elif i == n:\n        print('*' * (2 * n - 1))\n    else:\n        print(lead + '*' + ' ' * (2 * i - 3) + '*')\n```",
+    "tests": [
+      { "input": "4", "output": "   *\n  * *\n *   *\n*******", "hidden": false },
+      { "input": "1", "output": "*", "hidden": false },
+      { "input": "2", "output": " *\n***", "hidden": true },
+      { "input": "3", "output": "  *\n * *\n*****", "hidden": true },
+      { "input": "5", "output": "    *\n   * *\n  *   *\n *     *\n*********", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in range(1, n + 1):\n    lead = ' ' * (n - i)\n    if i == 1:\n        print(lead + '*')\n    elif i == n:\n        print('*' * (2 * n - 1))\n    else:\n        print(lead + '*' + ' ' * (2 * i - 3) + '*')\n"
+  },
+  {
+    "slug": "rc6-butterfly-pattern",
+    "title": "Butterfly Star Pattern",
+    "format": "pattern",
+    "level": "Advanced",
+    "topic": "Loops",
+    "tags": ["patterns", "loops"],
+    "points": 30,
+    "estMinutes": 12,
+    "languages": ["python"],
+    "statement": "Work out the symmetry of the butterfly pattern of width 2n and height 2n - 1.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "2n - 1 lines forming the butterfly pattern.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      { "input": "3", "output": "*    *\n**  **\n******\n**  **\n*    *" },
+      { "input": "2", "output": "*  *\n****\n*  *" }
+    ],
+    "hints": [
+      "Row i (1 <= i <= n) has i stars, 2 * (n - i) spaces, and i stars.",
+      "Mirror rows n - 1 down to 1 for the bottom half."
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in list(range(1, n + 1)) + list(range(n - 1, 0, -1)):\n    print('*' * i + ' ' * (2 * (n - i)) + '*' * i)\n```",
+    "tests": [
+      { "input": "3", "output": "*    *\n**  **\n******\n**  **\n*    *", "hidden": false },
+      { "input": "2", "output": "*  *\n****\n*  *", "hidden": false },
+      { "input": "1", "output": "**", "hidden": true },
+      { "input": "4", "output": "*      *\n**    **\n***  ***\n********\n***  ***\n**    **\n*      *", "hidden": true },
+      { "input": "5", "output": "*        *\n**      **\n***    ***\n****  ****\n**********\n****  ****\n***    ***\n**      **\n*        *", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in list(range(1, n + 1)) + list(range(n - 1, 0, -1)):\n    print('*' * i + ' ' * (2 * (n - i)) + '*' * i)\n"
+  },
+  {
+    "slug": "rc6-concentric-number-square",
+    "title": "Concentric Number Square",
+    "format": "pattern",
+    "level": "Advanced",
+    "topic": "Loops",
+    "tags": ["patterns", "loops", "matrices"],
+    "points": 35,
+    "estMinutes": 14,
+    "languages": ["python"],
+    "statement": "Deduce how each cell in the (2n - 1) x (2n - 1) number grid is computed from its position.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "2n - 1 lines, each with 2n - 1 space-separated integers.",
+    "constraints": "1 <= n <= 9",
+    "examples": [
+      { "input": "3", "output": "3 3 3 3 3\n3 2 2 2 3\n3 2 1 2 3\n3 2 2 2 3\n3 3 3 3 3" },
+      { "input": "2", "output": "2 2 2\n2 1 2\n2 2 2" }
+    ],
+    "hints": [
+      "The value at cell (r, c) depends on its minimum distance to any border of the grid.",
+      "Specifically, for 0-indexed r, c in 0..2n-2, value = n - min(r, c, 2*n - 2 - r, 2*n - 2 - c)."
+    ],
+    "editorial": "```python\nn = int(input())\nsize = 2 * n - 1\nfor r in range(size):\n    print(*(n - min(r, c, size - 1 - r, size - 1 - c) for c in range(size)))\n```",
+    "tests": [
+      { "input": "3", "output": "3 3 3 3 3\n3 2 2 2 3\n3 2 1 2 3\n3 2 2 2 3\n3 3 3 3 3", "hidden": false },
+      { "input": "2", "output": "2 2 2\n2 1 2\n2 2 2", "hidden": false },
+      { "input": "1", "output": "1", "hidden": true },
+      { "input": "4", "output": "4 4 4 4 4 4 4\n4 3 3 3 3 3 4\n4 3 2 2 2 3 4\n4 3 2 1 2 3 4\n4 3 2 2 2 3 4\n4 3 3 3 3 3 4\n4 4 4 4 4 4 4", "hidden": true },
+      { "input": "5", "output": "5 5 5 5 5 5 5 5 5\n5 4 4 4 4 4 4 4 5\n5 4 3 3 3 3 3 4 5\n5 4 3 2 2 2 3 4 5\n5 4 3 2 1 2 3 4 5\n5 4 3 2 2 2 3 4 5\n5 4 3 3 3 3 3 4 5\n5 4 4 4 4 4 4 4 5\n5 5 5 5 5 5 5 5 5", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nsize = 2 * n - 1\nfor r in range(size):\n    print(*(n - min(r, c, size - 1 - r, size - 1 - c) for c in range(size)))\n"
+  }
+]
