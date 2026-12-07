@@ -97,6 +97,7 @@ app.use('/api/projects', projectTeamRoutes); // before projectRoutes (it has a /
 app.use('/api/projects', projectRoutes);
 app.use('/api/github', githubRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/today', require('./routes/todayRoutes'));
 app.use('/api/recruitments', recruitmentRoutes);
 app.use('/api/results', resultRoutes);
 app.use('/api/aptitude/admin', aptitudeAdminRoutes);
