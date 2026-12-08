@@ -618,6 +618,8 @@ router.patch('/:id', protect, adminOnly, handleBannerUpload, async (req, res) =>
       publicId: existing.bannerImage?.publicId,
     };
 
+    // Read before the new status is applied, or publishing a draft never emails.
+    const wasPublished = existing.status === 'published';
     Object.assign(existing, {
       title: candidate.title.trim(),
       category: candidate.category,
@@ -652,7 +654,6 @@ router.patch('/:id', protect, adminOnly, handleBannerUpload, async (req, res) =>
       };
     }
 
-    const wasPublished = existing.status === 'published';
     await existing.save();
 
     if (!wasPublished && existing.status === 'published') {
