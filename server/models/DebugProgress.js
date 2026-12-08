@@ -33,11 +33,16 @@ const debugProgressSchema = new mongoose.Schema(
       type: [completedSchema],
       default: [],
     },
-    // Streak = consecutive days with a correctly fixed bug.
+    // Streak = consecutive days with an attempted bug (or covered by a freezer).
     streak: { type: Number, default: 0 },
     bestStreak: { type: Number, default: 0 },
-    // Last day the bug was fixed correctly.
+    // Last day a bug was attempted (or covered by a streak freezer).
     lastCompletedDate: { type: String, default: null },
+    // Earned at >10 days (11) and subsequent milestones; each covers one unattempted day.
+    streakFreezers: { type: Number, default: 0 },
+    freezerGranted: { type: Boolean, default: false },
+    freezerMilestone: { type: Number, default: 0 },
+    lastFreezerUsedDate: { type: String, default: null },
   },
   { timestamps: true },
 );

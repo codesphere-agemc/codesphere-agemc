@@ -1,0 +1,1152 @@
+[
+  {
+    "code": "B8-QA-ALG-001",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "If x + (1/x) = 4, find the value of x^4 + (1/x^4).",
+    "options": [
+      "192",
+      "194",
+      "196",
+      "198"
+    ],
+    "answer": 1,
+    "explanation": "Squaring both sides: x^2 + (1/x^2) = 4^2 - 2 = 14. Squaring again: x^4 + (1/x^4) = 14^2 - 2 = 196 - 2 = 194.",
+    "hint": "Square the given equation twice and subtract 2 at each step.",
+    "shortcut": "Use k -> k^2 - 2 twice: 4 -> 14 -> 194.",
+    "tags": [
+      "ssc-cgl",
+      "algebra",
+      "identities"
+    ]
+  },
+  {
+    "code": "B8-QA-NUM-002",
+    "topic": "number-system",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "What is the remainder when 7^2026 is divided by 25?",
+    "options": [
+      "1",
+      "7",
+      "18",
+      "24"
+    ],
+    "answer": 3,
+    "explanation": "7^2 = 49, which leaves a remainder of -1 when divided by 25. Thus, 7^2026 = (7^2)^1013 ≡ (-1)^1013 = -1 ≡ 24 (mod 25).",
+    "hint": "Express 7^2026 in terms of 7^2 = 49, which is 1 less than a multiple of 25.",
+    "shortcut": "49 ≡ -1 (mod 25), and an odd power of -1 is -1, i.e., 25 - 1 = 24.",
+    "tags": [
+      "upsc-csat",
+      "number-system",
+      "remainders"
+    ]
+  },
+  {
+    "code": "B8-QA-GEO-004",
+    "topic": "geometry",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Two chords AB and CD of a circle intersect externally at point P. If AB = 7 cm, BP = 5 cm, and PD = 4 cm, find the length of chord CD.",
+    "options": [
+      "9 cm",
+      "10 cm",
+      "11 cm",
+      "12 cm"
+    ],
+    "answer": 2,
+    "explanation": "By the secant-secant theorem, PA * PB = PC * PD. Here PA = AB + BP = 7 + 5 = 12 cm. So 12 * 5 = (CD + 4) * 4 => 60 = 4(CD + 4) => CD + 4 = 15 => CD = 11 cm.",
+    "hint": "Apply the secant-secant power of a point theorem: PA × PB = PC × PD.",
+    "shortcut": "(7 + 5) * 5 / 4 - 4 = 15 - 4 = 11 cm.",
+    "tags": [
+      "ssc-cgl",
+      "geometry",
+      "circles"
+    ]
+  },
+  {
+    "code": "B8-QA-TRG-004",
+    "topic": "geometry",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "If sin(θ) + cos(θ) = √5 / 2, find the value of sin(θ)cos(θ).",
+    "options": [
+      "1/4",
+      "1/8",
+      "3/8",
+      "1/2"
+    ],
+    "answer": 1,
+    "explanation": "Squaring both sides: sin^2(θ) + cos^2(θ) + 2sin(θ)cos(θ) = 5/4. Since sin^2(θ) + cos^2(θ) = 1, we get 1 + 2sin(θ)cos(θ) = 5/4 => 2sin(θ)cos(θ) = 1/4 => sin(θ)cos(θ) = 1/8.",
+    "hint": "Square both sides and use the identity sin^2(θ) + cos^2(θ) = 1.",
+    "shortcut": "sin(θ)cos(θ) = (k^2 - 1) / 2 = (5/4 - 1) / 2 = 1/8.",
+    "tags": [
+      "ssc-cgl",
+      "trigonometry",
+      "identities"
+    ]
+  },
+  {
+    "code": "B8-QA-TSD-005",
+    "topic": "time-speed-and-distance",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A train 180 m long crosses a pole in 9 seconds and another train of length 220 m moving in the opposite direction in 10 seconds. Find the speed of the second train in km/h.",
+    "options": [
+      "54 km/h",
+      "60 km/h",
+      "72 km/h",
+      "80 km/h"
+    ],
+    "answer": 2,
+    "explanation": "Speed of the first train = 180 / 9 = 20 m/s. When crossing the second train in opposite direction, relative speed = (180 + 220) / 10 = 40 m/s. Thus speed of second train = 40 - 20 = 20 m/s = 20 * (18/5) = 72 km/h.",
+    "hint": "Find the first train's speed from the pole crossing, then subtract it from the combined relative speed.",
+    "shortcut": "v2 = (400/10 - 180/9) * 18/5 = (40 - 20) * 3.6 = 72 km/h.",
+    "tags": [
+      "gate",
+      "time-speed-distance",
+      "trains"
+    ]
+  },
+  {
+    "code": "B8-QA-PNC-006",
+    "topic": "permutation-and-combination",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "How many 4-digit even numbers can be formed using the digits {0, 1, 2, 3, 4, 5} without repetition?",
+    "options": [
+      "144",
+      "156",
+      "168",
+      "180"
+    ],
+    "answer": 1,
+    "explanation": "Case 1 (units digit is 0): 1 choice for units; remaining 3 places can be filled in 5 * 4 * 3 = 60 ways. Case 2 (units digit is 2 or 4): 2 choices for units; thousands place cannot be 0 so 4 choices; hundreds has 4 choices; tens has 3 choices -> 2 * 4 * 4 * 3 = 96 ways. Total = 60 + 96 = 156.",
+    "hint": "Split into two mutually exclusive cases: ending in 0, and ending in 2 or 4.",
+    "shortcut": "5*4*3 + 2*(4*4*3) = 60 + 96 = 156.",
+    "tags": [
+      "gate",
+      "combinatorics",
+      "counting"
+    ]
+  },
+  {
+    "code": "B8-QA-PRB-007",
+    "topic": "probability",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A bag contains 5 red and 4 blue balls. Two balls are drawn at random without replacement. What is the probability that both balls are of the same color?",
+    "options": [
+      "4/9",
+      "5/9",
+      "7/18",
+      "11/18"
+    ],
+    "answer": 0,
+    "explanation": "Total ways to draw 2 balls from 9 = C(9, 2) = 36. Ways to draw 2 red = C(5, 2) = 10. Ways to draw 2 blue = C(4, 2) = 6. Probability = (10 + 6) / 36 = 16 / 36 = 4/9.",
+    "hint": "Add the probabilities of drawing two red balls and drawing two blue balls.",
+    "shortcut": "(C(5,2) + C(4,2)) / C(9,2) = (10 + 6) / 36 = 4/9.",
+    "tags": [
+      "gate",
+      "probability",
+      "combinations"
+    ]
+  },
+  {
+    "code": "B8-QA-MEN-008",
+    "topic": "mensuration",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "The radius of a right circular cylinder is increased by 20% and its height is decreased by 25%. Find the percentage change in its volume.",
+    "options": [
+      "6% increase",
+      "8% increase",
+      "5% decrease",
+      "10% increase"
+    ],
+    "answer": 1,
+    "explanation": "Volume V = π r^2 h. New volume factor = (1.2)^2 * (0.75) = 1.44 * 0.75 = 1.08. Hence, the volume increases by 8%.",
+    "hint": "Volume of a cylinder is proportional to r^2 * h.",
+    "shortcut": "Successive factors: 1.2 * 1.2 * 0.75 = 1.08 => +8%.",
+    "tags": [
+      "ssc-cgl",
+      "mensuration",
+      "percentage"
+    ]
+  },
+  {
+    "code": "B8-QA-TWK-009",
+    "topic": "time-and-work",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A and B together can complete a piece of work in 12 days, B and C together in 15 days, and C and A together in 20 days. In how many days can A alone complete the work?",
+    "options": [
+      "24 days",
+      "28 days",
+      "30 days",
+      "36 days"
+    ],
+    "answer": 2,
+    "explanation": "Assume total work = LCM(12, 15, 20) = 60 units. Efficiencies: (A+B)=5, (B+C)=4, (C+A)=3. Adding: 2(A+B+C) = 12 => A+B+C = 6 units/day. Thus A's efficiency = 6 - (B+C) = 6 - 4 = 2 units/day. Time for A alone = 60 / 2 = 30 days.",
+    "hint": "Take total work as the LCM of 12, 15, and 20, then find A's daily efficiency.",
+    "shortcut": "Total = 60; A = (5+4+3)/2 - 4 = 2 units/day => 60/2 = 30 days.",
+    "tags": [
+      "upsc-csat",
+      "time-and-work",
+      "efficiency"
+    ]
+  },
+  {
+    "code": "B8-QA-MIX-010",
+    "topic": "mixtures-and-alligation",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A vessel contains 60 litres of pure milk. 12 litres of milk is drawn out and replaced with water. This operation is repeated one more time. Find the quantity of milk left in the vessel.",
+    "options": [
+      "36.0 litres",
+      "38.4 litres",
+      "40.2 litres",
+      "42.6 litres"
+    ],
+    "answer": 1,
+    "explanation": "Remaining milk = Initial * (1 - Replaced/Total)^n = 60 * (1 - 12/60)^2 = 60 * (4/5)^2 = 60 * 16/25 = 38.4 litres.",
+    "hint": "Use the repeated dilution formula: Final = Initial * (1 - x/V)^n.",
+    "shortcut": "Each step retains 80% milk: 60 * 0.8 * 0.8 = 38.4 litres.",
+    "tags": [
+      "ssc-cgl",
+      "mixtures",
+      "replacement"
+    ]
+  },
+  {
+    "code": "B8-QA-PLF-011",
+    "topic": "profit-and-loss",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "A shopkeeper marks an article 40% above its cost price and offers two successive discounts of 10% and 20%. Find his net profit or loss percentage.",
+    "options": [
+      "0.8% profit",
+      "0.8% loss",
+      "1.2% profit",
+      "2.0% loss"
+    ],
+    "answer": 0,
+    "explanation": "Let CP = 100. Marked Price = 140. After 10% discount = 140 * 0.9 = 126. After 20% discount = 126 * 0.8 = 100.8. Net profit = 0.8%.",
+    "hint": "Assume Cost Price = 100 and apply the markup and discounts sequentially.",
+    "shortcut": "1.4 * 0.9 * 0.8 = 1.008 => +0.8% profit.",
+    "tags": [
+      "ssc-cgl",
+      "profit-loss",
+      "discount"
+    ]
+  },
+  {
+    "code": "B8-QA-CI-012",
+    "topic": "compound-interest",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "The difference between compound interest (compounded annually) and simple interest on a certain sum at 10% per annum for 3 years is ₹93. Find the principal sum.",
+    "options": [
+      "₹2,500",
+      "₹3,000",
+      "₹3,100",
+      "₹3,600"
+    ],
+    "answer": 1,
+    "explanation": "For 3 years, CI - SI = P * r^2 * (3 + r), where r = R/100 = 0.1. Thus, P * (0.01) * (3.1) = 93 => 0.031 * P = 93 => P = 93 / 0.031 = ₹3,000.",
+    "hint": "Use the 3-year CI - SI difference formula: P * (R/100)^2 * (3 + R/100).",
+    "shortcut": "At 10%, 3-year CI is 33.1% and SI is 30%; difference 3.1% = 93 => 100% = 3,000.",
+    "tags": [
+      "upsc-csat",
+      "compound-interest",
+      "simple-interest"
+    ]
+  },
+  {
+    "code": "B8-QA-LOG-013",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "If log_2(x - 1) + log_2(x + 1) = 3, find the value of x.",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "log_2((x - 1)(x + 1)) = 3 => x^2 - 1 = 2^3 = 8 => x^2 = 9 => x = 3 (since x - 1 > 0 requires x > 1, x = -3 is invalid).",
+    "hint": "Combine the logarithms using log(a) + log(b) = log(ab) and check domain constraints.",
+    "shortcut": "x^2 - 1 = 8 => x = 3.",
+    "tags": [
+      "gate",
+      "logarithms",
+      "algebra"
+    ]
+  },
+  {
+    "code": "B8-LR-SYL-001",
+    "topic": "syllogism",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Statements: 1. Some rivers are lakes. 2. No lake is an ocean. 3. All oceans are seas.\nConclusions: I. Some seas are not lakes. II. Some rivers are not oceans.\nWhich conclusion(s) logically follow?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 2,
+    "explanation": "From (2) and (3), all oceans are seas and no ocean is a lake; therefore, the part of seas that consists of oceans cannot be lakes, so Conclusion I follows. From (1) and (2), the rivers that are lakes cannot be oceans, so Conclusion II also follows.",
+    "hint": "Draw a Venn diagram and check whether each conclusion holds in every valid diagram.",
+    "shortcut": "Some R are L + No L is O => Some R are not O; All O are S + No L is O => Some S are not L.",
+    "tags": [
+      "ssc-cgl",
+      "syllogism",
+      "deduction"
+    ]
+  },
+  {
+    "code": "B8-LR-SER-002",
+    "topic": "number-series",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Find the missing number in the series: 3, 10, 29, 66, 127, ?",
+    "options": [
+      "216",
+      "218",
+      "220",
+      "222"
+    ],
+    "answer": 1,
+    "explanation": "The pattern follows n^3 + 2 for n = 1, 2, 3, 4, 5, 6: 1^3+2=3, 2^3+2=10, 3^3+2=29, 4^3+2=66, 5^3+2=127. The next term is 6^3 + 2 = 216 + 2 = 218.",
+    "hint": "Compare each term to the nearest perfect cube.",
+    "shortcut": "n^3 + 2 => 6^3 + 2 = 218.",
+    "tags": [
+      "ssc-cgl",
+      "number-series",
+      "cubes"
+    ]
+  },
+  {
+    "code": "B8-LR-COD-003",
+    "topic": "coding-and-decoding",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "In a certain code language, 'BRIDGE' is written as 'FIGMWH'. How will 'STREAM' be written in that code?",
+    "options": [
+      "NCHVYY",
+      "NCGVYY",
+      "MDHVYY",
+      "NCHWYY"
+    ],
+    "answer": 0,
+    "explanation": "Reverse 'BRIDGE' to get 'EGDIRB'. Shift letters by +1, +2, +3, +4, +5, +6: E+1=F, G+2=I, D+3=G, I+4=M, R+5=W, B+6=H -> 'FIGMWH'. Applying the same to 'STREAM': reverse is 'MAERTS'. Shifts (+1 to +6): M+1=N, A+2=C, E+3=H, R+4=V, T+5=Y, S+6=Y -> 'NCHVYY'.",
+    "hint": "Reverse the word first, then apply progressive forward shifts.",
+    "shortcut": "Reverse + (+1, +2, +3, +4, +5, +6).",
+    "tags": [
+      "ssc-cgl",
+      "coding-decoding",
+      "letter-shift"
+    ]
+  },
+  {
+    "code": "B8-LR-ARR-004",
+    "topic": "seating-arrangement",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 120,
+    "statement": "Six friends A, B, C, D, E, and F sit around a circular table facing the center. A sits second to the right of B. E is an immediate neighbor of both B and D. C is not an immediate neighbor of A or D. Who sits immediately to the left of C?",
+    "options": [
+      "A",
+      "B",
+      "D",
+      "F"
+    ],
+    "answer": 1,
+    "explanation": "Place B at position 1 (clockwise 1 to 6). A is second to the right (counter-clockwise when facing center) -> position 5. Wait: facing center, right is counter-clockwise: from 1, right is 6, 5 -> A is at 5. E is between B(1) and D -> E at 2, D at 3 (if E were at 6, D would be at 5 which is A). Remaining positions 4 and 6 are for C and F. C is not adjacent to A(5) or D(3), so C cannot be at 4; hence C is at 6 and F is at 4. Facing center, left of C(6) is clockwise -> position 1, which is B.",
+    "hint": "Fix B first, place A and E relative to B, then use the negative constraint on C.",
+    "shortcut": "Circular order (clockwise): B - E - D - F - A - C; left of C is B.",
+    "tags": [
+      "gate",
+      "seating-arrangement",
+      "circular"
+    ]
+  },
+  {
+    "code": "B8-LR-BLR-005",
+    "topic": "blood-relations",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "In a family of six members P, Q, R, S, T, and U, there are two married couples. Q is a doctor and the father of T. U is the grandfather of R and is a contractor. S is the grandmother of T and is a housewife. There is one doctor, one contractor, one nurse, one housewife, and two students in the family. How is P related to T?",
+    "options": [
+      "Mother",
+      "Aunt",
+      "Sister",
+      "Grandmother"
+    ],
+    "answer": 0,
+    "explanation": "U (contractor, grandfather) and S (housewife, grandmother) form the older married couple. Q (doctor, father of T) is their son. The two students are T and R (siblings/cousins in the third generation). The remaining member P must be the nurse and the wife of Q, making P the mother of T.",
+    "hint": "Identify the two married couples across the three generations first.",
+    "shortcut": "Couples: (U, S) and (Q, P); P is Q's wife, hence T's mother.",
+    "tags": [
+      "upsc-csat",
+      "blood-relations",
+      "puzzles"
+    ]
+  },
+  {
+    "code": "B8-LR-DIR-006",
+    "topic": "direction-sense",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A person walks 12 km North, turns right and walks 8 km, turns right and walks 4 km, and finally turns left and walks 7 km. How far is he from the starting point?",
+    "options": [
+      "15 km",
+      "17 km",
+      "19 km",
+      "21 km"
+    ],
+    "answer": 1,
+    "explanation": "Net North displacement = 12 - 4 = 8 km. Net East displacement = 8 + 7 = 15 km. Straight-line distance = √(8^2 + 15^2) = √(64 + 225) = √289 = 17 km.",
+    "hint": "Compute net North-South and East-West displacements separately, then apply the Pythagorean theorem.",
+    "shortcut": "8-15-17 Pythagorean triplet -> 17 km.",
+    "tags": [
+      "ssc-cgl",
+      "direction-sense",
+      "pythagoras"
+    ]
+  },
+  {
+    "code": "B8-LR-CLK-007",
+    "topic": "clock",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A watch gains 5 seconds every 3 minutes and is set to the correct time at 7:00 AM. What time will the watch show at 10:00 PM on the same day?",
+    "options": [
+      "10:20 PM",
+      "10:25 PM",
+      "10:30 PM",
+      "10:15 PM"
+    ],
+    "answer": 1,
+    "explanation": "From 7:00 AM to 10:00 PM is 15 hours = 900 minutes. Number of 3-minute intervals = 900 / 3 = 300. Total time gained = 300 * 5 = 1500 seconds = 25 minutes. So the watch shows 10:25 PM.",
+    "hint": "Convert the 15-hour duration into minutes and divide by 3 minutes.",
+    "shortcut": "15 hrs = 900 min; (900/3) * 5s = 1500s = 25 min gain -> 10:25 PM.",
+    "tags": [
+      "upsc-csat",
+      "clocks",
+      "time"
+    ]
+  },
+  {
+    "code": "B8-LR-CAL-008",
+    "topic": "calendar",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "If 15th August 2026 is a Saturday, what day of the week was 15th August 2019?",
+    "options": [
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Sunday"
+    ],
+    "answer": 1,
+    "explanation": "Between 15th August 2019 and 15th August 2026, there are 7 years, including 2 leap years (2020 and 2024). Total odd days = 7 + 2 = 9 ≡ 2 (mod 7). Moving backward 2 days from Saturday gives Thursday.",
+    "hint": "Count the number of years and leap years (Feb 29ths) between the two dates.",
+    "shortcut": "7 years + 2 leap years = 9 odd days -> 2 days back from Saturday = Thursday.",
+    "tags": [
+      "ssc-cgl",
+      "calendar",
+      "odd-days"
+    ]
+  },
+  {
+    "code": "B8-LR-PUZ-009",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Three friends A, B, and C are such that one always tells the truth, one always lies, and one alternates between truth and lie. Each makes two statements:\nA: 'I am not the liar. B is the truth-teller.'\nB: 'C is the liar. I always tell the truth.'\nC: 'A is the alternator. B is not the liar.'\nWho is the truth-teller?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "Cannot be determined"
+    ],
+    "answer": 2,
+    "explanation": "If A were the truth-teller, then 'B is the truth-teller' would be true, a contradiction. If B were the truth-teller, then 'C is the liar' is true, leaving A as the alternator; however, A's first statement 'I am not the liar' is true and A's second statement 'B is the truth-teller' is also true, violating that A alternates. Thus C must be the truth-teller (meaning A is the alternator and B is the liar: A's first statement is true, second is false; both of B's statements are false).",
+    "hint": "Test each person as the truth-teller and check if the remaining two fit the liar and alternator roles.",
+    "shortcut": "A cannot be truth-teller (contradicts B); if B is truth-teller, A makes two true statements -> C must be truth-teller.",
+    "tags": [
+      "upsc-csat",
+      "logic-puzzle",
+      "deduction"
+    ]
+  },
+  {
+    "code": "B8-LR-VEN-010",
+    "topic": "venn-diagrams",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "In a class of 120 students, 70 play cricket, 55 play football, and 40 play hockey. 25 play both cricket and football, 20 play both football and hockey, 15 play both cricket and hockey, and 10 play all three sports. How many students play none of the three sports?",
+    "options": [
+      "5",
+      "10",
+      "15",
+      "20"
+    ],
+    "answer": 0,
+    "explanation": "By inclusion-exclusion, |C ∪ F ∪ H| = 70 + 55 + 40 - 25 - 20 - 15 + 10 = 115. Students playing none = 120 - 115 = 5.",
+    "hint": "Use the 3-set inclusion-exclusion principle.",
+    "shortcut": "120 - (70+55+40 - 25-20-15 + 10) = 120 - 115 = 5.",
+    "tags": [
+      "gate",
+      "venn-diagram",
+      "set-theory"
+    ]
+  },
+  {
+    "code": "B8-LR-DSF-011",
+    "topic": "data-sufficiency",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Question: Is the integer x divisible by 6?\nStatement I: x is divisible by 3.\nStatement II: x^2 is an even integer.\nWhich of the following is correct?",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Both Statements I and II together are sufficient, but neither alone is sufficient",
+      "Both Statements I and II together are not sufficient"
+    ],
+    "answer": 2,
+    "explanation": "From I alone, x could be 3 (not divisible by 6) or 6 (divisible by 6). From II alone, x^2 is even implies integer x is even, so x could be 2 or 6. Combining I and II, integer x is both even and divisible by 3, hence divisible by 6.",
+    "hint": "Check if x^2 being even forces integer x to be even.",
+    "shortcut": "x even (from II) + multiple of 3 (from I) => multiple of 6.",
+    "tags": [
+      "upsc-csat",
+      "data-sufficiency",
+      "number-theory"
+    ]
+  },
+  {
+    "code": "B8-LR-CUB-012",
+    "topic": "cubes-and-dice",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A solid cube of side 5 cm is painted red on all six faces and then cut into 125 smaller cubes of side 1 cm each. How many smaller cubes have exactly two faces painted?",
+    "options": [
+      "24",
+      "30",
+      "36",
+      "48"
+    ],
+    "answer": 2,
+    "explanation": "Cubes with exactly 2 faces painted lie along the 12 edges excluding the corners. Each edge of length n = 5 has (n - 2) = 3 such cubes. Total = 12 * 3 = 36.",
+    "hint": "Two-face painted cubes appear only on the edges (excluding the 8 corners).",
+    "shortcut": "12 * (n - 2) = 12 * (5 - 2) = 36.",
+    "tags": [
+      "ssc-cgl",
+      "cubes",
+      "spatial-reasoning"
+    ]
+  },
+  {
+    "code": "B8-LR-ORD-013",
+    "topic": "ranking-and-ordering",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "In a row of 45 students, A is 14th from the left end and B is 18th from the right end. How many students are sitting between A and B?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "B's position from the left end = 45 - 18 + 1 = 28th. Since A is 14th from the left, the number of students between them = 28 - 14 - 1 = 13.",
+    "hint": "Convert B's position from the right end to a position from the left end first.",
+    "shortcut": "45 - (14 + 18) = 13.",
+    "tags": [
+      "gate",
+      "ranking",
+      "linear-order"
+    ]
+  },
+  {
+    "code": "B8-DI-TBL-001",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "The table below shows Production and Sales (in thousand units) of 4 companies in 2025:\nCompany P: Production = 400, Sales = 320\nCompany Q: Production = 500, Sales = 425\nCompany R: Production = 600, Sales = 450\nCompany S: Production = 500, Sales = 405\nWhat percentage of the total production of all four companies combined was sold?",
+    "options": [
+      "75%",
+      "78%",
+      "80%",
+      "82%"
+    ],
+    "answer": 2,
+    "explanation": "Total Production = 400 + 500 + 600 + 500 = 2000. Total Sales = 320 + 425 + 450 + 405 = 1600. Percentage sold = (1600 / 2000) * 100 = 80%.",
+    "hint": "Sum all productions and all sales separately before dividing.",
+    "shortcut": "1600 / 2000 = 4/5 = 80%.",
+    "tags": [
+      "ssc-cgl",
+      "data-interpretation",
+      "tables"
+    ]
+  },
+  {
+    "code": "B8-DI-RAT-002",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Employee distribution across 4 departments:\nHR: Total = 120, Male:Female = 1:3\nIT: Total = 300, Male:Female = 3:2\nFinance: Total = 180, Male:Female = 5:4\nMarketing: Total = 200, Male:Female = 11:9\nFind the ratio of total female employees in HR and IT together to total male employees in Finance and Marketing together.",
+    "options": [
+      "1 : 1",
+      "9 : 10",
+      "10 : 9",
+      "21 : 20"
+    ],
+    "answer": 0,
+    "explanation": "Females in HR = 120 * (3/4) = 90. Females in IT = 300 * (2/5) = 120. Total = 210. Males in Finance = 180 * (5/9) = 100. Males in Marketing = 200 * (11/20) = 110. Total = 210. Ratio = 210 : 210 = 1 : 1.",
+    "hint": "Calculate each gender count using the ratio parts for each department.",
+    "shortcut": "(90 + 120) : (100 + 110) = 210 : 210 = 1 : 1.",
+    "tags": [
+      "ssc-cgl",
+      "data-interpretation",
+      "ratios"
+    ]
+  },
+  {
+    "code": "B8-DI-PCT-003",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 120,
+    "statement": "Given % Profit = [(Income - Expenditure) / Expenditure] * 100.\nCompany X's data (Expenditure in ₹ crore, Profit %):\n2021: Exp = 200, Profit = 25%\n2022: Exp = 250, Profit = 20%\n2023: Exp = 300, Profit = 30%\n2024: Exp = 250, Profit = 40%\nFind the average annual Income (in ₹ crore) of Company X over the four years.",
+    "options": [
+      "315.0",
+      "322.5",
+      "325.0",
+      "330.0"
+    ],
+    "answer": 1,
+    "explanation": "Income = Exp * (1 + Profit%/100).\n2021: 200 * 1.25 = 250\n2022: 250 * 1.20 = 300\n2023: 300 * 1.30 = 390\n2024: 250 * 1.40 = 350\nTotal Income = 250 + 300 + 390 + 350 = 1290. Average = 1290 / 4 = 322.5 crore.",
+    "hint": "Compute Income = Expenditure + Profit for each year, then take the mean.",
+    "shortcut": "(250 + 300 + 390 + 350) / 4 = 1290 / 4 = 322.5.",
+    "tags": [
+      "gate",
+      "data-interpretation",
+      "profit-percentage"
+    ]
+  },
+  {
+    "code": "B8-DI-CAS-004",
+    "topic": "caselet-based-questions",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 120,
+    "statement": "A college has 1,200 students distributed across Arts, Science, and Commerce in the ratio 5 : 4 : 3. Among Commerce students, 40% live in the hostel, and 25% of the hostelers in Commerce receive a scholarship. If 50% of the non-hosteler Commerce students also receive a scholarship, how many Commerce students do NOT receive any scholarship?",
+    "options": [
+      "150",
+      "165",
+      "180",
+      "195"
+    ],
+    "answer": 2,
+    "explanation": "Commerce students = 1200 * (3 / 12) = 300. Hostelers in Commerce = 40% of 300 = 120. Non-hostelers = 300 - 120 = 180. Hostelers with scholarship = 25% of 120 = 30. Non-hostelers with scholarship = 50% of 180 = 90. Total with scholarship = 30 + 90 = 120. Without scholarship = 300 - 120 = 180.",
+    "hint": "First find the total number of Commerce students, then split into hostelers and non-hostelers.",
+    "shortcut": "Commerce = 300; no scholarship = 120*0.75 + 180*0.50 = 90 + 90 = 180.",
+    "tags": [
+      "upsc-csat",
+      "caselet",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-DI-PIE-005",
+    "topic": "pie-charts",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A family's monthly budget of ₹72,000 is represented by a pie chart with central angles: Rent = 108°, Food = 90°, Education = 54°, Transport = 36°, Savings = 72°. By how much does the expenditure on Rent exceed the combined expenditure on Education and Transport?",
+    "options": [
+      "₹3,200",
+      "₹3,600",
+      "₹4,000",
+      "₹4,800"
+    ],
+    "answer": 1,
+    "explanation": "Angle for Rent = 108°. Combined angle for Education + Transport = 54° + 36° = 90°. Difference in angle = 108° - 90° = 18°. Amount = (18 / 360) * 72,000 = (1 / 20) * 72,000 = ₹3,600.",
+    "hint": "Find the difference in central angles first before converting to rupees.",
+    "shortcut": "1° = ₹200 (since 72000/360 = 200); (108 - 90) * 200 = ₹3,600.",
+    "tags": [
+      "ssc-cgl",
+      "pie-chart",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-DI-GRW-006",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Company Z's revenue in 2021 was ₹400 crore. Its annual revenue grew by +20% in 2022, declined by -10% in 2023, and grew by +25% in 2024 (each relative to the previous year). What was the revenue in 2024 and the overall percentage growth from 2021 to 2024?",
+    "options": [
+      "₹520 crore, 30%",
+      "₹540 crore, 35%",
+      "₹560 crore, 40%",
+      "₹550 crore, 37.5%"
+    ],
+    "answer": 1,
+    "explanation": "Net multiplier = 1.20 * 0.90 * 1.25 = 1.35, which is a 35% overall growth. Revenue in 2024 = 400 * 1.35 = ₹540 crore.",
+    "hint": "Multiply the successive growth factors: 1.20, 0.90, and 1.25.",
+    "shortcut": "1.2 * 0.9 * 1.25 = 1.35 (+35%); 400 * 1.35 = 540.",
+    "tags": [
+      "gate",
+      "growth-rate",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-DI-AVG-007",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Marks obtained by 4 students across 4 subjects (Maximum marks: Math=100, Physics=150, Chemistry=100, English=50):\nAnil: Math=80, Physics=120, Chem=70, Eng=40\nBina: Math=85, Physics=115, Chem=80, Eng=36\nChetan: Math=75, Physics=130, Chem=75, Eng=40\nDivya: Math=90, Physics=105, Chem=85, Eng=32\nWho achieved the highest overall percentage?",
+    "options": [
+      "Anil",
+      "Bina",
+      "Chetan",
+      "Divya"
+    ],
+    "answer": 2,
+    "explanation": "Total max marks = 100 + 150 + 100 + 50 = 400. Totals: Anil = 80+120+70+40 = 310 (77.5%). Bina = 85+115+80+36 = 316 (79.0%). Chetan = 75+130+75+40 = 320 (80.0%). Divya = 90+105+85+32 = 312 (78.0%). Chetan is highest.",
+    "hint": "Since maximum total marks are the same for all students, simply compare total marks obtained.",
+    "shortcut": "Compare sums: Chetan = 320 > Bina = 316 > Divya = 312 > Anil = 310.",
+    "tags": [
+      "upsc-csat",
+      "averages",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-DI-MIX-008",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Three containers hold Milk and Water mixtures:\nContainer A: Milk:Water = 3:2\nContainer B: Milk:Water = 4:1\nContainer C: Milk:Water = 7:3\nIf 30 litres from A and 20 litres from B are mixed together, what is the ratio of Milk to Water in the resulting mixture?",
+    "options": [
+      "17 : 8",
+      "18 : 7",
+      "19 : 6",
+      "16 : 9"
+    ],
+    "answer": 0,
+    "explanation": "From A (30L): Milk = 30 * (3/5) = 18L, Water = 12L. From B (20L): Milk = 20 * (4/5) = 16L, Water = 4L. Combined: Milk = 18 + 16 = 34L, Water = 12 + 4 = 16L. Ratio = 34 : 16 = 17 : 8.",
+    "hint": "Calculate the exact litres of milk and water drawn from each container before adding.",
+    "shortcut": "(18 + 16) : (12 + 4) = 34 : 16 = 17 : 8.",
+    "tags": [
+      "ssc-cgl",
+      "mixtures",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-DI-TSD-009",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Boat speeds and distances:\nBoat P: Still water = 12 km/h, Stream = 3 km/h, Upstream = 45 km, Downstream = 60 km\nBoat Q: Still water = 15 km/h, Stream = 5 km/h, Upstream = 50 km, Downstream = 80 km\nFind the absolute difference between the total travel time of Boat P and Boat Q.",
+    "options": [
+      "0 hours",
+      "0.5 hours",
+      "1 hour",
+      "1.5 hours"
+    ],
+    "answer": 0,
+    "explanation": "Boat P: Upstream speed = 12 - 3 = 9 km/h (time = 45/9 = 5h); Downstream speed = 12 + 3 = 15 km/h (time = 60/15 = 4h). Total P = 9 hours. Boat Q: Upstream speed = 15 - 5 = 10 km/h (time = 50/10 = 5h); Downstream speed = 15 + 5 = 20 km/h (time = 80/20 = 4h). Total Q = 9 hours. Difference = 0 hours.",
+    "hint": "Compute upstream and downstream speeds separately for each boat.",
+    "shortcut": "P: 45/9 + 60/15 = 5 + 4 = 9h; Q: 50/10 + 80/20 = 5 + 4 = 9h; diff = 0.",
+    "tags": [
+      "gate",
+      "boats-and-streams",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-DI-POP-010",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "District demographic data:\nDistrict A: Population = 50,000, Literate % = 60%, Literate Male:Female = 3:2\nDistrict B: Population = 80,000, Literate % = 75%, Literate Male:Female = 7:5\nDistrict C: Population = 60,000, Literate % = 70%, Literate Male:Female = 4:3\nFind the total number of literate females in District B and District C combined.",
+    "options": [
+      "41,000",
+      "42,000",
+      "43,000",
+      "44,000"
+    ],
+    "answer": 2,
+    "explanation": "District B literates = 75% of 80,000 = 60,000. Literate females in B = 60,000 * (5/12) = 25,000. District C literates = 70% of 60,000 = 42,000. Literate females in C = 42,000 * (3/7) = 18,000. Total = 25,000 + 18,000 = 43,000.",
+    "hint": "First find the literate population of each district, then apply the female ratio share.",
+    "shortcut": "60000*(5/12) + 42000*(3/7) = 25000 + 18000 = 43000.",
+    "tags": [
+      "upsc-csat",
+      "demographics",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-DI-EXP-011",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "The ratio of Imports to Exports for a country is 1.4 in 2023 and 0.8 in 2024. If Exports in 2023 were ₹350 crore, and the sum of Imports and Exports in 2024 was ₹900 crore, find the sum of Imports in 2023 and Exports in 2024.",
+    "options": [
+      "₹950 crore",
+      "₹990 crore",
+      "₹1,010 crore",
+      "₹1,040 crore"
+    ],
+    "answer": 1,
+    "explanation": "In 2023: Imports / 350 = 1.4 => Imports = 350 * 1.4 = ₹490 crore. In 2024: Imports / Exports = 0.8 = 4/5, so Exports = 900 * (5 / 9) = ₹500 crore. Required sum = 490 + 500 = ₹990 crore.",
+    "hint": "Express 0.8 as 4/5 to split the 2024 total into Imports and Exports.",
+    "shortcut": "350*1.4 + 900*(5/9) = 490 + 500 = 990.",
+    "tags": [
+      "ssc-cgl",
+      "import-export",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-DI-PRF-012",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Units manufactured and defective percentages across 4 factories:\nFactory W: 1,200 units, 5% defective\nFactory X: 1,500 units, 8% defective\nFactory Y: 2,000 units, 6% defective\nFactory Z: 1,800 units, 10% defective\nFind the total number of non-defective units produced across all four factories.",
+    "options": [
+      "5,920",
+      "6,020",
+      "6,120",
+      "6,220"
+    ],
+    "answer": 1,
+    "explanation": "Total units = 1200 + 1500 + 2000 + 1800 = 6,500. Defective units: W = 60, X = 120, Y = 120, Z = 180. Total defective = 60 + 120 + 120 + 180 = 480. Non-defective = 6,500 - 480 = 6,020.",
+    "hint": "Subtract total defective units from total manufactured units.",
+    "shortcut": "6500 - (60 + 120 + 120 + 180) = 6500 - 480 = 6020.",
+    "tags": [
+      "gate",
+      "manufacturing",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B8-VA-RC-001",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Passage: 'Modern economic metrics like GDP were designed in an era of industrial expansion, measuring throughput rather than ecological resilience or unpaid care work. Consequently, a nation can liquidate its forests or experience a surge in healthcare spending due to pollution, and both will register as economic growth.'\nWhich of the following is the most logical inference from the passage?",
+    "options": [
+      "GDP is completely useless for measuring any form of human activity.",
+      "Economic growth as measured by GDP can sometimes mask ecological or social degradation.",
+      "Unpaid care work should be taxed to reflect its true value in GDP.",
+      "Industrial expansion is inherently incompatible with healthcare improvements."
+    ],
+    "answer": 1,
+    "explanation": "The passage illustrates that destructive or remedial activities (liquidating forests, pollution-induced healthcare spending) raise GDP, directly supporting the inference that GDP growth can mask degradation.",
+    "hint": "Eliminate extreme statements ('completely useless') and unstated policy prescriptions ('should be taxed').",
+    "shortcut": "Look for the conclusion directly supported by the two examples in the final sentence.",
+    "tags": [
+      "upsc-csat",
+      "reading-comprehension",
+      "inference"
+    ]
+  },
+  {
+    "code": "B8-VA-RC-002",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Passage: 'Predictive policing algorithms trained on historical arrest data often direct more patrols to neighborhoods that were heavily policed in the past, resulting in more arrests there and seemingly validating the algorithm's predictions.'\nThe passage primarily highlights which phenomenon?",
+    "options": [
+      "A self-reinforcing feedback loop caused by biased historical data",
+      "The superior accuracy of machine learning over human judgment",
+      "A decline in overall urban crime rates due to targeted patrolling",
+      "The legal immunity of automated software systems"
+    ],
+    "answer": 0,
+    "explanation": "Historical arrests lead to more patrols, which produce more arrests, which appear to validate the model—a classic self-reinforcing feedback loop.",
+    "hint": "Trace the circular cause-and-effect described in the sentence.",
+    "shortcut": "Past arrests -> more patrols -> more arrests = feedback loop.",
+    "tags": [
+      "gate",
+      "reading-comprehension",
+      "critical-analysis"
+    ]
+  },
+  {
+    "code": "B8-VA-CR-003",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Argument: 'Cities that expanded their metro rail networks over the past decade saw a 15% drop in respiratory illnesses. Therefore, building metro rail networks directly improves public respiratory health.'\nWhich of the following, if true, most seriously WEAKENS the argument?",
+    "options": [
+      "Metro rail construction temporarily increases dust levels near stations.",
+      "The same cities simultaneously mandated strict industrial emission caps and phased out diesel buses.",
+      "Metro rail ridership is highest among office commuters aged 25 to 45.",
+      "Cities without metro rail networks have lower population density."
+    ],
+    "answer": 1,
+    "explanation": "Introducing a plausible alternative cause (strict industrial emission caps and phasing out diesel buses) undermines the claim that metro rail expansion alone caused the drop.",
+    "hint": "Look for an alternative cause that occurred at the same time.",
+    "shortcut": "Weaken causal claims by finding an alternative cause.",
+    "tags": [
+      "gate",
+      "critical-reasoning",
+      "weaken"
+    ]
+  },
+  {
+    "code": "B8-VA-CR-004",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Paradox: 'A smartphone manufacturer reduced the price of its flagship model by 20% to boost revenue, yet total revenue from that model fell by 10% over the next quarter, even though unit sales increased.'\nWhich of the following best resolves this paradox?",
+    "options": [
+      "Competitors launched newer smartphones during the same quarter.",
+      "The percentage increase in unit sales was smaller than the percentage decrease needed to offset the 20% price cut.",
+      "Production costs per unit rose due to global chip shortages.",
+      "Customer satisfaction surveys showed higher ratings for the flagship model."
+    ],
+    "answer": 1,
+    "explanation": "Revenue = Price × Quantity. A 20% price drop (factor 0.8) requires a 25% increase in unit sales (factor 1.25) just to break even (0.8 * 1.25 = 1.0). A smaller increase (e.g., 12.5%) yields 0.8 * 1.125 = 0.90 (-10% revenue).",
+    "hint": "Recall that Revenue = Price × Units Sold; costs do not affect revenue.",
+    "shortcut": "0.8 * (1 + g) = 0.9 => g = 12.5% < 25% needed to break even.",
+    "tags": [
+      "upsc-csat",
+      "critical-reasoning",
+      "paradox"
+    ]
+  },
+  {
+    "code": "B8-VA-PJ-005",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Rearrange the sentences P, Q, R, S to form a coherent paragraph:\nP: However, this convenience often comes at the cost of reduced attention spans.\nQ: Digital notifications keep users constantly connected to real-time updates.\nR: Consequently, productivity experts recommend scheduling distraction-free work blocks.\nS: Without deliberate boundaries, frequent interruptions fragment deep cognitive work.",
+    "options": [
+      "QPSR",
+      "QSPR",
+      "PQSR",
+      "RQPS"
+    ],
+    "answer": 0,
+    "explanation": "Q introduces the topic ('Digital notifications...'). P contrasts it ('However, this convenience...'). S elaborates on the problem ('Without deliberate boundaries...'), and R provides the conclusion ('Consequently, productivity experts...'). Order: QPSR.",
+    "hint": "Identify the opening general statement and follow 'However' -> elaboration -> 'Consequently'.",
+    "shortcut": "Q (topic) -> P ('this convenience') -> S (detail) -> R ('Consequently').",
+    "tags": [
+      "ssc-cgl",
+      "para-jumbles",
+      "coherence"
+    ]
+  },
+  {
+    "code": "B8-VA-PJ-006",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Rearrange P, Q, R, S into a coherent paragraph:\nP: Yet, once the initial euphoria faded, researchers realized that raw data alone could not explain causal mechanisms.\nQ: Early proponents of big data predicted that sheer volume would render scientific theory obsolete.\nR: Today, hybrid models that pair statistical learning with domain theory represent the gold standard.\nS: Correlation, they noted, remained silent on why an intervention works under novel conditions.",
+    "options": [
+      "QPSR",
+      "QSPR",
+      "PQSR",
+      "QRPS"
+    ],
+    "answer": 0,
+    "explanation": "Q sets the historical premise ('Early proponents...'). P introduces the turn ('Yet, once the initial euphoria faded...'). S explains 'researchers' insight ('they noted...'). R concludes with the current state ('Today...'). Order: QPSR.",
+    "hint": "Track the timeline ('Early proponents' -> 'Yet' -> 'they noted' -> 'Today').",
+    "shortcut": "Q (past claim) -> P (counter-realization) -> S ('they' = researchers) -> R ('Today').",
+    "tags": [
+      "ssc-cgl",
+      "para-jumbles",
+      "discourse-markers"
+    ]
+  },
+  {
+    "code": "B8-VA-ERR-007",
+    "topic": "error-detection",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Identify the segment that contains a grammatical error:\n(A) Scarcely had the committee / (B) submitted its final report / (C) than the opposition demanded / (D) an immediate parliamentary debate.",
+    "options": [
+      "Segment (A)",
+      "Segment (B)",
+      "Segment (C)",
+      "Segment (D)"
+    ],
+    "answer": 2,
+    "explanation": "'Scarcely' and 'Hardly' take the correlative conjunction 'when' (or 'before'), not 'than' ('than' is used with 'No sooner'). Segment (C) should read 'when the opposition demanded'.",
+    "hint": "Check the correlative conjunction paired with 'Scarcely'.",
+    "shortcut": "Hardly/Scarcely ... when; No sooner ... than.",
+    "tags": [
+      "ssc-cgl",
+      "grammar",
+      "correlative-conjunctions"
+    ]
+  },
+  {
+    "code": "B8-VA-SEN-008",
+    "topic": "direct-and-indirect-speech",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Convert the following sentence into indirect speech:\nThe engineer said to the intern, 'Have you calibrated the sensor before running the test?'",
+    "options": [
+      "The engineer asked the intern if he had calibrated the sensor before running the test.",
+      "The engineer asked the intern whether he calibrated the sensor before running the test.",
+      "The engineer told the intern if he has calibrated the sensor before running the test.",
+      "The engineer asked the intern had he calibrated the sensor before running the test."
+    ],
+    "answer": 0,
+    "explanation": "In indirect speech for a yes/no question in present perfect ('Have you calibrated'), 'said to' becomes 'asked', 'if/whether' is introduced, and present perfect shifts to past perfect ('had calibrated') with assertive word order ('he had').",
+    "hint": "Shift present perfect to past perfect and use assertive subject-verb order after 'if'.",
+    "shortcut": "'Have calibrated' -> 'if he had calibrated'.",
+    "tags": [
+      "ssc-cgl",
+      "direct-indirect-speech",
+      "grammar"
+    ]
+  },
+  {
+    "code": "B8-VA-VOC-009",
+    "topic": "sentence-completion",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Choose the pair of words that best completes the sentence:\nRather than ______ the dispute, the mediator's rigid and ______ tone only deepened the mistrust between the two factions.",
+    "options": [
+      "ameliorating ... conciliatory",
+      "ameliorating ... dogmatic",
+      "exacerbating ... pragmatic",
+      "escalating ... flexible"
+    ],
+    "answer": 1,
+    "explanation": "'Rather than' signals contrast with 'deepened the mistrust', so the first blank needs a positive verb like 'ameliorating' (improving/easing). The second blank pairs with 'rigid', requiring a negative adjective like 'dogmatic' (opinionated/inflexible).",
+    "hint": "Look for a contrast with 'deepened the mistrust' in the first blank and a synonym for 'rigid' in the second.",
+    "shortcut": "Rather than [improve] ... rigid and [inflexible] -> ameliorating ... dogmatic.",
+    "tags": [
+      "gate",
+      "vocabulary",
+      "sentence-completion"
+    ]
+  },
+  {
+    "code": "B8-VA-SYN-010",
+    "topic": "antonyms",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 45,
+    "statement": "Select the most appropriate ANTONYM of the word 'RECALCITRANT' as used in: 'The recalcitrant witness refused to answer even routine procedural questions.'",
+    "options": [
+      "Obstinate",
+      "Compliant",
+      "Defiant",
+      "Reticent"
+    ],
+    "answer": 1,
+    "explanation": "'Recalcitrant' means stubbornly uncooperative or resistant to authority. Its antonym is 'Compliant' (willing to obey or cooperate). 'Obstinate' and 'Defiant' are synonyms.",
+    "hint": "Notice that the witness 'refused to answer', so look for the opposite of uncooperative.",
+    "shortcut": "Recalcitrant = stubbornly uncooperative <-> Compliant.",
+    "tags": [
+      "ssc-cgl",
+      "vocabulary",
+      "antonyms"
+    ]
+  },
+  {
+    "code": "B8-VA-IDM-011",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "What is the meaning of the idiom 'a Pyrrhic victory'?",
+    "options": [
+      "A decisive triumph achieved without any resistance",
+      "A victory won at such a great cost that it is tantamount to defeat",
+      "A temporary truce negotiated under external pressure",
+      "An unexpected win achieved through sheer luck"
+    ],
+    "answer": 1,
+    "explanation": "Named after King Pyrrhus of Epirus, a 'Pyrrhic victory' refers to a win that inflicts such devastating losses on the victor that it is effectively equivalent to defeat.",
+    "hint": "Think of a win where the victor suffers unsustainable losses.",
+    "shortcut": "Pyrrhic victory = winning at a ruinous cost.",
+    "tags": [
+      "ssc-cgl",
+      "idioms",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "B8-VA-CLZ-012",
+    "topic": "sentence-completion",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Choose the sentence that best completes the paragraph:\n'Antibiotic resistance is often framed solely as a clinical problem caused by patients failing to complete prescriptions. Yet, a vast proportion of global antibiotic consumption occurs in intensive livestock farming to promote rapid growth rather than treat active infections. Consequently, ________________________.'",
+    "options": [
+      "patients should be banned from purchasing antibiotics without hospital admission",
+      "clinical guidelines alone cannot curb resistance without reforming agricultural antibiotic use",
+      "livestock farming will soon replace clinical medicine as the primary source of antibiotics",
+      "antibiotics are no longer effective against any bacterial infections in humans"
+    ],
+    "answer": 1,
+    "explanation": "The paragraph contrasts the narrow clinical framing with the huge agricultural usage. The logical consequence ('Consequently') is that addressing only clinical guidelines is insufficient without agricultural reform.",
+    "hint": "Synthesize both premises: clinical framing + large agricultural use.",
+    "shortcut": "Both clinical and agricultural drivers -> clinical-only solutions are insufficient.",
+    "tags": [
+      "gate",
+      "paragraph-completion",
+      "verbal-logic"
+    ]
+  }
+]

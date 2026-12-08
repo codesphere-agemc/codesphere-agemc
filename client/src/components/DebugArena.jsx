@@ -222,8 +222,8 @@ const DebugArena = () => {
           Find the Bug! <span aria-hidden="true">🐞</span>
         </h2>
         <p className="playground-muted">
-          One new bug every day. Fix it correctly to earn XP and keep your
-          streak alive. Solved bugs move to your completed list.
+          One new bug every day. Attempt it to keep your streak alive, and fix
+          it correctly to earn XP. Reach 11+ days to earn a Streak Freezer.
         </p>
       </div>
 
@@ -233,6 +233,12 @@ const DebugArena = () => {
             <strong>{data.stats.streak} 🔥</strong>
             <span>day streak</span>
           </div>
+          {data.stats.streakFreezers > 0 && (
+            <div>
+              <strong>{data.stats.streakFreezers} ❄️</strong>
+              <span>freezer</span>
+            </div>
+          )}
           <div>
             <strong>{data.stats.xp}</strong>
             <span>bug XP</span>
@@ -337,7 +343,7 @@ const DebugArena = () => {
                 <i className="bi bi-send" aria-hidden="true" />
               </button>
               <p className="debug-arena-keys playground-muted">
-                One attempt per day. A correct fix earns XP and extends your streak. Press <kbd>A</kbd>–<kbd>D</kbd> to pick, <kbd>Enter</kbd> to submit.
+                One attempt per day. Any attempt keeps your streak alive; a correct fix earns XP. Press <kbd>A</kbd>–<kbd>D</kbd> to pick, <kbd>Enter</kbd> to submit.
               </p>
             </div>
           </div>
