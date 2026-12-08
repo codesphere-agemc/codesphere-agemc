@@ -73,41 +73,60 @@ const RECENT_CACHE_MS = 2 * 60 * 1000;
 const stripHtml = (html = '') => String(html).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const clip = (text = '', n = 120) => (text.length > n ? `${text.slice(0, n - 1)}…` : text);
 
+// Questions (aptitude, reverse coding) are never listed one by one: each
+// section gets a single "new questions added" banner when something was
+// added in the last QUESTION_WINDOW days. Events, hackathons and
+// recruitments stay on the strip while they are upcoming or ongoing.
+const QUESTION_WINDOW_MS = 7 * 86400000;
+const MAX_RECENT = 10;
+
 router.get('/recent', async (req, res) => {
   if (recentCache && Date.now() - recentCache.at < RECENT_CACHE_MS) return res.json(recentCache.body);
+  const { AptitudeQuestion } = require('../models/Aptitude');
   const take = 6;
-  const [events, hackathons, recruitments, announcements, projects, guides, puzzles, guided, digests, results] = await Promise.all([
-    safe(Event.find({ status: 'published' }).sort({ createdAt: -1 }).limit(take).lean()),
-    safe(Hackathon.find({ status: 'published' }).sort({ createdAt: -1 }).limit(take).lean()),
-    safe(Recruitment.find({ status: { $in: ['published', 'closed'] } }).sort({ updatedAt: -1 }).limit(take).lean()),
-    safe(Announcement.find({ $or: [{ audience: '@all' }, { audience: { $exists: false } }] }).sort({ publishedAt: -1 }).limit(take).lean()),
-    safe(Project.find({ status: 'published', visibility: 'public' }).sort({ publishedAt: -1 }).limit(take).lean()),
-    safe(StudyGuide.find({ status: 'published' }).sort({ createdAt: -1 }).limit(take).lean()),
-    safe(ReverseChallenge.find({ status: 'published', $or: [{ publishedAt: null }, { publishedAt: { $lte: new Date() } }] }).sort({ publishedAt: -1, createdAt: -1 }).limit(take).lean()),
-    safe(GuidedProject.find({ status: 'published' }).sort({ createdAt: -1 }).limit(take).lean()),
-    safe(NewsDigest.find({ status: 'published', publishedAt: { $lte: new Date() } }).sort({ publishedAt: -1 }).limit(take).lean()),
-    safe(Result.find({ status: 'published' }).select('slug title summary organization banner publishedAt').sort({ publishedAt: -1 }).limit(take).lean()),
+  const now = new Date();
+  const since = new Date(now.getTime() - QUESTION_WINDOW_MS);
+  const live = { $or: [{ publishedAt: null }, { publishedAt: { $lte: now } }] };
+  const countAndLatest = (Model, filter, dateField) => Promise.all([
+    Model.countDocuments(filter),
+    Model.findOne(filter).sort({ [dateField]: -1 }).select(dateField).lean(),
+  ]).then(([count, latest]) => ({ count, at: latest?.[dateField] }));
+
+  const [events, hackathons, recruitments, announcements, results, digests, newPuzzles, newAptitude] = await Promise.all([
+    // Ongoing or upcoming only.
+    safe(Event.find({ status: 'published', $or: [{ endDate: { $gte: now } }, { endDate: null, date: { $gte: new Date(now.getTime() - 86400000) } }] }).sort({ date: 1 }).limit(take).lean()),
+    safe(Hackathon.find({ status: 'published', resultsPublished: { $ne: true }, submissionEnd: { $gte: now } }).sort({ submissionEnd: 1 }).limit(take).lean()),
+    safe(Recruitment.find({ status: 'published', $or: [{ applyBy: null }, { applyBy: { $gte: now } }] }).sort({ updatedAt: -1 }).limit(take).lean()),
+    safe(Announcement.find({ $or: [{ audience: '@all' }, { audience: { $exists: false } }], publishedAt: { $gte: since } }).sort({ publishedAt: -1 }).limit(3).lean()),
+    safe(Result.find({ status: 'published', publishedAt: { $gte: since } }).select('slug title summary organization banner publishedAt').sort({ publishedAt: -1 }).limit(3).lean()),
+    safe(NewsDigest.find({ status: 'published', publishedAt: { $gte: since, $lte: now } }).sort({ publishedAt: -1 }).limit(1).lean()),
+    safe(countAndLatest(ReverseChallenge, { status: 'published', createdAt: { $gte: since }, ...live }, 'createdAt')),
+    safe(countAndLatest(AptitudeQuestion, { status: 'published', createdAt: { $gte: since } }, 'createdAt')),
   ]);
 
-  const now = new Date();
-  const before = (d) => Boolean(d) && new Date(d) < now;
-  // 'ended' puts an Ended/Closed note on the card's banner.
-  const items = [
+  const questionBanner = (summary, kind, label, section, link) => (summary?.count ? [{
+    kind, label, title: `${summary.count} new question${summary.count > 1 ? 's' : ''} added in ${section}`,
+    image: '', text: `Fresh practice is waiting in ${section}. Try them now.`, meta: null, at: summary.at, link,
+  }] : []);
+
+  const ongoing = [
     ...(events || []).map((e) => ({
-      ended: before(e.endDate || e.date) ? 'Ended' : '',
       kind: 'event', label: e.category || 'Event', title: e.title, image: e.bannerImage?.url || '',
-      text: clip(stripHtml(e.description)), meta: e.date, at: e.createdAt, link: `/events/${e.slug}`,
+      text: clip(stripHtml(e.description)), meta: e.date, at: e.date, link: `/events/${e.slug}`,
     })),
     ...(hackathons || []).map((h) => ({
-      ended: h.resultsPublished || before(h.submissionEnd) ? 'Ended' : '',
       kind: 'hackathon', label: 'Hackathon', title: h.title, image: h.bannerUrl || '',
-      text: clip(h.tagline || stripHtml(h.description)), meta: h.regEnd, at: h.createdAt, link: `/hackathons/${h.slug}`,
+      text: clip(h.tagline || stripHtml(h.description)), meta: h.regEnd, at: h.regStart || h.createdAt, link: `/hackathons/${h.slug}`,
     })),
     ...(recruitments || []).map((r) => ({
-      ended: r.status === 'closed' || before(r.applyBy) ? 'Closed' : '',
       kind: 'recruitment', label: r.type === 'interview' ? 'Interview' : 'Recruitment', title: `${r.organization}: ${r.title}`, image: r.banner?.url || '',
       text: clip(r.summary || stripHtml(r.description)), meta: r.applyBy, at: r.reviewedAt || r.createdAt, link: `/recruitments/${r.slug}`,
     })),
+  ].sort((a, b) => new Date(a.meta || a.at) - new Date(b.meta || b.at));
+
+  const fresh = [
+    ...questionBanner(newAptitude, 'update', 'Aptitude', 'Aptitude', '/aptitude'),
+    ...questionBanner(newPuzzles, 'puzzle', 'Reverse coding', 'Reverse Coding', '/reverse-coding'),
     ...(announcements || []).map((a) => ({
       kind: 'update', label: 'Announcement', title: a.title, image: (a.attachments || []).find((f) => f.type === 'image')?.url || '',
       text: clip(stripHtml(a.body)), meta: null, at: a.publishedAt || a.createdAt, link: `/updates/${a._id}`,
@@ -116,30 +135,16 @@ router.get('/recent', async (req, res) => {
       kind: 'result', label: 'Results', title: r.title, image: r.banner?.url || '',
       text: clip(r.summary || `Results from ${r.organization || 'CodeSphere'} are out.`), meta: null, at: r.publishedAt, link: `/results/${r.slug}`,
     })),
-    ...(guides || []).map((g) => ({
-      kind: 'guide', label: 'Study guide', title: g.title, image: '',
-      text: clip(g.summary), meta: null, at: g.createdAt, link: `/materials/${g.slug}`,
-    })),
-    ...(puzzles || []).map((c) => ({
-      kind: 'puzzle', label: 'Reverse coding', title: c.title, image: '',
-      text: clip(stripHtml(c.statement)), meta: null, at: c.publishedAt || c.createdAt, link: `/reverse-coding/${c.slug}`,
-    })),
-    ...(guided || []).map((g) => ({
-      kind: 'guided', label: 'Guided project', title: g.title, image: '',
-      text: clip(g.summary || ''), meta: null, at: g.createdAt, link: `/projects/guided/${g.slug}`,
-    })),
     ...(digests || []).map((n) => ({
       kind: 'news', label: 'Tech Brief', title: n.title, image: '',
       text: clip(n.intro || ''), meta: null, at: n.publishedAt, link: `/news/${n.slug}`,
     })),
-    ...(projects || []).map((p) => ({
-      kind: 'project', label: 'Project', title: p.title, image: p.screenshots?.[0]?.url || '',
-      text: clip(p.summary), meta: null, at: p.publishedAt || p.createdAt, link: `/projects/${p.slug}`,
-    })),
   ]
     .filter((item) => item.at)
-    .sort((a, b) => new Date(b.at) - new Date(a.at))
-    .slice(0, take);
+    .sort((a, b) => new Date(b.at) - new Date(a.at));
+
+  // Ongoing events first; they stay until they end.
+  const items = [...ongoing, ...fresh].slice(0, MAX_RECENT);
 
   const body = { success: true, items };
   recentCache = { at: Date.now(), body };

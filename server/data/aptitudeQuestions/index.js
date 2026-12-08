@@ -14,10 +14,11 @@ const batch6Di = require('./batch6_di.json');
 // Placement-prep set (110k template questions): verified by recomputation, repeats and
 // ambiguous antonyms removed, at most 60 per topic. Adds the Technical category.
 const batch7 = require('./batch7_placement.json');
+const batch7Extracted = require('./batch7_extracted.json');
 // Original technical questions (DBMS, OS, networks, OOP, data structures).
 const batch8 = require('./batch8_technical');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7, ...batch8];
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7, ...batch7Extracted, ...batch8];
 
 function seededShuffle(items, seedText) {
   let seed = 0;
