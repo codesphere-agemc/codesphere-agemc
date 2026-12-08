@@ -1,11 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import '../css/Aptitude.css';
 import { useSeo } from '../lib/seo';
+
+const TEST_FILTERS = [
+  ['all', 'All'],
+  ['verbal', 'Verbal Aptitude'],
+  ['logical', 'Logical Reasoning'],
+  ['quantitative', 'Quantitative'],
+  ['data-interpretation', 'Data Interpretation'],
+];
+const matchesCategory = (test, category) => category === 'all' || test.sections?.some((s) => s.category === category);
 
 const marking = (t) => `+${t.marksPerQuestion} / ${t.negativeMarks ? `−${t.negativeMarks}` : 'no negative'}`;
 const formatDate = (d) => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -21,6 +30,15 @@ export default function AptitudeTests() {
   const [error, setError] = useState('');
   const [confirm, setConfirm] = useState(null); // test about to start
   const [starting, setStarting] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const category = TEST_FILTERS.some(([k]) => k === searchParams.get('category')) ? searchParams.get('category') : 'all';
+
+  const setCategory = (next) => {
+    const p = new URLSearchParams(searchParams);
+    if (next === 'all') p.delete('category');
+    else p.set('category', next);
+    setSearchParams(p);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -61,40 +79,87 @@ export default function AptitudeTests() {
       <Navbar />
       <main className="apt-page">
         <header className="apt-hero small">
-          <div className="container">
-            <Link to="/aptitude" className="apt-back"><i className="bi bi-arrow-left" aria-hidden="true" /> Aptitude</Link>
-            <span className="apt-eyebrow"><i className="bi bi-stopwatch" aria-hidden="true" /> Mock tests</span>
-            <h1>Timed tests, real exam feel</h1>
-            <p>Fresh questions every attempt, a server-side timer, negative marking and full solutions when you finish.</p>
+          <div className="container apt-hero-inner">
+            <div>
+              <Link to="/aptitude" className="apt-back"><i className="bi bi-arrow-left" aria-hidden="true" /> Aptitude</Link>
+              <span className="apt-eyebrow"><i className="bi bi-stopwatch" aria-hidden="true" /> Mock tests</span>
+              <h1>Timed tests, real exam feel</h1>
+              <p>Fresh questions every attempt, a server-side timer, negative marking and full solutions when you finish.</p>
+            </div>
+            <div className="apt-hero-count">
+              <strong>{tests ? tests.length : '…'}</strong>
+              <span>mock tests available</span>
+            </div>
           </div>
         </header>
 
         <div className="container apt-body">
           {error && <p className="apt-error">{error}</p>}
-          <div className="apt-test-grid">
-            {!tests && Array.from({ length: 4 }, (_, i) => <div key={i} className="apt-test apt-skeleton tall" />)}
-            {tests?.length === 0 && <div className="apt-empty"><i className="bi bi-stopwatch" aria-hidden="true" /><h2>No tests yet</h2><p className="apt-muted">New mock tests are on the way.</p></div>}
-            {tests?.map((t) => (
-              <article key={t.id} className="apt-test">
-                <h2>{t.title}</h2>
-                <p className="apt-muted">{t.description}</p>
-                <ul className="apt-test-facts">
-                  <li><i className="bi bi-list-ol" aria-hidden="true" /> {t.questionCount} questions</li>
-                  <li><i className="bi bi-clock" aria-hidden="true" /> {t.durationMinutes} min</li>
-                  <li><i className="bi bi-plus-slash-minus" aria-hidden="true" /> {marking(t)}</li>
-                  <li><i className="bi bi-arrow-repeat" aria-hidden="true" /> {t.maxAttempts ? `${t.attemptsUsed}/${t.maxAttempts} attempts` : 'Unlimited attempts'}</li>
-                </ul>
-                {t.sections.length > 1 && <div className="apt-chips">{t.sections.map((s) => <span key={s.name}>{s.name} · {s.count}</span>)}</div>}
-                <div className="apt-test-foot">
-                  {t.bestScore != null ? <span className="apt-best">Best: <b>{t.bestScore}</b></span> : <span />}
-                  <div className="apt-test-actions">
-                    {t.lastAttempt && <Link to={`/aptitude/results/${t.lastAttempt}`} className="apt-btn">Last result</Link>}
-                    {action(t)}
+          {tests && (() => {
+            const visibleTests = tests.filter((t) => matchesCategory(t, category));
+            return (
+              <>
+                <div className="apt-notebook-bar">
+                  <div className="apt-filter-tabs" role="tablist" aria-label="Filter mock tests by category">
+                    {TEST_FILTERS.map(([key, label]) => {
+                      const count = tests.filter((t) => matchesCategory(t, key)).length;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          role="tab"
+                          aria-selected={category === key}
+                          className={category === key ? 'is-on' : ''}
+                          onClick={() => setCategory(key)}
+                        >
+                          {label} ({count})
+                        </button>
+                      );
+                    })}
                   </div>
+                  <span className="apt-muted">
+                    {category === 'all'
+                      ? `${tests.length} mock test${tests.length === 1 ? '' : 's'}`
+                      : `${visibleTests.length} of ${tests.length} mock tests`}
+                  </span>
                 </div>
-              </article>
-            ))}
-          </div>
+                <div className="apt-test-grid">
+                  {visibleTests.length === 0 && (
+                    <div className="apt-empty">
+                      <i className="bi bi-stopwatch" aria-hidden="true" />
+                      <h2>No tests in this category</h2>
+                      <p className="apt-muted">Try selecting another category or view all mock tests.</p>
+                    </div>
+                  )}
+                  {visibleTests.map((t) => (
+                    <article key={t.id} className="apt-test">
+                      <h2>{t.title}</h2>
+                      <p className="apt-muted">{t.description}</p>
+                      <ul className="apt-test-facts">
+                        <li><i className="bi bi-list-ol" aria-hidden="true" /> {t.questionCount} questions</li>
+                        <li><i className="bi bi-clock" aria-hidden="true" /> {t.durationMinutes} min</li>
+                        <li><i className="bi bi-plus-slash-minus" aria-hidden="true" /> {marking(t)}</li>
+                        <li><i className="bi bi-arrow-repeat" aria-hidden="true" /> {t.maxAttempts ? `${t.attemptsUsed}/${t.maxAttempts} attempts` : 'Unlimited attempts'}</li>
+                      </ul>
+                      {t.sections.length > 1 && <div className="apt-chips">{t.sections.map((s) => <span key={s.name}>{s.name} · {s.count}</span>)}</div>}
+                      <div className="apt-test-foot">
+                        {t.bestScore != null ? <span className="apt-best">Best: <b>{t.bestScore}</b></span> : <span />}
+                        <div className="apt-test-actions">
+                          {t.lastAttempt && <Link to={`/aptitude/results/${t.lastAttempt}`} className="apt-btn">Last result</Link>}
+                          {action(t)}
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </>
+            );
+          })()}
+          {!tests && (
+            <div className="apt-test-grid">
+              {Array.from({ length: 4 }, (_, i) => <div key={i} className="apt-test apt-skeleton tall" />)}
+            </div>
+          )}
 
           {user && attempts.length > 0 && (
             <section id="previous" className="apt-section">
