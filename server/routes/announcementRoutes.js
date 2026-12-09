@@ -117,7 +117,7 @@ router.get('/members', protect, adminOnly, async (req, res) => {
       filter.$or = [{ name: pattern }, { username: pattern }, { email: pattern }];
     }
     const members = await User.find(filter)
-      .select('name username email')
+      .select('name username email profileImage')
       .sort({ name: 1 })
       .limit(50)
       .lean();
