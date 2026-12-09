@@ -35,7 +35,7 @@ const button = (label, url) => {
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:30px 0 8px">
       <tr>
         <td align="center">
-          <a href="${safeUrl(url)}" target="_blank" style="display:inline-block;padding:15px 34px;border-radius:28px;background:#e8552f;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(232,85,47,.28)">
+          <a href="${safeUrl(url)}" target="_blank" class="email-cta" style="display:inline-block;padding:15px 34px;border-radius:28px;background:#e8552f;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(232,85,47,.28)">
             ${escapeHtml(label)}
           </a>
         </td>
@@ -80,18 +80,52 @@ function renderEmail({
   <meta name="color-scheme" content="light">
   <meta name="x-apple-disable-message-reformatting">
   <title>${escapeHtml(title)}</title>
+  <style>
+    @media only screen and (max-width: 600px) {
+      .email-wrapper {
+        padding: 12px 6px !important;
+      }
+      .email-card {
+        border-radius: 14px !important;
+      }
+      .email-header {
+        padding: 28px 18px 24px !important;
+      }
+      .email-body {
+        padding: 24px 18px 22px !important;
+      }
+      .email-footer {
+        padding: 24px 18px 26px !important;
+      }
+      .email-title {
+        font-size: 21px !important;
+        line-height: 1.3 !important;
+      }
+      .email-cta {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 14px 20px !important;
+        text-align: center !important;
+      }
+      .email-body img {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+    }
+  </style>
 </head>
 <body style="margin:0;padding:0;background:#edf2f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#153653;word-break:break-word">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${escapeHtml(preheader)}</div>
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#edf2f8" style="background:#edf2f8;padding:36px 12px">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#edf2f8" class="email-wrapper" style="background:#edf2f8;padding:36px 12px">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid #dfe8f1;border-radius:20px;overflow:hidden">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-card" style="max-width:600px;background:#ffffff;border:1px solid #dfe8f1;border-radius:20px;overflow:hidden">
           <tr>
             <td height="5" bgcolor="#e8552f" style="height:5px;background:#e8552f;font-size:0;line-height:0">&nbsp;</td>
           </tr>
           <tr>
-            <td align="center" style="padding:40px 30px 34px;background:#12293f">
+            <td align="center" class="email-header" style="padding:40px 30px 34px;background:#12293f">
               <a href="${safeUrl(siteUrl())}" target="_blank" style="text-decoration:none">
                 <img src="${escapeHtml(logoUrl())}" width="180" height="34" alt="CodeSphere" style="display:block;width:180px;height:34px;border:0;outline:none">
               </a>
@@ -100,9 +134,9 @@ function renderEmail({
             </td>
           </tr>${banner(imageUrl, imageAlt || title, ctaUrl)}
           <tr>
-            <td style="padding:38px 38px 34px">
+            <td class="email-body" style="padding:38px 38px 34px">
               ${eyebrow ? `<div style="display:inline-block;padding:7px 14px;border-radius:30px;background:#fff0ea;color:#d9431f;font-size:10px;font-weight:800;letter-spacing:1.4px">${escapeHtml(eyebrow)}</div>` : ''}
-              <h1 style="margin:${eyebrow ? '20px' : '0'} 0 12px;color:#12293f;font-size:25px;line-height:1.3;letter-spacing:-0.6px;font-weight:800">${escapeHtml(title)}</h1>
+              <h1 class="email-title" style="margin:${eyebrow ? '20px' : '0'} 0 12px;color:#12293f;font-size:25px;line-height:1.3;letter-spacing:-0.6px;font-weight:800">${escapeHtml(title)}</h1>
               ${intro ? `<p style="margin:0 0 18px;color:#52677a;font-size:15px;line-height:1.8">${escapeHtml(intro)}</p>` : ''}
               <div style="color:#34465a;font-size:14px;line-height:1.75">${body}</div>
               ${button(ctaLabel, ctaUrl)}
@@ -110,7 +144,7 @@ function renderEmail({
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:30px 28px 34px;background:#12293f;border-top:3px solid #e8552f">
+            <td align="center" class="email-footer" style="padding:30px 28px 34px;background:#12293f;border-top:3px solid #e8552f">
               <div style="color:#ffffff;font-size:16px;font-weight:800;letter-spacing:-0.2px">Code<span style="color:#ff8a65">Sphere</span></div>
               <div style="margin-top:5px;color:#9fc0dd;font-size:11px;font-weight:600;letter-spacing:1.4px">The Engineers&rsquo; Logic Club</div>
               <p style="margin:16px 0 0;color:#7288a0;font-size:11px;line-height:1.8">
