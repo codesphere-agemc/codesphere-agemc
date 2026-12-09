@@ -71,6 +71,82 @@ select {
   font-family: 'DM Sans', system-ui, sans-serif;
 }
 
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: base-select;
+  padding: 0.55rem 2.25rem 0.55rem 0.85rem !important;
+  border: 1px solid #d7e1ec;
+  border-radius: 10px;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2312293f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.7rem center !important;
+  background-size: 14px 14px !important;
+  color: var(--navy, #12293f);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 40px;
+  align-items: center;
+  vertical-align: middle;
+  box-shadow: 0 2px 6px rgba(18, 41, 63, 0.05);
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+select::picker-icon {
+  display: none;
+}
+
+select:hover:not(:disabled) {
+  border-color: #b7c7d8;
+  background-color: #fbfdff;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--gold-deep, #e8552f);
+  box-shadow: 0 0 0 3px rgba(232, 85, 47, 0.14);
+}
+
+select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+select::picker(select) {
+  appearance: base-select;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid #dfe8f1;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 14px 34px rgba(18, 41, 63, 0.14);
+}
+
+select option {
+  background-color: #ffffff;
+  color: #12293f;
+  padding: 9px 12px;
+  margin: 2px 0;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+select option:hover {
+  background-color: #f4f8fc;
+}
+
+select option:checked {
+  background-color: #fff0ea;
+  color: #d9431f;
+  font-weight: 700;
+}
+
 img {
   max-width: 100%;
 }
