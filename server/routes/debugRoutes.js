@@ -7,6 +7,7 @@ const {
   shiftDate,
   nextUnlockAt,
   bugXp,
+  highestFreezerMilestone,
   liveStreak,
   debugXpTotal,
 } = require('../utils/progress');
@@ -52,12 +53,14 @@ function stats(progress, today) {
   return {
     streak: liveStreak(progress, today),
     bestStreak: progress.bestStreak,
+    streakFreezers: progress.streakFreezers || 0,
+    freezerSavedYesterday: progress.lastFreezerUsedDate === shiftDate(today, -1),
     completedCount: completed.length,
     correctCount: completed.filter((entry) => entry.correct).length,
     totalBugs: BUGS.length,
     xp: debugXpTotal(progress, levelOf),
-    // Days the bug was fixed (these build the streak).
-    activeDates: [...new Set(completed.filter((e) => e.correct).map((e) => e.date))],
+    // Days a bug was attempted (these build the streak).
+    activeDates: [...new Set(completed.map((e) => e.date))],
   };
 }
 
@@ -76,11 +79,35 @@ async function getProgress(userId) {
   );
 }
 
+async function reconcileStreak(progress, today) {
+  const yesterday = shiftDate(today, -1);
+  const twoDaysAgo = shiftDate(today, -2);
+  const last = progress.lastCompletedDate;
+  if (!last || last === today || last === yesterday) return progress;
+
+  if (last === twoDaysAgo && (progress.streakFreezers || 0) > 0) {
+    progress.streakFreezers -= 1;
+    progress.lastCompletedDate = yesterday;
+    progress.lastFreezerUsedDate = yesterday;
+    await progress.save();
+    return progress;
+  }
+
+  if (progress.streak > 0 || progress.streakFreezers > 0 || progress.freezerGranted || progress.freezerMilestone > 0) {
+    progress.streak = 0;
+    progress.streakFreezers = 0;
+    progress.freezerGranted = false;
+    progress.freezerMilestone = 0;
+    await progress.save();
+  }
+  return progress;
+}
+
 // GET /api/debug/today: today's challenge (or today's result), stats and history.
 router.get('/today', protect, async (req, res) => {
   try {
     const today = dateInIndia();
-    const progress = await getProgress(req.user._id);
+    const progress = await reconcileStreak(await getProgress(req.user._id), today);
     const base = {
       today,
       nextUnlockAt: nextUnlockAt(today),
@@ -134,7 +161,7 @@ router.post('/submit', protect, async (req, res) => {
     }
 
     const today = dateInIndia();
-    const progress = await getProgress(req.user._id);
+    const progress = await reconcileStreak(await getProgress(req.user._id), today);
 
     if (progress.current?.bugId !== bugId || progress.current?.date !== today) {
       return res.status(409).json({
@@ -142,15 +169,29 @@ router.post('/submit', protect, async (req, res) => {
       });
     }
 
-    // Only a correct fix extends the streak and earns XP (base XP for the
-    // bug's level + a streak bonus). A wrong answer still uses up the day.
+    // Any attempt today keeps the streak going; only a correct fix earns XP.
+    // Freezers are granted at streak milestones: 11 (>10), 50, 100, 175, 250, 365, 500+ (every 100).
     const correct = picked === bug.answer;
-    const continued = progress.lastCompletedDate === shiftDate(today, -1);
-    const streak = correct ? (continued ? progress.streak + 1 : 1) : progress.streak;
+    const yesterday = shiftDate(today, -1);
+    const continued = progress.lastCompletedDate === yesterday;
+    const streak = continued ? (progress.streak || 0) + 1 : 1;
+    let streakFreezers = continued ? (progress.streakFreezers || 0) : 0;
+    let freezerMilestone = continued ? (progress.freezerMilestone || (progress.freezerGranted ? 11 : 0)) : 0;
+    const reachedMilestone = highestFreezerMilestone(streak);
+    if (reachedMilestone > freezerMilestone) {
+      streakFreezers += 1;
+      freezerMilestone = reachedMilestone;
+    }
+    const freezerGranted = freezerMilestone > 0;
     const entry = { bugId, picked, correct, date: today, xp: correct ? bugXp(bug.level, streak) : 0 };
-    const streakUpdate = correct
-      ? { streak, bestStreak: Math.max(progress.bestStreak, streak), lastCompletedDate: today }
-      : {};
+    const streakUpdate = {
+      streak,
+      bestStreak: Math.max(progress.bestStreak || 0, streak),
+      lastCompletedDate: today,
+      streakFreezers,
+      freezerGranted,
+      freezerMilestone,
+    };
 
     // Only succeeds if today's challenge is still unanswered, so a double
     // submit can't count twice.

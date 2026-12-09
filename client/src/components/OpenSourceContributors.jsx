@@ -1,23 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { apiRequest } from '../lib/api';
 
-// Open-source contributors to the CodeSphere repository.
-// Empty for now: this will be filled from real, reviewed GitHub pull
-// requests later. Each entry: { name, github, mergedPRs, points }.
-const CONTRIBUTORS = [];
+// Open-source contributors to the CodeSphere repository, ranked by the
+// server from real GitHub pull requests (GET /api/leaderboard/opensource).
+// Each row: { name, github, mergedPRs, openPRs, totalPRs, points, rank }.
 
 const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
-
-// Rank by points, then merged PRs; equal points share a rank (1, 1, 3).
-function rankContributors(list) {
-  const sorted = [...list].sort((a, b) => b.points - a.points || b.mergedPRs - a.mergedPRs);
-  return sorted.map((person, index) => {
-    const firstWithSamePoints = sorted.findIndex((p) => p.points === person.points);
-    return { ...person, rank: Math.min(index, firstWithSamePoints) + 1 };
-  });
-}
-
-const RANKED = rankContributors(CONTRIBUTORS);
 
 function initials(name) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('');
@@ -40,16 +29,28 @@ function GithubAvatar({ person, size = 'md' }) {
 // compact: smaller version for the side-by-side view on the Leaderboard page.
 export default function OpenSourceContributors({ compact = false }) {
   const [search, setSearch] = useState('');
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
 
-  const ranked = RANKED;
+  useEffect(() => {
+    let cancelled = false;
+    apiRequest('/leaderboard/opensource')
+      .then((result) => { if (!cancelled) { setError(''); setData(result); } })
+      .catch((err) => !cancelled && setError(err.message));
+    return () => { cancelled = true; };
+  }, []);
+
+  const ranked = data?.rows || [];
+  const me = data?.me;
 
   const query = search.trim().toLowerCase();
   const filtered = ranked.filter(
     (p) => p.name.toLowerCase().includes(query) || p.github.toLowerCase().includes(query),
   );
   const podium = ranked.slice(0, 3);
-  const totalPRs = CONTRIBUTORS.reduce((sum, p) => sum + p.mergedPRs, 0);
-  const totalPoints = CONTRIBUTORS.reduce((sum, p) => sum + p.points, 0);
+  const totalPRs = data?.totals?.mergedPRs ?? ranked.reduce((sum, p) => sum + p.mergedPRs, 0);
+  const totalPoints = data?.totals?.points ?? ranked.reduce((sum, p) => sum + p.points, 0);
+  const contributorCount = data?.totals?.contributors ?? ranked.length;
 
   return (
     <div className={`lb-os ${compact ? 'is-compact' : ''}`}>
@@ -65,12 +66,22 @@ export default function OpenSourceContributors({ compact = false }) {
       </div>
 
       <div className="lb-os-summary">
-        <div><i className="bi bi-people" aria-hidden="true" /><strong>{CONTRIBUTORS.length}</strong><span>contributors</span></div>
+        <div><i className="bi bi-people" aria-hidden="true" /><strong>{contributorCount}</strong><span>contributors</span></div>
         <div><i className="bi bi-git" aria-hidden="true" /><strong>{totalPRs}</strong><span>merged PRs</span></div>
         <div><i className="bi bi-stars" aria-hidden="true" /><strong>{totalPoints}</strong><span>points</span></div>
       </div>
 
-      {ranked.length === 0 ? (
+      {me && (
+        <p className="lb-os-me">
+          You are <strong>#{me.rank}</strong> with {me.mergedPRs} merged PRs ({me.points} pts).
+        </p>
+      )}
+
+      {error && !data ? (
+        <div className="lb-empty"><p>{error}</p></div>
+      ) : !data ? (
+        <div className="lb-empty"><p>Loading contributions from GitHub…</p></div>
+      ) : ranked.length === 0 ? (
         <div className="lb-empty">
           <div className="lb-empty-emoji" aria-hidden="true">🌱</div>
           <h2>No contributions yet</h2>
@@ -122,7 +133,7 @@ export default function OpenSourceContributors({ compact = false }) {
           <ol className="lb-list">
             {filtered.map((person) => (
               <li key={person.github}>
-                <a className="lb-row" href={`https://github.com/${person.github}`} target="_blank" rel="noreferrer">
+                <a className={`lb-row ${person.isMe ? 'is-me' : ''}`} href={`https://github.com/${person.github}`} target="_blank" rel="noreferrer">
                   <span className="lb-rank">#{person.rank}</span>
                   <GithubAvatar person={person} />
                   <span className="lb-who">
@@ -131,6 +142,9 @@ export default function OpenSourceContributors({ compact = false }) {
                   </span>
                   <span className="lb-detail">
                     <span title="Merged pull requests"><i className="bi bi-git" aria-hidden="true" /> {person.mergedPRs}</span>
+                    {person.openPRs > 0 && (
+                      <span title="Open pull requests"><i className="bi bi-hourglass-split" aria-hidden="true" /> {person.openPRs}</span>
+                    )}
                   </span>
                   <span className="lb-metric">
                     <strong>{person.points} pts</strong>
@@ -150,10 +164,10 @@ export default function OpenSourceContributors({ compact = false }) {
       <div className="lb-os-note">
         <i className="bi bi-shield-check" aria-hidden="true" />
         <p>
-          <strong>How points will work:</strong> contributions are evaluated from
-          merged GitHub pull requests to the CodeSphere repository, considering the
-          quality of the change, reviews, documentation and tests, not just the number
-          of PRs. Scoring rules are coming soon.
+          <strong>How points work:</strong> every merged pull request to the CodeSphere
+          repository earns {data?.pointsPerMergedPR ?? 10} points. Open PRs are shown but
+          score once merged. Connect your GitHub account (or add your GitHub URL) on your
+          profile so your PRs are linked to you. The board refreshes every 10 minutes.
         </p>
       </div>
       )}

@@ -213,12 +213,13 @@ router.get('/practice', protect, async (req, res) => {
   const all = await AptitudeQuestion.find(filter)
     .select('code title statement options category topic difficulty estimatedSeconds marks hint')
     .lean();
-  // Topic order, then easiest first, then code.
+  // Unsolved first, then topic order, easiest first, then code.
+  const isSolved = (q) => Number(mine.solved.has(String(q._id)));
   const topicOrder = (q) => {
     const t = topicIndex.get(q.topic);
     return (CATEGORIES.findIndex((c) => c.slug === q.category) * 100) + (t?.order ?? 99);
   };
-  all.sort((a, b) => topicOrder(a) - topicOrder(b) || DIFF_ORDER[a.difficulty] - DIFF_ORDER[b.difficulty] || a.code.localeCompare(b.code));
+  all.sort((a, b) => isSolved(a) - isSolved(b) || topicOrder(a) - topicOrder(b) || DIFF_ORDER[a.difficulty] - DIFF_ORDER[b.difficulty] || a.code.localeCompare(b.code));
 
   const page = Math.max(1, Math.floor(Number(req.query.page) || 1));
   const pages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));

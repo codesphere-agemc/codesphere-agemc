@@ -1,0 +1,992 @@
+[
+  {
+    "slug": "rc5-absolute-difference",
+    "title": "Absolute Difference",
+    "format": "io",
+    "level": "Beginner",
+    "topic": "Mathematics",
+    "tags": ["math", "basics"],
+    "points": 10,
+    "estMinutes": 4,
+    "languages": ["python"],
+    "statement": "Look at the examples and work out what the program computes from two integers. Write a program that reproduces this behaviour for any input.",
+    "inputFormat": "One line containing two space-separated integers a and b.",
+    "outputFormat": "One non-negative integer.",
+    "constraints": "-10^9 <= a, b <= 10^9",
+    "examples": [
+      { "input": "10 3", "output": "7" },
+      { "input": "3 10", "output": "7", "explanation": "Order does not change the result." }
+    ],
+    "hints": [
+      "Subtract one number from the other and ignore the sign.",
+      "In Python, abs(a - b) gives the non-negative difference."
+    ],
+    "editorial": "```python\na, b = map(int, input().split())\nprint(abs(a - b))\n```",
+    "tests": [
+      { "input": "10 3", "output": "7", "hidden": false },
+      { "input": "3 10", "output": "7", "hidden": false },
+      { "input": "-5 5", "output": "10", "hidden": true },
+      { "input": "42 42", "output": "0", "hidden": true },
+      { "input": "-1000000000 1000000000", "output": "2000000000", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "a, b = map(int, input().split())\nprint(abs(a - b))\n"
+  },
+  {
+    "slug": "rc5-power-of-two",
+    "title": "Power of Two Check",
+    "format": "logic",
+    "level": "Beginner",
+    "topic": "Bitwise",
+    "tags": ["bitwise", "math"],
+    "points": 15,
+    "estMinutes": 6,
+    "languages": ["python"],
+    "statement": "Inspect the input-output pairs to determine which integers produce YES and which produce NO.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "YES or NO.",
+    "constraints": "-10^9 <= n <= 10^9",
+    "examples": [
+      { "input": "16", "output": "YES" },
+      { "input": "12", "output": "NO" }
+    ],
+    "hints": [
+      "Think about numbers like 1, 2, 4, 8, 16, 32...",
+      "Non-positive numbers (0 and negatives) are never powers of two."
+    ],
+    "editorial": "```python\nn = int(input())\nprint('YES' if n > 0 and (n & (n - 1)) == 0 else 'NO')\n```",
+    "tests": [
+      { "input": "16", "output": "YES", "hidden": false },
+      { "input": "12", "output": "NO", "hidden": false },
+      { "input": "1", "output": "YES", "hidden": true },
+      { "input": "0", "output": "NO", "hidden": true },
+      { "input": "-8", "output": "NO", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nprint('YES' if n > 0 and (n & (n - 1)) == 0 else 'NO')\n"
+  },
+  {
+    "slug": "rc5-case-toggle",
+    "title": "Toggle Case",
+    "format": "io",
+    "level": "Beginner",
+    "topic": "Strings",
+    "tags": ["strings", "characters"],
+    "points": 15,
+    "estMinutes": 5,
+    "languages": ["python"],
+    "statement": "Observe how each character in the input string is transformed in the output.",
+    "inputFormat": "A single line string s.",
+    "outputFormat": "The transformed string.",
+    "constraints": "1 <= len(s) <= 500",
+    "examples": [
+      { "input": "CodeSphere", "output": "cODEsPHERE" },
+      { "input": "Hi 123!", "output": "hI 123!" }
+    ],
+    "hints": [
+      "Uppercase letters become lowercase, and lowercase letters become uppercase.",
+      "Digits, spaces, and punctuation stay untouched."
+    ],
+    "editorial": "```python\nprint(input().swapcase())\n```",
+    "tests": [
+      { "input": "CodeSphere", "output": "cODEsPHERE", "hidden": false },
+      { "input": "Hi 123!", "output": "hI 123!", "hidden": false },
+      { "input": "ALLCAPS", "output": "allcaps", "hidden": true },
+      { "input": "12345!@#", "output": "12345!@#", "hidden": true },
+      { "input": "aBcDeF z", "output": "AbCdEf Z", "hidden": true }
+    ],
+    "outputPolicy": "exact",
+    "reference": "print(input().swapcase())\n"
+  },
+  {
+    "slug": "rc5-count-set-bits",
+    "title": "Binary Ones Counter",
+    "format": "io",
+    "level": "Beginner",
+    "topic": "Bitwise",
+    "tags": ["bitwise", "binary"],
+    "points": 15,
+    "estMinutes": 6,
+    "languages": ["python"],
+    "statement": "Work out the relationship between the decimal integer input and the integer output.",
+    "inputFormat": "One non-negative integer n.",
+    "outputFormat": "One integer.",
+    "constraints": "0 <= n <= 10^9",
+    "examples": [
+      { "input": "13", "output": "3", "explanation": "13 in binary is 1101, which has three 1s." },
+      { "input": "8", "output": "1" }
+    ],
+    "hints": [
+      "Convert the number to binary.",
+      "Count how many '1' bits appear in its binary form."
+    ],
+    "editorial": "```python\nn = int(input())\nprint(bin(n).count('1'))\n```",
+    "tests": [
+      { "input": "13", "output": "3", "hidden": false },
+      { "input": "8", "output": "1", "hidden": false },
+      { "input": "0", "output": "0", "hidden": true },
+      { "input": "1023", "output": "10", "hidden": true },
+      { "input": "1000000000", "output": "13", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nprint(bin(n).count('1'))\n"
+  },
+  {
+    "slug": "rc5-hollow-box",
+    "title": "Hollow Star Frame",
+    "format": "pattern",
+    "level": "Beginner",
+    "topic": "Loops",
+    "tags": ["patterns", "loops"],
+    "points": 15,
+    "estMinutes": 8,
+    "languages": ["python"],
+    "statement": "Reproduce the exact n x n character pattern shown in the examples.",
+    "inputFormat": "One integer n.",
+    "outputFormat": "n lines forming the pattern.",
+    "constraints": "1 <= n <= 20",
+    "examples": [
+      { "input": "4", "output": "****\n*  *\n*  *\n****" },
+      { "input": "1", "output": "*" }
+    ],
+    "hints": [
+      "The first and last rows are filled with '*'.",
+      "Middle rows start and end with '*' with (n - 2) spaces in between."
+    ],
+    "editorial": "```python\nn = int(input())\nfor i in range(n):\n    if i == 0 or i == n - 1:\n        print('*' * n)\n    else:\n        print('*' + ' ' * (n - 2) + '*')\n```",
+    "tests": [
+      { "input": "4", "output": "****\n*  *\n*  *\n****", "hidden": false },
+      { "input": "1", "output": "*", "hidden": false },
+      { "input": "2", "output": "**\n**", "hidden": true },
+      { "input": "3", "output": "***\n* *\n***", "hidden": true },
+      { "input": "5", "output": "*****\n*   *\n*   *\n*   *\n*****", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nfor i in range(n):\n    if i == 0 or i == n - 1:\n        print('*' * n)\n    else:\n        print('*' + ' ' * (n - 2) + '*')\n"
+  },
+  {
+    "slug": "rc5-lcm-pair",
+    "title": "Least Common Multiple",
+    "format": "io",
+    "level": "Beginner",
+    "topic": "Mathematics",
+    "tags": ["math", "lcm"],
+    "points": 15,
+    "estMinutes": 6,
+    "languages": ["python"],
+    "statement": "Determine the mathematical operation connecting the two input integers to the output.",
+    "inputFormat": "One line with two positive integers a and b.",
+    "outputFormat": "One positive integer.",
+    "constraints": "1 <= a, b <= 10^6",
+    "examples": [
+      { "input": "4 6", "output": "12" },
+      { "input": "7 5", "output": "35" }
+    ],
+    "hints": [
+      "Find the smallest positive integer divisible by both a and b.",
+      "Use math.lcm(a, b) or (a * b) // math.gcd(a, b)."
+    ],
+    "editorial": "```python\nimport math\na, b = map(int, input().split())\nprint(math.lcm(a, b))\n```",
+    "tests": [
+      { "input": "4 6", "output": "12", "hidden": false },
+      { "input": "7 5", "output": "35", "hidden": false },
+      { "input": "12 12", "output": "12", "hidden": true },
+      { "input": "1 99", "output": "99", "hidden": true },
+      { "input": "100000 99999", "output": "9999900000", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "import math\na, b = map(int, input().split())\nprint(math.lcm(a, b))\n"
+  },
+  {
+    "slug": "rc5-frequency-of-target",
+    "title": "Target Frequency",
+    "format": "io",
+    "level": "Beginner",
+    "topic": "Arrays",
+    "tags": ["arrays", "counting"],
+    "points": 15,
+    "estMinutes": 6,
+    "languages": ["python"],
+    "statement": "Given a list of integers and a target integer, deduce what count is printed.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers. Line 3: integer x.",
+    "outputFormat": "One non-negative integer.",
+    "constraints": "1 <= n <= 10^4",
+    "examples": [
+      { "input": "5\n1 2 2 3 2\n2", "output": "3" },
+      { "input": "4\n5 6 7 8\n1", "output": "0" }
+    ],
+    "hints": [
+      "Count how many elements in the list equal x.",
+      "In Python, arr.count(x) returns this directly."
+    ],
+    "editorial": "```python\nn = int(input())\narr = list(map(int, input().split()))\nx = int(input())\nprint(arr.count(x))\n```",
+    "tests": [
+      { "input": "5\n1 2 2 3 2\n2", "output": "3", "hidden": false },
+      { "input": "4\n5 6 7 8\n1", "output": "0", "hidden": false },
+      { "input": "1\n9\n9", "output": "1", "hidden": true },
+      { "input": "6\n-1 -1 0 1 -1 2\n-1", "output": "3", "hidden": true },
+      { "input": "3\n4 4 4\n4", "output": "3", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\narr = list(map(int, input().split()))\nx = int(input())\nprint(arr.count(x))\n"
+  },
+  {
+    "slug": "rc5-alternating-sum",
+    "title": "Alternating Sign Sum",
+    "format": "io",
+    "level": "Beginner",
+    "topic": "Arrays",
+    "tags": ["arrays", "loops"],
+    "points": 20,
+    "estMinutes": 7,
+    "languages": ["python"],
+    "statement": "Study how the array elements are combined with alternating signs to produce the output.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "One integer.",
+    "constraints": "1 <= n <= 10^4",
+    "examples": [
+      { "input": "4\n10 3 5 2", "output": "10", "explanation": "10 - 3 + 5 - 2 = 10" },
+      { "input": "3\n1 4 2", "output": "-1", "explanation": "1 - 4 + 2 = -1" }
+    ],
+    "hints": [
+      "Even-indexed elements (0, 2, 4, ...) are added.",
+      "Odd-indexed elements (1, 3, 5, ...) are subtracted."
+    ],
+    "editorial": "```python\nn = int(input())\narr = list(map(int, input().split()))\nprint(sum(v if i % 2 == 0 else -v for i, v in enumerate(arr)))\n```",
+    "tests": [
+      { "input": "4\n10 3 5 2", "output": "10", "hidden": false },
+      { "input": "3\n1 4 2", "output": "-1", "hidden": false },
+      { "input": "1\n7", "output": "7", "hidden": true },
+      { "input": "2\n5 12", "output": "-7", "hidden": true },
+      { "input": "5\n-2 -3 4 -1 6", "output": "12", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\narr = list(map(int, input().split()))\nprint(sum(v if i % 2 == 0 else -v for i, v in enumerate(arr)))\n"
+  },
+  {
+    "slug": "rc5-digit-product",
+    "title": "Product of Digits",
+    "format": "io",
+    "level": "Beginner",
+    "topic": "Mathematics",
+    "tags": ["digits", "math"],
+    "points": 15,
+    "estMinutes": 6,
+    "languages": ["python"],
+    "statement": "Find how the digits of the input integer combine to produce the output.",
+    "inputFormat": "One non-negative integer n.",
+    "outputFormat": "One non-negative integer.",
+    "constraints": "0 <= n <= 10^12",
+    "examples": [
+      { "input": "234", "output": "24", "explanation": "2 * 3 * 4 = 24" },
+      { "input": "105", "output": "0" }
+    ],
+    "hints": [
+      "Multiply every decimal digit of n together.",
+      "If any digit is 0 (or n itself is 0), the product is 0."
+    ],
+    "editorial": "```python\ns = input().strip()\nans = 1\nfor ch in s:\n    ans *= int(ch)\nprint(ans)\n```",
+    "tests": [
+      { "input": "234", "output": "24", "hidden": false },
+      { "input": "105", "output": "0", "hidden": false },
+      { "input": "0", "output": "0", "hidden": true },
+      { "input": "9", "output": "9", "hidden": true },
+      { "input": "9999", "output": "6561", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "s = input().strip()\nans = 1\nfor ch in s:\n    ans *= int(ch)\nprint(ans)\n"
+  },
+  {
+    "slug": "rc5-first-non-repeating-char",
+    "title": "First Unique Character",
+    "format": "logic",
+    "level": "Beginner",
+    "topic": "Strings",
+    "tags": ["strings", "hashing"],
+    "points": 20,
+    "estMinutes": 8,
+    "languages": ["python"],
+    "statement": "Examine the examples to see which character is selected from the string, or when NONE is printed.",
+    "inputFormat": "A non-empty lowercase string s.",
+    "outputFormat": "A single character or NONE.",
+    "constraints": "1 <= len(s) <= 1000",
+    "examples": [
+      { "input": "swiss", "output": "w" },
+      { "input": "aabb", "output": "NONE" }
+    ],
+    "hints": [
+      "Count the frequency of each character first.",
+      "Scan the string from left to right and return the first character with count 1."
+    ],
+    "editorial": "```python\nfrom collections import Counter\ns = input().strip()\nfreq = Counter(s)\nprint(next((c for c in s if freq[c] == 1), 'NONE'))\n```",
+    "tests": [
+      { "input": "swiss", "output": "w", "hidden": false },
+      { "input": "aabb", "output": "NONE", "hidden": false },
+      { "input": "z", "output": "z", "hidden": true },
+      { "input": "abacabad", "output": "c", "hidden": true },
+      { "input": "xxyyzz", "output": "NONE", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "from collections import Counter\ns = input().strip()\nfreq = Counter(s)\nprint(next((c for c in s if freq[c] == 1), 'NONE'))\n"
+  },
+  {
+    "slug": "rc5-anagram-check",
+    "title": "Anagram Detector",
+    "format": "logic",
+    "level": "Intermediate",
+    "topic": "Strings",
+    "tags": ["strings", "sorting", "hashing"],
+    "points": 20,
+    "estMinutes": 7,
+    "languages": ["python"],
+    "statement": "Given two lowercase strings on separate lines, determine when the program outputs YES vs NO.",
+    "inputFormat": "Two lines, each containing a lowercase string without spaces.",
+    "outputFormat": "YES or NO.",
+    "constraints": "1 <= len(a), len(b) <= 10^4",
+    "examples": [
+      { "input": "listen\nsilent", "output": "YES" },
+      { "input": "hello\nworld", "output": "NO" }
+    ],
+    "hints": [
+      "Both strings must contain the exact same characters with the same frequencies.",
+      "Sorting both strings or comparing Counter(a) == Counter(b) solves this."
+    ],
+    "editorial": "```python\nfrom collections import Counter\na = input().strip()\nb = input().strip()\nprint('YES' if Counter(a) == Counter(b) else 'NO')\n```",
+    "tests": [
+      { "input": "listen\nsilent", "output": "YES", "hidden": false },
+      { "input": "hello\nworld", "output": "NO", "hidden": false },
+      { "input": "aab\naba", "output": "YES", "hidden": true },
+      { "input": "aab\nabb", "output": "NO", "hidden": true },
+      { "input": "a\naa", "output": "NO", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "from collections import Counter\na = input().strip()\nb = input().strip()\nprint('YES' if Counter(a) == Counter(b) else 'NO')\n"
+  },
+  {
+    "slug": "rc5-run-length-encode",
+    "title": "Run-Length Compressor",
+    "format": "io",
+    "level": "Intermediate",
+    "topic": "Strings",
+    "tags": ["strings", "compression"],
+    "points": 25,
+    "estMinutes": 10,
+    "languages": ["python"],
+    "statement": "Observe how consecutive repeated characters in the input string are encoded.",
+    "inputFormat": "One non-empty string s of letters.",
+    "outputFormat": "The encoded string.",
+    "constraints": "1 <= len(s) <= 2000",
+    "examples": [
+      { "input": "aaabbc", "output": "a3b2c1" },
+      { "input": "x", "output": "x1" }
+    ],
+    "hints": [
+      "Group adjacent identical characters together.",
+      "Output each character followed immediately by its run length."
+    ],
+    "editorial": "```python\nfrom itertools import groupby\ns = input().strip()\nprint(''.join(f'{k}{sum(1 for _ in g)}' for k, g in groupby(s)))\n```",
+    "tests": [
+      { "input": "aaabbc", "output": "a3b2c1", "hidden": false },
+      { "input": "x", "output": "x1", "hidden": false },
+      { "input": "aabba", "output": "a2b2a1", "hidden": true },
+      { "input": "abcd", "output": "a1b1c1d1", "hidden": true },
+      { "input": "zzzzzzzzzz", "output": "z10", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "from itertools import groupby\ns = input().strip()\nprint(''.join(f'{k}{sum(1 for _ in g)}' for k, g in groupby(s)))\n"
+  },
+  {
+    "slug": "rc5-majority-element",
+    "title": "Majority Element",
+    "format": "algorithm",
+    "level": "Intermediate",
+    "topic": "Arrays",
+    "tags": ["arrays", "boyer-moore"],
+    "points": 25,
+    "estMinutes": 10,
+    "languages": ["python"],
+    "statement": "Deduce when an array prints a dominant value versus NONE.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "An integer or NONE.",
+    "constraints": "1 <= n <= 10^5",
+    "examples": [
+      { "input": "5\n2 2 1 2 3", "output": "2", "explanation": "2 appears 3 times (> 5 // 2)." },
+      { "input": "4\n1 2 1 2", "output": "NONE" }
+    ],
+    "hints": [
+      "An element must appear strictly more than n // 2 times.",
+      "Boyer-Moore voting finds the candidate in O(n) time and O(1) space; verify its count afterwards."
+    ],
+    "editorial": "```python\nfrom collections import Counter\nn = int(input())\narr = list(map(int, input().split()))\ncands = Counter(arr).most_common(1)\nprint(cands[0][0] if cands and cands[0][1] > n // 2 else 'NONE')\n```",
+    "tests": [
+      { "input": "5\n2 2 1 2 3", "output": "2", "hidden": false },
+      { "input": "4\n1 2 1 2", "output": "NONE", "hidden": false },
+      { "input": "1\n99", "output": "99", "hidden": true },
+      { "input": "6\n3 3 3 1 2 4", "output": "NONE", "hidden": true },
+      { "input": "7\n-5 -5 1 -5 2 -5 3", "output": "-5", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "from collections import Counter\nn = int(input())\narr = list(map(int, input().split()))\ncands = Counter(arr).most_common(1)\nprint(cands[0][0] if cands and cands[0][1] > n // 2 else 'NONE')\n"
+  },
+  {
+    "slug": "rc5-move-zeros-end",
+    "title": "Zero Shifter",
+    "format": "algorithm",
+    "level": "Intermediate",
+    "topic": "Arrays",
+    "tags": ["arrays", "two-pointers"],
+    "points": 25,
+    "estMinutes": 8,
+    "languages": ["python"],
+    "statement": "Examine how the array elements are rearranged in the output.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "n space-separated integers.",
+    "constraints": "1 <= n <= 10^4",
+    "examples": [
+      { "input": "5\n0 1 0 3 12", "output": "1 3 12 0 0" },
+      { "input": "3\n4 5 6", "output": "4 5 6" }
+    ],
+    "hints": [
+      "Non-zero elements stay in their original relative order.",
+      "All zeros move to the end."
+    ],
+    "editorial": "```python\nn = int(input())\narr = list(map(int, input().split()))\nnon_zero = [x for x in arr if x != 0]\nzeros = [0] * (len(arr) - len(non_zero))\nprint(*(non_zero + zeros))\n```",
+    "tests": [
+      { "input": "5\n0 1 0 3 12", "output": "1 3 12 0 0", "hidden": false },
+      { "input": "3\n4 5 6", "output": "4 5 6", "hidden": false },
+      { "input": "4\n0 0 0 0", "output": "0 0 0 0", "hidden": true },
+      { "input": "1\n0", "output": "0", "hidden": true },
+      { "input": "6\n-2 0 5 0 -1 0", "output": "-2 5 -1 0 0 0", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\narr = list(map(int, input().split()))\nnon_zero = [x for x in arr if x != 0]\nzeros = [0] * (len(arr) - len(non_zero))\nprint(*(non_zero + zeros))\n"
+  },
+  {
+    "slug": "rc5-merge-sorted-arrays",
+    "title": "Sorted Merge",
+    "format": "algorithm",
+    "level": "Intermediate",
+    "topic": "Sorting",
+    "tags": ["sorting", "two-pointers"],
+    "points": 25,
+    "estMinutes": 10,
+    "languages": ["python"],
+    "statement": "Two sorted lists are given. Work out how they are combined into a single output line.",
+    "inputFormat": "Line 1: n and m. Line 2: n sorted integers (empty if n=0). Line 3: m sorted integers (empty if m=0).",
+    "outputFormat": "n + m space-separated sorted integers.",
+    "constraints": "0 <= n, m <= 10^4, n + m >= 1",
+    "examples": [
+      { "input": "3 3\n1 3 5\n2 4 6", "output": "1 2 3 4 5 6" },
+      { "input": "2 2\n1 2\n2 3", "output": "1 2 2 3" }
+    ],
+    "hints": [
+      "Use two pointers walking through both sorted arrays.",
+      "Duplicates must be kept."
+    ],
+    "editorial": "```python\nimport sys\ntokens = list(map(int, sys.stdin.read().split()))\nn, m = tokens[0], tokens[1]\na = tokens[2:2 + n]\nb = tokens[2 + n:2 + n + m]\ni = j = 0\nout = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        out.append(a[i]); i += 1\n    else:\n        out.append(b[j]); j += 1\nout.extend(a[i:])\nout.extend(b[j:])\nprint(*out)\n```",
+    "tests": [
+      { "input": "3 3\n1 3 5\n2 4 6", "output": "1 2 3 4 5 6", "hidden": false },
+      { "input": "2 2\n1 2\n2 3", "output": "1 2 2 3", "hidden": false },
+      { "input": "0 3\n\n-1 0 5", "output": "-1 0 5", "hidden": true },
+      { "input": "3 0\n4 4 8\n", "output": "4 4 8", "hidden": true },
+      { "input": "4 2\n-10 -5 0 10\n-5 20", "output": "-10 -5 -5 0 10 20", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "import sys\ntokens = list(map(int, sys.stdin.read().split()))\nn, m = tokens[0], tokens[1]\na = tokens[2:2 + n]\nb = tokens[2 + n:2 + n + m]\ni = j = 0\nout = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        out.append(a[i]); i += 1\n    else:\n        out.append(b[j]); j += 1\nout.extend(a[i:])\nout.extend(b[j:])\nprint(*out)\n"
+  },
+  {
+    "slug": "rc5-matrix-diagonal-sum",
+    "title": "Diagonal Sum",
+    "format": "io",
+    "level": "Intermediate",
+    "topic": "Matrices",
+    "tags": ["matrices", "2d-array"],
+    "points": 25,
+    "estMinutes": 10,
+    "languages": ["python"],
+    "statement": "Given a square n x n grid of integers, work out which cells are summed.",
+    "inputFormat": "Line 1: integer n. Next n lines: n space-separated integers.",
+    "outputFormat": "One integer.",
+    "constraints": "1 <= n <= 100",
+    "examples": [
+      { "input": "3\n1 2 3\n4 5 6\n7 8 9", "output": "25", "explanation": "1 + 5 + 9 + 3 + 7 = 25 (center 5 counted once)." },
+      { "input": "2\n1 2\n3 4", "output": "10" }
+    ],
+    "hints": [
+      "Sum the main diagonal (i == j) and anti-diagonal (i + j == n - 1).",
+      "Do not double-count the center cell when n is odd."
+    ],
+    "editorial": "```python\nn = int(input())\ngrid = [list(map(int, input().split())) for _ in range(n)]\ntotal = sum(grid[i][i] + grid[i][n - 1 - i] for i in range(n))\nif n % 2 == 1:\n    total -= grid[n // 2][n // 2]\nprint(total)\n```",
+    "tests": [
+      { "input": "3\n1 2 3\n4 5 6\n7 8 9", "output": "25", "hidden": false },
+      { "input": "2\n1 2\n3 4", "output": "10", "hidden": false },
+      { "input": "1\n42", "output": "42", "hidden": true },
+      { "input": "3\n-1 0 2\n0 -3 0\n4 0 5", "output": "7", "hidden": true },
+      { "input": "4\n1 0 0 1\n0 1 1 0\n0 1 1 0\n1 0 0 1", "output": "8", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\ngrid = [list(map(int, input().split())) for _ in range(n)]\ntotal = sum(grid[i][i] + grid[i][n - 1 - i] for i in range(n))\nif n % 2 == 1:\n    total -= grid[n // 2][n // 2]\nprint(total)\n"
+  },
+  {
+    "slug": "rc5-peak-element-count",
+    "title": "Local Peaks",
+    "format": "io",
+    "level": "Intermediate",
+    "topic": "Arrays",
+    "tags": ["arrays", "logic"],
+    "points": 25,
+    "estMinutes": 8,
+    "languages": ["python"],
+    "statement": "Count how many positions in the array satisfy the hidden condition shown by the examples.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "One non-negative integer.",
+    "constraints": "1 <= n <= 10^4",
+    "examples": [
+      { "input": "6\n1 3 2 5 4 6", "output": "2", "explanation": "3 (between 1 and 2) and 5 (between 2 and 4) are strictly greater than both neighbours." },
+      { "input": "4\n1 2 3 4", "output": "0" }
+    ],
+    "hints": [
+      "Only interior indices 1 .. n - 2 have both a left and right neighbour.",
+      "Count indices i where arr[i] > arr[i - 1] and arr[i] > arr[i + 1]."
+    ],
+    "editorial": "```python\nn = int(input())\narr = list(map(int, input().split()))\nprint(sum(1 for i in range(1, n - 1) if arr[i] > arr[i - 1] and arr[i] > arr[i + 1]))\n```",
+    "tests": [
+      { "input": "6\n1 3 2 5 4 6", "output": "2", "hidden": false },
+      { "input": "4\n1 2 3 4", "output": "0", "hidden": false },
+      { "input": "2\n10 5", "output": "0", "hidden": true },
+      { "input": "5\n2 2 2 2 2", "output": "0", "hidden": true },
+      { "input": "5\n1 5 2 5 1", "output": "2", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\narr = list(map(int, input().split()))\nprint(sum(1 for i in range(1, n - 1) if arr[i] > arr[i - 1] and arr[i] > arr[i + 1]))\n"
+  },
+  {
+    "slug": "rc5-binary-to-decimal",
+    "title": "Binary Decoder",
+    "format": "io",
+    "level": "Intermediate",
+    "topic": "Mathematics",
+    "tags": ["binary", "math"],
+    "points": 20,
+    "estMinutes": 6,
+    "languages": ["python"],
+    "statement": "Convert the given string of 0s and 1s into the corresponding integer output.",
+    "inputFormat": "A non-empty string of '0' and '1' characters.",
+    "outputFormat": "One non-negative integer.",
+    "constraints": "1 <= len(s) <= 60",
+    "examples": [
+      { "input": "1101", "output": "13" },
+      { "input": "100000", "output": "32" }
+    ],
+    "hints": [
+      "This is base-2 to base-10 conversion.",
+      "In Python, int(s, 2) parses a binary string."
+    ],
+    "editorial": "```python\nprint(int(input().strip(), 2))\n```",
+    "tests": [
+      { "input": "1101", "output": "13", "hidden": false },
+      { "input": "100000", "output": "32", "hidden": false },
+      { "input": "0", "output": "0", "hidden": true },
+      { "input": "1", "output": "1", "hidden": true },
+      { "input": "11111111111111111111", "output": "1048575", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "print(int(input().strip(), 2))\n"
+  },
+  {
+    "slug": "rc5-postfix-eval",
+    "title": "Postfix Calculator",
+    "format": "algorithm",
+    "level": "Intermediate",
+    "topic": "Stacks",
+    "tags": ["stacks", "expressions"],
+    "points": 30,
+    "estMinutes": 12,
+    "languages": ["python"],
+    "statement": "Deduce how the space-separated expression tokens evaluate to a single integer.",
+    "inputFormat": "One line of space-separated integers and operators (+, -, *, /).",
+    "outputFormat": "One integer (division truncates toward zero).",
+    "constraints": "Valid Reverse Polish Notation expression with 1 to 1000 tokens; no division by zero.",
+    "examples": [
+      { "input": "2 1 + 3 *", "output": "9", "explanation": "(2 + 1) * 3 = 9" },
+      { "input": "4 13 5 / +", "output": "6", "explanation": "4 + (13 // 5) = 6" }
+    ],
+    "hints": [
+      "Use a stack: push numbers, and on an operator pop the top two operands (b then a).",
+      "In Python, int(a / b) truncates toward zero even for negative numbers."
+    ],
+    "editorial": "```python\nst = []\nfor tok in input().split():\n    if tok in {'+', '-', '*', '/'}:\n        b, a = st.pop(), st.pop()\n        if tok == '+': st.append(a + b)\n        elif tok == '-': st.append(a - b)\n        elif tok == '*': st.append(a * b)\n        else: st.append(int(a / b))\n    else:\n        st.append(int(tok))\nprint(st[0])\n```",
+    "tests": [
+      { "input": "2 1 + 3 *", "output": "9", "hidden": false },
+      { "input": "4 13 5 / +", "output": "6", "hidden": false },
+      { "input": "42", "output": "42", "hidden": true },
+      { "input": "-7 2 /", "output": "-3", "hidden": true },
+      { "input": "10 6 9 3 + -11 * / * 17 + 5 +", "output": "22", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "st = []\nfor tok in input().split():\n    if tok in {'+', '-', '*', '/'}:\n        b, a = st.pop(), st.pop()\n        if tok == '+': st.append(a + b)\n        elif tok == '-': st.append(a - b)\n        elif tok == '*': st.append(a * b)\n        else: st.append(int(a / b))\n    else:\n        st.append(int(tok))\nprint(st[0])\n"
+  },
+  {
+    "slug": "rc5-next-greater-right",
+    "title": "Next Greater Element",
+    "format": "algorithm",
+    "level": "Intermediate",
+    "topic": "Stacks",
+    "tags": ["stacks", "monotonic-stack"],
+    "points": 30,
+    "estMinutes": 14,
+    "languages": ["python"],
+    "statement": "Work out what value replaces each element in the output list.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "n space-separated integers.",
+    "constraints": "1 <= n <= 10^5",
+    "examples": [
+      { "input": "4\n4 5 2 25", "output": "5 25 25 -1" },
+      { "input": "3\n3 2 1", "output": "-1 -1 -1" }
+    ],
+    "hints": [
+      "For each element, look to the right for the first strictly larger number.",
+      "Use a monotonic decreasing stack of indices to run in O(n) time."
+    ],
+    "editorial": "```python\nn = int(input())\narr = list(map(int, input().split()))\nans = [-1] * n\nst = []\nfor i, x in enumerate(arr):\n    while st and arr[st[-1]] < x:\n        ans[st.pop()] = x\n    st.append(i)\nprint(*ans)\n```",
+    "tests": [
+      { "input": "4\n4 5 2 25", "output": "5 25 25 -1", "hidden": false },
+      { "input": "3\n3 2 1", "output": "-1 -1 -1", "hidden": false },
+      { "input": "1\n10", "output": "-1", "hidden": true },
+      { "input": "5\n2 2 2 3 1", "output": "3 3 3 -1 -1", "hidden": true },
+      { "input": "5\n1 3 2 4 3", "output": "3 4 4 -1 -1", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\narr = list(map(int, input().split()))\nans = [-1] * n\nst = []\nfor i, x in enumerate(arr):\n    while st and arr[st[-1]] < x:\n        ans[st.pop()] = x\n    st.append(i)\nprint(*ans)\n"
+  },
+  {
+    "slug": "rc5-longest-unique-substr",
+    "title": "Longest Unique Window",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Sliding Window",
+    "tags": ["sliding-window", "strings", "hashing"],
+    "points": 35,
+    "estMinutes": 15,
+    "languages": ["python"],
+    "statement": "Determine the length metric computed from the input string.",
+    "inputFormat": "One string s (may be empty).",
+    "outputFormat": "One non-negative integer.",
+    "constraints": "0 <= len(s) <= 10^5",
+    "examples": [
+      { "input": "abcabcbb", "output": "3", "explanation": "Longest substring with all distinct characters is 'abc'." },
+      { "input": "bbbbb", "output": "1" }
+    ],
+    "hints": [
+      "Track the last seen index of each character.",
+      "Move the left boundary of your sliding window past any duplicate."
+    ],
+    "editorial": "```python\nimport sys\ns = sys.stdin.read().rstrip('\\r\\n')\nlast = {}\nleft = best = 0\nfor right, ch in enumerate(s):\n    if ch in last and last[ch] >= left:\n        left = last[ch] + 1\n    last[ch] = right\n    best = max(best, right - left + 1)\nprint(best)\n```",
+    "tests": [
+      { "input": "abcabcbb", "output": "3", "hidden": false },
+      { "input": "bbbbb", "output": "1", "hidden": false },
+      { "input": "pwwkew", "output": "3", "hidden": true },
+      { "input": "", "output": "0", "hidden": true },
+      { "input": "dvdf", "output": "3", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "import sys\ns = sys.stdin.read().rstrip('\\r\\n')\nlast = {}\nleft = best = 0\nfor right, ch in enumerate(s):\n    if ch in last and last[ch] >= left:\n        left = last[ch] + 1\n    last[ch] = right\n    best = max(best, right - left + 1)\nprint(best)\n"
+  },
+  {
+    "slug": "rc5-climb-stairs-ways",
+    "title": "Step Climber",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Dynamic Programming",
+    "tags": ["dp", "combinatorics"],
+    "points": 30,
+    "estMinutes": 12,
+    "languages": ["python"],
+    "statement": "Study the sequence of outputs for small integers n and reproduce the function.",
+    "inputFormat": "One non-negative integer n.",
+    "outputFormat": "One positive integer.",
+    "constraints": "0 <= n <= 45",
+    "examples": [
+      { "input": "3", "output": "3", "explanation": "1+1+1, 1+2, 2+1" },
+      { "input": "4", "output": "5" }
+    ],
+    "hints": [
+      "You can reach step n from step n - 1 or step n - 2.",
+      "Base cases: ways(0) = 1, ways(1) = 1."
+    ],
+    "editorial": "```python\nn = int(input())\na, b = 1, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)\n```",
+    "tests": [
+      { "input": "3", "output": "3", "hidden": false },
+      { "input": "4", "output": "5", "hidden": false },
+      { "input": "0", "output": "1", "hidden": true },
+      { "input": "1", "output": "1", "hidden": true },
+      { "input": "45", "output": "1836311903", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\na, b = 1, 1\nfor _ in range(n):\n    a, b = b, a + b\nprint(a)\n"
+  },
+  {
+    "slug": "rc5-coin-change-min",
+    "title": "Minimum Coins",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Dynamic Programming",
+    "tags": ["dp", "optimization"],
+    "points": 40,
+    "estMinutes": 18,
+    "languages": ["python"],
+    "statement": "Given coin values and a target amount, determine the output value.",
+    "inputFormat": "Line 1: k (number of coin types) and target amount A. Line 2: k space-separated positive coin values.",
+    "outputFormat": "Minimum coins needed, or -1 if impossible.",
+    "constraints": "1 <= k <= 50, 0 <= A <= 10^4",
+    "examples": [
+      { "input": "3 11\n1 2 5", "output": "3", "explanation": "5 + 5 + 1 = 11" },
+      { "input": "1 3\n2", "output": "-1" }
+    ],
+    "hints": [
+      "Let dp[x] be the minimum coins needed to sum to x.",
+      "Initialize dp[0] = 0 and all others to infinity."
+    ],
+    "editorial": "```python\nk, amount = map(int, input().split())\ncoins = list(map(int, input().split()))\nINF = amount + 1\ndp = [0] + [INF] * amount\nfor x in range(1, amount + 1):\n    for c in coins:\n        if c <= x and dp[x - c] + 1 < dp[x]:\n            dp[x] = dp[x - c] + 1\nprint(-1 if dp[amount] == INF else dp[amount])\n```",
+    "tests": [
+      { "input": "3 11\n1 2 5", "output": "3", "hidden": false },
+      { "input": "1 3\n2", "output": "-1", "hidden": false },
+      { "input": "2 0\n1 5", "output": "0", "hidden": true },
+      { "input": "3 6\n1 3 4", "output": "2", "hidden": true },
+      { "input": "4 27\n2 5 10 25", "output": "2", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "k, amount = map(int, input().split())\ncoins = list(map(int, input().split()))\nINF = amount + 1\ndp = [0] + [INF] * amount\nfor x in range(1, amount + 1):\n    for c in coins:\n        if c <= x and dp[x - c] + 1 < dp[x]:\n            dp[x] = dp[x - c] + 1\nprint(-1 if dp[amount] == INF else dp[amount])\n"
+  },
+  {
+    "slug": "rc5-merge-intervals",
+    "title": "Interval Merger",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Sorting",
+    "tags": ["intervals", "sorting"],
+    "points": 35,
+    "estMinutes": 15,
+    "languages": ["python"],
+    "statement": "Observe how a list of [start, end] pairs is consolidated in the output.",
+    "inputFormat": "Line 1: integer n. Next n lines: two integers start and end.",
+    "outputFormat": "Merged intervals sorted by start, one 'start end' pair per line.",
+    "constraints": "1 <= n <= 10^4, -10^9 <= start <= end <= 10^9",
+    "examples": [
+      { "input": "4\n1 3\n2 6\n8 10\n15 18", "output": "1 6\n8 10\n15 18" },
+      { "input": "2\n1 4\n4 5", "output": "1 5" }
+    ],
+    "hints": [
+      "Sort intervals by their start coordinate.",
+      "If the next interval starts at or before the current end, extend the current end."
+    ],
+    "editorial": "```python\nn = int(input())\nintervals = sorted(tuple(map(int, input().split())) for _ in range(n))\nmerged = []\nfor s, e in intervals:\n    if not merged or s > merged[-1][1]:\n        merged.append([s, e])\n    else:\n        merged[-1][1] = max(merged[-1][1], e)\nfor s, e in merged:\n    print(s, e)\n```",
+    "tests": [
+      { "input": "4\n1 3\n2 6\n8 10\n15 18", "output": "1 6\n8 10\n15 18", "hidden": false },
+      { "input": "2\n1 4\n4 5", "output": "1 5", "hidden": false },
+      { "input": "1\n5 9", "output": "5 9", "hidden": true },
+      { "input": "3\n6 8\n1 9\n2 4", "output": "1 9", "hidden": true },
+      { "input": "3\n-5 -1\n-2 3\n4 6", "output": "-5 3\n4 6", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nintervals = sorted(tuple(map(int, input().split())) for _ in range(n))\nmerged = []\nfor s, e in intervals:\n    if not merged or s > merged[-1][1]:\n        merged.append([s, e])\n    else:\n        merged[-1][1] = max(merged[-1][1], e)\nfor s, e in merged:\n    print(s, e)\n"
+  },
+  {
+    "slug": "rc5-search-rotated-sorted",
+    "title": "Rotated Array Search",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Searching",
+    "tags": ["binary-search", "arrays"],
+    "points": 40,
+    "estMinutes": 16,
+    "languages": ["python"],
+    "statement": "Given a shifted sorted array of distinct integers and a target, deduce the output index.",
+    "inputFormat": "Line 1: integer n. Line 2: n distinct integers (a sorted array rotated at some pivot). Line 3: target integer x.",
+    "outputFormat": "0-based index of x, or -1 if absent.",
+    "constraints": "1 <= n <= 10^5",
+    "examples": [
+      { "input": "7\n4 5 6 7 0 1 2\n0", "output": "4" },
+      { "input": "7\n4 5 6 7 0 1 2\n3", "output": "-1" }
+    ],
+    "hints": [
+      "At least one half of [lo..mid] or [mid..hi] is always sorted.",
+      "Use modified binary search to achieve O(log n) time."
+    ],
+    "editorial": "```python\nn = int(input())\narr = list(map(int, input().split()))\nx = int(input())\nlo, hi = 0, n - 1\nans = -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if arr[mid] == x:\n        ans = mid\n        break\n    if arr[lo] <= arr[mid]:\n        if arr[lo] <= x < arr[mid]: hi = mid - 1\n        else: lo = mid + 1\n    else:\n        if arr[mid] < x <= arr[hi]: lo = mid + 1\n        else: hi = mid - 1\nprint(ans)\n```",
+    "tests": [
+      { "input": "7\n4 5 6 7 0 1 2\n0", "output": "4", "hidden": false },
+      { "input": "7\n4 5 6 7 0 1 2\n3", "output": "-1", "hidden": false },
+      { "input": "1\n5\n5", "output": "0", "hidden": true },
+      { "input": "2\n3 1\n1", "output": "1", "hidden": true },
+      { "input": "5\n10 20 30 1 5\n20", "output": "1", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\narr = list(map(int, input().split()))\nx = int(input())\nlo, hi = 0, n - 1\nans = -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if arr[mid] == x:\n        ans = mid\n        break\n    if arr[lo] <= arr[mid]:\n        if arr[lo] <= x < arr[mid]: hi = mid - 1\n        else: lo = mid + 1\n    else:\n        if arr[mid] < x <= arr[hi]: lo = mid + 1\n        else: hi = mid - 1\nprint(ans)\n"
+  },
+  {
+    "slug": "rc5-longest-inc-subseq",
+    "title": "Longest Increasing Subsequence",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Dynamic Programming",
+    "tags": ["dp", "binary-search"],
+    "points": 40,
+    "estMinutes": 18,
+    "languages": ["python"],
+    "statement": "Work out the length computed from the sequence of integers.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "One positive integer.",
+    "constraints": "1 <= n <= 10^4",
+    "examples": [
+      { "input": "8\n10 9 2 5 3 7 101 18", "output": "4", "explanation": "2, 3, 7, 101 has length 4." },
+      { "input": "5\n5 4 3 2 1", "output": "1" }
+    ],
+    "hints": [
+      "Elements in a subsequence keep their relative order but need not be contiguous.",
+      "Using bisect_left on a tails array computes the length in O(n log n)."
+    ],
+    "editorial": "```python\nfrom bisect import bisect_left\nn = int(input())\narr = list(map(int, input().split()))\ntails = []\nfor x in arr:\n    i = bisect_left(tails, x)\n    if i == len(tails): tails.append(x)\n    else: tails[i] = x\nprint(len(tails))\n```",
+    "tests": [
+      { "input": "8\n10 9 2 5 3 7 101 18", "output": "4", "hidden": false },
+      { "input": "5\n5 4 3 2 1", "output": "1", "hidden": false },
+      { "input": "4\n7 7 7 7", "output": "1", "hidden": true },
+      { "input": "1\n-10", "output": "1", "hidden": true },
+      { "input": "6\n0 1 0 3 2 3", "output": "4", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "from bisect import bisect_left\nn = int(input())\narr = list(map(int, input().split()))\ntails = []\nfor x in arr:\n    i = bisect_left(tails, x)\n    if i == len(tails): tails.append(x)\n    else: tails[i] = x\nprint(len(tails))\n"
+  },
+  {
+    "slug": "rc5-activity-selection",
+    "title": "Max Non-Overlapping Intervals",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Greedy",
+    "tags": ["greedy", "intervals", "sorting"],
+    "points": 35,
+    "estMinutes": 15,
+    "languages": ["python"],
+    "statement": "Given n [start, end] intervals, find what maximum count is returned.",
+    "inputFormat": "Line 1: integer n. Next n lines: two integers start and end (start < end).",
+    "outputFormat": "One integer.",
+    "constraints": "1 <= n <= 10^4",
+    "examples": [
+      { "input": "4\n1 2\n2 3\n3 4\n1 3", "output": "3" },
+      { "input": "3\n1 5\n2 6\n3 7", "output": "1" }
+    ],
+    "hints": [
+      "Sort the intervals by their end time.",
+      "Greedily pick each interval whose start >= the last picked end."
+    ],
+    "editorial": "```python\nn = int(input())\nintervals = sorted((tuple(map(int, input().split())) for _ in range(n)), key=lambda x: x[1])\ncount = 0\nlast_end = -10**18\nfor s, e in intervals:\n    if s >= last_end:\n        count += 1\n        last_end = e\nprint(count)\n```",
+    "tests": [
+      { "input": "4\n1 2\n2 3\n3 4\n1 3", "output": "3", "hidden": false },
+      { "input": "3\n1 5\n2 6\n3 7", "output": "1", "hidden": false },
+      { "input": "1\n0 10", "output": "1", "hidden": true },
+      { "input": "4\n1 10\n2 3\n4 5\n6 7", "output": "3", "hidden": true },
+      { "input": "3\n-5 -2\n-2 0\n-1 3", "output": "2", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "n = int(input())\nintervals = sorted((tuple(map(int, input().split())) for _ in range(n)), key=lambda x: x[1])\ncount = 0\nlast_end = -10**18\nfor s, e in intervals:\n    if s >= last_end:\n        count += 1\n        last_end = e\nprint(count)\n"
+  },
+  {
+    "slug": "rc5-spiral-matrix",
+    "title": "Spiral Traversal",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Matrices",
+    "tags": ["matrices", "simulation"],
+    "points": 35,
+    "estMinutes": 16,
+    "languages": ["python"],
+    "statement": "Work out the order in which the elements of the r x c matrix are printed.",
+    "inputFormat": "Line 1: two integers r and c. Next r lines: c space-separated integers.",
+    "outputFormat": "r * c space-separated integers on one line.",
+    "constraints": "1 <= r, c <= 100",
+    "examples": [
+      { "input": "3 3\n1 2 3\n4 5 6\n7 8 9", "output": "1 2 3 6 9 8 7 4 5" },
+      { "input": "2 3\n1 2 3\n4 5 6", "output": "1 2 3 6 5 4" }
+    ],
+    "hints": [
+      "Maintain four boundaries: top, bottom, left, right.",
+      "Walk right, down, left, up, shrinking each boundary as you finish its side."
+    ],
+    "editorial": "```python\nr, c = map(int, input().split())\ng = [list(map(int, input().split())) for _ in range(r)]\ntop, bot, left, right = 0, r - 1, 0, c - 1\nout = []\nwhile top <= bot and left <= right:\n    for j in range(left, right + 1): out.append(g[top][j])\n    top += 1\n    for i in range(top, bot + 1): out.append(g[i][right])\n    right -= 1\n    if top <= bot:\n        for j in range(right, left - 1, -1): out.append(g[bot][j])\n        bot -= 1\n    if left <= right:\n        for i in range(bot, top - 1, -1): out.append(g[i][left])\n        left += 1\nprint(*out)\n```",
+    "tests": [
+      { "input": "3 3\n1 2 3\n4 5 6\n7 8 9", "output": "1 2 3 6 9 8 7 4 5", "hidden": false },
+      { "input": "2 3\n1 2 3\n4 5 6", "output": "1 2 3 6 5 4", "hidden": false },
+      { "input": "1 4\n10 20 30 40", "output": "10 20 30 40", "hidden": true },
+      { "input": "4 1\n1\n2\n3\n4", "output": "1 2 3 4", "hidden": true },
+      { "input": "1 1\n99", "output": "99", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "r, c = map(int, input().split())\ng = [list(map(int, input().split())) for _ in range(r)]\ntop, bot, left, right = 0, r - 1, 0, c - 1\nout = []\nwhile top <= bot and left <= right:\n    for j in range(left, right + 1): out.append(g[top][j])\n    top += 1\n    for i in range(top, bot + 1): out.append(g[i][right])\n    right -= 1\n    if top <= bot:\n        for j in range(right, left - 1, -1): out.append(g[bot][j])\n        bot -= 1\n    if left <= right:\n        for i in range(bot, top - 1, -1): out.append(g[i][left])\n        left += 1\nprint(*out)\n"
+  },
+  {
+    "slug": "rc5-subarray-sum-k",
+    "title": "Subarrays with Sum K",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Hashing",
+    "tags": ["prefix-sum", "hashing", "arrays"],
+    "points": 40,
+    "estMinutes": 18,
+    "languages": ["python"],
+    "statement": "Given an integer array and target k, determine what count is output.",
+    "inputFormat": "Line 1: integers n and k. Line 2: n space-separated integers.",
+    "outputFormat": "One non-negative integer.",
+    "constraints": "1 <= n <= 10^5",
+    "examples": [
+      { "input": "3 2\n1 1 1", "output": "2" },
+      { "input": "3 3\n1 2 3", "output": "2", "explanation": "[1, 2] and [3] both sum to 3." }
+    ],
+    "hints": [
+      "Use prefix sums: if cur_sum - k appeared before, those subarrays sum to k.",
+      "Store prefix sum counts in a dictionary initialized with {0: 1}."
+    ],
+    "editorial": "```python\nfrom collections import defaultdict\nn, k = map(int, input().split())\narr = list(map(int, input().split()))\ncounts = defaultdict(int, {0: 1})\ncur = ans = 0\nfor x in arr:\n    cur += x\n    ans += counts[cur - k]\n    counts[cur] += 1\nprint(ans)\n```",
+    "tests": [
+      { "input": "3 2\n1 1 1", "output": "2", "hidden": false },
+      { "input": "3 3\n1 2 3", "output": "2", "hidden": false },
+      { "input": "4 0\n0 0 0 0", "output": "10", "hidden": true },
+      { "input": "5 0\n1 -1 1 -1 0", "output": "7", "hidden": true },
+      { "input": "1 5\n5", "output": "1", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "from collections import defaultdict\nn, k = map(int, input().split())\narr = list(map(int, input().split()))\ncounts = defaultdict(int, {0: 1})\ncur = ans = 0\nfor x in arr:\n    cur += x\n    ans += counts[cur - k]\n    counts[cur] += 1\nprint(ans)\n"
+  },
+  {
+    "slug": "rc5-edit-distance",
+    "title": "Edit Distance",
+    "format": "algorithm",
+    "level": "Advanced",
+    "topic": "Dynamic Programming",
+    "tags": ["dp", "strings"],
+    "points": 45,
+    "estMinutes": 20,
+    "languages": ["python"],
+    "statement": "Work out the minimum distance metric computed between two strings.",
+    "inputFormat": "Two lines, each containing a string (may be empty).",
+    "outputFormat": "One non-negative integer.",
+    "constraints": "0 <= len(a), len(b) <= 500",
+    "examples": [
+      { "input": "horse\nros", "output": "3" },
+      { "input": "intention\nexecution", "output": "5" }
+    ],
+    "hints": [
+      "Count the minimum single-character insertions, deletions, or replacements to turn string a into string b.",
+      "Use 2D/1D dynamic programming over prefixes of a and b."
+    ],
+    "editorial": "```python\nimport sys\nlines = sys.stdin.read().splitlines()\na = lines[0] if len(lines) > 0 else ''\nb = lines[1] if len(lines) > 1 else ''\nm, n = len(a), len(b)\ndp = list(range(n + 1))\nfor i in range(1, m + 1):\n    prev, dp[0] = dp[0], i\n    for j in range(1, n + 1):\n        cur = dp[j]\n        if a[i - 1] == b[j - 1]:\n            dp[j] = prev\n        else:\n            dp[j] = 1 + min(prev, dp[j], dp[j - 1])\n        prev = cur\nprint(dp[n])\n```",
+    "tests": [
+      { "input": "horse\nros", "output": "3", "hidden": false },
+      { "input": "intention\nexecution", "output": "5", "hidden": false },
+      { "input": "abc\nabc", "output": "0", "hidden": true },
+      { "input": "\nabcd", "output": "4", "hidden": true },
+      { "input": "kitten\nsitting", "output": "3", "hidden": true }
+    ],
+    "outputPolicy": "trim",
+    "reference": "import sys\nlines = sys.stdin.read().splitlines()\na = lines[0] if len(lines) > 0 else ''\nb = lines[1] if len(lines) > 1 else ''\nm, n = len(a), len(b)\ndp = list(range(n + 1))\nfor i in range(1, m + 1):\n    prev, dp[0] = dp[0], i\n    for j in range(1, n + 1):\n        cur = dp[j]\n        if a[i - 1] == b[j - 1]:\n            dp[j] = prev\n        else:\n            dp[j] = 1 + min(prev, dp[j], dp[j - 1])\n        prev = cur\nprint(dp[n])\n"
+  }
+]

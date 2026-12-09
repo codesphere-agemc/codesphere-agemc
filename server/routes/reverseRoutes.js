@@ -99,6 +99,7 @@ router.get('/', optionalAuth, async (req, res) => {
     let list = challenges.map((c) => card(c, state.get(String(c._id)) || {}));
     if (req.query.tab === 'completed') list = list.filter((c) => c.solved);
     if (req.query.tab === 'bookmarked') list = list.filter((c) => c.bookmarked);
+    list.sort((a, b) => Number(Boolean(a.solved)) - Number(Boolean(b.solved)));
 
     const topics = await ReverseChallenge.distinct('topic', publishedFilter());
     const solvedCount = [...state.values()].filter((s) => s.solved).length;

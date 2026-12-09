@@ -63,6 +63,11 @@ const BADGES = [
   { id: 'century', group: 'growth', emoji: '💯', name: 'Century', tier: 'bronze', type: 'auto', metric: 'xp', target: 100, how: 'Earn 100 XP.' },
   { id: 'xp-rocket', group: 'growth', emoji: '🚀', name: 'XP Rocket', tier: 'silver', type: 'auto', metric: 'xp', target: 500, how: 'Earn 500 XP.' },
   { id: 'xp-diamond', group: 'growth', emoji: '💎', name: 'XP Diamond', tier: 'gold', type: 'auto', metric: 'xp', target: 1000, how: 'Earn 1,000 XP.' },
+  { id: 'xp-legend', group: 'growth', emoji: '👑', name: 'CodeSphere Legend', tier: 'legend', type: 'auto', metric: 'xp', target: 2500, how: 'Earn 2,500 XP.' },
+  { id: 'xp-champion', group: 'growth', emoji: '🏆', name: 'Champion', tier: 'legend', type: 'auto', metric: 'xp', target: 4000, how: 'Earn 4,000 XP.' },
+  { id: 'xp-grandmaster', group: 'growth', emoji: '🔱', name: 'Grandmaster', tier: 'legend', type: 'auto', metric: 'xp', target: 6000, how: 'Earn 6,000 XP.' },
+  { id: 'xp-titan', group: 'growth', emoji: '⚡', name: 'Titan', tier: 'legend', type: 'auto', metric: 'xp', target: 8500, how: 'Earn 8,500 XP.' },
+  { id: 'xp-immortal', group: 'growth', emoji: '🌌', name: 'Immortal', tier: 'legend', type: 'auto', metric: 'xp', target: 12000, how: 'Earn 12,000 XP.' },
 
   // Events (attendance marked by admins)
   { id: 'first-event', group: 'events', emoji: '🎟️', name: 'First Event', type: 'auto', metric: 'eventsAttended', target: 1, how: 'Attend your first CodeSphere event.' },
@@ -120,6 +125,10 @@ const LEVELS = [
   { name: 'Advanced Developer', emoji: '🚀', minXp: 900 },
   { name: 'Expert', emoji: '🧠', minXp: 1600 },
   { name: 'CodeSphere Legend', emoji: '👑', minXp: 2500 },
+  { name: 'Champion', emoji: '🏆', minXp: 4000 },
+  { name: 'Grandmaster', emoji: '🔱', minXp: 6000 },
+  { name: 'Titan', emoji: '⚡', minXp: 8500 },
+  { name: 'Immortal', emoji: '🌌', minXp: 12000 },
 ];
 
 const MAX_SHOWCASE = 3;

@@ -276,4 +276,122 @@ router.get('/weekly', optionalAuth, async (req, res) => {
   }
 });
 
+// GET /api/leaderboard/opensource: pull requests to the CodeSphere repo,
+// counted per GitHub author and ranked. Merged PRs score 10 points each.
+// Authors are matched to CodeSphere profiles by their connected GitHub
+// account or the GitHub URL on their profile. Cached for 10 minutes.
+const OS_REPO = process.env.OPEN_SOURCE_REPO || 'codesphere-agemc/codesphere-agemc';
+const OS_CACHE_MS = 10 * 60 * 1000;
+const OS_MAX_PAGES = 10;
+const POINTS_PER_MERGED_PR = 10;
+let osCache = null;
+
+async function fetchRepoPulls() {
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'CodeSphere-Leaderboard', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const pulls = [];
+  for (let page = 1; page <= OS_MAX_PAGES; page += 1) {
+    const response = await fetch(
+      `https://api.github.com/repos/${OS_REPO}/pulls?state=all&per_page=100&page=${page}`,
+      { headers, signal: AbortSignal.timeout(10000) },
+    );
+    if (!response.ok) throw new Error(`GitHub responded ${response.status}`);
+    const batch = await response.json();
+    pulls.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return pulls;
+}
+
+// "https://github.com/Asha-R/" -> "asha-r"
+function githubHandle(value) {
+  const match = String(value || '').trim().match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9-]+)/i)
+    || String(value || '').trim().match(/^@?([A-Za-z0-9-]+)$/);
+  return match ? match[1].toLowerCase() : '';
+}
+
+async function openSourceBoard() {
+  const [pulls, users] = await Promise.all([
+    fetchRepoPulls(),
+    User.find({ role: 'user' }).select('name username profileImage github githubConnection').lean(),
+  ]);
+
+  const userByLogin = new Map();
+  users.forEach((u) => {
+    const handles = [u.githubConnection?.login?.toLowerCase(), githubHandle(u.github)].filter(Boolean);
+    handles.forEach((h) => { if (!userByLogin.has(h)) userByLogin.set(h, u); });
+  });
+
+  const byAuthor = new Map();
+  pulls.forEach((pr) => {
+    const login = pr.user?.login;
+    if (!login || pr.user.type === 'Bot') return;
+    const entry = byAuthor.get(login) || { github: login, mergedPRs: 0, openPRs: 0, totalPRs: 0, lastMergedAt: null };
+    entry.totalPRs += 1;
+    if (pr.merged_at) {
+      entry.mergedPRs += 1;
+      if (!entry.lastMergedAt || pr.merged_at > entry.lastMergedAt) entry.lastMergedAt = pr.merged_at;
+    } else if (pr.state === 'open') {
+      entry.openPRs += 1;
+    }
+    byAuthor.set(login, entry);
+  });
+
+  const rows = [...byAuthor.values()]
+    .map((entry) => {
+      const user = userByLogin.get(entry.github.toLowerCase());
+      return {
+        ...entry,
+        id: user ? String(user._id) : null,
+        name: user?.name || entry.github,
+        username: user?.username || '',
+        avatar: user?.profileImage?.url || '',
+        onCodeSphere: Boolean(user),
+        points: entry.mergedPRs * POINTS_PER_MERGED_PR,
+      };
+    })
+    .filter((row) => row.totalPRs > 0)
+    .sort((a, b) => b.points - a.points || b.totalPRs - a.totalPRs || a.github.localeCompare(b.github));
+  assignRanks(rows, 'points');
+  rows.forEach((r) => { r.rank = r.ranks.points; delete r.ranks; });
+  return rows;
+}
+
+router.get('/opensource', optionalAuth, async (req, res) => {
+  try {
+    if (!osCache || Date.now() - osCache.at > OS_CACHE_MS) {
+      osCache = { at: Date.now(), rows: await openSourceBoard() };
+    }
+    const isGuest = !req.user;
+    const myId = req.user ? String(req.user._id) : null;
+    const pub = (r) => ({
+      ...r,
+      id: undefined,
+      name: r.onCodeSphere ? displayName(r.name, isGuest) : r.name,
+      initials: initials(r.name),
+      isMe: Boolean(myId && r.id === myId),
+    });
+    const { rows, at } = osCache;
+    const me = myId ? rows.find((r) => r.id === myId) : null;
+    return res.json({
+      repo: OS_REPO,
+      updatedAt: new Date(at),
+      pointsPerMergedPR: POINTS_PER_MERGED_PR,
+      totals: {
+        contributors: rows.length,
+        mergedPRs: rows.reduce((s, r) => s + r.mergedPRs, 0),
+        totalPRs: rows.reduce((s, r) => s + r.totalPRs, 0),
+        points: rows.reduce((s, r) => s + r.points, 0),
+      },
+      rows: rows.slice(0, MAX_ROWS).map(pub),
+      me: me ? pub(me) : null,
+    });
+  } catch (error) {
+    console.error('Open source leaderboard error:', error);
+    // Serve stale data if GitHub is unavailable.
+    if (osCache) return res.json({ repo: OS_REPO, updatedAt: new Date(osCache.at), stale: true, rows: osCache.rows.slice(0, MAX_ROWS).map((r) => ({ ...r, id: undefined })) });
+    return res.status(502).json({ message: 'Could not load GitHub contributions right now.' });
+  }
+});
+
 module.exports = router;

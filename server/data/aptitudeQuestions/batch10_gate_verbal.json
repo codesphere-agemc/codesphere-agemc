@@ -1,0 +1,4412 @@
+[
+  {
+    "code": "GV-GR-001",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the grammatically correct sentence.",
+    "options": [
+      "Neither of the answers are correct.",
+      "Neither of the answers is correct.",
+      "Neither answers is correct.",
+      "Neither of answer are correct."
+    ],
+    "answer": 1,
+    "explanation": "'Neither' is singular in formal usage, so it takes 'is'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-002",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct replacement for the underlined phrase: 'The committee have submitted its report.'",
+    "options": [
+      "The committee has submitted its report.",
+      "The committee have submitted their report.",
+      "The committee are submitting its report.",
+      "No improvement."
+    ],
+    "answer": 0,
+    "explanation": "A committee acting as one unit takes the singular verb 'has'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-003",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Identify the part containing an error: 'One of my friends / live near / the railway station / no error.'",
+    "options": [
+      "One of my friends",
+      "live near",
+      "the railway station",
+      "No error"
+    ],
+    "answer": 1,
+    "explanation": "The subject is 'one'; use 'lives'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-004",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the sentence with correct parallel structure.",
+    "options": [
+      "She likes reading, to swim and cycling.",
+      "She likes to read, swimming and to cycle.",
+      "She likes reading, swimming and cycling.",
+      "She likes read, swim and cycling."
+    ],
+    "answer": 2,
+    "explanation": "Items in a parallel list should share the same grammatical form.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-005",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the correct passive form of: 'The panel will announce the result tomorrow.'",
+    "options": [
+      "The result is announced tomorrow by the panel.",
+      "The result will be announced by the panel tomorrow.",
+      "The result would announce tomorrow.",
+      "Tomorrow the panel will be announced the result."
+    ],
+    "answer": 1,
+    "explanation": "Future simple passive: will be + past participle.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-006",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct indirect speech: He said, \"I am tired.\"",
+    "options": [
+      "He said that I am tired.",
+      "He said that he was tired.",
+      "He says that he had tired.",
+      "He told that he is tired."
+    ],
+    "answer": 1,
+    "explanation": "With a past reporting verb, present 'am' normally backshifts to 'was'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-007",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correctly punctuated sentence.",
+    "options": [
+      "Its raining; lets stay inside.",
+      "It's raining; let's stay inside.",
+      "Its' raining, lets' stay inside.",
+      "It's raining let's, stay inside."
+    ],
+    "answer": 1,
+    "explanation": "Contractions require apostrophes; a semicolon correctly joins related clauses.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-008",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Which sentence uses the modifier correctly?",
+    "options": [
+      "Walking to class, the rain began.",
+      "Walking to class, I was caught in the rain.",
+      "The rain, walking to class, caught me.",
+      "I was caught by the rain walking to class it."
+    ],
+    "answer": 1,
+    "explanation": "The introductory participial phrase must modify the subject 'I'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-009",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct form: 'The news ___ encouraging.'",
+    "options": [
+      "are",
+      "were",
+      "is",
+      "have been"
+    ],
+    "answer": 2,
+    "explanation": "'News' is grammatically singular.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-010",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the sentence that is free from ambiguity.",
+    "options": [
+      "I saw the man with a telescope.",
+      "Using my telescope, I saw the man.",
+      "I saw with a telescope the man.",
+      "The man saw me with a telescope."
+    ],
+    "answer": 1,
+    "explanation": "The opening phrase clearly indicates who used the telescope.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-011",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the correct conditional sentence.",
+    "options": [
+      "If I would know, I would tell you.",
+      "If I knew, I would tell you.",
+      "If I know, I would have told you.",
+      "If I had know, I will tell you."
+    ],
+    "answer": 1,
+    "explanation": "Second conditional: if + past simple, would + base verb.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-012",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct sentence.",
+    "options": [
+      "Less students attended this year.",
+      "Fewer students attended this year.",
+      "Fewest water was available.",
+      "There are lesser chairs here."
+    ],
+    "answer": 1,
+    "explanation": "Use 'fewer' with countable plural nouns such as students.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-013",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Which sentence uses 'whom' correctly?",
+    "options": [
+      "Whom is coming today?",
+      "To whom did you address the letter?",
+      "Whom wrote this report?",
+      "I know whom is responsible."
+    ],
+    "answer": 1,
+    "explanation": "'Whom' is the object of the preposition 'to'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-014",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct verb: 'A bouquet of roses ___ on the table.'",
+    "options": [
+      "lie",
+      "are lying",
+      "lies",
+      "have lain"
+    ],
+    "answer": 2,
+    "explanation": "The head noun 'bouquet' is singular.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-015",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the sentence with correct word order.",
+    "options": [
+      "Only she told me yesterday the truth.",
+      "She told only me the truth yesterday.",
+      "She only told me the truth yesterday.",
+      "She told me the truth only yesterday."
+    ],
+    "answer": 3,
+    "explanation": "The final placement of 'only' clearly limits the time: yesterday.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-016",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the best correction: 'Despite of the delay, the team finished.'",
+    "options": [
+      "Despite the delay, the team finished.",
+      "Despite to the delay, the team finished.",
+      "Although the delay, the team finished.",
+      "In despite the delay, the team finished."
+    ],
+    "answer": 0,
+    "explanation": "'Despite' is not followed by 'of'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-017",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Identify the correct sentence.",
+    "options": [
+      "Each of the machines have a label.",
+      "Each of the machines has a label.",
+      "Each machines has a label.",
+      "Each of machine have a label."
+    ],
+    "answer": 1,
+    "explanation": "'Each' is singular and takes 'has'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-018",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct form: 'She is senior ___ me.'",
+    "options": [
+      "than",
+      "to",
+      "from",
+      "with"
+    ],
+    "answer": 1,
+    "explanation": "The adjective 'senior' takes the preposition 'to'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-019",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the sentence with a correct comparison.",
+    "options": [
+      "This route is more shorter.",
+      "This route is shortest than that one.",
+      "This route is shorter than that one.",
+      "This route is the shorter of all."
+    ],
+    "answer": 2,
+    "explanation": "The comparative 'shorter' is followed by 'than'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-020",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct question tag: 'Let's begin, ___?'",
+    "options": [
+      "will we",
+      "shall we",
+      "do we",
+      "don't we"
+    ],
+    "answer": 1,
+    "explanation": "The conventional tag after 'Let's' is 'shall we?'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-021",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct sentence.",
+    "options": [
+      "He is one of those writers who writes clearly.",
+      "He is one of those writers who write clearly.",
+      "He is one of those writer who write clearly.",
+      "He is one of those writers which write clearly."
+    ],
+    "answer": 1,
+    "explanation": "'Who' refers to plural 'writers', so use 'write'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-022",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the correct use of the subjunctive.",
+    "options": [
+      "The professor insisted that he is present.",
+      "The professor insisted that he be present.",
+      "The professor insisted that he was be present.",
+      "The professor insisted him to be present."
+    ],
+    "answer": 1,
+    "explanation": "After 'insisted that' expressing a demand, use the base-form subjunctive 'be'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-023",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the sentence with correct agreement.",
+    "options": [
+      "The quality of the apples are poor.",
+      "The quality of the apples is poor.",
+      "The qualities of the apple is poor.",
+      "Quality of apples were poor."
+    ],
+    "answer": 1,
+    "explanation": "The subject is singular 'quality', not plural 'apples'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-024",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Which is the correct expansion of the sentence into a cleft structure? 'Mira solved the puzzle.' (Emphasis on Mira)",
+    "options": [
+      "It was Mira who solved the puzzle.",
+      "It is Mira which solve the puzzle.",
+      "Mira it was solved the puzzle.",
+      "It was Mira whom solve the puzzle."
+    ],
+    "answer": 0,
+    "explanation": "The cleft construction 'It was X who...' emphasizes the subject.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-025",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct form: 'I would rather you ___ tomorrow.'",
+    "options": [
+      "come",
+      "came",
+      "will come",
+      "coming"
+    ],
+    "answer": 1,
+    "explanation": "'Would rather' about another person's action commonly takes the past subjunctive.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-026",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Identify the sentence with a dangling modifier.",
+    "options": [
+      "After checking the figures, the report was submitted.",
+      "After checking the figures, Rina submitted the report.",
+      "Rina submitted the report after checking the figures.",
+      "The report was submitted after Rina checked the figures."
+    ],
+    "answer": 0,
+    "explanation": "The report did not check the figures; the doer is missing.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-027",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct sentence.",
+    "options": [
+      "The data is conclusive in this study.",
+      "The data are conclusive in this study.",
+      "The datas are conclusive.",
+      "The data has conclusive."
+    ],
+    "answer": 1,
+    "explanation": "In formal academic usage, 'data' is often treated as a plural noun.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-028",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the correct reported question: She asked, \"Where do you live?\"",
+    "options": [
+      "She asked where did I live.",
+      "She asked where I lived.",
+      "She asked where do I live.",
+      "She asked where I live?."
+    ],
+    "answer": 1,
+    "explanation": "Indirect questions use statement word order and usually backshift tense.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-029",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the sentence with the correct use of a relative clause.",
+    "options": [
+      "The book which I borrowed it is useful.",
+      "The book that I borrowed is useful.",
+      "The book who I borrowed is useful.",
+      "The book whom I borrowed it is useful."
+    ],
+    "answer": 1,
+    "explanation": "The relative pronoun already functions as the object; 'it' is redundant.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-GR-030",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Which sentence is grammatically correct?",
+    "options": [
+      "Hardly had we arrived when it started raining.",
+      "Hardly we had arrived than it started raining.",
+      "Hardly had we arrived than it started raining.",
+      "Hardly we arrived when it had started raining."
+    ],
+    "answer": 0,
+    "explanation": "The pattern is 'Hardly had... when...' with inversion.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-001",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "By the time the lecture began, the students ___ their seats.",
+    "options": [
+      "take",
+      "had taken",
+      "have taken",
+      "were taking"
+    ],
+    "answer": 1,
+    "explanation": "Past perfect marks the earlier completed action.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-002",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "She ___ at this institute since 2022.",
+    "options": [
+      "works",
+      "worked",
+      "has been working",
+      "is working"
+    ],
+    "answer": 2,
+    "explanation": "'Since' with an activity continuing to the present commonly takes present perfect continuous.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-003",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "When I called him, he ___ dinner.",
+    "options": [
+      "has",
+      "had",
+      "was having",
+      "has had"
+    ],
+    "answer": 2,
+    "explanation": "Past continuous describes an action in progress at a past time.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-004",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "If water reaches 100°C at standard pressure, it ___.",
+    "options": [
+      "boiled",
+      "will boil",
+      "boils",
+      "would boil"
+    ],
+    "answer": 2,
+    "explanation": "A general scientific truth takes the zero conditional present simple.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-005",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The train ___ before we reached the station.",
+    "options": [
+      "left",
+      "has left",
+      "had left",
+      "was leaving"
+    ],
+    "answer": 2,
+    "explanation": "The train's departure happened before another past event.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-006",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "I ___ this novel twice, so I know the ending.",
+    "options": [
+      "read",
+      "have read",
+      "had read",
+      "am reading"
+    ],
+    "answer": 1,
+    "explanation": "Present perfect describes past experience relevant now.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-007",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "At 8 p.m. tomorrow, we ___ the final match.",
+    "options": [
+      "watch",
+      "will be watching",
+      "watched",
+      "have watched"
+    ],
+    "answer": 1,
+    "explanation": "Future continuous describes an action in progress at a future time.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-008",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "He usually ___ to work, but today he ___ the bus.",
+    "options": [
+      "walks / is taking",
+      "is walking / takes",
+      "walked / takes",
+      "walk / took"
+    ],
+    "answer": 0,
+    "explanation": "Habitual action uses present simple; temporary action today uses present continuous.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-009",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: She is ___ honest researcher.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 1,
+    "explanation": "'Honest' begins with a vowel sound because h is silent.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-010",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: He studies at ___ university in Pune.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 0,
+    "explanation": "'University' begins with the consonant /ju:/ sound.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-011",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: ___ Ganga is considered sacred by many.",
+    "options": [
+      "A",
+      "An",
+      "The",
+      "No article"
+    ],
+    "answer": 2,
+    "explanation": "Names of rivers generally take 'the'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-012",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: She wants to become ___ engineer.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 1,
+    "explanation": "'Engineer' begins with a vowel sound.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-013",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: We had ___ breakfast at 7 a.m.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 3,
+    "explanation": "Meals generally take no article when referred to in a general sense.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-014",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: This is ___ best solution available.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 2,
+    "explanation": "Superlatives normally take 'the'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-015",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: Mount Everest is in ___ Himalayas.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 2,
+    "explanation": "Mountain ranges take 'the'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-016",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'By next June, she ___ her degree.'",
+    "options": [
+      "completes",
+      "will complete",
+      "will have completed",
+      "has completed"
+    ],
+    "answer": 2,
+    "explanation": "Future perfect expresses completion before a specified future time.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-017",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'I wish I ___ more time.'",
+    "options": [
+      "have",
+      "had",
+      "will have",
+      "am having"
+    ],
+    "answer": 1,
+    "explanation": "'Wish' for a present unreal situation takes a past form.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-018",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'The earth ___ around the sun.'",
+    "options": [
+      "revolved",
+      "revolves",
+      "is revolving",
+      "has revolved"
+    ],
+    "answer": 1,
+    "explanation": "A universal fact takes present simple.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-019",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: He is ___ European citizen.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 0,
+    "explanation": "'European' begins with the /j/ consonant sound.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-020",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: I met ___ one-eyed sailor.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 0,
+    "explanation": "'One' begins with the consonant /w/ sound.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-021",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'They ___ for two hours before the bus arrived.'",
+    "options": [
+      "waited",
+      "have waited",
+      "had been waiting",
+      "are waiting"
+    ],
+    "answer": 2,
+    "explanation": "Past perfect continuous emphasizes duration before a past event.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-022",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'Listen! Someone ___ at the door.'",
+    "options": [
+      "knocks",
+      "knocked",
+      "is knocking",
+      "has knocked"
+    ],
+    "answer": 2,
+    "explanation": "'Listen!' signals an action happening now.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-023",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: ___ Pacific Ocean is the largest ocean.",
+    "options": [
+      "A",
+      "An",
+      "The",
+      "No article"
+    ],
+    "answer": 2,
+    "explanation": "Oceans take the definite article.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-024",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: She plays ___ violin very well.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 2,
+    "explanation": "Musical instruments commonly take 'the' after 'play'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-025",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'If he had left earlier, he ___ the train.'",
+    "options": [
+      "would catch",
+      "will catch",
+      "would have caught",
+      "had caught"
+    ],
+    "answer": 2,
+    "explanation": "Third conditional: if + past perfect, would have + past participle.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-026",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'I ___ him yesterday at the library.'",
+    "options": [
+      "meet",
+      "have met",
+      "met",
+      "had meet"
+    ],
+    "answer": 2,
+    "explanation": "A finished time expression ('yesterday') takes past simple.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-027",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: She was elected ___ chairperson of the committee.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 3,
+    "explanation": "Titles or positions after verbs such as 'elect' often take no article.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-028",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'This time next week, I ___ in Singapore.'",
+    "options": [
+      "stay",
+      "will be staying",
+      "have stayed",
+      "stayed"
+    ],
+    "answer": 1,
+    "explanation": "Future continuous describes an expected ongoing situation at a future time.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-029",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct article: He gave me ___ useful piece of advice.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
+    "answer": 0,
+    "explanation": "'Useful' begins with /ju:/, a consonant sound; 'advice' is uncountable but 'piece' is countable.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-TA-030",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct tense: 'No sooner ___ the announcement than the crowd cheered.'",
+    "options": [
+      "the speaker made",
+      "had the speaker made",
+      "has the speaker made",
+      "did the speaker made"
+    ],
+    "answer": 1,
+    "explanation": "'No sooner' at the start takes inversion and past perfect, followed by 'than'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "grammar"
+    ]
+  },
+  {
+    "code": "GV-PC-001",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The committee consists ___ five members.",
+    "options": [
+      "from",
+      "with",
+      "of",
+      "in"
+    ],
+    "answer": 2,
+    "explanation": "The fixed expression is 'consist of'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-002",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "She is good ___ solving logical puzzles.",
+    "options": [
+      "in",
+      "at",
+      "on",
+      "for"
+    ],
+    "answer": 1,
+    "explanation": "The standard collocation is 'good at' a skill or activity.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-003",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The meeting has been postponed ___ Monday.",
+    "options": [
+      "until",
+      "by",
+      "for",
+      "since"
+    ],
+    "answer": 0,
+    "explanation": "'Until Monday' indicates the new endpoint/time.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-004",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "He insisted ___ paying the bill.",
+    "options": [
+      "to",
+      "for",
+      "on",
+      "at"
+    ],
+    "answer": 2,
+    "explanation": "'Insist on' is followed by a noun or gerund.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-005",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The plane flew ___ the clouds.",
+    "options": [
+      "among",
+      "between",
+      "above",
+      "beside"
+    ],
+    "answer": 2,
+    "explanation": "'Above' means at a higher level than the clouds.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-006",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Divide the sweets ___ the two children.",
+    "options": [
+      "among",
+      "between",
+      "beside",
+      "within"
+    ],
+    "answer": 1,
+    "explanation": "'Between' is used for two distinct people or things.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-007",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The principal congratulated her ___ her success.",
+    "options": [
+      "for",
+      "on",
+      "at",
+      "with"
+    ],
+    "answer": 1,
+    "explanation": "The collocation is 'congratulate someone on something'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-008",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "He has been absent ___ Monday.",
+    "options": [
+      "for",
+      "from",
+      "since",
+      "by"
+    ],
+    "answer": 2,
+    "explanation": "'Since' marks the starting point of a period continuing to now.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-009",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The cat jumped ___ the wall.",
+    "options": [
+      "over",
+      "through",
+      "among",
+      "beside"
+    ],
+    "answer": 0,
+    "explanation": "'Over' indicates movement across and above an obstacle.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-010",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The report is different ___ the one submitted earlier.",
+    "options": [
+      "than",
+      "to",
+      "from",
+      "with"
+    ],
+    "answer": 2,
+    "explanation": "'Different from' is the standard construction.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-011",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the conjunction: ___ it was raining, the match continued.",
+    "options": [
+      "Because",
+      "Although",
+      "Unless",
+      "So"
+    ],
+    "answer": 1,
+    "explanation": "'Although' introduces a contrast.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-012",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "You will not pass ___ you practise regularly.",
+    "options": [
+      "if",
+      "unless",
+      "because",
+      "while"
+    ],
+    "answer": 1,
+    "explanation": "'Unless' means 'if not'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-013",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "He worked hard, ___ he could not meet the deadline.",
+    "options": [
+      "because",
+      "yet",
+      "so",
+      "therefore"
+    ],
+    "answer": 1,
+    "explanation": "'Yet' joins contrasting ideas.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-014",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Take an umbrella ___ it rains.",
+    "options": [
+      "in case",
+      "so that",
+      "even though",
+      "as if"
+    ],
+    "answer": 0,
+    "explanation": "'In case' expresses precaution against a possibility.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-015",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "She speaks softly ___ everyone can hear her.",
+    "options": [
+      "so that",
+      "although",
+      "whereas",
+      "unless"
+    ],
+    "answer": 0,
+    "explanation": "'So that' introduces purpose.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-016",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Neither the manager ___ the employees were informed.",
+    "options": [
+      "or",
+      "nor",
+      "and",
+      "but"
+    ],
+    "answer": 1,
+    "explanation": "The correlative pair is 'neither...nor'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-017",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "You may choose tea ___ coffee.",
+    "options": [
+      "nor",
+      "but",
+      "or",
+      "although"
+    ],
+    "answer": 2,
+    "explanation": "'Or' presents alternatives.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-018",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "He continued working ___ feeling unwell.",
+    "options": [
+      "despite",
+      "although",
+      "because",
+      "unless"
+    ],
+    "answer": 0,
+    "explanation": "'Despite' is followed by a noun or gerund phrase.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-019",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The book is ___ the shelf, not inside the drawer.",
+    "options": [
+      "at",
+      "on",
+      "in",
+      "into"
+    ],
+    "answer": 1,
+    "explanation": "'On' indicates a surface.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-020",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "We walked ___ the tunnel to reach the platform.",
+    "options": [
+      "across",
+      "through",
+      "over",
+      "between"
+    ],
+    "answer": 1,
+    "explanation": "'Through' describes movement inside an enclosed passage.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-021",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct pair: ___ the data were incomplete, the team delayed publication.",
+    "options": [
+      "Since",
+      "Unless",
+      "Whereas",
+      "Despite"
+    ],
+    "answer": 0,
+    "explanation": "'Since' gives the reason for delaying publication.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-022",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "He is responsible ___ maintaining the equipment.",
+    "options": [
+      "to",
+      "of",
+      "for",
+      "with"
+    ],
+    "answer": 2,
+    "explanation": "The correct collocation is 'responsible for'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-023",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The village lies ___ the river and the highway.",
+    "options": [
+      "among",
+      "between",
+      "across",
+      "through"
+    ],
+    "answer": 1,
+    "explanation": "'Between' locates something in the space separating two things.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-024",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "I will wait here ___ you return.",
+    "options": [
+      "by",
+      "until",
+      "during",
+      "for"
+    ],
+    "answer": 1,
+    "explanation": "'Until' marks the endpoint of waiting.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-025",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "She succeeded ___ convincing the panel.",
+    "options": [
+      "to",
+      "at",
+      "in",
+      "on"
+    ],
+    "answer": 2,
+    "explanation": "'Succeed in' is followed by a noun or gerund.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-026",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "He was tired; ___, he completed the assignment.",
+    "options": [
+      "therefore",
+      "nevertheless",
+      "because",
+      "consequently"
+    ],
+    "answer": 1,
+    "explanation": "'Nevertheless' signals contrast despite the tiredness.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-027",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "Choose the sentence with correct preposition.",
+    "options": [
+      "We discussed about the issue.",
+      "We discussed the issue.",
+      "We discussed on the issue.",
+      "We discussed over about the issue."
+    ],
+    "answer": 1,
+    "explanation": "'Discuss' takes a direct object without 'about'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-028",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "She has no preference ___ the two designs.",
+    "options": [
+      "among",
+      "between",
+      "beside",
+      "within"
+    ],
+    "answer": 1,
+    "explanation": "'Between' is used when comparing two designs.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-029",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "The event was cancelled ___ the heavy rain.",
+    "options": [
+      "owing to",
+      "although",
+      "whereas",
+      "unless"
+    ],
+    "answer": 0,
+    "explanation": "'Owing to' is a prepositional phrase meaning 'because of'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-PC-030",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "He spoke ___ confidence during the interview.",
+    "options": [
+      "by",
+      "with",
+      "at",
+      "on"
+    ],
+    "answer": 1,
+    "explanation": "The natural expression is 'with confidence'.",
+    "tags": [
+      "gate",
+      "verbal",
+      "fill-in-the-blanks"
+    ]
+  },
+  {
+    "code": "GV-VO-001",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the word closest in meaning to 'meticulous'.",
+    "options": [
+      "Careless",
+      "Thorough",
+      "Impatient",
+      "Ordinary"
+    ],
+    "answer": 1,
+    "explanation": "Meticulous means very careful and precise.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-002",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'scarce'.",
+    "options": [
+      "Rare",
+      "Limited",
+      "Abundant",
+      "Insufficient"
+    ],
+    "answer": 2,
+    "explanation": "Abundant means plentiful, the opposite of scarce.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-003",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "A person who studies the origin of words is a(n):",
+    "options": [
+      "Geologist",
+      "Etymologist",
+      "Entomologist",
+      "Ecologist"
+    ],
+    "answer": 1,
+    "explanation": "Etymology is the study of word origins.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-004",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the word closest in meaning to 'pragmatic'.",
+    "options": [
+      "Practical",
+      "Idealistic",
+      "Uncertain",
+      "Emotional"
+    ],
+    "answer": 0,
+    "explanation": "Pragmatic means dealing with matters realistically and practically.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-005",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'obsolete'.",
+    "options": [
+      "Outdated",
+      "Ancient",
+      "Current",
+      "Disused"
+    ],
+    "answer": 2,
+    "explanation": "Current means presently used or accepted.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-006",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "The word 'ambiguous' means:",
+    "options": [
+      "Having one clear meaning",
+      "Open to more than one interpretation",
+      "Completely false",
+      "Highly technical"
+    ],
+    "answer": 1,
+    "explanation": "Ambiguous language permits multiple interpretations.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-007",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the best synonym for 'alleviate'.",
+    "options": [
+      "Worsen",
+      "Relieve",
+      "Ignore",
+      "Predict"
+    ],
+    "answer": 1,
+    "explanation": "Alleviate means make a problem or pain less severe.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-008",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'hostile'.",
+    "options": [
+      "Aggressive",
+      "Unfriendly",
+      "Friendly",
+      "Violent"
+    ],
+    "answer": 2,
+    "explanation": "Friendly is the opposite of hostile.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-009",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "A 'benevolent' person is:",
+    "options": [
+      "Kind and generous",
+      "Self-centred",
+      "Easily angered",
+      "Unreliable"
+    ],
+    "answer": 0,
+    "explanation": "Benevolent means well-meaning and kind.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-010",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the word closest in meaning to 'diligent'.",
+    "options": [
+      "Lazy",
+      "Industrious",
+      "Distracted",
+      "Hesitant"
+    ],
+    "answer": 1,
+    "explanation": "Diligent means showing careful and persistent effort.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-011",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'expand'.",
+    "options": [
+      "Enlarge",
+      "Extend",
+      "Contract",
+      "Increase"
+    ],
+    "answer": 2,
+    "explanation": "Contract means become smaller.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-012",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "A statement that appears self-contradictory but may reveal a truth is a:",
+    "options": [
+      "Paradox",
+      "Metaphor",
+      "Euphemism",
+      "Hyperbole"
+    ],
+    "answer": 0,
+    "explanation": "A paradox appears contradictory yet may contain insight.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-013",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the synonym of 'candid'.",
+    "options": [
+      "Frank",
+      "Secretive",
+      "Polite",
+      "Vague"
+    ],
+    "answer": 0,
+    "explanation": "Candid means honest and straightforward.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-014",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'transient'.",
+    "options": [
+      "Temporary",
+      "Brief",
+      "Permanent",
+      "Passing"
+    ],
+    "answer": 2,
+    "explanation": "Transient means short-lived; permanent is its opposite.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-015",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "'Impartial' most nearly means:",
+    "options": [
+      "Biased",
+      "Neutral",
+      "Indifferent",
+      "Uninformed"
+    ],
+    "answer": 1,
+    "explanation": "Impartial means fair and not favouring either side.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-016",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the best word: The evidence was too ___ to support a firm conclusion.",
+    "options": [
+      "conclusive",
+      "ambiguous",
+      "decisive",
+      "explicit"
+    ],
+    "answer": 1,
+    "explanation": "Ambiguous evidence is unclear and cannot firmly support one conclusion.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-017",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'reluctant'.",
+    "options": [
+      "Unwilling",
+      "Hesitant",
+      "Eager",
+      "Cautious"
+    ],
+    "answer": 2,
+    "explanation": "Eager expresses willingness and enthusiasm.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-018",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "A 'novice' is a person who is:",
+    "options": [
+      "An expert",
+      "A beginner",
+      "A critic",
+      "A leader"
+    ],
+    "answer": 1,
+    "explanation": "A novice is new to a field or activity.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-019",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the synonym of 'scrutinize'.",
+    "options": [
+      "Examine closely",
+      "Overlook",
+      "Summarize",
+      "Approve"
+    ],
+    "answer": 0,
+    "explanation": "To scrutinize is to inspect carefully.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-020",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'rigid'.",
+    "options": [
+      "Stiff",
+      "Inflexible",
+      "Flexible",
+      "Strict"
+    ],
+    "answer": 2,
+    "explanation": "Flexible is the opposite of rigid.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-021",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "The phrase 'in retrospect' means:",
+    "options": [
+      "In advance",
+      "Looking back",
+      "At present",
+      "By accident"
+    ],
+    "answer": 1,
+    "explanation": "It refers to reviewing something after it has happened.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-022",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the word that best completes the sentence: Her explanation was so ___ that even a beginner understood it.",
+    "options": [
+      "lucid",
+      "obscure",
+      "cryptic",
+      "vague"
+    ],
+    "answer": 0,
+    "explanation": "Lucid means clear and easy to understand.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-023",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'optimistic'.",
+    "options": [
+      "Hopeful",
+      "Positive",
+      "Pessimistic",
+      "Confident"
+    ],
+    "answer": 2,
+    "explanation": "Pessimistic means expecting an unfavourable outcome.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-024",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "A 'catalyst' is something that:",
+    "options": [
+      "Prevents all change",
+      "Speeds up a process",
+      "Measures distance",
+      "Creates a legal rule"
+    ],
+    "answer": 1,
+    "explanation": "A catalyst accelerates a process without being consumed in it.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-025",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the synonym of 'concur'.",
+    "options": [
+      "Disagree",
+      "Agree",
+      "Compete",
+      "Delay"
+    ],
+    "answer": 1,
+    "explanation": "Concur means to agree.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-026",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'frugal'.",
+    "options": [
+      "Economical",
+      "Thrifty",
+      "Wasteful",
+      "Careful"
+    ],
+    "answer": 2,
+    "explanation": "Wasteful is the opposite of frugal.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-027",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "A 'ubiquitous' object is:",
+    "options": [
+      "Rare",
+      "Found everywhere",
+      "Extremely costly",
+      "Short-lived"
+    ],
+    "answer": 1,
+    "explanation": "Ubiquitous means present or found everywhere.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-028",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the best word: The manager tried to ___ the conflict before it escalated.",
+    "options": [
+      "aggravate",
+      "defuse",
+      "provoke",
+      "intensify"
+    ],
+    "answer": 1,
+    "explanation": "Defuse means reduce tension or danger.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-029",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the antonym of 'coherent'.",
+    "options": [
+      "Logical",
+      "Consistent",
+      "Incoherent",
+      "Understandable"
+    ],
+    "answer": 2,
+    "explanation": "Incoherent means lacking logical connection or clarity.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-VO-030",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "The word 'prudent' most nearly means:",
+    "options": [
+      "Reckless",
+      "Wise and cautious",
+      "Hasty",
+      "Careless"
+    ],
+    "answer": 1,
+    "explanation": "Prudent decisions show good judgement and caution.",
+    "tags": [
+      "gate",
+      "verbal",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "GV-ID-001",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "What does 'spill the beans' mean?",
+    "options": [
+      "Waste food",
+      "Reveal a secret",
+      "Make a mess",
+      "Avoid responsibility"
+    ],
+    "answer": 1,
+    "explanation": "It means disclose secret information.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-002",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Once in a blue moon' means:",
+    "options": [
+      "Every month",
+      "Very rarely",
+      "At night",
+      "Unexpectedly"
+    ],
+    "answer": 1,
+    "explanation": "The idiom describes something that happens very rarely.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-003",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "If someone 'hits the nail on the head', they:",
+    "options": [
+      "Cause an accident",
+      "Say exactly the right thing",
+      "Work as a carpenter",
+      "Avoid the issue"
+    ],
+    "answer": 1,
+    "explanation": "It means identify the exact point or answer.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-004",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'A blessing in disguise' refers to:",
+    "options": [
+      "An obvious advantage",
+      "Something that seems bad but proves beneficial",
+      "A false promise",
+      "A lucky charm"
+    ],
+    "answer": 1,
+    "explanation": "An apparent misfortune turns out to have a good result.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-005",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'To burn the midnight oil' means to:",
+    "options": [
+      "Waste electricity",
+      "Work or study late into the night",
+      "Start a fire",
+      "Wake up early"
+    ],
+    "answer": 1,
+    "explanation": "The phrase means working late at night.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-006",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Break the ice' means to:",
+    "options": [
+      "Damage something",
+      "Begin a friendly interaction",
+      "End a relationship",
+      "Make someone angry"
+    ],
+    "answer": 1,
+    "explanation": "It means ease tension at the start of an interaction.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-007",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Under the weather' means:",
+    "options": [
+      "Outdoors",
+      "Slightly ill",
+      "Very cheerful",
+      "In danger"
+    ],
+    "answer": 1,
+    "explanation": "It means feeling unwell.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-008",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'At the eleventh hour' means:",
+    "options": [
+      "Very early",
+      "At the last possible moment",
+      "At eleven o'clock exactly",
+      "After a long delay"
+    ],
+    "answer": 1,
+    "explanation": "It refers to the final moment before a deadline.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-009",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Bite off more than you can chew' means:",
+    "options": [
+      "Eat quickly",
+      "Take on more than one can manage",
+      "Waste resources",
+      "Refuse a challenge"
+    ],
+    "answer": 1,
+    "explanation": "It means accept a task beyond one's capacity.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-010",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'The ball is in your court' means:",
+    "options": [
+      "You are playing badly",
+      "It is your turn to take action",
+      "You have won",
+      "You should leave"
+    ],
+    "answer": 1,
+    "explanation": "Responsibility for the next move rests with you.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-011",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Cost an arm and a leg' means:",
+    "options": [
+      "Be very painful",
+      "Be extremely expensive",
+      "Require physical effort",
+      "Be free"
+    ],
+    "answer": 1,
+    "explanation": "The idiom means very costly.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-012",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Call it a day' means:",
+    "options": [
+      "Name a date",
+      "Stop working for the day",
+      "Celebrate an event",
+      "Plan tomorrow"
+    ],
+    "answer": 1,
+    "explanation": "It means end the current work or activity.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-013",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Keep an eye on' means:",
+    "options": [
+      "Look away",
+      "Watch carefully",
+      "Ignore",
+      "Criticize"
+    ],
+    "answer": 1,
+    "explanation": "It means monitor or observe something.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-014",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'A piece of cake' describes something:",
+    "options": [
+      "Delicious",
+      "Very easy",
+      "Expensive",
+      "Unpleasant"
+    ],
+    "answer": 1,
+    "explanation": "It means a task is very easy.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-015",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'On cloud nine' means:",
+    "options": [
+      "Confused",
+      "Extremely happy",
+      "Very tired",
+      "Angry"
+    ],
+    "answer": 1,
+    "explanation": "The idiom expresses great happiness.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-016",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Let the cat out of the bag' means:",
+    "options": [
+      "Release a pet",
+      "Reveal information accidentally",
+      "Escape from trouble",
+      "Create confusion"
+    ],
+    "answer": 1,
+    "explanation": "It means disclose a secret, often unintentionally.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-017",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'In hot water' means:",
+    "options": [
+      "Taking a bath",
+      "In trouble",
+      "Feeling warm",
+      "Working hard"
+    ],
+    "answer": 1,
+    "explanation": "It means being in difficulty or trouble.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-018",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Through thick and thin' means:",
+    "options": [
+      "In all circumstances",
+      "Very slowly",
+      "With difficulty reading",
+      "Only in emergencies"
+    ],
+    "answer": 0,
+    "explanation": "It means remaining loyal through good and bad times.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-019",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Add fuel to the fire' means:",
+    "options": [
+      "Solve a problem",
+      "Make a bad situation worse",
+      "Offer assistance",
+      "Change the subject"
+    ],
+    "answer": 1,
+    "explanation": "It means intensify an existing conflict or problem.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-020",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Barking up the wrong tree' means:",
+    "options": [
+      "Making noise",
+      "Pursuing a mistaken course",
+      "Being aggressive",
+      "Searching outdoors"
+    ],
+    "answer": 1,
+    "explanation": "It means blaming or pursuing the wrong person or explanation.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-021",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'A storm in a teacup' means:",
+    "options": [
+      "A severe disaster",
+      "A lot of fuss over a small matter",
+      "A weather forecast",
+      "A sudden success"
+    ],
+    "answer": 1,
+    "explanation": "It describes exaggerated concern about a minor issue.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-022",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Make ends meet' means:",
+    "options": [
+      "Join two objects",
+      "Manage financially",
+      "Finish a project",
+      "Resolve an argument"
+    ],
+    "answer": 1,
+    "explanation": "It means have enough money to cover basic expenses.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-023",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Turn a blind eye' means:",
+    "options": [
+      "Become visually impaired",
+      "Deliberately ignore something",
+      "Observe closely",
+      "Change one's opinion"
+    ],
+    "answer": 1,
+    "explanation": "It means intentionally overlook misconduct or a problem.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-024",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'By the book' means:",
+    "options": [
+      "From a novel",
+      "According to rules",
+      "Without preparation",
+      "Secretly"
+    ],
+    "answer": 1,
+    "explanation": "It means following established rules or procedures.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-025",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Get cold feet' means:",
+    "options": [
+      "Feel cold",
+      "Become nervous and withdraw",
+      "Run quickly",
+      "Become ill"
+    ],
+    "answer": 1,
+    "explanation": "It means lose courage before an important action.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-026",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'The tip of the iceberg' refers to:",
+    "options": [
+      "The largest part",
+      "A small visible part of a much larger problem",
+      "A complete explanation",
+      "A dangerous journey"
+    ],
+    "answer": 1,
+    "explanation": "The visible part is only a small indication of a larger whole.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-027",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Back to square one' means:",
+    "options": [
+      "Start again from the beginning",
+      "Move to another level",
+      "Complete the task",
+      "Change the rules"
+    ],
+    "answer": 0,
+    "explanation": "It means return to the starting point after failure or a setback.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-028",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Read between the lines' means:",
+    "options": [
+      "Read quickly",
+      "Understand an implied meaning",
+      "Skip difficult words",
+      "Read aloud"
+    ],
+    "answer": 1,
+    "explanation": "It means infer meaning that is not stated directly.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-029",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'Pull someone's leg' means:",
+    "options": [
+      "Injure someone",
+      "Tease or joke with someone",
+      "Help someone walk",
+      "Stop someone"
+    ],
+    "answer": 1,
+    "explanation": "It means playfully trick or tease someone.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-ID-030",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "easy",
+    "estimatedSeconds": 45,
+    "statement": "'A hard nut to crack' means:",
+    "options": [
+      "A healthy snack",
+      "A difficult problem or person",
+      "An easy task",
+      "A minor mistake"
+    ],
+    "answer": 1,
+    "explanation": "It describes something difficult to understand or solve.",
+    "tags": [
+      "gate",
+      "verbal",
+      "idioms-and-phrases"
+    ]
+  },
+  {
+    "code": "GV-RC-001",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Urban trees reduce heat by providing shade and releasing water vapour. Yet planting alone is insufficient: species selection, soil volume, water access and long-term maintenance determine whether a tree survives.' What is the central idea?",
+    "options": [
+      "All urban trees survive without care.",
+      "Tree planting works best when supported by suitable planning and maintenance.",
+      "Water vapour is the only cause of cooling.",
+      "Cities should avoid planting trees."
+    ],
+    "answer": 1,
+    "explanation": "The passage stresses that planting must be accompanied by planning and maintenance.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-002",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Urban trees reduce heat by providing shade and releasing water vapour. Yet planting alone is insufficient: species selection, soil volume, water access and long-term maintenance determine whether a tree survives.'\nIn the passage above, 'insufficient' most nearly means:",
+    "options": [
+      "Unnecessary",
+      "Not enough",
+      "Expensive",
+      "Unusual"
+    ],
+    "answer": 1,
+    "explanation": "Insufficient means inadequate or not enough.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-003",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Urban trees reduce heat by providing shade and releasing water vapour. Yet planting alone is insufficient: species selection, soil volume, water access and long-term maintenance determine whether a tree survives.'\nWhich factor is NOT mentioned as affecting tree survival?",
+    "options": [
+      "Species selection",
+      "Soil volume",
+      "Long-term maintenance",
+      "Traffic density"
+    ],
+    "answer": 3,
+    "explanation": "Traffic density is not listed in the passage.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-004",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'A scientific model is not a miniature copy of reality. It is a selective representation designed to answer a particular question. A model may omit many details and still be useful, provided its assumptions are clear and its predictions are tested.' What is the main claim?",
+    "options": [
+      "Models must include every detail.",
+      "A model is useful when tailored to a question and tested.",
+      "Models are always exact copies.",
+      "Assumptions should be hidden."
+    ],
+    "answer": 1,
+    "explanation": "The passage defines models as selective tools whose assumptions and predictions matter.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-005",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'A scientific model is not a miniature copy of reality. It is a selective representation designed to answer a particular question. A model may omit many details and still be useful, provided its assumptions are clear and its predictions are tested.'\nAccording to the passage, omitting details:",
+    "options": [
+      "Always makes a model invalid.",
+      "Can be acceptable if the model serves its purpose.",
+      "Makes testing impossible.",
+      "Is evidence of poor science."
+    ],
+    "answer": 1,
+    "explanation": "The passage explicitly says a model may omit details and remain useful.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-006",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'A scientific model is not a miniature copy of reality. It is a selective representation designed to answer a particular question. A model may omit many details and still be useful, provided its assumptions are clear and its predictions are tested.'\nThe word 'selective' in the passage means:",
+    "options": [
+      "Chosen according to purpose",
+      "Randomly incomplete",
+      "Entirely accurate",
+      "Secretive"
+    ],
+    "answer": 0,
+    "explanation": "Selective means choosing particular features rather than including everything.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-007",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Public libraries are often judged by the number of books they lend. This measure overlooks their role as shared spaces for digital access, quiet study, community programmes and assistance with information. Evaluating libraries therefore requires measures that capture both collections and services.' What does the author criticize?",
+    "options": [
+      "Libraries lending too many books",
+      "Relying only on lending figures to assess libraries",
+      "Providing digital access",
+      "Community programmes"
+    ],
+    "answer": 1,
+    "explanation": "The author argues that lending counts miss important library functions.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-008",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Public libraries are often judged by the number of books they lend. This measure overlooks their role as shared spaces for digital access, quiet study, community programmes and assistance with information. Evaluating libraries therefore requires measures that capture both collections and services.'\nWhich of the following is an additional library role mentioned?",
+    "options": [
+      "Commercial advertising",
+      "Digital access",
+      "Private tutoring for every subject",
+      "Transport services"
+    ],
+    "answer": 1,
+    "explanation": "Digital access is explicitly mentioned.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-009",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Public libraries are often judged by the number of books they lend. This measure overlooks their role as shared spaces for digital access, quiet study, community programmes and assistance with information. Evaluating libraries therefore requires measures that capture both collections and services.'\nThe passage suggests evaluation should be:",
+    "options": [
+      "Based on a single count",
+      "Limited to book collections",
+      "Broad enough to include services",
+      "Avoided entirely"
+    ],
+    "answer": 2,
+    "explanation": "The author calls for measures covering both collections and services.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-010",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'When a city introduces a congestion charge, traffic may decline initially. The long-term effect, however, depends on public transport quality, the availability of alternatives and how revenue is used. Without credible alternatives, the charge may burden commuters without changing travel habits.' Which statement follows?",
+    "options": [
+      "A congestion charge always eliminates traffic.",
+      "Its success depends partly on viable travel alternatives.",
+      "Revenue use is irrelevant.",
+      "Public transport quality has no effect."
+    ],
+    "answer": 1,
+    "explanation": "The passage links long-term impact to alternatives and public transport.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-011",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'When a city introduces a congestion charge, traffic may decline initially. The long-term effect, however, depends on public transport quality, the availability of alternatives and how revenue is used. Without credible alternatives, the charge may burden commuters without changing travel habits.'\nWhat does 'credible alternatives' mean in context?",
+    "options": [
+      "Unrealistic options",
+      "Practical and dependable choices",
+      "More expensive roads",
+      "Compulsory car ownership"
+    ],
+    "answer": 1,
+    "explanation": "Credible alternatives are realistic options people can use.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-012",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'When a city introduces a congestion charge, traffic may decline initially. The long-term effect, however, depends on public transport quality, the availability of alternatives and how revenue is used. Without credible alternatives, the charge may burden commuters without changing travel habits.'\nThe author's attitude is best described as:",
+    "options": [
+      "Unconditionally supportive",
+      "Unconditionally opposed",
+      "Qualified and analytical",
+      "Sarcastic"
+    ],
+    "answer": 2,
+    "explanation": "The author recognizes possible benefits but highlights conditions and risks.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-013",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Remote work is sometimes described as a universal solution to commuting and office costs. In practice, its benefits vary with job type, home environment and team coordination needs. A policy that works for a software team may not suit a laboratory or a customer-facing service.' What is the main point?",
+    "options": [
+      "Remote work is suitable for every job.",
+      "Remote work should be assessed according to context.",
+      "Office work is always more productive.",
+      "Team coordination is unnecessary."
+    ],
+    "answer": 1,
+    "explanation": "The passage emphasizes that suitability depends on work and context.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-014",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Remote work is sometimes described as a universal solution to commuting and office costs. In practice, its benefits vary with job type, home environment and team coordination needs. A policy that works for a software team may not suit a laboratory or a customer-facing service.'\nWhich factor is NOT named as influencing remote-work benefits?",
+    "options": [
+      "Job type",
+      "Home environment",
+      "Team coordination",
+      "Employee age"
+    ],
+    "answer": 3,
+    "explanation": "Employee age is not mentioned.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-015",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Remote work is sometimes described as a universal solution to commuting and office costs. In practice, its benefits vary with job type, home environment and team coordination needs. A policy that works for a software team may not suit a laboratory or a customer-facing service.'\nThe phrase 'universal solution' implies:",
+    "options": [
+      "A remedy suitable for all situations",
+      "A temporary experiment",
+      "A local policy",
+      "A costly device"
+    ],
+    "answer": 0,
+    "explanation": "Universal means applying to all cases.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-016",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'The spread of a new technology often follows an uneven path. Early adopters may value novelty, while later users may wait for lower prices, reliable support or proof of usefulness. Adoption is therefore not simply a measure of technical quality; it also reflects trust, cost and social conditions.' Which factor affects adoption besides technical quality?",
+    "options": [
+      "Trust",
+      "Colour only",
+      "The inventor's age",
+      "The device's weight only"
+    ],
+    "answer": 0,
+    "explanation": "Trust is explicitly identified as a factor.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-017",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'The spread of a new technology often follows an uneven path. Early adopters may value novelty, while later users may wait for lower prices, reliable support or proof of usefulness. Adoption is therefore not simply a measure of technical quality; it also reflects trust, cost and social conditions.'\nWhy might later users delay adoption?",
+    "options": [
+      "They dislike all technology.",
+      "They may wait for affordability or evidence of usefulness.",
+      "They always reject innovation.",
+      "They cannot access information."
+    ],
+    "answer": 1,
+    "explanation": "The passage lists lower prices, support and proof of usefulness.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-018",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'The spread of a new technology often follows an uneven path. Early adopters may value novelty, while later users may wait for lower prices, reliable support or proof of usefulness. Adoption is therefore not simply a measure of technical quality; it also reflects trust, cost and social conditions.'\nThe best title for the passage is:",
+    "options": [
+      "Technology and the Moon",
+      "Why Technology Adoption Varies",
+      "The End of Innovation",
+      "Measuring Technical Quality Only"
+    ],
+    "answer": 1,
+    "explanation": "It captures the passage's focus on uneven adoption.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-019",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'A good explanation does more than state that two events occurred together. It identifies a plausible mechanism and considers alternative causes. Correlation can suggest a question worth investigating, but by itself it does not establish causation.' What is the key distinction?",
+    "options": [
+      "Correlation proves causation.",
+      "An explanation requires a mechanism and consideration of alternatives.",
+      "Two events cannot be related.",
+      "Alternative causes should be ignored."
+    ],
+    "answer": 1,
+    "explanation": "The passage distinguishes association from a causal explanation.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-020",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'A good explanation does more than state that two events occurred together. It identifies a plausible mechanism and considers alternative causes. Correlation can suggest a question worth investigating, but by itself it does not establish causation.'\nAccording to the passage, correlation is:",
+    "options": [
+      "Useless in research",
+      "A possible starting point for investigation",
+      "Proof of a mechanism",
+      "Always accidental"
+    ],
+    "answer": 1,
+    "explanation": "Correlation can suggest a question to investigate.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-021",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'A good explanation does more than state that two events occurred together. It identifies a plausible mechanism and considers alternative causes. Correlation can suggest a question worth investigating, but by itself it does not establish causation.'\nWhich claim is consistent with the passage?",
+    "options": [
+      "A and B occurring together proves A caused B.",
+      "A causal claim should examine other possible explanations.",
+      "Mechanisms are irrelevant.",
+      "Only experiments can produce explanations."
+    ],
+    "answer": 1,
+    "explanation": "The passage explicitly recommends considering alternative causes.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-022",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Water conservation campaigns often focus on individual behaviour, such as turning off taps. These actions matter, but household choices operate within larger systems: leakage, pricing, agricultural demand and infrastructure shape total use. Effective conservation combines personal habits with institutional changes.' What is the author's position?",
+    "options": [
+      "Individual action is pointless.",
+      "Only infrastructure matters.",
+      "Both personal behaviour and systemic changes are needed.",
+      "Agriculture has no impact."
+    ],
+    "answer": 2,
+    "explanation": "The passage advocates a combined approach.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-023",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Water conservation campaigns often focus on individual behaviour, such as turning off taps. These actions matter, but household choices operate within larger systems: leakage, pricing, agricultural demand and infrastructure shape total use. Effective conservation combines personal habits with institutional changes.'\nWhich system-level factor is mentioned?",
+    "options": [
+      "Fashion trends",
+      "Leakage",
+      "School uniforms",
+      "Tourism"
+    ],
+    "answer": 1,
+    "explanation": "Leakage is explicitly listed.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-024",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Water conservation campaigns often focus on individual behaviour, such as turning off taps. These actions matter, but household choices operate within larger systems: leakage, pricing, agricultural demand and infrastructure shape total use. Effective conservation combines personal habits with institutional changes.'\nThe word 'institutional' most nearly refers to:",
+    "options": [
+      "Related to organized systems and authorities",
+      "Personal and private",
+      "Accidental",
+      "Temporary"
+    ],
+    "answer": 0,
+    "explanation": "Institutional changes involve organizations, systems or authorities.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-025",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Historical maps are valuable records, but they should not be read as neutral photographs. Their makers selected what to show, used symbols familiar to particular audiences and sometimes reflected political priorities. Reading a map critically means asking who made it, for whom and for what purpose.' What does the passage imply?",
+    "options": [
+      "Maps contain no useful information.",
+      "Maps may reflect the choices and priorities of their makers.",
+      "All maps are deliberately false.",
+      "Symbols have universal meanings."
+    ],
+    "answer": 1,
+    "explanation": "The passage highlights selection and possible bias in map-making.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-026",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Historical maps are valuable records, but they should not be read as neutral photographs. Their makers selected what to show, used symbols familiar to particular audiences and sometimes reflected political priorities. Reading a map critically means asking who made it, for whom and for what purpose.'\nWhich question is recommended when reading a historical map?",
+    "options": [
+      "What is the paper weight?",
+      "Who made it and for whom?",
+      "How many colours are used?",
+      "Was it printed recently?"
+    ],
+    "answer": 1,
+    "explanation": "The final sentence explicitly recommends asking who made it and for what audience/purpose.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-027",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'Historical maps are valuable records, but they should not be read as neutral photographs. Their makers selected what to show, used symbols familiar to particular audiences and sometimes reflected political priorities. Reading a map critically means asking who made it, for whom and for what purpose.'\nThe word 'neutral' in the passage is closest to:",
+    "options": [
+      "Unbiased",
+      "Colourless",
+      "Modern",
+      "Detailed"
+    ],
+    "answer": 0,
+    "explanation": "Neutral means not favouring a particular perspective.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-028",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'In education, feedback is most useful when it arrives while a learner can still act on it. A score alone indicates performance but may not show how to improve. Specific comments that identify a gap and suggest a next step can turn assessment into learning.' What makes feedback useful?",
+    "options": [
+      "It is delayed indefinitely.",
+      "It gives actionable, specific guidance.",
+      "It contains only a score.",
+      "It avoids identifying weaknesses."
+    ],
+    "answer": 1,
+    "explanation": "The passage emphasizes timely comments with a gap and a next step.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-029",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'In education, feedback is most useful when it arrives while a learner can still act on it. A score alone indicates performance but may not show how to improve. Specific comments that identify a gap and suggest a next step can turn assessment into learning.'\nWhat limitation of a score is identified?",
+    "options": [
+      "It is always inaccurate.",
+      "It may not explain how to improve.",
+      "It takes too long to calculate.",
+      "It cannot indicate performance."
+    ],
+    "answer": 1,
+    "explanation": "A score indicates performance but may not guide improvement.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-RC-030",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'In education, feedback is most useful when it arrives while a learner can still act on it. A score alone indicates performance but may not show how to improve. Specific comments that identify a gap and suggest a next step can turn assessment into learning.'\nChoose the most suitable summary.",
+    "options": [
+      "Assessment should be removed from education.",
+      "Timely and specific feedback helps learners improve beyond what a score alone can provide.",
+      "Scores are more useful than comments.",
+      "Feedback should focus only on errors."
+    ],
+    "answer": 1,
+    "explanation": "This captures the passage's central contrast and recommendation.",
+    "tags": [
+      "gate",
+      "verbal",
+      "reading-comprehension"
+    ]
+  },
+  {
+    "code": "GV-NS-001",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange the sentences in a logical order: P. Finally, the committee approved the revised plan. Q. The team first identified the project's main risks. R. It then proposed measures to reduce them. S. The proposal was reviewed at the next meeting.",
+    "options": [
+      "Q-R-S-P",
+      "P-Q-R-S",
+      "R-Q-P-S",
+      "S-P-Q-R"
+    ],
+    "answer": 0,
+    "explanation": "Identify risks, propose measures, review proposal, then approve the plan.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-002",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. As a result, the experiment had to be repeated. Q. The researcher calibrated the instrument. R. However, the first readings were inconsistent. S. She discovered that the sensor had been loosely connected.",
+    "options": [
+      "Q-R-S-P",
+      "R-Q-P-S",
+      "S-P-Q-R",
+      "P-S-R-Q"
+    ],
+    "answer": 0,
+    "explanation": "Calibration precedes readings; inconsistency leads to finding the loose connection and repeating the experiment.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-003",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The seeds were then transferred to prepared soil. Q. First, the seeds were soaked overnight. R. After a week, the first shoots appeared. S. They were watered regularly and kept in sunlight.",
+    "options": [
+      "Q-P-S-R",
+      "P-Q-R-S",
+      "S-Q-P-R",
+      "R-S-Q-P"
+    ],
+    "answer": 0,
+    "explanation": "Soak, transfer, care for seeds, then observe shoots.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-004",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The conclusion was therefore postponed. Q. The survey received very few responses. R. The researchers extended the response period. S. Even after the extension, the sample remained small.",
+    "options": [
+      "Q-R-S-P",
+      "R-Q-P-S",
+      "P-Q-R-S",
+      "S-P-R-Q"
+    ],
+    "answer": 0,
+    "explanation": "Low responses prompted an extension; the sample remained small, so conclusion was postponed.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-005",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The city introduced dedicated cycling lanes. Q. A year later, cycling had become more common on the route. R. Residents had complained about unsafe road conditions. S. The council reviewed accident data before making the change.",
+    "options": [
+      "R-S-P-Q",
+      "P-Q-R-S",
+      "S-R-Q-P",
+      "Q-P-S-R"
+    ],
+    "answer": 0,
+    "explanation": "Complaints led to review, then intervention, then later outcome.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-006",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The final version was checked for errors. Q. The author prepared an initial draft. R. The editor suggested several changes. S. The author revised the draft accordingly.",
+    "options": [
+      "Q-R-S-P",
+      "R-Q-P-S",
+      "P-Q-S-R",
+      "S-P-R-Q"
+    ],
+    "answer": 0,
+    "explanation": "Draft, editorial suggestions, revision, proofreading.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-007",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. Consequently, the river level began to fall. Q. Heavy rainfall continued for three days. R. The rain stopped and the drainage channels cleared. S. Several low-lying areas were flooded.",
+    "options": [
+      "Q-S-R-P",
+      "S-Q-P-R",
+      "R-P-Q-S",
+      "P-R-S-Q"
+    ],
+    "answer": 0,
+    "explanation": "Rain causes flooding; when it stops and drainage clears, river level falls.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-008",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. She compared the prices and warranty terms. Q. She shortlisted three laptops. R. She finally selected the model that met her needs. S. She first listed the tasks she needed the laptop for.",
+    "options": [
+      "S-Q-P-R",
+      "Q-S-R-P",
+      "P-Q-S-R",
+      "R-P-Q-S"
+    ],
+    "answer": 0,
+    "explanation": "Define needs, shortlist, compare, select.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-009",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The audience was then invited to ask questions. Q. The speaker began by outlining the problem. R. She presented the evidence supporting her proposal. S. She ended with three recommendations.",
+    "options": [
+      "Q-R-S-P",
+      "P-Q-R-S",
+      "R-Q-P-S",
+      "S-P-Q-R"
+    ],
+    "answer": 0,
+    "explanation": "A presentation typically moves from problem to evidence, recommendations, questions.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-010",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The mechanic identified a worn-out belt. Q. The engine made an unusual noise. R. After replacing it, the noise disappeared. S. The owner took the vehicle to a service centre.",
+    "options": [
+      "Q-S-P-R",
+      "P-Q-S-R",
+      "S-R-Q-P",
+      "R-P-S-Q"
+    ],
+    "answer": 0,
+    "explanation": "Noise leads to service visit, diagnosis, repair and result.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-011",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The team analysed the feedback. Q. They released a beta version to a small group. R. Several users reported navigation difficulties. S. The interface was redesigned before the full launch.",
+    "options": [
+      "Q-R-P-S",
+      "P-Q-S-R",
+      "R-S-Q-P",
+      "S-P-R-Q"
+    ],
+    "answer": 0,
+    "explanation": "Beta release, feedback, analysis, redesign.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-012",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The roots absorbed water from the soil. Q. The plant began to recover. R. The gardener moved it away from direct afternoon sunlight. S. Its leaves had started wilting in the heat.",
+    "options": [
+      "S-R-P-Q",
+      "R-S-Q-P",
+      "P-Q-S-R",
+      "Q-P-R-S"
+    ],
+    "answer": 0,
+    "explanation": "Wilting is observed, plant is moved, roots absorb water, recovery follows.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-013",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The court examined the evidence. Q. A complaint was filed against the decision. R. It delivered its judgement after hearing both sides. S. The original authority had issued an order.",
+    "options": [
+      "S-Q-P-R",
+      "Q-S-R-P",
+      "P-R-S-Q",
+      "R-P-Q-S"
+    ],
+    "answer": 0,
+    "explanation": "Order, complaint, examination, judgement.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-014",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The lights went out across the building. Q. The backup generator started automatically. R. The maintenance team later found a faulty circuit. S. Normal power was restored after the repair.",
+    "options": [
+      "P-Q-R-S",
+      "Q-P-S-R",
+      "R-S-P-Q",
+      "S-R-Q-P"
+    ],
+    "answer": 0,
+    "explanation": "Power failure triggers backup; fault is found and repaired; normal power returns.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-015",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The data were cleaned to remove duplicate entries. Q. The analyst collected responses from participants. R. The results were presented in a report. S. The cleaned data were then analysed.",
+    "options": [
+      "Q-P-S-R",
+      "P-Q-R-S",
+      "S-R-Q-P",
+      "R-S-P-Q"
+    ],
+    "answer": 0,
+    "explanation": "Collect, clean, analyse, report.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-016",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The seedlings were planted along the roadside. Q. The residents organized a tree-planting drive. R. Volunteers watered and monitored them. S. Several months later, many had begun to grow well.",
+    "options": [
+      "Q-P-R-S",
+      "P-Q-S-R",
+      "R-S-Q-P",
+      "S-R-P-Q"
+    ],
+    "answer": 0,
+    "explanation": "Organize drive, plant seedlings, care for them, observe growth.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-017",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The parcel was dispatched from the warehouse. Q. The customer placed an order online. R. A delivery agent brought it to the customer's address. S. The warehouse confirmed that the item was in stock.",
+    "options": [
+      "Q-S-P-R",
+      "S-Q-R-P",
+      "P-Q-S-R",
+      "R-P-Q-S"
+    ],
+    "answer": 0,
+    "explanation": "Order, stock confirmation, dispatch, delivery.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-018",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The speaker checked the microphone. Q. The audience entered the hall. R. The event began with a welcome address. S. The organizers arranged the seats and tested the equipment.",
+    "options": [
+      "S-P-Q-R",
+      "Q-S-R-P",
+      "P-S-R-Q",
+      "R-Q-P-S"
+    ],
+    "answer": 0,
+    "explanation": "Organizers prepare venue, speaker checks microphone, audience enters, event begins.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-019",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The hypothesis was revised. Q. The initial results did not support the prediction. R. A new experiment was designed. S. The revised hypothesis was tested.",
+    "options": [
+      "Q-P-R-S",
+      "P-Q-S-R",
+      "R-S-Q-P",
+      "S-R-P-Q"
+    ],
+    "answer": 0,
+    "explanation": "Unexpected results lead to revision, a new experiment, and testing.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-020",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The hikers checked the weather forecast. Q. They packed water, food and emergency supplies. R. They began the trek early in the morning. S. They reached the summit before noon.",
+    "options": [
+      "P-Q-R-S",
+      "Q-P-S-R",
+      "R-S-P-Q",
+      "S-R-Q-P"
+    ],
+    "answer": 0,
+    "explanation": "Check conditions, pack, start, reach destination.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-021",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The company investigated the cause of the delay. Q. Customers began reporting late deliveries. R. It changed its distribution schedule. S. Delivery times improved over the following weeks.",
+    "options": [
+      "Q-P-R-S",
+      "P-Q-S-R",
+      "R-S-Q-P",
+      "S-R-P-Q"
+    ],
+    "answer": 0,
+    "explanation": "Complaints trigger investigation, schedule change, then improvement.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-022",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The museum acquired the sculpture. Q. Experts authenticated the artwork. R. It was displayed in a new gallery. S. A private collector offered it to the museum.",
+    "options": [
+      "S-Q-P-R",
+      "Q-S-R-P",
+      "P-R-S-Q",
+      "R-P-Q-S"
+    ],
+    "answer": 0,
+    "explanation": "Offer, authentication, acquisition, display.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-023",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The fire alarm sounded. Q. Everyone evacuated through the marked exits. R. Fire officers inspected the building. S. They confirmed it was safe to re-enter.",
+    "options": [
+      "P-Q-R-S",
+      "Q-P-S-R",
+      "R-S-P-Q",
+      "S-R-Q-P"
+    ],
+    "answer": 0,
+    "explanation": "Alarm, evacuation, inspection, clearance.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-024",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The proposal was submitted to the funding agency. Q. The researchers estimated the project's cost. R. They refined the objectives and methodology. S. The agency later requested a clarification.",
+    "options": [
+      "R-Q-P-S",
+      "Q-P-R-S",
+      "P-S-Q-R",
+      "S-R-P-Q"
+    ],
+    "answer": 0,
+    "explanation": "Refine proposal, estimate cost, submit, receive request for clarification.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-025",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The software was installed on the test machine. Q. The developers fixed the reported bugs. R. Testers found several errors during trial use. S. A stable version was released.",
+    "options": [
+      "P-R-Q-S",
+      "R-P-S-Q",
+      "Q-S-P-R",
+      "S-Q-R-P"
+    ],
+    "answer": 0,
+    "explanation": "Install, test and find bugs, fix them, release stable version.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-026",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The candidate read the instructions carefully. Q. She reviewed her answers before submitting. R. She completed the questions within the allotted time. S. The invigilator distributed the question papers.",
+    "options": [
+      "S-P-R-Q",
+      "P-S-Q-R",
+      "R-Q-S-P",
+      "Q-R-P-S"
+    ],
+    "answer": 0,
+    "explanation": "Papers distributed, candidate reads instructions, answers, reviews and submits.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-027",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The old bridge was closed to traffic. Q. Engineers inspected its structure. R. Repair work began the following week. S. The inspection revealed cracks in two support beams.",
+    "options": [
+      "Q-S-P-R",
+      "P-Q-R-S",
+      "S-Q-P-R",
+      "R-P-Q-S"
+    ],
+    "answer": 0,
+    "explanation": "Inspection reveals cracks, bridge is closed, repairs begin.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-028",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The librarian searched the catalogue. Q. The student asked for a book on linguistics. R. She located the book on the second floor. S. The student borrowed it at the desk.",
+    "options": [
+      "Q-P-R-S",
+      "P-Q-S-R",
+      "R-S-Q-P",
+      "S-R-P-Q"
+    ],
+    "answer": 0,
+    "explanation": "Request, catalogue search, location, borrowing.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-029",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The crops were harvested. Q. The farmer prepared the field and sowed the seeds. R. The plants grew after regular watering. S. The seedlings emerged from the soil.",
+    "options": [
+      "Q-S-R-P",
+      "S-Q-P-R",
+      "P-R-S-Q",
+      "R-P-Q-S"
+    ],
+    "answer": 0,
+    "explanation": "Sowing precedes emergence, growth, and harvest.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  },
+  {
+    "code": "GV-NS-030",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Arrange: P. The final report summarized the findings. Q. The team formulated a research question. R. They gathered relevant data. S. The data were analysed to identify patterns.",
+    "options": [
+      "Q-R-S-P",
+      "R-Q-P-S",
+      "P-Q-R-S",
+      "S-P-R-Q"
+    ],
+    "answer": 0,
+    "explanation": "Question, data collection, analysis, report.",
+    "tags": [
+      "gate",
+      "verbal",
+      "para-jumbles"
+    ]
+  }
+]
