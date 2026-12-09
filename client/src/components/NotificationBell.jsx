@@ -510,9 +510,26 @@ export default function NotificationBell({ compact = false }) {
                           pickRecipient(member);
                         }}
                       >
-                        <strong>{member.name}</strong>
-                        <small>@{member.username}</small>
-                        {member.note || member.email ? <small>{member.note || member.email}</small> : null}
+                        {member.profileImage?.url || member.profilePhoto?.url || member.avatarUrl ? (
+                          <img
+                            className="recipient-avatar"
+                            src={member.profileImage?.url || member.profilePhoto?.url || member.avatarUrl}
+                            alt=""
+                          />
+                        ) : (
+                          <span className="recipient-avatar recipient-avatar--fallback" aria-hidden="true">
+                            {member.username === 'all' ? (
+                              <i className="bi bi-people-fill" />
+                            ) : (
+                              (member.name || member.username || '?').slice(0, 1).toUpperCase()
+                            )}
+                          </span>
+                        )}
+                        <div className="recipient-meta">
+                          <strong>{member.name}</strong>
+                          <small>@{member.username}</small>
+                          {member.note || member.email ? <small>{member.note || member.email}</small> : null}
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -521,7 +538,7 @@ export default function NotificationBell({ compact = false }) {
               <small className="update-publisher-hint">
                 The update stays public. This only controls who receives the notification and email.
               </small>
-              <BroadcastOptions value={broadcastOptions} onChange={setBroadcastOptions} />
+              <BroadcastOptions value={broadcastOptions} onChange={setBroadcastOptions} allowEmail />
             </div>
 
             <footer className="update-publisher-footer">
