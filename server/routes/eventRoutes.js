@@ -572,6 +572,8 @@ router.patch('/:id', protect, adminOnly, handleBannerUpload, async (req, res) =>
       });
     }
 
+    const wasPublished = existing.status === 'published';
+
     const candidate = {
       title: req.body.title ?? existing.title,
       category: req.body.category ?? existing.category,
@@ -652,12 +654,18 @@ router.patch('/:id', protect, adminOnly, handleBannerUpload, async (req, res) =>
       };
     }
 
-    const wasPublished = existing.status === 'published';
     await existing.save();
 
-    if (!wasPublished && existing.status === 'published') {
+    const isExplicitlyRequested = (value) => value === true || value === 'true';
+    const shouldBroadcastOnEdit =
+      existing.status === 'published' &&
+      (!wasPublished ||
+        isExplicitlyRequested(req.body.sendNotification) ||
+        isExplicitlyRequested(req.body.sendEmail));
+
+    if (shouldBroadcastOnEdit) {
       await broadcastUpdate({
-        title: `New event: ${existing.title}`,
+        title: `${wasPublished ? 'Updated event' : 'New event'}: ${existing.title}`,
         // Date, time and place first: the key facts of the event.
         body: `${eventFactsText(existing)}
 
