@@ -53,7 +53,7 @@ function card(c, state = {}) {
     tags: c.tags,
     points: c.points,
     estMinutes: c.estMinutes,
-    languages: c.languages,
+    languages: SUPPORTED_LANGUAGES,
     featured: c.featured,
     summary: c.statement.replace(/\s+/g, ' ').slice(0, 160),
     publishedAt: c.publishedAt,
@@ -170,8 +170,8 @@ async function prepare(req, res) {
     res.status(404).json({ message: 'Challenge not found.' });
     return null;
   }
-  if (!challenge.languages.includes(language) || !SUPPORTED_LANGUAGES.includes(language)) {
-    res.status(400).json({ message: 'Choose one of the languages accepted by this challenge.' });
+  if (!SUPPORTED_LANGUAGES.includes(language)) {
+    res.status(400).json({ message: 'Choose a supported language.' });
     return null;
   }
   if (typeof code !== 'string' || !code.trim() || code.length > MAX_CODE) {
