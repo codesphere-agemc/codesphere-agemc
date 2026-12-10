@@ -1,0 +1,7442 @@
+[
+  {
+    "code": "PB-VA-001",
+    "statement": "Neither of the answers ___ correct.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "are",
+      "have been",
+      "is",
+      "were"
+    ],
+    "answer": 2,
+    "explanation": "\"Neither\" is singular and takes the singular verb \"is\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-002",
+    "statement": "Each of the students ___ a notebook.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "were",
+      "has",
+      "are having",
+      "have"
+    ],
+    "answer": 1,
+    "explanation": "\"Each\" is a singular pronoun and requires the singular verb \"has\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-003",
+    "statement": "She is senior ___ her colleague.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "from",
+      "than",
+      "with",
+      "to"
+    ],
+    "answer": 3,
+    "explanation": "Adjectives ending in \"-ior\" such as \"senior\", \"junior\", and \"inferior\" take the preposition \"to\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-004",
+    "statement": "Hardly had we arrived ___ the show began.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "when",
+      "than",
+      "then",
+      "that"
+    ],
+    "answer": 0,
+    "explanation": "\"Hardly ... when\" is the standard correlative conjunction pair.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-005",
+    "statement": "If I ___ you, I would reconsider.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "be",
+      "am",
+      "was",
+      "were"
+    ],
+    "answer": 3,
+    "explanation": "Hypothetical second-conditional statements use the subjunctive \"were\" (\"If I were you\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-006",
+    "statement": "The news ___ encouraging.",
+    "topic": "grammar",
+    "difficulty": "very-easy",
+    "options": [
+      "is",
+      "are",
+      "have",
+      "were"
+    ],
+    "answer": 0,
+    "explanation": "\"News\" is an uncountable noun that is singular in form and takes the singular verb \"is\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-007",
+    "statement": "I look forward to ___ you.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "met",
+      "have met",
+      "meet",
+      "meeting"
+    ],
+    "answer": 3,
+    "explanation": "In \"look forward to\", \"to\" is a preposition and must be followed by a gerund (\"meeting\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-008",
+    "statement": "By next June, he ___ here for five years.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "has worked",
+      "will have worked",
+      "works",
+      "worked"
+    ],
+    "answer": 1,
+    "explanation": "\"By next June\" indicates completion before a future point, requiring the future perfect tense \"will have worked\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-009",
+    "statement": "The number of applicants ___ rising.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "are",
+      "were",
+      "is",
+      "have"
+    ],
+    "answer": 2,
+    "explanation": "\"The number of + plural noun\" takes a singular verb (\"is\"), unlike \"A number of\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-010",
+    "statement": "A number of applicants ___ waiting.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "are",
+      "is",
+      "has",
+      "was"
+    ],
+    "answer": 0,
+    "explanation": "\"A number of + plural noun\" means \"several\" and takes a plural verb (\"are\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-011",
+    "statement": "She has lived here ___ 2020.",
+    "topic": "fill-in-the-blanks",
+    "difficulty": "very-easy",
+    "options": [
+      "during",
+      "from",
+      "since",
+      "for"
+    ],
+    "answer": 2,
+    "explanation": "\"Since\" is used with a specific starting point in time (2020) in perfect tenses.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-013",
+    "statement": "No sooner had the bell rung ___ the students left.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "as",
+      "then",
+      "than",
+      "when"
+    ],
+    "answer": 2,
+    "explanation": "\"No sooner\" is always paired with \"than\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-014",
+    "statement": "The furniture ___ delivered yesterday.",
+    "topic": "grammar",
+    "difficulty": "very-easy",
+    "options": [
+      "was",
+      "have",
+      "are",
+      "were"
+    ],
+    "answer": 0,
+    "explanation": "\"Furniture\" is an uncountable singular noun and takes the singular past verb \"was\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-015",
+    "statement": "She speaks as if she ___ the answer.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "has known",
+      "knows",
+      "knew",
+      "will know"
+    ],
+    "answer": 2,
+    "explanation": "\"As if\" expressing a hypothetical/unreal situation takes the past subjunctive (\"knew\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-016",
+    "statement": "The report, along with its appendices, ___ ready.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "were",
+      "are",
+      "have",
+      "is"
+    ],
+    "answer": 3,
+    "explanation": "Phrases like \"along with its appendices\" do not change the number of the singular subject \"The report\", so \"is\" is correct.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-017",
+    "statement": "He denied ___ the document.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "taking",
+      "to take",
+      "taken",
+      "take"
+    ],
+    "answer": 0,
+    "explanation": "The verb \"deny\" is followed by a gerund (\"taking\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-018",
+    "statement": "The child was accused ___ cheating.",
+    "topic": "fill-in-the-blanks",
+    "difficulty": "very-easy",
+    "options": [
+      "for",
+      "by",
+      "of",
+      "with"
+    ],
+    "answer": 2,
+    "explanation": "\"Accused\" collocates with the preposition \"of\" (\"accused of\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-019",
+    "statement": "I would rather read ___ watch television.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "to",
+      "instead",
+      "than",
+      "but"
+    ],
+    "answer": 2,
+    "explanation": "\"Would rather ... than\" is the standard comparative preference structure.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-020",
+    "statement": "The manager requested that the form ___ signed.",
+    "topic": "grammar",
+    "difficulty": "easy",
+    "options": [
+      "be",
+      "was",
+      "being",
+      "is"
+    ],
+    "answer": 0,
+    "explanation": "Verbs of request/demand (\"requested that...\") take the bare subjunctive infinitive (\"be\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-101",
+    "statement": "Synonym of 'abundant'",
+    "topic": "synonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "fragile",
+      "plentiful",
+      "ordinary",
+      "scarce"
+    ],
+    "answer": 1,
+    "explanation": "\"Abundant\" means existing in large quantities; \"plentiful\" is its synonym.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-102",
+    "statement": "Antonym of 'reluctant'",
+    "topic": "antonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "hesitant",
+      "willing",
+      "cautious",
+      "unwilling"
+    ],
+    "answer": 1,
+    "explanation": "\"Reluctant\" means unwilling or hesitant; its antonym is \"willing\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-103",
+    "statement": "'Mitigate' means",
+    "topic": "vocabulary",
+    "difficulty": "easy",
+    "options": [
+      "intensify",
+      "lessen",
+      "measure",
+      "postpone"
+    ],
+    "answer": 1,
+    "explanation": "\"Mitigate\" means to make something less severe, harmful, or painful (\"lessen\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-104",
+    "statement": "Synonym of 'concise'",
+    "topic": "synonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "brief",
+      "unclear",
+      "decorative",
+      "lengthy"
+    ],
+    "answer": 0,
+    "explanation": "\"Concise\" means giving a lot of information clearly in a few words (\"brief\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-105",
+    "statement": "Antonym of 'obsolete'",
+    "topic": "antonyms",
+    "difficulty": "easy",
+    "options": [
+      "current",
+      "ancient",
+      "unused",
+      "outdated"
+    ],
+    "answer": 0,
+    "explanation": "\"Obsolete\" means out of date; its antonym is \"current\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-106",
+    "statement": "'Pragmatic' means",
+    "topic": "vocabulary",
+    "difficulty": "easy",
+    "options": [
+      "careless",
+      "practical",
+      "impulsive",
+      "idealistic"
+    ],
+    "answer": 1,
+    "explanation": "\"Pragmatic\" means dealing with things sensibly and realistically (\"practical\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-107",
+    "statement": "'Ambiguous' means",
+    "topic": "vocabulary",
+    "difficulty": "easy",
+    "options": [
+      "easy to verify",
+      "highly detailed",
+      "open to more than one interpretation",
+      "completely false"
+    ],
+    "answer": 2,
+    "explanation": "\"Ambiguous\" describes something unclear or open to multiple interpretations.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-108",
+    "statement": "'Meticulous' means",
+    "topic": "vocabulary",
+    "difficulty": "easy",
+    "options": [
+      "extremely quick",
+      "unusually loud",
+      "easily distracted",
+      "very careful"
+    ],
+    "answer": 3,
+    "explanation": "\"Meticulous\" means showing great attention to detail (\"very careful\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-109",
+    "statement": "Antonym of 'expand'",
+    "topic": "antonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "enlarge",
+      "extend",
+      "increase",
+      "contract"
+    ],
+    "answer": 3,
+    "explanation": "\"Expand\" means to grow larger; its antonym is \"contract\" (shrink).",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-110",
+    "statement": "'Inevitable' means",
+    "topic": "vocabulary",
+    "difficulty": "easy",
+    "options": [
+      "already completed",
+      "unlikely to occur",
+      "certain to happen",
+      "easy to prevent"
+    ],
+    "answer": 2,
+    "explanation": "\"Inevitable\" means unavoidable or certain to happen.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-111",
+    "statement": "Synonym of 'diligent'",
+    "topic": "synonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "hard-working",
+      "negligent",
+      "indifferent",
+      "reckless"
+    ],
+    "answer": 0,
+    "explanation": "\"Diligent\" means having or showing care and conscientiousness in one's work (\"hard-working\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-112",
+    "statement": "Antonym of 'transparent'",
+    "topic": "antonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "obvious",
+      "clear",
+      "visible",
+      "opaque"
+    ],
+    "answer": 3,
+    "explanation": "\"Transparent\" allows light or meaning through clearly; its antonym is \"opaque\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-113",
+    "statement": "'Candid' means",
+    "topic": "vocabulary",
+    "difficulty": "easy",
+    "options": [
+      "hostile",
+      "frank",
+      "uncertain",
+      "secretive"
+    ],
+    "answer": 1,
+    "explanation": "\"Candid\" means truthful and straightforward (\"frank\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-114",
+    "statement": "Synonym of 'commend'",
+    "topic": "synonyms",
+    "difficulty": "easy",
+    "options": [
+      "ignore",
+      "praise",
+      "question",
+      "criticise"
+    ],
+    "answer": 1,
+    "explanation": "\"Commend\" means to praise formally or officially.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-115",
+    "statement": "Antonym of 'temporary'",
+    "topic": "antonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "brief",
+      "passing",
+      "permanent",
+      "short-lived"
+    ],
+    "answer": 2,
+    "explanation": "\"Temporary\" lasts for a limited time; its antonym is \"permanent\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-116",
+    "statement": "'Resilient' means",
+    "topic": "vocabulary",
+    "difficulty": "easy",
+    "options": [
+      "unwilling to change",
+      "easily damaged",
+      "able to recover quickly",
+      "always successful"
+    ],
+    "answer": 2,
+    "explanation": "\"Resilient\" means able to withstand or recover quickly from difficult conditions.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-117",
+    "statement": "Synonym of 'plausible'",
+    "topic": "synonyms",
+    "difficulty": "easy",
+    "options": [
+      "complicated",
+      "irrelevant",
+      "impossible",
+      "believable"
+    ],
+    "answer": 3,
+    "explanation": "\"Plausible\" means seeming reasonable or probable (\"believable\").",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-118",
+    "statement": "Antonym of 'hostile'",
+    "topic": "antonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "violent",
+      "unfriendly",
+      "aggressive",
+      "friendly"
+    ],
+    "answer": 3,
+    "explanation": "\"Hostile\" means unfriendly or antagonistic; its antonym is \"friendly\".",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-119",
+    "statement": "'Scrutinise' means",
+    "topic": "vocabulary",
+    "difficulty": "easy",
+    "options": [
+      "accept blindly",
+      "avoid completely",
+      "summarise briefly",
+      "examine closely"
+    ],
+    "answer": 3,
+    "explanation": "\"Scrutinise\" means to examine or inspect closely and thoroughly.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-120",
+    "statement": "Synonym of 'innovative'",
+    "topic": "synonyms",
+    "difficulty": "very-easy",
+    "options": [
+      "imitative",
+      "original",
+      "routine",
+      "outdated"
+    ],
+    "answer": 1,
+    "explanation": "\"Innovative\" means introducing new ideas; \"original\" is its synonym.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-151",
+    "statement": "'At the eleventh hour' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "easy",
+    "options": [
+      "at regular intervals",
+      "after a long delay",
+      "very early",
+      "at the last possible moment"
+    ],
+    "answer": 3,
+    "explanation": "\"At the eleventh hour\" means at the latest possible moment before it is too late.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-152",
+    "statement": "'Break the ice' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "make a mistake",
+      "avoid discussion",
+      "start a friendly conversation",
+      "end a relationship"
+    ],
+    "answer": 2,
+    "explanation": "\"Break the ice\" means to do or say something to relieve tension and start a friendly conversation.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-153",
+    "statement": "'A blessing in disguise' is",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "something good that first seemed bad",
+      "a hidden danger",
+      "a reward",
+      "an obvious advantage"
+    ],
+    "answer": 0,
+    "explanation": "\"A blessing in disguise\" is a misfortune or bad situation that unexpectedly results in something good.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-154",
+    "statement": "'Call it a day' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "begin a task",
+      "make a phone call",
+      "work overtime",
+      "stop working for the day"
+    ],
+    "answer": 3,
+    "explanation": "\"Call it a day\" means to decide to stop working on something for the rest of the day.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-155",
+    "statement": "'Once in a blue moon' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "twice a week",
+      "very rarely",
+      "at night",
+      "every month"
+    ],
+    "answer": 1,
+    "explanation": "\"Once in a blue moon\" means very rarely.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-156",
+    "statement": "'Burn the midnight oil' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "easy",
+    "options": [
+      "waste electricity",
+      "work late into the night",
+      "sleep late",
+      "start at dawn"
+    ],
+    "answer": 1,
+    "explanation": "\"Burn the midnight oil\" means to read or work late into the night.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-157",
+    "statement": "'The ball is in your court' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "it is your decision now",
+      "the matter is settled",
+      "you have won",
+      "you should leave"
+    ],
+    "answer": 0,
+    "explanation": "\"The ball is in your court\" means it is up to you to make the next decision or step.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-158",
+    "statement": "'Hit the nail on the head' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "easy",
+    "options": [
+      "make a guess",
+      "work hard",
+      "cause an accident",
+      "identify the exact point"
+    ],
+    "answer": 3,
+    "explanation": "\"Hit the nail on the head\" means to describe or identify something with complete accuracy.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-159",
+    "statement": "'Spill the beans' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "waste food",
+      "make a mess",
+      "avoid responsibility",
+      "reveal a secret"
+    ],
+    "answer": 3,
+    "explanation": "\"Spill the beans\" means to reveal secret or confidential information.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-160",
+    "statement": "'Under the weather' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "feeling unwell",
+      "being confused",
+      "feeling energetic",
+      "standing outside"
+    ],
+    "answer": 0,
+    "explanation": "\"Under the weather\" means feeling slightly sick or unwell.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-161",
+    "statement": "'Bite the bullet' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "easy",
+    "options": [
+      "avoid a challenge",
+      "argue loudly",
+      "face a difficult situation bravely",
+      "act carelessly"
+    ],
+    "answer": 2,
+    "explanation": "\"Bite the bullet\" means to endure a painful or difficult situation with courage.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-162",
+    "statement": "'Cost an arm and a leg' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "cause injury",
+      "be very expensive",
+      "be free",
+      "require little effort"
+    ],
+    "answer": 1,
+    "explanation": "\"Cost an arm and a leg\" means to be extremely expensive.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-163",
+    "statement": "'On the same page' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "in agreement",
+      "equally ranked",
+      "reading the same book",
+      "in different teams"
+    ],
+    "answer": 0,
+    "explanation": "\"On the same page\" means thinking in a similar way or in agreement.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-164",
+    "statement": "'Add fuel to the fire' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "calm someone",
+      "make a bad situation worse",
+      "solve a conflict",
+      "start a project"
+    ],
+    "answer": 1,
+    "explanation": "\"Add fuel to the fire\" means to worsen an already bad or tense situation.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-165",
+    "statement": "'Keep an eye on' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "criticise openly",
+      "ignore deliberately",
+      "watch carefully",
+      "look away"
+    ],
+    "answer": 2,
+    "explanation": "\"Keep an eye on\" means to watch or monitor something or someone carefully.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-166",
+    "statement": "'Make ends meet' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "easy",
+    "options": [
+      "manage within one's income",
+      "avoid a bill",
+      "connect objects",
+      "finish early"
+    ],
+    "answer": 0,
+    "explanation": "\"Make ends meet\" means to earn just enough money to cover basic living expenses.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-167",
+    "statement": "'A piece of cake' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "risky",
+      "confusing",
+      "very expensive",
+      "very easy"
+    ],
+    "answer": 3,
+    "explanation": "\"A piece of cake\" means something very easy to do.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-168",
+    "statement": "'Barking up the wrong tree' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "easy",
+    "options": [
+      "following a mistaken idea",
+      "complaining loudly",
+      "working outdoors",
+      "choosing best option"
+    ],
+    "answer": 0,
+    "explanation": "\"Barking up the wrong tree\" means pursuing a mistaken or misguided line of thought or action.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-169",
+    "statement": "'In hot water' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "very-easy",
+    "options": [
+      "in trouble",
+      "feeling warm",
+      "in good health",
+      "in a hurry"
+    ],
+    "answer": 0,
+    "explanation": "\"In hot water\" means in serious trouble or difficulty.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-VA-170",
+    "statement": "'Through thick and thin' means",
+    "topic": "idioms-and-phrases",
+    "difficulty": "easy",
+    "options": [
+      "with difficulty only",
+      "without preparation",
+      "very quickly",
+      "in good and bad times"
+    ],
+    "answer": 3,
+    "explanation": "\"Through thick and thin\" means under all circumstances, both good and bad.",
+    "category": "verbal"
+  },
+  {
+    "code": "PB-QA-201",
+    "statement": "If x² = 4 and x is positive, find x.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "2",
+      "-2",
+      "4",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "Since x > 0 and 2² = 4, x = 2.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-202",
+    "statement": "Expand (x + 5)(x + 4).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² + 9x + 20",
+      "x² + 9",
+      "x² − 9x + 20",
+      "x² + 20x + 9"
+    ],
+    "answer": 0,
+    "explanation": "(x + 5)(x + 4) = x² + (5 + 4)x + 5×4 = x² + 9x + 20.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-203",
+    "statement": "Find the area of a triangle with base 8 cm and height 12 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "96 cm²",
+      "192 cm²",
+      "48 cm²",
+      "20 cm²"
+    ],
+    "answer": 2,
+    "explanation": "Area = ½ × base × height = ½ × 8 × 12 = 48 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-204",
+    "statement": "Find the mean of 16, 10, 9, 13, 5.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "13.25",
+      "11.6",
+      "9.6",
+      "10.6"
+    ],
+    "answer": 3,
+    "explanation": "Sum = 16 + 10 + 9 + 13 + 5 = 53. Mean = 53 / 5 = 10.6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-205",
+    "statement": "If x² = 81 and x is positive, find x.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "10",
+      "-9",
+      "9",
+      "81"
+    ],
+    "answer": 2,
+    "explanation": "Since x > 0 and 9² = 81, x = 9.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-206",
+    "statement": "Expand (x + 9)(x + 2).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² − 11x + 18",
+      "x² + 11",
+      "x² + 18x + 11",
+      "x² + 11x + 18"
+    ],
+    "answer": 3,
+    "explanation": "(x + 9)(x + 2) = x² + (9 + 2)x + 9×2 = x² + 11x + 18.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-207",
+    "statement": "Find the area of a triangle with base 5 cm and height 12 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "17 cm²",
+      "120 cm²",
+      "30 cm²",
+      "60 cm²"
+    ],
+    "answer": 2,
+    "explanation": "Area = ½ × 5 × 12 = 30 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-208",
+    "statement": "Find the mean of 14, 17, 2, 7, 20.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "13",
+      "15",
+      "11",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "Sum = 14 + 17 + 2 + 7 + 20 = 60. Mean = 60 / 5 = 12.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-209",
+    "statement": "If x² = 64 and x is positive, find x.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "8",
+      "64",
+      "-8",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "Since x > 0 and 8² = 64, x = 8.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-210",
+    "statement": "Expand (x + 3)(x + 7).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² + 10x + 21",
+      "x² − 10x + 21",
+      "x² + 21x + 10",
+      "x² + 10"
+    ],
+    "answer": 0,
+    "explanation": "(x + 3)(x + 7) = x² + 10x + 21.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-211",
+    "statement": "Find the area of a triangle with base 6 cm and height 15 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "180 cm²",
+      "90 cm²",
+      "45 cm²",
+      "21 cm²"
+    ],
+    "answer": 2,
+    "explanation": "Area = ½ × 6 × 15 = 45 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-212",
+    "statement": "Find the mean of 3, 16, 10, 17, 2.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "10.6",
+      "9.6",
+      "12",
+      "8.6"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 3 + 16 + 10 + 17 + 2 = 48. Mean = 48 / 5 = 9.6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-213",
+    "statement": "If x² = 121 and x is positive, find x.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "121",
+      "11",
+      "-11",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "Since x > 0 and 11² = 121, x = 11.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-214",
+    "statement": "Expand (x + 6)(x + 3).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² − 9x + 18",
+      "x² + 9x + 18",
+      "x² + 9",
+      "x² + 18x + 9"
+    ],
+    "answer": 1,
+    "explanation": "(x + 6)(x + 3) = x² + 9x + 18.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-215",
+    "statement": "Find the area of a triangle with base 15 cm and height 9 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "24 cm²",
+      "135 cm²",
+      "270 cm²",
+      "67.5 cm²"
+    ],
+    "answer": 3,
+    "explanation": "Area = ½ × 15 × 9 = 67.5 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-216",
+    "statement": "Find the mean of 19, 2, 2, 18, 12.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "13.25",
+      "11.6",
+      "10.6",
+      "9.6"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 19 + 2 + 2 + 18 + 12 = 53. Mean = 53 / 5 = 10.6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-217",
+    "statement": "If x² = 49 and x is positive, find x.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "-7",
+      "7",
+      "49",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "Since x > 0 and 7² = 49, x = 7.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-218",
+    "statement": "Expand (x + 6)(x + 8).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² + 14x + 48",
+      "x² + 48x + 14",
+      "x² + 14",
+      "x² − 14x + 48"
+    ],
+    "answer": 0,
+    "explanation": "(x + 6)(x + 8) = x² + 14x + 48.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-219",
+    "statement": "Find the area of a triangle with base 8 cm and height 14 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "224 cm²",
+      "22 cm²",
+      "112 cm²",
+      "56 cm²"
+    ],
+    "answer": 3,
+    "explanation": "Area = ½ × 8 × 14 = 56 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-220",
+    "statement": "Find the mean of 7, 2, 10, 7, 13.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "8.8",
+      "6.8",
+      "7.8",
+      "9.75"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 7 + 2 + 10 + 7 + 13 = 39. Mean = 39 / 5 = 7.8.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-222",
+    "statement": "Expand (x + 9)(x + 5).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² − 14x + 45",
+      "x² + 45x + 14",
+      "x² + 14",
+      "x² + 14x + 45"
+    ],
+    "answer": 3,
+    "explanation": "(x + 9)(x + 5) = x² + 14x + 45.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-223",
+    "statement": "Find the area of a triangle with base 5 cm and height 14 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "19 cm²",
+      "35 cm²",
+      "70 cm²",
+      "140 cm²"
+    ],
+    "answer": 1,
+    "explanation": "Area = ½ × 5 × 14 = 35 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-224",
+    "statement": "Find the mean of 4, 10, 12, 2, 9.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "6.4",
+      "9.25",
+      "8.4",
+      "7.4"
+    ],
+    "answer": 3,
+    "explanation": "Sum = 4 + 10 + 12 + 2 + 9 = 37. Mean = 37 / 5 = 7.4.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-226",
+    "statement": "Expand (x + 6)(x + 7).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² + 13x + 42",
+      "x² + 42x + 13",
+      "x² − 13x + 42",
+      "x² + 13"
+    ],
+    "answer": 0,
+    "explanation": "(x + 6)(x + 7) = x² + 13x + 42.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-227",
+    "statement": "Find the area of a triangle with base 18 cm and height 13 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "31 cm²",
+      "468 cm²",
+      "117 cm²",
+      "234 cm²"
+    ],
+    "answer": 2,
+    "explanation": "Area = ½ × 18 × 13 = 117 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-228",
+    "statement": "Find the mean of 2, 10, 5, 18, 15.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "10",
+      "9",
+      "12.5",
+      "11"
+    ],
+    "answer": 0,
+    "explanation": "Sum = 2 + 10 + 5 + 18 + 15 = 50. Mean = 50 / 5 = 10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-229",
+    "statement": "If x² = 16 and x is positive, find x.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "16",
+      "-4",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Since x > 0 and 4² = 16, x = 4.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-231",
+    "statement": "Find the area of a triangle with base 11 cm and height 9 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "49.5 cm²",
+      "20 cm²",
+      "99 cm²",
+      "198 cm²"
+    ],
+    "answer": 0,
+    "explanation": "Area = ½ × 11 × 9 = 49.5 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-232",
+    "statement": "Find the mean of 12, 1, 2, 8, 1.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "6",
+      "4.8",
+      "3.8",
+      "5.8"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 12 + 1 + 2 + 8 + 1 = 24. Mean = 24 / 5 = 4.8.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-234",
+    "statement": "Expand (x + 9)(x + 8).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² + 17",
+      "x² + 72x + 17",
+      "x² − 17x + 72",
+      "x² + 17x + 72"
+    ],
+    "answer": 3,
+    "explanation": "(x + 9)(x + 8) = x² + 17x + 72.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-235",
+    "statement": "Find the area of a triangle with base 14 cm and height 3 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "84 cm²",
+      "21 cm²",
+      "17 cm²",
+      "42 cm²"
+    ],
+    "answer": 1,
+    "explanation": "Area = ½ × 14 × 3 = 21 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-236",
+    "statement": "Find the mean of 11, 15, 18, 4, 19.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "12.4",
+      "16.75",
+      "14.4",
+      "13.4"
+    ],
+    "answer": 3,
+    "explanation": "Sum = 11 + 15 + 18 + 4 + 19 = 67. Mean = 67 / 5 = 13.4.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-237",
+    "statement": "If x² = 25 and x is positive, find x.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "-5",
+      "25",
+      "6",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Since x > 0 and 5² = 25, x = 5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-238",
+    "statement": "Expand (x + 2)(x + 5).",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "x² + 7",
+      "x² + 10x + 7",
+      "x² + 7x + 10",
+      "x² − 7x + 10"
+    ],
+    "answer": 2,
+    "explanation": "(x + 2)(x + 5) = x² + 7x + 10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-239",
+    "statement": "Find the area of a triangle with base 7 cm and height 3 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "10 cm²",
+      "42 cm²",
+      "21 cm²",
+      "10.5 cm²"
+    ],
+    "answer": 3,
+    "explanation": "Area = ½ × 7 × 3 = 10.5 cm².",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-240",
+    "statement": "Find the mean of 5, 1, 15, 19, 1.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "7.2",
+      "10.25",
+      "8.2",
+      "9.2"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 5 + 1 + 15 + 19 + 1 = 41. Mean = 41 / 5 = 8.2.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-241",
+    "statement": "What is 10% of 369?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "36.9",
+      "41.9",
+      "39.6",
+      "31.9"
+    ],
+    "answer": 0,
+    "explanation": "10% of 369 = 0.10 × 369 = 36.9.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-242",
+    "statement": "An item costs ₹620 and is sold at 15% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "easy",
+    "options": [
+      "₹635",
+      "₹713",
+      "₹605",
+      "₹539.13"
+    ],
+    "answer": 1,
+    "explanation": "SP = 620 × 1.15 = ₹713.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-243",
+    "statement": "Simplify the ratio 27:18.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "6:9",
+      "27:6",
+      "9:7",
+      "3:2"
+    ],
+    "answer": 3,
+    "explanation": "Divide both terms by their GCD 9: 27:18 = 3:2.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-244",
+    "statement": "Find the average of 67, 57, 75, 47.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "59.5",
+      "61.5",
+      "63.5",
+      "82"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 67 + 57 + 75 + 47 = 246. Average = 246 / 4 = 61.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-245",
+    "statement": "A vehicle covers 318 km in 5 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "73.6 km/h",
+      "1590 km/h",
+      "63.6 km/h",
+      "0.0157 km/h"
+    ],
+    "answer": 2,
+    "explanation": "Speed = Distance / Time = 318 / 5 = 63.6 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-246",
+    "statement": "Two taps fill 9 L/min and 3 L/min. How much water do they supply in 6 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "18 L",
+      "72 L",
+      "66 L",
+      "162 L"
+    ],
+    "answer": 1,
+    "explanation": "Combined rate = 9 + 3 = 12 L/min. In 6 minutes: 12 × 6 = 72 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-247",
+    "statement": "Find the sum of the first 10 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "100",
+      "65",
+      "55",
+      "54"
+    ],
+    "answer": 2,
+    "explanation": "Sum = n(n + 1)/2 = 10 × 11 / 2 = 55.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-248",
+    "statement": "Solve: 8x + 0 = -8.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "0",
+      "1",
+      "-2",
+      "-1"
+    ],
+    "answer": 3,
+    "explanation": "8x = -8 ⇒ x = -1.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-249",
+    "statement": "Find the perimeter of a rectangle of length 7 cm and width 10 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "34 cm",
+      "17 cm",
+      "70 cm",
+      "68 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(l + w) = 2(7 + 10) = 34 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-250",
+    "statement": "A bag contains 6 red and 6 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "1/12",
+      "6/6",
+      "5/12",
+      "6/12"
+    ],
+    "answer": 3,
+    "explanation": "Total balls = 12, red balls = 6. Probability = 6/12.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-251",
+    "statement": "What is 12% of 868?",
+    "topic": "percentage",
+    "difficulty": "easy",
+    "options": [
+      "104.16",
+      "109.16",
+      "72.3333",
+      "99.16"
+    ],
+    "answer": 0,
+    "explanation": "12% of 868 = 0.12 × 868 = 104.16.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-252",
+    "statement": "An item costs ₹100 and is sold at 20% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹80",
+      "₹83.33",
+      "₹110",
+      "₹120"
+    ],
+    "answer": 3,
+    "explanation": "SP = 100 × 1.20 = ₹120.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-253",
+    "statement": "Simplify the ratio 36:33.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "12:11",
+      "36:11",
+      "12:12",
+      "11:12"
+    ],
+    "answer": 0,
+    "explanation": "Divide both by 3: 36:33 = 12:11.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-254",
+    "statement": "Find the average of 28, 61, 48, 52.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "47.25",
+      "49.25",
+      "63",
+      "45.25"
+    ],
+    "answer": 0,
+    "explanation": "Sum = 28 + 61 + 48 + 52 = 189. Average = 189 / 4 = 47.25.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-255",
+    "statement": "A vehicle covers 216 km in 2 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "0.0093 km/h",
+      "118 km/h",
+      "432 km/h",
+      "108 km/h"
+    ],
+    "answer": 3,
+    "explanation": "Speed = 216 / 2 = 108 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-256",
+    "statement": "Two taps fill 7 L/min and 7 L/min. How much water do they supply in 6 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "294 L",
+      "20 L",
+      "78 L",
+      "84 L"
+    ],
+    "answer": 3,
+    "explanation": "Combined rate = 14 L/min. In 6 minutes: 14 × 6 = 84 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-257",
+    "statement": "Find the sum of the first 6 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "20",
+      "27",
+      "21",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 6 × 7 / 2 = 21.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-258",
+    "statement": "Solve: 2x + (-9) = 9.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "9",
+      "8",
+      "-9",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "2x = 18 ⇒ x = 9.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-259",
+    "statement": "Find the perimeter of a rectangle of length 8 cm and width 7 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "60 cm",
+      "15 cm",
+      "30 cm",
+      "56 cm"
+    ],
+    "answer": 2,
+    "explanation": "Perimeter = 2(8 + 7) = 30 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-260",
+    "statement": "A bag contains 8 red and 4 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "4/12",
+      "8/12",
+      "8/4",
+      "1/12"
+    ],
+    "answer": 1,
+    "explanation": "Total balls = 12, red = 8. Probability = 8/12.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-261",
+    "statement": "What is 30% of 181?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "54.3",
+      "59.3",
+      "6.0333",
+      "49.3"
+    ],
+    "answer": 0,
+    "explanation": "0.30 × 181 = 54.3.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-262",
+    "statement": "An item costs ₹380 and is sold at 10% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹418",
+      "₹345.45",
+      "₹390",
+      "₹370"
+    ],
+    "answer": 0,
+    "explanation": "SP = 380 × 1.10 = ₹418.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-263",
+    "statement": "Simplify the ratio 15:30.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "15:10",
+      "10:5",
+      "5:11",
+      "1:2"
+    ],
+    "answer": 3,
+    "explanation": "Divide both by 15: 15:30 = 1:2.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-264",
+    "statement": "Find the average of 70, 45, 59, 46.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "55",
+      "73.33",
+      "53",
+      "57"
+    ],
+    "answer": 0,
+    "explanation": "Sum = 220. Average = 220 / 4 = 55.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-265",
+    "statement": "A vehicle covers 220 km in 3 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "easy",
+    "options": [
+      "73.3333 km/h",
+      "0.0136 km/h",
+      "660 km/h",
+      "83.3333 km/h"
+    ],
+    "answer": 0,
+    "explanation": "Speed = 220 / 3 ≈ 73.3333 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-266",
+    "statement": "Two taps fill 3 L/min and 4 L/min. How much water do they supply in 5 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "30 L",
+      "12 L",
+      "60 L",
+      "35 L"
+    ],
+    "answer": 3,
+    "explanation": "Combined rate = 7 L/min. In 5 minutes: 7 × 5 = 35 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-267",
+    "statement": "Find the sum of the first 16 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "136",
+      "152",
+      "256",
+      "135"
+    ],
+    "answer": 0,
+    "explanation": "Sum = 16 × 17 / 2 = 136.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-268",
+    "statement": "Solve: 3x + (-2) = 1.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "-1"
+    ],
+    "answer": 0,
+    "explanation": "3x = 3 ⇒ x = 1.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-269",
+    "statement": "Find the perimeter of a rectangle of length 17 cm and width 10 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "54 cm",
+      "108 cm",
+      "27 cm",
+      "170 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(17 + 10) = 54 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-270",
+    "statement": "A bag contains 3 red and 8 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "3/8",
+      "3/11",
+      "1/11",
+      "8/11"
+    ],
+    "answer": 1,
+    "explanation": "Total balls = 11, red = 3. Probability = 3/11.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-271",
+    "statement": "What is 20% of 176?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "35.2",
+      "40.2",
+      "8.8",
+      "30.2"
+    ],
+    "answer": 0,
+    "explanation": "0.20 × 176 = 35.2.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-272",
+    "statement": "An item costs ₹480 and is sold at 10% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹490",
+      "₹528",
+      "₹470",
+      "₹436.36"
+    ],
+    "answer": 1,
+    "explanation": "SP = 480 × 1.10 = ₹528.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-273",
+    "statement": "Simplify the ratio 36:18.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "36:6",
+      "2:1",
+      "12:7",
+      "6:12"
+    ],
+    "answer": 1,
+    "explanation": "Divide both by 18: 36:18 = 2:1.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-274",
+    "statement": "Find the average of 19, 40, 55, 26.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "37",
+      "33",
+      "46.67",
+      "35"
+    ],
+    "answer": 3,
+    "explanation": "Sum = 140. Average = 140 / 4 = 35.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-275",
+    "statement": "A vehicle covers 250 km in 4 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "0.016 km/h",
+      "72.5 km/h",
+      "62.5 km/h",
+      "1000 km/h"
+    ],
+    "answer": 2,
+    "explanation": "Speed = 250 / 4 = 62.5 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-276",
+    "statement": "Two taps fill 12 L/min and 7 L/min. How much water do they supply in 7 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "588 L",
+      "126 L",
+      "26 L",
+      "133 L"
+    ],
+    "answer": 3,
+    "explanation": "Combined rate = 19 L/min. In 7 minutes: 19 × 7 = 133 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-277",
+    "statement": "Find the sum of the first 19 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "361",
+      "189",
+      "190",
+      "209"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 19 × 20 / 2 = 190.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-278",
+    "statement": "Solve: 9x + (-4) = 77.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "-9",
+      "10",
+      "8",
+      "9"
+    ],
+    "answer": 3,
+    "explanation": "9x = 81 ⇒ x = 9.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-279",
+    "statement": "Find the perimeter of a rectangle of length 10 cm and width 9 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "38 cm",
+      "19 cm",
+      "76 cm",
+      "90 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(10 + 9) = 38 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-280",
+    "statement": "A bag contains 5 red and 4 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "4/9",
+      "1/9",
+      "5/9",
+      "5/4"
+    ],
+    "answer": 2,
+    "explanation": "Total balls = 9, red = 5. Probability = 5/9.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-281",
+    "statement": "What is 10% of 242?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "19.2",
+      "29.2",
+      "24.2",
+      "14.2"
+    ],
+    "answer": 2,
+    "explanation": "0.10 × 242 = 24.2.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-282",
+    "statement": "An item costs ₹630 and is sold at 10% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹572.73",
+      "₹620",
+      "₹693",
+      "₹640"
+    ],
+    "answer": 2,
+    "explanation": "SP = 630 × 1.10 = ₹693.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-283",
+    "statement": "Simplify the ratio 15:6.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "5:2",
+      "15:2",
+      "2:5",
+      "5:3"
+    ],
+    "answer": 0,
+    "explanation": "Divide both by 3: 15:6 = 5:2.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-284",
+    "statement": "Find the average of 56, 62, 52, 24.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "50.5",
+      "64.67",
+      "48.5",
+      "46.5"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 194. Average = 194 / 4 = 48.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-285",
+    "statement": "A vehicle covers 350 km in 3 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "easy",
+    "options": [
+      "126.667 km/h",
+      "0.0086 km/h",
+      "116.667 km/h",
+      "1050 km/h"
+    ],
+    "answer": 2,
+    "explanation": "Speed = 350 / 3 ≈ 116.667 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-286",
+    "statement": "Two taps fill 9 L/min and 6 L/min. How much water do they supply in 3 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "18 L",
+      "45 L",
+      "42 L",
+      "162 L"
+    ],
+    "answer": 1,
+    "explanation": "Combined rate = 15 L/min. In 3 minutes: 15 × 3 = 45 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-287",
+    "statement": "Find the sum of the first 11 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "65",
+      "66",
+      "121",
+      "77"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 11 × 12 / 2 = 66.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-288",
+    "statement": "Solve: 2x + 7 = 9.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "1",
+      "-1",
+      "2",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "2x = 2 ⇒ x = 1.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-289",
+    "statement": "Find the perimeter of a rectangle of length 6 cm and width 9 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "15 cm",
+      "60 cm",
+      "30 cm",
+      "54 cm"
+    ],
+    "answer": 2,
+    "explanation": "Perimeter = 2(6 + 9) = 30 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-290",
+    "statement": "A bag contains 4 red and 5 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "4/5",
+      "1/9",
+      "4/9",
+      "5/9"
+    ],
+    "answer": 2,
+    "explanation": "Total balls = 9, red = 4. Probability = 4/9.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-291",
+    "statement": "What is 20% of 678?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "33.9",
+      "140.6",
+      "135.6",
+      "130.6"
+    ],
+    "answer": 2,
+    "explanation": "0.20 × 678 = 135.6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-292",
+    "statement": "An item costs ₹850 and is sold at 10% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹860",
+      "₹840",
+      "₹772.73",
+      "₹935"
+    ],
+    "answer": 3,
+    "explanation": "SP = 850 × 1.10 = ₹935.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-293",
+    "statement": "Simplify the ratio 9:21.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "9:7",
+      "3:8",
+      "3:7",
+      "7:3"
+    ],
+    "answer": 2,
+    "explanation": "Divide both by 3: 9:21 = 3:7.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-294",
+    "statement": "Find the average of 29, 74, 49, 64.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "72",
+      "56",
+      "54",
+      "52"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 216. Average = 216 / 4 = 54.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-295",
+    "statement": "A vehicle covers 320 km in 5 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "74 km/h",
+      "64 km/h",
+      "1600 km/h",
+      "0.0156 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Speed = 320 / 5 = 64 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-296",
+    "statement": "Two taps fill 5 L/min and 12 L/min. How much water do they supply in 3 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "20 L",
+      "180 L",
+      "51 L",
+      "48 L"
+    ],
+    "answer": 2,
+    "explanation": "Combined rate = 17 L/min. In 3 minutes: 17 × 3 = 51 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-298",
+    "statement": "Solve: 6x + 3 = -33.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "6",
+      "-5",
+      "-6",
+      "-7"
+    ],
+    "answer": 2,
+    "explanation": "6x = -36 ⇒ x = -6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-300",
+    "statement": "A bag contains 3 red and 5 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "3/8",
+      "1/8",
+      "3/5",
+      "5/8"
+    ],
+    "answer": 0,
+    "explanation": "Total balls = 8, red = 3. Probability = 3/8.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-301",
+    "statement": "What is 12% of 461?",
+    "topic": "percentage",
+    "difficulty": "easy",
+    "options": [
+      "50.32",
+      "38.42",
+      "55.32",
+      "60.32"
+    ],
+    "answer": 2,
+    "explanation": "0.12 × 461 = 55.32.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-302",
+    "statement": "An item costs ₹880 and is sold at 10% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹870",
+      "₹968",
+      "₹890",
+      "₹800"
+    ],
+    "answer": 1,
+    "explanation": "SP = 880 × 1.10 = ₹968.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-303",
+    "statement": "Simplify the ratio 18:12.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "3:2",
+      "18:4",
+      "4:6",
+      "6:5"
+    ],
+    "answer": 0,
+    "explanation": "Divide both by 6: 18:12 = 3:2.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-304",
+    "statement": "Find the average of 55, 65, 62, 10.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "50",
+      "48",
+      "64",
+      "46"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 192. Average = 192 / 4 = 48.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-305",
+    "statement": "A vehicle covers 195 km in 5 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "49 km/h",
+      "39 km/h",
+      "0.0256 km/h",
+      "975 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Speed = 195 / 5 = 39 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-306",
+    "statement": "Two taps fill 12 L/min and 2 L/min. How much water do they supply in 2 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "48 L",
+      "16 L",
+      "26 L",
+      "28 L"
+    ],
+    "answer": 3,
+    "explanation": "Combined rate = 14 L/min. In 2 minutes: 14 × 2 = 28 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-307",
+    "statement": "Find the sum of the first 13 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "169",
+      "104",
+      "90",
+      "91"
+    ],
+    "answer": 3,
+    "explanation": "Sum = 13 × 14 / 2 = 91.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-308",
+    "statement": "Solve: 7x + (-1) = 6.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "2",
+      "0",
+      "1",
+      "-1"
+    ],
+    "answer": 2,
+    "explanation": "7x = 7 ⇒ x = 1.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-309",
+    "statement": "Find the perimeter of a rectangle of length 20 cm and width 8 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "56 cm",
+      "160 cm",
+      "112 cm",
+      "28 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(20 + 8) = 56 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-310",
+    "statement": "A bag contains 2 red and 2 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "2/4",
+      "1/3",
+      "2/2",
+      "1/4"
+    ],
+    "answer": 0,
+    "explanation": "Total balls = 4, red = 2. Probability = 2/4.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-311",
+    "statement": "What is 10% of 706?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "65.6",
+      "72.6",
+      "70.6",
+      "75.6"
+    ],
+    "answer": 2,
+    "explanation": "0.10 × 706 = 70.6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-312",
+    "statement": "An item costs ₹550 and is sold at 20% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹458.33",
+      "₹570",
+      "₹530",
+      "₹660"
+    ],
+    "answer": 3,
+    "explanation": "SP = 550 × 1.20 = ₹660.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-313",
+    "statement": "Simplify the ratio 12:33.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "12:11",
+      "11:4",
+      "4:12",
+      "4:11"
+    ],
+    "answer": 3,
+    "explanation": "Divide both by 3: 12:33 = 4:11.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-314",
+    "statement": "Find the average of 35, 55, 42, 78.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "52.5",
+      "50.5",
+      "54.5",
+      "70"
+    ],
+    "answer": 0,
+    "explanation": "Sum = 210. Average = 210 / 4 = 52.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-315",
+    "statement": "A vehicle covers 440 km in 4 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "110 km/h",
+      "0.0091 km/h",
+      "120 km/h",
+      "1760 km/h"
+    ],
+    "answer": 0,
+    "explanation": "Speed = 440 / 4 = 110 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-316",
+    "statement": "Two taps fill 3 L/min and 11 L/min. How much water do they supply in 7 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "21 L",
+      "231 L",
+      "91 L",
+      "98 L"
+    ],
+    "answer": 3,
+    "explanation": "Combined rate = 14 L/min. In 7 minutes: 14 × 7 = 98 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-318",
+    "statement": "Solve: 4x + 5 = 53.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "11",
+      "12",
+      "13",
+      "-12"
+    ],
+    "answer": 1,
+    "explanation": "4x = 48 ⇒ x = 12.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-319",
+    "statement": "Find the perimeter of a rectangle of length 11 cm and width 15 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "52 cm",
+      "165 cm",
+      "26 cm",
+      "104 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(11 + 15) = 52 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-320",
+    "statement": "A bag contains 4 red and 6 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "4/10",
+      "6/10",
+      "4/6",
+      "1/10"
+    ],
+    "answer": 0,
+    "explanation": "Total balls = 10, red = 4. Probability = 4/10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-321",
+    "statement": "What is 30% of 303?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "90.9",
+      "10.1",
+      "85.9",
+      "95.9"
+    ],
+    "answer": 0,
+    "explanation": "0.30 × 303 = 90.9.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-322",
+    "statement": "An item costs ₹870 and is sold at 25% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "easy",
+    "options": [
+      "₹895",
+      "₹1087.5",
+      "₹696",
+      "₹845"
+    ],
+    "answer": 1,
+    "explanation": "SP = 870 × 1.25 = ₹1087.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-323",
+    "statement": "Simplify the ratio 33:18.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "33:6",
+      "11:6",
+      "6:11",
+      "11:7"
+    ],
+    "answer": 1,
+    "explanation": "Divide both by 3: 33:18 = 11:6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-324",
+    "statement": "Find the average of 46, 25, 60, 69.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "48",
+      "66.67",
+      "52",
+      "50"
+    ],
+    "answer": 3,
+    "explanation": "Sum = 200. Average = 200 / 4 = 50.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-325",
+    "statement": "A vehicle covers 423 km in 6 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "easy",
+    "options": [
+      "0.0142 km/h",
+      "70.5 km/h",
+      "80.5 km/h",
+      "2538 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Speed = 423 / 6 = 70.5 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-326",
+    "statement": "Two taps fill 6 L/min and 2 L/min. How much water do they supply in 8 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "56 L",
+      "96 L",
+      "16 L",
+      "64 L"
+    ],
+    "answer": 3,
+    "explanation": "Combined rate = 8 L/min. In 8 minutes: 8 × 8 = 64 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-328",
+    "statement": "Solve: 9x + 6 = -48.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "6",
+      "-5",
+      "-7",
+      "-6"
+    ],
+    "answer": 3,
+    "explanation": "9x = -54 ⇒ x = -6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-329",
+    "statement": "Find the perimeter of a rectangle of length 12 cm and width 3 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "30 cm",
+      "15 cm",
+      "60 cm",
+      "36 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(12 + 3) = 30 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-330",
+    "statement": "A bag contains 6 red and 4 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "6/4",
+      "1/10",
+      "6/10",
+      "4/10"
+    ],
+    "answer": 2,
+    "explanation": "Total balls = 10, red = 6. Probability = 6/10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-331",
+    "statement": "What is 10% of 793?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "74.3",
+      "79.3",
+      "84.3",
+      "69.3"
+    ],
+    "answer": 1,
+    "explanation": "0.10 × 793 = 79.3.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-332",
+    "statement": "An item costs ₹740 and is sold at 15% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "easy",
+    "options": [
+      "₹643.48",
+      "₹755",
+      "₹851",
+      "₹725"
+    ],
+    "answer": 2,
+    "explanation": "SP = 740 × 1.15 = ₹851.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-333",
+    "statement": "Simplify the ratio 21:30.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "7:11",
+      "10:7",
+      "7:10",
+      "21:10"
+    ],
+    "answer": 2,
+    "explanation": "Divide both by 3: 21:30 = 7:10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-334",
+    "statement": "Find the average of 76, 59, 69, 58.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "87.33",
+      "67.5",
+      "65.5",
+      "63.5"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 262. Average = 262 / 4 = 65.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-335",
+    "statement": "A vehicle covers 244 km in 5 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "1220 km/h",
+      "48.8 km/h",
+      "58.8 km/h",
+      "0.0205 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Speed = 244 / 5 = 48.8 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-336",
+    "statement": "Two taps fill 9 L/min and 3 L/min. How much water do they supply in 5 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "60 L",
+      "135 L",
+      "17 L",
+      "55 L"
+    ],
+    "answer": 0,
+    "explanation": "Combined rate = 12 L/min. In 5 minutes: 12 × 5 = 60 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-337",
+    "statement": "Find the sum of the first 5 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "14",
+      "15",
+      "25",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 5 × 6 / 2 = 15.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-338",
+    "statement": "Solve: 7x + (-6) = 22.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "4",
+      "-4",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "7x = 28 ⇒ x = 4.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-339",
+    "statement": "Find the perimeter of a rectangle of length 17 cm and width 14 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "124 cm",
+      "31 cm",
+      "62 cm",
+      "238 cm"
+    ],
+    "answer": 2,
+    "explanation": "Perimeter = 2(17 + 14) = 62 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-341",
+    "statement": "What is 25% of 760?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "30.4",
+      "185",
+      "190",
+      "195"
+    ],
+    "answer": 2,
+    "explanation": "0.25 × 760 = 190.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-342",
+    "statement": "An item costs ₹810 and is sold at 10% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹800",
+      "₹820",
+      "₹736.36",
+      "₹891"
+    ],
+    "answer": 3,
+    "explanation": "SP = 810 × 1.10 = ₹891.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-343",
+    "statement": "Simplify the ratio 33:36.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "11:13",
+      "33:12",
+      "12:11",
+      "11:12"
+    ],
+    "answer": 3,
+    "explanation": "Divide both by 3: 33:36 = 11:12.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-344",
+    "statement": "Find the average of 72, 38, 71, 62.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "58.75",
+      "60.75",
+      "62.75",
+      "81"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 243. Average = 243 / 4 = 60.75.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-345",
+    "statement": "A vehicle covers 283 km in 2 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "0.0071 km/h",
+      "566 km/h",
+      "151.5 km/h",
+      "141.5 km/h"
+    ],
+    "answer": 3,
+    "explanation": "Speed = 283 / 2 = 141.5 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-346",
+    "statement": "Two taps fill 3 L/min and 7 L/min. How much water do they supply in 8 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "72 L",
+      "80 L",
+      "168 L",
+      "18 L"
+    ],
+    "answer": 1,
+    "explanation": "Combined rate = 10 L/min. In 8 minutes: 10 × 8 = 80 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-348",
+    "statement": "Solve: 9x + 3 = -60.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "-7",
+      "-8",
+      "7",
+      "-6"
+    ],
+    "answer": 0,
+    "explanation": "9x = -63 ⇒ x = -7.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-349",
+    "statement": "Find the perimeter of a rectangle of length 8 cm and width 8 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "64 cm",
+      "32 cm",
+      "24 cm",
+      "16 cm"
+    ],
+    "answer": 1,
+    "explanation": "Perimeter = 2(8 + 8) = 32 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-351",
+    "statement": "What is 15% of 313?",
+    "topic": "percentage",
+    "difficulty": "easy",
+    "options": [
+      "41.95",
+      "51.95",
+      "46.95",
+      "20.87"
+    ],
+    "answer": 2,
+    "explanation": "0.15 × 313 = 46.95.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-352",
+    "statement": "An item costs ₹410 and is sold at 10% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹420",
+      "₹400",
+      "₹451",
+      "₹372.73"
+    ],
+    "answer": 2,
+    "explanation": "SP = 410 × 1.10 = ₹451.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-353",
+    "statement": "Simplify the ratio 21:24.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "21:8",
+      "7:8",
+      "8:7",
+      "7:9"
+    ],
+    "answer": 1,
+    "explanation": "Divide both by 3: 21:24 = 7:8.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-354",
+    "statement": "Find the average of 12, 16, 52, 45.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "29.25",
+      "31.25",
+      "41.67",
+      "33.25"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 125. Average = 125 / 4 = 31.25.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-355",
+    "statement": "A vehicle covers 567 km in 6 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "easy",
+    "options": [
+      "94.5 km/h",
+      "3402 km/h",
+      "0.0106 km/h",
+      "104.5 km/h"
+    ],
+    "answer": 0,
+    "explanation": "Speed = 567 / 6 = 94.5 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-356",
+    "statement": "Two taps fill 11 L/min and 12 L/min. How much water do they supply in 6 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "792 L",
+      "138 L",
+      "132 L",
+      "29 L"
+    ],
+    "answer": 1,
+    "explanation": "Combined rate = 23 L/min. In 6 minutes: 23 × 6 = 138 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-357",
+    "statement": "Find the sum of the first 3 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "9",
+      "6",
+      "5",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "1 + 2 + 3 = 6.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-358",
+    "statement": "Solve: 3x + 4 = 7.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "0",
+      "2",
+      "-1",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "3x = 3 ⇒ x = 1.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-359",
+    "statement": "Find the perimeter of a rectangle of length 16 cm and width 8 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "48 cm",
+      "96 cm",
+      "24 cm",
+      "128 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(16 + 8) = 48 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-360",
+    "statement": "A bag contains 4 red and 4 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "1/8",
+      "3/8",
+      "4/8",
+      "4/4"
+    ],
+    "answer": 2,
+    "explanation": "Total balls = 8, red = 4. Probability = 4/8.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-361",
+    "statement": "What is 15% of 702?",
+    "topic": "percentage",
+    "difficulty": "easy",
+    "options": [
+      "105.3",
+      "46.8",
+      "110.3",
+      "100.3"
+    ],
+    "answer": 0,
+    "explanation": "0.15 × 702 = 105.3.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-362",
+    "statement": "An item costs ₹250 and is sold at 20% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹230",
+      "₹208.33",
+      "₹270",
+      "₹300"
+    ],
+    "answer": 3,
+    "explanation": "SP = 250 × 1.20 = ₹300.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-363",
+    "statement": "Simplify the ratio 27:9.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "3:9",
+      "9:4",
+      "3:1",
+      "27:3"
+    ],
+    "answer": 2,
+    "explanation": "Divide both by 9: 27:9 = 3:1.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-364",
+    "statement": "Find the average of 57, 43, 44, 33.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "46.25",
+      "59",
+      "44.25",
+      "42.25"
+    ],
+    "answer": 2,
+    "explanation": "Sum = 177. Average = 177 / 4 = 44.25.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-365",
+    "statement": "A vehicle covers 529 km in 4 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "easy",
+    "options": [
+      "2116 km/h",
+      "0.0076 km/h",
+      "142.25 km/h",
+      "132.25 km/h"
+    ],
+    "answer": 3,
+    "explanation": "Speed = 529 / 4 = 132.25 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-366",
+    "statement": "Two taps fill 10 L/min and 3 L/min. How much water do they supply in 4 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "17 L",
+      "120 L",
+      "52 L",
+      "48 L"
+    ],
+    "answer": 2,
+    "explanation": "Combined rate = 13 L/min. In 4 minutes: 13 × 4 = 52 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-368",
+    "statement": "Solve: 4x + 7 = 19.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "-3",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "4x = 12 ⇒ x = 3.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-369",
+    "statement": "Find the perimeter of a rectangle of length 20 cm and width 5 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "40 cm",
+      "100 cm",
+      "50 cm",
+      "25 cm"
+    ],
+    "answer": 2,
+    "explanation": "Perimeter = 2(20 + 5) = 50 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-371",
+    "statement": "What is 10% of 389?",
+    "topic": "percentage",
+    "difficulty": "very-easy",
+    "options": [
+      "33.9",
+      "43.9",
+      "38.9",
+      "28.9"
+    ],
+    "answer": 2,
+    "explanation": "0.10 × 389 = 38.9.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-372",
+    "statement": "An item costs ₹280 and is sold at 10% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "very-easy",
+    "options": [
+      "₹308",
+      "₹270",
+      "₹254.55",
+      "₹290"
+    ],
+    "answer": 0,
+    "explanation": "SP = 280 × 1.10 = ₹308.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-373",
+    "statement": "Simplify the ratio 9:30.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "10:3",
+      "9:10",
+      "3:11",
+      "3:10"
+    ],
+    "answer": 3,
+    "explanation": "Divide both by 3: 9:30 = 3:10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-374",
+    "statement": "Find the average of 54, 23, 29, 28.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "35.5",
+      "33.5",
+      "44.67",
+      "31.5"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 134. Average = 134 / 4 = 33.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-375",
+    "statement": "A vehicle covers 246 km in 5 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "59.2 km/h",
+      "49.2 km/h",
+      "0.0203 km/h",
+      "1230 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Speed = 246 / 5 = 49.2 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-376",
+    "statement": "Two taps fill 9 L/min and 2 L/min. How much water do they supply in 4 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "40 L",
+      "72 L",
+      "44 L",
+      "15 L"
+    ],
+    "answer": 2,
+    "explanation": "Combined rate = 11 L/min. In 4 minutes: 11 × 4 = 44 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-377",
+    "statement": "Find the sum of the first 12 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "144",
+      "78",
+      "90",
+      "77"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 12 × 13 / 2 = 78.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-378",
+    "statement": "Solve: 8x + (-8) = 72.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "11",
+      "9",
+      "-10",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "8x = 80 ⇒ x = 10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-379",
+    "statement": "Find the perimeter of a rectangle of length 18 cm and width 15 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "132 cm",
+      "66 cm",
+      "270 cm",
+      "33 cm"
+    ],
+    "answer": 1,
+    "explanation": "Perimeter = 2(18 + 15) = 66 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-380",
+    "statement": "A bag contains 3 red and 7 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "1/10",
+      "7/10",
+      "3/7",
+      "3/10"
+    ],
+    "answer": 3,
+    "explanation": "Total balls = 10, red = 3. Probability = 3/10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-381",
+    "statement": "What is 12% of 677?",
+    "topic": "percentage",
+    "difficulty": "easy",
+    "options": [
+      "81.24",
+      "56.42",
+      "86.24",
+      "76.24"
+    ],
+    "answer": 0,
+    "explanation": "0.12 × 677 = 81.24.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-382",
+    "statement": "An item costs ₹740 and is sold at 25% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "easy",
+    "options": [
+      "₹765",
+      "₹715",
+      "₹592",
+      "₹925"
+    ],
+    "answer": 3,
+    "explanation": "SP = 740 × 1.25 = ₹925.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-383",
+    "statement": "Simplify the ratio 21:15.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "5:7",
+      "7:5",
+      "21:5",
+      "7:6"
+    ],
+    "answer": 1,
+    "explanation": "Divide both by 3: 21:15 = 7:5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-384",
+    "statement": "Find the average of 40, 18, 75, 65.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "51.5",
+      "49.5",
+      "47.5",
+      "66"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 198. Average = 198 / 4 = 49.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-385",
+    "statement": "A vehicle covers 451 km in 6 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "easy",
+    "options": [
+      "2706 km/h",
+      "0.0133 km/h",
+      "75.1667 km/h",
+      "85.1667 km/h"
+    ],
+    "answer": 2,
+    "explanation": "Speed = 451 / 6 ≈ 75.1667 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-386",
+    "statement": "Two taps fill 5 L/min and 7 L/min. How much water do they supply in 7 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "245 L",
+      "77 L",
+      "19 L",
+      "84 L"
+    ],
+    "answer": 3,
+    "explanation": "Combined rate = 12 L/min. In 7 minutes: 12 × 7 = 84 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-388",
+    "statement": "Solve: 5x + 9 = 4.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "-1",
+      "1",
+      "-2",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "5x = -5 ⇒ x = -1.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-389",
+    "statement": "Find the perimeter of a rectangle of length 14 cm and width 11 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "50 cm",
+      "25 cm",
+      "100 cm",
+      "154 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(14 + 11) = 50 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-391",
+    "statement": "What is 15% of 423?",
+    "topic": "percentage",
+    "difficulty": "easy",
+    "options": [
+      "68.45",
+      "63.45",
+      "28.2",
+      "58.45"
+    ],
+    "answer": 1,
+    "explanation": "0.15 × 423 = 63.45.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-392",
+    "statement": "An item costs ₹850 and is sold at 25% profit. Find the selling price.",
+    "topic": "profit-and-loss",
+    "difficulty": "easy",
+    "options": [
+      "₹1062.5",
+      "₹825",
+      "₹680",
+      "₹875"
+    ],
+    "answer": 0,
+    "explanation": "SP = 850 × 1.25 = ₹1062.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-393",
+    "statement": "Simplify the ratio 9:12.",
+    "topic": "ratio-and-proportion",
+    "difficulty": "very-easy",
+    "options": [
+      "3:4",
+      "9:4",
+      "3:5",
+      "4:3"
+    ],
+    "answer": 0,
+    "explanation": "Divide both by 3: 9:12 = 3:4.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-394",
+    "statement": "Find the average of 11, 30, 31, 14.",
+    "topic": "average",
+    "difficulty": "very-easy",
+    "options": [
+      "21.5",
+      "28.67",
+      "23.5",
+      "19.5"
+    ],
+    "answer": 0,
+    "explanation": "Sum = 86. Average = 86 / 4 = 21.5.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-395",
+    "statement": "A vehicle covers 347 km in 5 hours. Find its average speed.",
+    "topic": "time-speed-and-distance",
+    "difficulty": "very-easy",
+    "options": [
+      "1735 km/h",
+      "69.4 km/h",
+      "79.4 km/h",
+      "0.0144 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Speed = 347 / 5 = 69.4 km/h.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-396",
+    "statement": "Two taps fill 2 L/min and 11 L/min. How much water do they supply in 3 minutes?",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "very-easy",
+    "options": [
+      "16 L",
+      "39 L",
+      "66 L",
+      "36 L"
+    ],
+    "answer": 1,
+    "explanation": "Combined rate = 13 L/min. In 3 minutes: 13 × 3 = 39 L.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-397",
+    "statement": "Find the sum of the first 4 positive integers.",
+    "topic": "number-system",
+    "difficulty": "very-easy",
+    "options": [
+      "9",
+      "16",
+      "10",
+      "14"
+    ],
+    "answer": 2,
+    "explanation": "1 + 2 + 3 + 4 = 10.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-398",
+    "statement": "Solve: 2x + (-8) = -16.",
+    "topic": "algebra",
+    "difficulty": "very-easy",
+    "options": [
+      "-4",
+      "-5",
+      "-3",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "2x = -8 ⇒ x = -4.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-399",
+    "statement": "Find the perimeter of a rectangle of length 12 cm and width 15 cm.",
+    "topic": "mensuration",
+    "difficulty": "very-easy",
+    "options": [
+      "54 cm",
+      "180 cm",
+      "108 cm",
+      "27 cm"
+    ],
+    "answer": 0,
+    "explanation": "Perimeter = 2(12 + 15) = 54 cm.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-QA-400",
+    "statement": "A bag contains 6 red and 2 blue balls. Probability of drawing red?",
+    "topic": "probability",
+    "difficulty": "very-easy",
+    "options": [
+      "6/2",
+      "6/8",
+      "1/8",
+      "2/8"
+    ],
+    "answer": 1,
+    "explanation": "Total balls = 8, red = 6. Probability = 6/8.",
+    "category": "quantitative"
+  },
+  {
+    "code": "PB-AN-401",
+    "statement": "Find the next number: 5, 10, 15, 20, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "35",
+      "30",
+      "25",
+      "20"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 5: 20 + 5 = 25.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-402",
+    "statement": "Find the next number: 15, 24, 33, 42, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "60",
+      "51",
+      "42",
+      "69"
+    ],
+    "answer": 1,
+    "explanation": "Each term increases by 9: 42 + 9 = 51.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-403",
+    "statement": "Find the next number: 5, 9, 13, 17, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "21",
+      "29",
+      "17",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 4: 17 + 4 = 21.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-404",
+    "statement": "Find the next number: 9, 11, 13, 15, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "15",
+      "17",
+      "21",
+      "19"
+    ],
+    "answer": 1,
+    "explanation": "Each term increases by 2: 15 + 2 = 17.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-405",
+    "statement": "Find the next number: 20, 29, 38, 47, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "56",
+      "65",
+      "47",
+      "74"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 9: 47 + 9 = 56.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-406",
+    "statement": "Find the next number: 5, 12, 19, 26, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "47",
+      "26",
+      "40",
+      "33"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 7: 26 + 7 = 33.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-407",
+    "statement": "Find the next number: 4, 10, 16, 22, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "34",
+      "22",
+      "40",
+      "28"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 6: 22 + 6 = 28.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-408",
+    "statement": "Find the next number: 3, 11, 19, 27, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "43",
+      "51",
+      "27",
+      "35"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 8: 27 + 8 = 35.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-409",
+    "statement": "Find the next number: 16, 18, 20, 22, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "24",
+      "22",
+      "28",
+      "26"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 2: 22 + 2 = 24.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-410",
+    "statement": "Find the next number: 2, 6, 10, 14, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "14",
+      "22",
+      "18",
+      "26"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 4: 14 + 4 = 18.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-411",
+    "statement": "Find the next number: 17, 19, 21, 23, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "23",
+      "25",
+      "29",
+      "27"
+    ],
+    "answer": 1,
+    "explanation": "Each term increases by 2: 23 + 2 = 25.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-412",
+    "statement": "Find the next number: 12, 17, 22, 27, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "37",
+      "27",
+      "42",
+      "32"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 5: 27 + 5 = 32.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-413",
+    "statement": "Find the next number: 4, 8, 12, 16, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "24",
+      "20",
+      "16",
+      "28"
+    ],
+    "answer": 1,
+    "explanation": "Each term increases by 4: 16 + 4 = 20.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-414",
+    "statement": "Find the next number: 6, 14, 22, 30, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "46",
+      "54",
+      "30",
+      "38"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 8: 30 + 8 = 38.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-415",
+    "statement": "Find the next number: 14, 17, 20, 23, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "32",
+      "29",
+      "26",
+      "23"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 3: 23 + 3 = 26.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-416",
+    "statement": "Find the next number: 4, 11, 18, 25, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "25",
+      "46",
+      "32",
+      "39"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 7: 25 + 7 = 32.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-417",
+    "statement": "Find the next number: 14, 16, 18, 20, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "20",
+      "22",
+      "26",
+      "24"
+    ],
+    "answer": 1,
+    "explanation": "Each term increases by 2: 20 + 2 = 22.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-418",
+    "statement": "Find the next number: 14, 22, 30, 38, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "46",
+      "38",
+      "54",
+      "62"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 8: 38 + 8 = 46.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-419",
+    "statement": "Find the next number: 14, 20, 26, 32, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "32",
+      "38",
+      "50",
+      "44"
+    ],
+    "answer": 1,
+    "explanation": "Each term increases by 6: 32 + 6 = 38.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-420",
+    "statement": "Find the next number: 16, 25, 34, 43, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "61",
+      "70",
+      "52",
+      "43"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 9: 43 + 9 = 52.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-421",
+    "statement": "Find the next number: 7, 14, 21, 28, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "35",
+      "42",
+      "28",
+      "49"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 7: 28 + 7 = 35.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-422",
+    "statement": "Find the next number: 8, 14, 20, 26, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "32",
+      "44",
+      "38",
+      "26"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 6: 26 + 6 = 32.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-423",
+    "statement": "Find the next number: 5, 7, 9, 11, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "13",
+      "15",
+      "11",
+      "17"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 2: 11 + 2 = 13.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-424",
+    "statement": "Find the next number: 13, 15, 17, 19, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "23",
+      "19",
+      "21",
+      "25"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 2: 19 + 2 = 21.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-425",
+    "statement": "Find the next number: 18, 27, 36, 45, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "45",
+      "63",
+      "72",
+      "54"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 9: 45 + 9 = 54.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-426",
+    "statement": "Find the next number: 5, 8, 11, 14, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "14",
+      "23",
+      "20",
+      "17"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 3: 14 + 3 = 17.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-427",
+    "statement": "Find the next number: 18, 25, 32, 39, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "39",
+      "60",
+      "53",
+      "46"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 7: 39 + 7 = 46.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-429",
+    "statement": "Find the next number: 10, 17, 24, 31, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "45",
+      "38",
+      "31",
+      "52"
+    ],
+    "answer": 1,
+    "explanation": "Each term increases by 7: 31 + 7 = 38.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-430",
+    "statement": "Find the next number: 17, 22, 27, 32, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "42",
+      "47",
+      "32",
+      "37"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 5: 32 + 5 = 37.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-431",
+    "statement": "Find the next number: 16, 22, 28, 34, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "52",
+      "34",
+      "40",
+      "46"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 6: 34 + 6 = 40.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-433",
+    "statement": "Find the next number: 19, 23, 27, 31, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "39",
+      "31",
+      "35",
+      "43"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 4: 31 + 4 = 35.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-434",
+    "statement": "Find the next number: 12, 21, 30, 39, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "57",
+      "39",
+      "66",
+      "48"
+    ],
+    "answer": 3,
+    "explanation": "Each term increases by 9: 39 + 9 = 48.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-435",
+    "statement": "Find the next number: 13, 22, 31, 40, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "58",
+      "67",
+      "49",
+      "40"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 9: 40 + 9 = 49.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-436",
+    "statement": "Find the next number: 8, 13, 18, 23, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "28",
+      "33",
+      "38",
+      "23"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 5: 23 + 5 = 28.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-437",
+    "statement": "Find the next number: 10, 14, 18, 22, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "22",
+      "34",
+      "26",
+      "30"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 4: 22 + 4 = 26.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-438",
+    "statement": "Find the next number: 3, 8, 13, 18, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "33",
+      "18",
+      "23",
+      "28"
+    ],
+    "answer": 2,
+    "explanation": "Each term increases by 5: 18 + 5 = 23.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-440",
+    "statement": "Find the next number: 18, 21, 24, 27, ?",
+    "topic": "number-series",
+    "difficulty": "very-easy",
+    "options": [
+      "30",
+      "27",
+      "33",
+      "36"
+    ],
+    "answer": 0,
+    "explanation": "Each term increases by 3: 27 + 3 = 30.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-441",
+    "statement": "Each letter is shifted 4 place(s) forward. How is 'BOX' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "easy",
+    "options": [
+      "FSB",
+      "GTC",
+      "ERA",
+      "BOX"
+    ],
+    "answer": 0,
+    "explanation": "B+4=F, O+4=S, X+4=B (wrapping around Z→A), giving FSB.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-442",
+    "statement": "Each letter is shifted 1 place(s) forward. How is 'BOX' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "ERA",
+      "DQZ",
+      "CPY",
+      "BOX"
+    ],
+    "answer": 2,
+    "explanation": "B+1=C, O+1=P, X+1=Y, giving CPY.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-443",
+    "statement": "Each letter is shifted 2 place(s) forward. How is 'MAP' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "NBQ",
+      "MAP",
+      "OCR",
+      "PDS"
+    ],
+    "answer": 2,
+    "explanation": "M+2=O, A+2=C, P+2=R, giving OCR.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-444",
+    "statement": "Each letter is shifted 2 place(s) forward. How is 'PEN' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "RGP",
+      "QFO",
+      "SHQ",
+      "PEN"
+    ],
+    "answer": 0,
+    "explanation": "P+2=R, E+2=G, N+2=P, giving RGP.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-445",
+    "statement": "Each letter is shifted 4 place(s) forward. How is 'BAT' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "BAT",
+      "FEX",
+      "EDW",
+      "GFY"
+    ],
+    "answer": 1,
+    "explanation": "B+4=F, A+4=E, T+4=X, giving FEX.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-446",
+    "statement": "Each letter is shifted 4 place(s) forward. How is 'DOG' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "HSK",
+      "ITL",
+      "DOG",
+      "GRJ"
+    ],
+    "answer": 0,
+    "explanation": "D+4=H, O+4=S, G+4=K, giving HSK.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-447",
+    "statement": "Each letter is shifted 3 place(s) forward. How is 'PEN' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "RGP",
+      "SHQ",
+      "PEN",
+      "TIR"
+    ],
+    "answer": 1,
+    "explanation": "P+3=S, E+3=H, N+3=Q, giving SHQ.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-450",
+    "statement": "Each letter is shifted 1 place(s) forward. How is 'CAT' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "CAT",
+      "DBU",
+      "ECV",
+      "FDW"
+    ],
+    "answer": 1,
+    "explanation": "C+1=D, A+1=B, T+1=U, giving DBU.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-451",
+    "statement": "Each letter is shifted 2 place(s) forward. How is 'CAR' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "FDU",
+      "ECT",
+      "CAR",
+      "DBS"
+    ],
+    "answer": 1,
+    "explanation": "C+2=E, A+2=C, R+2=T, giving ECT.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-453",
+    "statement": "Each letter is shifted 1 place(s) forward. How is 'SUN' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "TVO",
+      "UWP",
+      "VXQ",
+      "SUN"
+    ],
+    "answer": 0,
+    "explanation": "S+1=T, U+1=V, N+1=O, giving TVO.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-456",
+    "statement": "Each letter is shifted 4 place(s) forward. How is 'MAP' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "RFU",
+      "MAP",
+      "PDS",
+      "QET"
+    ],
+    "answer": 3,
+    "explanation": "M+4=Q, A+4=E, P+4=T, giving QET.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-459",
+    "statement": "Each letter is shifted 3 place(s) forward. How is 'SUN' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "SUN",
+      "VXQ",
+      "WYR",
+      "UWP"
+    ],
+    "answer": 1,
+    "explanation": "S+3=V, U+3=X, N+3=Q, giving VXQ.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-460",
+    "statement": "Each letter is shifted 3 place(s) forward. How is 'BOX' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "DQZ",
+      "ERA",
+      "FSB",
+      "BOX"
+    ],
+    "answer": 1,
+    "explanation": "B+3=E, O+3=R, X+3=A, giving ERA.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-463",
+    "statement": "Each letter is shifted 2 place(s) forward. How is 'TOP' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "TOP",
+      "WRS",
+      "VQR",
+      "UPQ"
+    ],
+    "answer": 2,
+    "explanation": "T+2=V, O+2=Q, P+2=R, giving VQR.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-466",
+    "statement": "Each letter is shifted 4 place(s) forward. How is 'TOP' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "XST",
+      "YTU",
+      "WRS",
+      "TOP"
+    ],
+    "answer": 0,
+    "explanation": "T+4=X, O+4=S, P+4=T, giving XST.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-467",
+    "statement": "Each letter is shifted 2 place(s) forward. How is 'SUN' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "VXQ",
+      "TVO",
+      "UWP",
+      "SUN"
+    ],
+    "answer": 2,
+    "explanation": "S+2=U, U+2=W, N+2=P, giving UWP.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-469",
+    "statement": "Each letter is shifted 1 place(s) forward. How is 'HEN' coded?",
+    "topic": "coding-and-decoding",
+    "difficulty": "very-easy",
+    "options": [
+      "HEN",
+      "IFO",
+      "KHP",
+      "JGP"
+    ],
+    "answer": 1,
+    "explanation": "H+1=I, E+1=F, N+1=O, giving IFO.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-471",
+    "statement": "A person walks 7 km north, 9 km east, 3 km south and 8 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-west",
+      "north",
+      "north-east",
+      "east"
+    ],
+    "answer": 2,
+    "explanation": "Net N-S = 7 - 3 = 4 km north; Net E-W = 9 - 8 = 1 km east. Direction: north-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-472",
+    "statement": "A person walks 9 km north, 4 km east, 4 km south and 6 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-west",
+      "east",
+      "north",
+      "north-west"
+    ],
+    "answer": 3,
+    "explanation": "Net N-S = 9 - 4 = 5 km north; Net E-W = 4 - 6 = 2 km west. Direction: north-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-473",
+    "statement": "A person walks 10 km north, 7 km east, 6 km south and 4 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "east",
+      "south-west",
+      "north-east",
+      "north"
+    ],
+    "answer": 2,
+    "explanation": "Net N-S = 4 km north; Net E-W = 3 km east. Direction: north-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-474",
+    "statement": "A person walks 5 km north, 10 km east, 2 km south and 9 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north-east",
+      "north",
+      "south-west",
+      "east"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 3 km north; Net E-W = 1 km east. Direction: north-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-475",
+    "statement": "A person walks 10 km north, 4 km east, 7 km south and 1 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north-east",
+      "north",
+      "south-west",
+      "east"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 3 km north; Net E-W = 3 km east. Direction: north-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-476",
+    "statement": "A person walks 10 km north, 5 km east, 1 km south and 4 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north-east",
+      "south-west",
+      "north",
+      "east"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 9 km north; Net E-W = 1 km east. Direction: north-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-477",
+    "statement": "A person walks 2 km north, 7 km east, 3 km south and 5 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "east",
+      "north",
+      "south-west",
+      "south-east"
+    ],
+    "answer": 3,
+    "explanation": "Net N-S = 1 km south; Net E-W = 2 km east. Direction: south-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-478",
+    "statement": "A person walks 7 km north, 7 km east, 8 km south and 3 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-east",
+      "north",
+      "east",
+      "south-west"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 1 km south; Net E-W = 4 km east. Direction: south-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-479",
+    "statement": "A person walks 3 km north, 1 km east, 4 km south and 3 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-east",
+      "east",
+      "north",
+      "south-west"
+    ],
+    "answer": 3,
+    "explanation": "Net N-S = 1 km south; Net E-W = 2 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-480",
+    "statement": "A person walks 6 km north, 7 km east, 3 km south and 8 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "east",
+      "north-west",
+      "south-west"
+    ],
+    "answer": 2,
+    "explanation": "Net N-S = 3 km north; Net E-W = 1 km west. Direction: north-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-481",
+    "statement": "A person walks 2 km north, 6 km east, 9 km south and 7 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "east",
+      "south-west",
+      "north",
+      "north-west"
+    ],
+    "answer": 1,
+    "explanation": "Net N-S = 7 km south; Net E-W = 1 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-482",
+    "statement": "A person walks 3 km north, 10 km east, 9 km south and 10 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "east",
+      "north",
+      "south-west",
+      "south"
+    ],
+    "answer": 3,
+    "explanation": "Net N-S = 6 km south; Net E-W = 0 km. Direction: south.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-483",
+    "statement": "A person walks 3 km north, 4 km east, 6 km south and 10 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-west",
+      "north",
+      "east",
+      "north-west"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 3 km south; Net E-W = 6 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-484",
+    "statement": "A person walks 2 km north, 4 km east, 3 km south and 7 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "south-west",
+      "east",
+      "north-west"
+    ],
+    "answer": 1,
+    "explanation": "Net N-S = 1 km south; Net E-W = 3 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-485",
+    "statement": "A person walks 2 km north, 1 km east, 5 km south and 6 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "east",
+      "north",
+      "north-west",
+      "south-west"
+    ],
+    "answer": 3,
+    "explanation": "Net N-S = 3 km south; Net E-W = 5 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-486",
+    "statement": "A person walks 10 km north, 7 km east, 5 km south and 4 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north-east",
+      "south-west",
+      "north",
+      "east"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 5 km north; Net E-W = 3 km east. Direction: north-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-487",
+    "statement": "A person walks 6 km north, 3 km east, 9 km south and 7 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "east",
+      "north-west",
+      "south-west"
+    ],
+    "answer": 3,
+    "explanation": "Net N-S = 3 km south; Net E-W = 4 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-488",
+    "statement": "A person walks 6 km north, 4 km east, 6 km south and 9 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "west",
+      "north",
+      "east",
+      "south-west"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 0 km; Net E-W = 5 km west. Direction: west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-489",
+    "statement": "A person walks 2 km north, 9 km east, 2 km south and 3 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "east",
+      "south-west",
+      "north-east"
+    ],
+    "answer": 1,
+    "explanation": "Net N-S = 0 km; Net E-W = 6 km east. Direction: east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-490",
+    "statement": "A person walks 1 km north, 8 km east, 9 km south and 3 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "south-west",
+      "south-east",
+      "east"
+    ],
+    "answer": 2,
+    "explanation": "Net N-S = 8 km south; Net E-W = 5 km east. Direction: south-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-491",
+    "statement": "A person walks 9 km north, 5 km east, 6 km south and 7 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "east",
+      "north",
+      "north-west",
+      "south-west"
+    ],
+    "answer": 2,
+    "explanation": "Net N-S = 3 km north; Net E-W = 2 km west. Direction: north-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-492",
+    "statement": "A person walks 6 km north, 5 km east, 4 km south and 9 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "north-west",
+      "east",
+      "south-west"
+    ],
+    "answer": 1,
+    "explanation": "Net N-S = 2 km north; Net E-W = 4 km west. Direction: north-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-493",
+    "statement": "A person walks 2 km north, 5 km east, 9 km south and 9 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "south-west",
+      "north-west",
+      "east"
+    ],
+    "answer": 1,
+    "explanation": "Net N-S = 7 km south; Net E-W = 4 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-494",
+    "statement": "A person walks 6 km north, 3 km east, 8 km south and 10 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "east",
+      "north",
+      "north-west",
+      "south-west"
+    ],
+    "answer": 3,
+    "explanation": "Net N-S = 2 km south; Net E-W = 7 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-495",
+    "statement": "A person walks 6 km north, 8 km east, 10 km south and 7 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-east",
+      "south-west",
+      "north",
+      "east"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 4 km south; Net E-W = 1 km east. Direction: south-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-496",
+    "statement": "A person walks 2 km north, 1 km east, 9 km south and 5 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-east",
+      "south-west",
+      "north",
+      "east"
+    ],
+    "answer": 1,
+    "explanation": "Net N-S = 7 km south; Net E-W = 4 km west. Direction: south-west.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-497",
+    "statement": "A person walks 6 km north, 6 km east, 8 km south and 5 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-east",
+      "east",
+      "north",
+      "south-west"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 2 km south; Net E-W = 1 km east. Direction: south-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-498",
+    "statement": "A person walks 5 km north, 4 km east, 10 km south and 1 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south-west",
+      "east",
+      "north",
+      "south-east"
+    ],
+    "answer": 3,
+    "explanation": "Net N-S = 5 km south; Net E-W = 3 km east. Direction: south-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-499",
+    "statement": "A person walks 8 km north, 3 km east, 4 km south and 1 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north-east",
+      "east",
+      "north",
+      "south-west"
+    ],
+    "answer": 0,
+    "explanation": "Net N-S = 4 km north; Net E-W = 2 km east. Direction: north-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-500",
+    "statement": "A person walks 7 km north, 7 km east, 8 km south and 4 km west. In which direction are they from the start?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "south-east",
+      "east",
+      "south-west"
+    ],
+    "answer": 1,
+    "explanation": "Net N-S = 1 km south; Net E-W = 3 km east. Direction: south-east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-501",
+    "statement": "All roses are flowers. Some flowers fade quickly. Which definitely follows?",
+    "topic": "syllogism",
+    "difficulty": "easy",
+    "options": [
+      "No flower is a rose.",
+      "All roses fade quickly.",
+      "All roses are flowers.",
+      "Some roses fade quickly."
+    ],
+    "answer": 2,
+    "explanation": "The given premise \"All roses are flowers\" directly follows; nothing about roses fading quickly is guaranteed.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-502",
+    "statement": "All engineers are graduates. No graduate is illiterate. Which follows?",
+    "topic": "syllogism",
+    "difficulty": "easy",
+    "options": [
+      "No engineer is illiterate.",
+      "Some engineers are illiterate.",
+      "No engineer is a graduate.",
+      "All graduates are engineers."
+    ],
+    "answer": 0,
+    "explanation": "Since all engineers are graduates and no graduate is illiterate, no engineer is illiterate.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-503",
+    "statement": "Some books are novels. All novels are fiction. Which follows?",
+    "topic": "syllogism",
+    "difficulty": "easy",
+    "options": [
+      "All fiction is a novel.",
+      "All books are fiction.",
+      "No book is fiction.",
+      "Some books are fiction."
+    ],
+    "answer": 3,
+    "explanation": "The books that are novels are also fiction, so some books are fiction.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-504",
+    "statement": "No metal is transparent. Copper is a metal. Which follows?",
+    "topic": "syllogism",
+    "difficulty": "very-easy",
+    "options": [
+      "All metals are copper.",
+      "Copper is not transparent.",
+      "No metal is copper.",
+      "Copper is transparent."
+    ],
+    "answer": 1,
+    "explanation": "Copper is a metal, and no metal is transparent, so copper is not transparent.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-505",
+    "statement": "All A are B. All B are C. Which follows?",
+    "topic": "syllogism",
+    "difficulty": "very-easy",
+    "options": [
+      "All C are A.",
+      "Some C are not B.",
+      "No A is C.",
+      "All A are C."
+    ],
+    "answer": 3,
+    "explanation": "By transitivity of subset inclusion, All A are B and All B are C implies All A are C.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-506",
+    "statement": "No bird is a mammal. A sparrow is a bird. Which follows?",
+    "topic": "syllogism",
+    "difficulty": "very-easy",
+    "options": [
+      "A sparrow is not a mammal.",
+      "A sparrow is a mammal.",
+      "No bird is a sparrow.",
+      "All mammals are sparrows."
+    ],
+    "answer": 0,
+    "explanation": "Since a sparrow is a bird and no bird is a mammal, a sparrow is not a mammal.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-507",
+    "statement": "Some artists are teachers. All teachers are readers. Which follows?",
+    "topic": "syllogism",
+    "difficulty": "easy",
+    "options": [
+      "All readers are teachers.",
+      "All artists are readers.",
+      "No artist is a reader.",
+      "Some artists are readers."
+    ],
+    "answer": 3,
+    "explanation": "The artists who are teachers are all readers, so some artists are readers.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-508",
+    "statement": "All laptops are devices. Which must follow?",
+    "topic": "syllogism",
+    "difficulty": "very-easy",
+    "options": [
+      "Some laptops are portable.",
+      "All laptops are devices.",
+      "All devices are laptops.",
+      "No laptop is a device."
+    ],
+    "answer": 1,
+    "explanation": "\"All laptops are devices\" is the only statement guaranteed by the premise.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-509",
+    "statement": "Some cars are electric. All electric vehicles are quiet. Which follows?",
+    "topic": "syllogism",
+    "difficulty": "easy",
+    "options": [
+      "Some cars are quiet.",
+      "All cars are quiet.",
+      "No car is quiet.",
+      "All quiet things are cars."
+    ],
+    "answer": 0,
+    "explanation": "The cars that are electric are quiet, so some cars are quiet.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-510",
+    "statement": "All poets are writers. Which follows?",
+    "topic": "syllogism",
+    "difficulty": "very-easy",
+    "options": [
+      "All writers are poets.",
+      "All poets are writers.",
+      "No poet is a writer.",
+      "Some poets are editors."
+    ],
+    "answer": 1,
+    "explanation": "\"All poets are writers\" is the only conclusion guaranteed by the premise.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-531",
+    "statement": "Dev, Bina, Asha and Gita stand in a line. Dev is before Bina, Bina before Asha, and Asha before Gita. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Asha",
+      "Gita",
+      "Bina",
+      "Dev"
+    ],
+    "answer": 0,
+    "explanation": "Order: Dev, Bina, Asha, Gita. Third is Asha.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-532",
+    "statement": "Bina, Eshan, Charu and Gita stand in a line. Bina is before Eshan, Eshan before Charu, and Charu before Gita. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Eshan",
+      "Bina",
+      "Charu",
+      "Gita"
+    ],
+    "answer": 2,
+    "explanation": "Order: Bina, Eshan, Charu, Gita. Third is Charu.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-533",
+    "statement": "Eshan, Dev, Hari and Farah stand in a line. Eshan is before Dev, Dev before Hari, and Hari before Farah. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Farah",
+      "Hari",
+      "Dev",
+      "Eshan"
+    ],
+    "answer": 1,
+    "explanation": "Order: Eshan, Dev, Hari, Farah. Third is Hari.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-534",
+    "statement": "Asha, Charu, Dev and Eshan stand in a line. Asha is before Charu, Charu before Dev, and Dev before Eshan. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Charu",
+      "Eshan",
+      "Dev",
+      "Asha"
+    ],
+    "answer": 2,
+    "explanation": "Order: Asha, Charu, Dev, Eshan. Third is Dev.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-535",
+    "statement": "Asha, Farah, Charu and Bina stand in a line. Asha is before Farah, Farah before Charu, and Charu before Bina. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Farah",
+      "Bina",
+      "Charu",
+      "Asha"
+    ],
+    "answer": 2,
+    "explanation": "Order: Asha, Farah, Charu, Bina. Third is Charu.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-536",
+    "statement": "Gita, Dev, Charu and Eshan stand in a line. Gita is before Dev, Dev before Charu, and Charu before Eshan. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Charu",
+      "Eshan",
+      "Dev",
+      "Gita"
+    ],
+    "answer": 0,
+    "explanation": "Order: Gita, Dev, Charu, Eshan. Third is Charu.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-537",
+    "statement": "Dev, Gita, Eshan and Hari stand in a line. Dev is before Gita, Gita before Eshan, and Eshan before Hari. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Dev",
+      "Hari",
+      "Eshan",
+      "Gita"
+    ],
+    "answer": 2,
+    "explanation": "Order: Dev, Gita, Eshan, Hari. Third is Eshan.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-538",
+    "statement": "Asha, Bina, Eshan and Farah stand in a line. Asha is before Bina, Bina before Eshan, and Eshan before Farah. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Eshan",
+      "Farah",
+      "Asha",
+      "Bina"
+    ],
+    "answer": 0,
+    "explanation": "Order: Asha, Bina, Eshan, Farah. Third is Eshan.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-539",
+    "statement": "Eshan, Hari, Dev and Asha stand in a line. Eshan is before Hari, Hari before Dev, and Dev before Asha. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Dev",
+      "Hari",
+      "Eshan",
+      "Asha"
+    ],
+    "answer": 0,
+    "explanation": "Order: Eshan, Hari, Dev, Asha. Third is Dev.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-540",
+    "statement": "Gita, Eshan, Bina and Dev stand in a line. Gita is before Eshan, Eshan before Bina, and Bina before Dev. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Bina",
+      "Dev",
+      "Gita",
+      "Eshan"
+    ],
+    "answer": 0,
+    "explanation": "Order: Gita, Eshan, Bina, Dev. Third is Bina.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-541",
+    "statement": "Hari, Bina, Gita and Eshan stand in a line. Hari is before Bina, Bina before Gita, and Gita before Eshan. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Hari",
+      "Gita",
+      "Eshan",
+      "Bina"
+    ],
+    "answer": 1,
+    "explanation": "Order: Hari, Bina, Gita, Eshan. Third is Gita.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-542",
+    "statement": "Dev, Charu, Farah and Asha stand in a line. Dev is before Charu, Charu before Farah, and Farah before Asha. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Charu",
+      "Asha",
+      "Farah",
+      "Dev"
+    ],
+    "answer": 2,
+    "explanation": "Order: Dev, Charu, Farah, Asha. Third is Farah.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-543",
+    "statement": "Asha, Dev, Bina and Hari stand in a line. Asha is before Dev, Dev before Bina, and Bina before Hari. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Dev",
+      "Asha",
+      "Bina",
+      "Hari"
+    ],
+    "answer": 2,
+    "explanation": "Order: Asha, Dev, Bina, Hari. Third is Bina.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-544",
+    "statement": "Asha, Hari, Charu and Bina stand in a line. Asha is before Hari, Hari before Charu, and Charu before Bina. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Bina",
+      "Asha",
+      "Charu",
+      "Hari"
+    ],
+    "answer": 2,
+    "explanation": "Order: Asha, Hari, Charu, Bina. Third is Charu.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-545",
+    "statement": "Dev, Charu, Asha and Gita stand in a line. Dev is before Charu, Charu before Asha, and Asha before Gita. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Charu",
+      "Asha",
+      "Gita",
+      "Dev"
+    ],
+    "answer": 1,
+    "explanation": "Order: Dev, Charu, Asha, Gita. Third is Asha.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-546",
+    "statement": "Farah, Asha, Charu and Hari stand in a line. Farah is before Asha, Asha before Charu, and Charu before Hari. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Farah",
+      "Asha",
+      "Charu",
+      "Hari"
+    ],
+    "answer": 2,
+    "explanation": "Order: Farah, Asha, Charu, Hari. Third is Charu.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-547",
+    "statement": "Eshan, Gita, Asha and Charu stand in a line. Eshan is before Gita, Gita before Asha, and Asha before Charu. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Asha",
+      "Charu",
+      "Gita",
+      "Eshan"
+    ],
+    "answer": 0,
+    "explanation": "Order: Eshan, Gita, Asha, Charu. Third is Asha.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-548",
+    "statement": "Farah, Dev, Hari and Eshan stand in a line. Farah is before Dev, Dev before Hari, and Hari before Eshan. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Hari",
+      "Dev",
+      "Eshan",
+      "Farah"
+    ],
+    "answer": 0,
+    "explanation": "Order: Farah, Dev, Hari, Eshan. Third is Hari.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-549",
+    "statement": "Eshan, Dev, Asha and Bina stand in a line. Eshan is before Dev, Dev before Asha, and Asha before Bina. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Eshan",
+      "Bina",
+      "Asha",
+      "Dev"
+    ],
+    "answer": 2,
+    "explanation": "Order: Eshan, Dev, Asha, Bina. Third is Asha.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-550",
+    "statement": "Asha, Gita, Eshan and Dev stand in a line. Asha is before Gita, Gita before Eshan, and Eshan before Dev. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Gita",
+      "Eshan",
+      "Asha",
+      "Dev"
+    ],
+    "answer": 1,
+    "explanation": "Order: Asha, Gita, Eshan, Dev. Third is Eshan.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-551",
+    "statement": "Eshan, Charu, Farah and Gita stand in a line. Eshan is before Charu, Charu before Farah, and Farah before Gita. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Charu",
+      "Farah",
+      "Eshan",
+      "Gita"
+    ],
+    "answer": 1,
+    "explanation": "Order: Eshan, Charu, Farah, Gita. Third is Farah.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-552",
+    "statement": "Eshan, Hari, Bina and Dev stand in a line. Eshan is before Hari, Hari before Bina, and Bina before Dev. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Hari",
+      "Dev",
+      "Eshan",
+      "Bina"
+    ],
+    "answer": 3,
+    "explanation": "Order: Eshan, Hari, Bina, Dev. Third is Bina.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-553",
+    "statement": "Hari, Eshan, Farah and Gita stand in a line. Hari is before Eshan, Eshan before Farah, and Farah before Gita. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Farah",
+      "Eshan",
+      "Hari",
+      "Gita"
+    ],
+    "answer": 0,
+    "explanation": "Order: Hari, Eshan, Farah, Gita. Third is Farah.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-554",
+    "statement": "Charu, Dev, Asha and Bina stand in a line. Charu is before Dev, Dev before Asha, and Asha before Bina. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Asha",
+      "Dev",
+      "Charu",
+      "Bina"
+    ],
+    "answer": 0,
+    "explanation": "Order: Charu, Dev, Asha, Bina. Third is Asha.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-555",
+    "statement": "Eshan, Charu, Farah and Hari stand in a line. Eshan is before Charu, Charu before Farah, and Farah before Hari. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Eshan",
+      "Farah",
+      "Hari",
+      "Charu"
+    ],
+    "answer": 1,
+    "explanation": "Order: Eshan, Charu, Farah, Hari. Third is Farah.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-556",
+    "statement": "Eshan, Farah, Dev and Hari stand in a line. Eshan is before Farah, Farah before Dev, and Dev before Hari. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Eshan",
+      "Dev",
+      "Hari",
+      "Farah"
+    ],
+    "answer": 1,
+    "explanation": "Order: Eshan, Farah, Dev, Hari. Third is Dev.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-557",
+    "statement": "Dev, Farah, Hari and Charu stand in a line. Dev is before Farah, Farah before Hari, and Hari before Charu. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Farah",
+      "Hari",
+      "Charu",
+      "Dev"
+    ],
+    "answer": 1,
+    "explanation": "Order: Dev, Farah, Hari, Charu. Third is Hari.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-558",
+    "statement": "Asha, Charu, Gita and Hari stand in a line. Asha is before Charu, Charu before Gita, and Gita before Hari. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Asha",
+      "Charu",
+      "Hari",
+      "Gita"
+    ],
+    "answer": 3,
+    "explanation": "Order: Asha, Charu, Gita, Hari. Third is Gita.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-559",
+    "statement": "Bina, Hari, Asha and Dev stand in a line. Bina is before Hari, Hari before Asha, and Asha before Dev. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Bina",
+      "Hari",
+      "Dev",
+      "Asha"
+    ],
+    "answer": 3,
+    "explanation": "Order: Bina, Hari, Asha, Dev. Third is Asha.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-560",
+    "statement": "Asha, Gita, Dev and Farah stand in a line. Asha is before Gita, Gita before Dev, and Dev before Farah. Who is third?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "Gita",
+      "Asha",
+      "Dev",
+      "Farah"
+    ],
+    "answer": 2,
+    "explanation": "Order: Asha, Gita, Dev, Farah. Third is Dev.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-561",
+    "statement": "If x + y = 28 and x − y = 8, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "10",
+      "20",
+      "18",
+      "28"
+    ],
+    "answer": 2,
+    "explanation": "Adding both equations: 2x = 36 ⇒ x = 18.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-562",
+    "statement": "If x + y = 13 and x − y = 3, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "13",
+      "10",
+      "5",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "2x = 16 ⇒ x = 8.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-563",
+    "statement": "If x + y = 36 and x − y = -2, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "36",
+      "38",
+      "19",
+      "17"
+    ],
+    "answer": 3,
+    "explanation": "2x = 34 ⇒ x = 17.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-564",
+    "statement": "If x + y = 24 and x − y = 0, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "12",
+      "24",
+      "6",
+      "18"
+    ],
+    "answer": 0,
+    "explanation": "2x = 24 ⇒ x = 12.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-565",
+    "statement": "If x + y = 29 and x − y = 7, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "22",
+      "29",
+      "11",
+      "18"
+    ],
+    "answer": 3,
+    "explanation": "2x = 36 ⇒ x = 18.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-566",
+    "statement": "If x + y = 9 and x − y = -1, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "4",
+      "5",
+      "10",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "2x = 8 ⇒ x = 4.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-567",
+    "statement": "If x + y = 16 and x − y = 6, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "5",
+      "11",
+      "16",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "2x = 22 ⇒ x = 11.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-568",
+    "statement": "If x + y = 21 and x − y = -7, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "7",
+      "21",
+      "14",
+      "28"
+    ],
+    "answer": 0,
+    "explanation": "2x = 14 ⇒ x = 7.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-569",
+    "statement": "If x + y = 26 and x − y = -2, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "28",
+      "26",
+      "14",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "2x = 24 ⇒ x = 12.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-570",
+    "statement": "If x + y = 17 and x − y = 9, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "4",
+      "17",
+      "8",
+      "13"
+    ],
+    "answer": 3,
+    "explanation": "2x = 26 ⇒ x = 13.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-571",
+    "statement": "If x + y = 17 and x − y = -5, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "11",
+      "22",
+      "6",
+      "17"
+    ],
+    "answer": 2,
+    "explanation": "2x = 12 ⇒ x = 6.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-572",
+    "statement": "If x + y = 7 and x − y = 3, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "5",
+      "4",
+      "7",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "2x = 10 ⇒ x = 5.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-573",
+    "statement": "If x + y = 25 and x − y = -5, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "30",
+      "15",
+      "25",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "2x = 20 ⇒ x = 10.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-574",
+    "statement": "If x + y = 35 and x − y = -3, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "35",
+      "16",
+      "38",
+      "19"
+    ],
+    "answer": 1,
+    "explanation": "2x = 32 ⇒ x = 16.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-575",
+    "statement": "If x + y = 34 and x − y = -4, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "19",
+      "34",
+      "38",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "2x = 30 ⇒ x = 15.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-576",
+    "statement": "If x + y = 20 and x − y = 8, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "6",
+      "20",
+      "12",
+      "14"
+    ],
+    "answer": 3,
+    "explanation": "2x = 28 ⇒ x = 14.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-577",
+    "statement": "If x + y = 23 and x − y = 7, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "8",
+      "23",
+      "15",
+      "16"
+    ],
+    "answer": 2,
+    "explanation": "2x = 30 ⇒ x = 15.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-578",
+    "statement": "If x + y = 32 and x − y = 2, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "15",
+      "32",
+      "30",
+      "17"
+    ],
+    "answer": 3,
+    "explanation": "2x = 34 ⇒ x = 17.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-580",
+    "statement": "If x + y = 27 and x − y = 9, find x.",
+    "topic": "puzzles",
+    "difficulty": "very-easy",
+    "options": [
+      "9",
+      "18",
+      "27",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "2x = 36 ⇒ x = 18.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-581",
+    "statement": "If today is Wednesday, what day will it be 45 days later?",
+    "topic": "calendar",
+    "difficulty": "easy",
+    "options": [
+      "Saturday",
+      "Monday",
+      "Friday",
+      "Sunday"
+    ],
+    "answer": 0,
+    "explanation": "45 mod 7 = 3. Wednesday + 3 days = Saturday.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-582",
+    "statement": "A clock shows 3:00. What is the angle between its hands?",
+    "topic": "clock",
+    "difficulty": "very-easy",
+    "options": [
+      "180°",
+      "60°",
+      "90°",
+      "120°"
+    ],
+    "answer": 2,
+    "explanation": "At 3:00, the hands are 3 hours apart: 3 × 30° = 90°.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-583",
+    "statement": "If all squares are rectangles, which must be true?",
+    "topic": "syllogism",
+    "difficulty": "very-easy",
+    "options": [
+      "Some squares are circles.",
+      "No square is a rectangle.",
+      "Every square is a rectangle.",
+      "Every rectangle is a square."
+    ],
+    "answer": 2,
+    "explanation": "\"All squares are rectangles\" is equivalent to \"Every square is a rectangle\".",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-584",
+    "statement": "Find the odd one out: 8, 27, 64, 100, 125.",
+    "topic": "odd-one-out",
+    "difficulty": "easy",
+    "options": [
+      "64",
+      "100",
+      "8",
+      "27"
+    ],
+    "answer": 1,
+    "explanation": "8=2³, 27=3³, 64=4³, 125=5³ are perfect cubes; 100 is not a cube.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-585",
+    "statement": "A is taller than B; C is taller than A. Who is tallest?",
+    "topic": "ranking-and-ordering",
+    "difficulty": "very-easy",
+    "options": [
+      "A",
+      "Cannot be determined",
+      "C",
+      "B"
+    ],
+    "answer": 2,
+    "explanation": "C > A > B, so C is tallest.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-586",
+    "statement": "If 1 January is Monday, what day is 8 January?",
+    "topic": "calendar",
+    "difficulty": "very-easy",
+    "options": [
+      "Sunday",
+      "Tuesday",
+      "Monday",
+      "Wednesday"
+    ],
+    "answer": 2,
+    "explanation": "8 - 1 = 7 days later, which is the same weekday: Monday.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-587",
+    "statement": "A statement and its negation cannot both be",
+    "topic": "statement-and-conclusion",
+    "difficulty": "easy",
+    "options": [
+      "conditional",
+      "true",
+      "uncertain",
+      "false"
+    ],
+    "answer": 1,
+    "explanation": "By the law of non-contradiction, a statement and its negation cannot both be true.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-588",
+    "statement": "Which number is odd one out: 3, 5, 11, 14, 17?",
+    "topic": "odd-one-out",
+    "difficulty": "very-easy",
+    "options": [
+      "14",
+      "11",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "3, 5, 11, 17 are prime numbers; 14 is composite (and even).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-589",
+    "statement": "If all mammals breathe and whales are mammals, whales",
+    "topic": "syllogism",
+    "difficulty": "very-easy",
+    "options": [
+      "are reptiles",
+      "are fish",
+      "breathe",
+      "do not breathe"
+    ],
+    "answer": 2,
+    "explanation": "Since whales are mammals and all mammals breathe, whales breathe.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-AN-590",
+    "statement": "If P is north of Q and Q is north of R, P is ___ of R.",
+    "topic": "direction-sense",
+    "difficulty": "very-easy",
+    "options": [
+      "west",
+      "south",
+      "east",
+      "north"
+    ],
+    "answer": 3,
+    "explanation": "Being north is transitive: P is north of R.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-601",
+    "statement": "An arrow points ↑. It is rotated 270° clockwise. Which way does it point?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "←",
+      "→",
+      "↓",
+      "↖"
+    ],
+    "answer": 0,
+    "explanation": "Rotating ↑ by 270° clockwise (90° counter-clockwise) points it left (←).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-606",
+    "statement": "An arrow points ←. It is rotated 180° clockwise. Which way does it point?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "↖",
+      "↓",
+      "→",
+      "↑"
+    ],
+    "answer": 2,
+    "explanation": "A 180° rotation reverses ← to →.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-611",
+    "statement": "An arrow points ←. It is rotated 270° clockwise. Which way does it point?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "↑",
+      "↓",
+      "↖",
+      "→"
+    ],
+    "answer": 1,
+    "explanation": "From ←: 90° CW is ↑, 180° CW is →, 270° CW is ↓.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-616",
+    "statement": "An arrow points →. It is rotated 180° clockwise. Which way does it point?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "↑",
+      "↗",
+      "←",
+      "↓"
+    ],
+    "answer": 2,
+    "explanation": "A 180° rotation reverses → to ←.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-621",
+    "statement": "An arrow points →. It is rotated 270° clockwise. Which way does it point?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "↑",
+      "↓",
+      "↗",
+      "←"
+    ],
+    "answer": 0,
+    "explanation": "From →: 90° CW is ↓, 180° CW is ←, 270° CW is ↑.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-626",
+    "statement": "An arrow points ↓. It is rotated 180° clockwise. Which way does it point?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "↘",
+      "↑",
+      "→",
+      "←"
+    ],
+    "answer": 1,
+    "explanation": "A 180° rotation reverses ↓ to ↑.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-612",
+    "statement": "What is the left-right mirror image of →?",
+    "topic": "mirror-and-water-images",
+    "difficulty": "very-easy",
+    "options": [
+      "←",
+      "→",
+      "↑",
+      "↓"
+    ],
+    "answer": 0,
+    "explanation": "A left-right mirror reverses horizontal direction: → becomes ←.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-622",
+    "statement": "What is the left-right mirror image of ←?",
+    "topic": "mirror-and-water-images",
+    "difficulty": "very-easy",
+    "options": [
+      "→",
+      "↑",
+      "↓",
+      "←"
+    ],
+    "answer": 0,
+    "explanation": "A left-right mirror reverses horizontal direction: ← becomes →.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-603",
+    "statement": "Does a rectangle coincide with its original position after a 90° rotation about its centre?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "Only after reflection",
+      "No",
+      "Cannot be determined",
+      "Yes"
+    ],
+    "answer": 1,
+    "explanation": "A non-square rectangle has 180° rotational symmetry, not 90°.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-608",
+    "statement": "Does a rectangle coincide with its original position after a 360° rotation about its centre?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "Yes",
+      "Only after reflection",
+      "No",
+      "Cannot be determined"
+    ],
+    "answer": 0,
+    "explanation": "Any shape coincides with itself after a full 360° rotation.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-613",
+    "statement": "Does a square coincide with its original position after a 180° rotation about its centre?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "Only after reflection",
+      "No",
+      "Cannot be determined",
+      "Yes"
+    ],
+    "answer": 3,
+    "explanation": "A square has rotational symmetry of 90°, 180°, 270°, and 360°.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-618",
+    "statement": "Does a regular hexagon coincide with its original position after a 180° rotation about its centre?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "No",
+      "Cannot be determined",
+      "Yes",
+      "Only after reflection"
+    ],
+    "answer": 2,
+    "explanation": "A regular hexagon has 60° rotational symmetry, so 180° (3 × 60°) maps it onto itself.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-628",
+    "statement": "Does a regular hexagon coincide with its original position after a 360° rotation about its centre?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "No",
+      "Cannot be determined",
+      "Yes",
+      "Only after reflection"
+    ],
+    "answer": 2,
+    "explanation": "A 360° rotation returns every shape to its original position.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-633",
+    "statement": "Does a rectangle coincide with its original position after a 270° rotation about its centre?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "Cannot be determined",
+      "No",
+      "Yes",
+      "Only after reflection"
+    ],
+    "answer": 1,
+    "explanation": "A non-square rectangle swaps length and width at 270°, so it does not coincide.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-638",
+    "statement": "Does a regular hexagon coincide with its original position after a 90° rotation about its centre?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "Yes",
+      "No",
+      "Only after reflection",
+      "Cannot be determined"
+    ],
+    "answer": 1,
+    "explanation": "A regular hexagon coincides at multiples of 60°, and 90° is not a multiple of 60°.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-604",
+    "statement": "On a cube, opposite faces are A–D, B–E and C–F. Which face is opposite C?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "B",
+      "A",
+      "D",
+      "F"
+    ],
+    "answer": 3,
+    "explanation": "The pair C–F directly tells us F is opposite C.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-609",
+    "statement": "On a cube, opposite faces are A–D, B–E and C–F. Which face is opposite B?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "D",
+      "E",
+      "C",
+      "A"
+    ],
+    "answer": 1,
+    "explanation": "The pair B–E directly tells us E is opposite B.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-614",
+    "statement": "On a cube, opposite faces are A–D, B–E and C–F. Which face is opposite A?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "C",
+      "D",
+      "B",
+      "E"
+    ],
+    "answer": 1,
+    "explanation": "The pair A–D directly tells us D is opposite A.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-605",
+    "statement": "A person faces east and turns right 7 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "west",
+      "north",
+      "east",
+      "south"
+    ],
+    "answer": 1,
+    "explanation": "7 right turns = 7 mod 4 = 3 right turns (1 left turn) from east, facing north.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-610",
+    "statement": "A person faces west and turns right 3 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south",
+      "east",
+      "west",
+      "north"
+    ],
+    "answer": 0,
+    "explanation": "From west, 3 right turns (270° CW) = 1 left turn, facing south.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-615",
+    "statement": "A person faces east and turns right 5 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "east",
+      "south",
+      "west"
+    ],
+    "answer": 2,
+    "explanation": "5 right turns = 1 net right turn from east, facing south.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-620",
+    "statement": "A person faces east and turns right 3 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "south",
+      "east",
+      "north",
+      "west"
+    ],
+    "answer": 2,
+    "explanation": "From east, 3 right turns = 1 left turn, facing north.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-625",
+    "statement": "A person faces north and turns right 2 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "very-easy",
+    "options": [
+      "west",
+      "north",
+      "south",
+      "east"
+    ],
+    "answer": 2,
+    "explanation": "2 right turns (180°) from north faces south.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-630",
+    "statement": "A person faces west and turns right 7 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "west",
+      "east",
+      "south"
+    ],
+    "answer": 3,
+    "explanation": "7 right turns = 3 net right turns from west, facing south.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-635",
+    "statement": "A person faces north and turns right 5 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "easy",
+    "options": [
+      "north",
+      "west",
+      "east",
+      "south"
+    ],
+    "answer": 2,
+    "explanation": "5 right turns = 1 net right turn from north, facing east.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-640",
+    "statement": "A person faces south and turns right 4 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "very-easy",
+    "options": [
+      "east",
+      "north",
+      "west",
+      "south"
+    ],
+    "answer": 3,
+    "explanation": "4 right turns = 360°, returning to south.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-645",
+    "statement": "A person faces north and turns right 4 times by 90° each. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "very-easy",
+    "options": [
+      "north",
+      "west",
+      "south",
+      "east"
+    ],
+    "answer": 0,
+    "explanation": "4 right turns = 360°, returning to north.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-650",
+    "statement": "A person faces east and turns right 1 time by 90°. Which direction do they face?",
+    "topic": "direction-sense",
+    "difficulty": "very-easy",
+    "options": [
+      "west",
+      "north",
+      "east",
+      "south"
+    ],
+    "answer": 3,
+    "explanation": "1 right turn from east faces south.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-651",
+    "statement": "A cube is painted on all faces and cut into 3 equal parts along each edge. How many small cubes have exactly two painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "Formula: 12(n - 2) = 12(3 - 2) = 12.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-652",
+    "statement": "A cube is painted on all faces and cut into 3 equal parts along each edge. How many small cubes have exactly three painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "19",
+      "10",
+      "8",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Only the 8 corner cubes have 3 painted faces.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-653",
+    "statement": "A cube is painted on all faces and cut into 4 equal parts along each edge. How many small cubes have exactly one painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "24",
+      "40",
+      "22",
+      "26"
+    ],
+    "answer": 0,
+    "explanation": "Formula: 6(n - 2)² = 6(4 - 2)² = 24.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-654",
+    "statement": "A cube is painted on all faces and cut into 4 equal parts along each edge. How many small cubes have no painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "8",
+      "6",
+      "56",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "Formula: (n - 2)³ = (4 - 2)³ = 8.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-655",
+    "statement": "A cube is painted on all faces and cut into 4 equal parts along each edge. How many small cubes have exactly two painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "22",
+      "26",
+      "24",
+      "40"
+    ],
+    "answer": 2,
+    "explanation": "Formula: 12(n - 2) = 12(4 - 2) = 24.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-657",
+    "statement": "A cube is painted on all faces and cut into 7 equal parts along each edge. How many small cubes have exactly one painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "148",
+      "150",
+      "152",
+      "193"
+    ],
+    "answer": 1,
+    "explanation": "Formula: 6(7 - 2)² = 6 × 25 = 150.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-658",
+    "statement": "A cube is painted on all faces and cut into 7 equal parts along each edge. How many small cubes have no painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "218",
+      "127",
+      "123",
+      "125"
+    ],
+    "answer": 3,
+    "explanation": "Formula: (7 - 2)³ = 5³ = 125.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-659",
+    "statement": "A cube is painted on all faces and cut into 5 equal parts along each edge. How many small cubes have exactly two painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "34",
+      "38",
+      "36",
+      "89"
+    ],
+    "answer": 2,
+    "explanation": "Formula: 12(5 - 2) = 36.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-662",
+    "statement": "A cube is painted on all faces and cut into 6 equal parts along each edge. How many small cubes have no painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "64",
+      "152",
+      "62",
+      "66"
+    ],
+    "answer": 0,
+    "explanation": "Formula: (6 - 2)³ = 4³ = 64.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-664",
+    "statement": "A cube is painted on all faces and cut into 7 equal parts along each edge. How many small cubes have exactly three painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "335",
+      "10",
+      "6",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "Every cube cut into n >= 2 parts has 8 corner cubes with 3 painted faces.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-665",
+    "statement": "A cube is painted on all faces and cut into 3 equal parts along each edge. How many small cubes have exactly one painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "21",
+      "8",
+      "6",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Formula: 6(3 - 2)² = 6.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-666",
+    "statement": "A cube is painted on all faces and cut into 3 equal parts along each edge. How many small cubes have no painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "1",
+      "26",
+      "3",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "Formula: (3 - 2)³ = 1.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-668",
+    "statement": "A cube is painted on all faces and cut into 5 equal parts along each edge. How many small cubes have exactly three painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "117",
+      "8",
+      "10",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "The 8 corner cubes always have 3 painted faces.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-672",
+    "statement": "A cube is painted on all faces and cut into 4 equal parts along each edge. How many small cubes have exactly three painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "10",
+      "56",
+      "6",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "The 8 corner cubes always have 3 painted faces.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-677",
+    "statement": "A cube is painted on all faces and cut into 5 equal parts along each edge. How many small cubes have exactly one painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "52",
+      "54",
+      "71",
+      "56"
+    ],
+    "answer": 1,
+    "explanation": "Formula: 6(5 - 2)² = 6 × 9 = 54.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-680",
+    "statement": "A cube is painted on all faces and cut into 6 equal parts along each edge. How many small cubes have exactly three painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "8",
+      "10",
+      "6",
+      "208"
+    ],
+    "answer": 0,
+    "explanation": "The 8 corner cubes always have 3 painted faces.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-682",
+    "statement": "A cube is painted on all faces and cut into 5 equal parts along each edge. How many small cubes have no painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "25",
+      "27",
+      "29",
+      "98"
+    ],
+    "answer": 1,
+    "explanation": "Formula: (5 - 2)³ = 3³ = 27.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-683",
+    "statement": "A cube is painted on all faces and cut into 6 equal parts along each edge. How many small cubes have exactly two painted faces?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "50",
+      "46",
+      "48",
+      "168"
+    ],
+    "answer": 2,
+    "explanation": "Formula: 12(6 - 2) = 48.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-689",
+    "statement": "A cube is painted on all faces and cut into 6 equal parts along each edge. How many small cubes have exactly one painted face?",
+    "topic": "cubes-and-dice",
+    "difficulty": "easy",
+    "options": [
+      "94",
+      "120",
+      "96",
+      "98"
+    ],
+    "answer": 2,
+    "explanation": "Formula: 6(6 - 2)² = 6 × 16 = 96.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-691",
+    "statement": "A square sheet is folded in half once. One hole is punched away from the fold. How many holes appear when unfolded?",
+    "topic": "paper-folding-and-cutting",
+    "difficulty": "very-easy",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "Folding in half creates 2 layers, so 1 punch produces 2 holes.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-692",
+    "statement": "A square sheet is folded in half twice, with perpendicular folds. One hole is punched through all layers. How many holes appear unfolded?",
+    "topic": "paper-folding-and-cutting",
+    "difficulty": "very-easy",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "2 folds create 2 × 2 = 4 layers, so 1 punch produces 4 holes.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-693",
+    "statement": "A paper is folded into four layers. Two holes are punched through all layers. How many holes appear unfolded?",
+    "topic": "paper-folding-and-cutting",
+    "difficulty": "very-easy",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "4 layers × 2 holes = 8 holes.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-694",
+    "statement": "A cube net contains six connected squares. How many faces does the folded cube have?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "6",
+      "4",
+      "8",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "A cube always has 6 faces.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-695",
+    "statement": "A sheet is folded once and a cut is made through both layers. How many matching cut marks appear unfolded?",
+    "topic": "paper-folding-and-cutting",
+    "difficulty": "very-easy",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Cutting through 2 folded layers produces 2 symmetric cut marks.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-731",
+    "statement": "A straight line has 4 marked points. How many different line segments can be formed by choosing any two points?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "7",
+      "9",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "Number of segments = C(4, 2) = 4 × 3 / 2 = 6.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-732",
+    "statement": "A square grid has 6 rows and 6 columns. How many smallest squares does it contain?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "30",
+      "37",
+      "36",
+      "35"
+    ],
+    "answer": 2,
+    "explanation": "6 × 6 = 36 smallest squares.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-733",
+    "statement": "How many squares of all sizes are in a 5 × 5 square grid?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "56",
+      "25",
+      "54",
+      "55"
+    ],
+    "answer": 3,
+    "explanation": "1² + 2² + 3² + 4² + 5² = 1 + 4 + 9 + 16 + 25 = 55.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-734",
+    "statement": "From one vertex of a convex 6-sided polygon, how many diagonals can be drawn?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "Formula: n - 3 = 6 - 3 = 3 diagonals.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-735",
+    "statement": "How many diagonals does a convex 9-sided polygon have?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "81",
+      "28",
+      "26",
+      "27"
+    ],
+    "answer": 3,
+    "explanation": "Formula: n(n - 3)/2 = 9 × 6 / 2 = 27.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-736",
+    "statement": "A straight line has 5 marked points. How many different line segments can be formed by choosing any two points?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "11",
+      "10",
+      "16",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "C(5, 2) = 5 × 4 / 2 = 10.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-737",
+    "statement": "A square grid has 4 rows and 4 columns. How many smallest squares does it contain?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "17",
+      "16",
+      "12",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "4 × 4 = 16 smallest squares.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-738",
+    "statement": "How many squares of all sizes are in a 4 × 4 square grid?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "30",
+      "31",
+      "16",
+      "29"
+    ],
+    "answer": 0,
+    "explanation": "1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = 30.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-739",
+    "statement": "From one vertex of a convex 3-sided polygon, how many diagonals can be drawn?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "1",
+      "0",
+      "9",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "A triangle (n = 3) has n - 3 = 0 diagonals.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-740",
+    "statement": "How many diagonals does a convex 7-sided polygon have?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "14",
+      "13",
+      "49",
+      "15"
+    ],
+    "answer": 0,
+    "explanation": "n(n - 3)/2 = 7 × 4 / 2 = 14.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-741",
+    "statement": "A straight line has 7 marked points. How many different line segments can be formed by choosing any two points?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "22",
+      "20",
+      "21",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "C(7, 2) = 7 × 6 / 2 = 21.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-744",
+    "statement": "From one vertex of a convex 8-sided polygon, how many diagonals can be drawn?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "64"
+    ],
+    "answer": 0,
+    "explanation": "n - 3 = 8 - 3 = 5 diagonals.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-747",
+    "statement": "A square grid has 2 rows and 2 columns. How many smallest squares does it contain?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "2 × 2 = 4 smallest squares.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-748",
+    "statement": "How many squares of all sizes are in a 2 × 2 square grid?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "5",
+      "6",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "1² + 2² = 1 + 4 = 5 squares.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-750",
+    "statement": "How many diagonals does a convex 10-sided polygon have?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "35",
+      "100",
+      "36",
+      "34"
+    ],
+    "answer": 0,
+    "explanation": "n(n - 3)/2 = 10 × 7 / 2 = 35.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-751",
+    "statement": "A straight line has 9 marked points. How many different line segments can be formed by choosing any two points?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "36",
+      "37",
+      "64",
+      "35"
+    ],
+    "answer": 0,
+    "explanation": "C(9, 2) = 9 × 8 / 2 = 36.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-754",
+    "statement": "From one vertex of a convex 5-sided polygon, how many diagonals can be drawn?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "3",
+      "25",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "n - 3 = 5 - 3 = 2 diagonals.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-756",
+    "statement": "A straight line has 8 marked points. How many different line segments can be formed by choosing any two points?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "29",
+      "49",
+      "28",
+      "27"
+    ],
+    "answer": 2,
+    "explanation": "C(8, 2) = 8 × 7 / 2 = 28.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-757",
+    "statement": "A square grid has 5 rows and 5 columns. How many smallest squares does it contain?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "24",
+      "20",
+      "25",
+      "26"
+    ],
+    "answer": 2,
+    "explanation": "5 × 5 = 25 smallest squares.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-758",
+    "statement": "How many squares of all sizes are in a 3 × 3 square grid?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "14",
+      "9",
+      "13",
+      "15"
+    ],
+    "answer": 0,
+    "explanation": "1² + 2² + 3² = 1 + 4 + 9 = 14 squares.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-759",
+    "statement": "From one vertex of a convex 10-sided polygon, how many diagonals can be drawn?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "100",
+      "8",
+      "6",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "n - 3 = 10 - 3 = 7 diagonals.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-760",
+    "statement": "How many diagonals does a convex 6-sided polygon have?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "36",
+      "8",
+      "10",
+      "9"
+    ],
+    "answer": 3,
+    "explanation": "n(n - 3)/2 = 6 × 3 / 2 = 9.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-761",
+    "statement": "A straight line has 6 marked points. How many different line segments can be formed by choosing any two points?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "15",
+      "25",
+      "16",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "C(6, 2) = 6 × 5 / 2 = 15.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-762",
+    "statement": "A square grid has 3 rows and 3 columns. How many smallest squares does it contain?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "6",
+      "9",
+      "8",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "3 × 3 = 9 smallest squares.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-766",
+    "statement": "Point (4, -3) is reflected across the y-axis. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(4, 3)",
+      "(-4, -3)",
+      "(-4, 3)",
+      "(-3, 4)"
+    ],
+    "answer": 1,
+    "explanation": "Reflecting (x, y) across the y-axis negates x: (4, -3) → (-4, -3).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-767",
+    "statement": "Point (4, 1) is rotated 180° about the origin. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(-4, -1)",
+      "(-4, 1)",
+      "(4, -1)",
+      "(1, 4)"
+    ],
+    "answer": 0,
+    "explanation": "Rotating (x, y) by 180° about the origin gives (-x, -y) = (-4, -1).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-768",
+    "statement": "What is the Manhattan distance between (3, 0) and (0, 7)?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "4",
+      "7.62",
+      "10",
+      "21"
+    ],
+    "answer": 2,
+    "explanation": "Manhattan distance = |3 - 0| + |0 - 7| = 3 + 7 = 10.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-769",
+    "statement": "What is the sum of the interior angles of a 7-sided polygon?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "1080°",
+      "51.43°",
+      "1260°",
+      "900°"
+    ],
+    "answer": 3,
+    "explanation": "(n - 2) × 180° = 5 × 180° = 900°.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-770",
+    "statement": "How many vertices does a cuboid have?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "10",
+      "8",
+      "12",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "A cuboid has 8 vertices (corners).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-771",
+    "statement": "How many edges does a cuboid have?",
+    "topic": "cubes-and-dice",
+    "difficulty": "very-easy",
+    "options": [
+      "16",
+      "6",
+      "8",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "A cuboid has 12 edges.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-772",
+    "statement": "A square is rotated 180° about its centre. How many vertices remain in their original positions?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": 3,
+    "explanation": "Each vertex moves to the opposite corner, so 0 vertices stay in their original positions.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-773",
+    "statement": "Point (-1, -3) is reflected across the y-axis. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(1, 3)",
+      "(1, -3)",
+      "(-3, -1)",
+      "(-1, 3)"
+    ],
+    "answer": 1,
+    "explanation": "Reflecting across the y-axis negates x: (-1, -3) → (1, -3).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-774",
+    "statement": "Point (-4, -4) is rotated 180° about the origin. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(-4, 4)",
+      "(4, -4)",
+      "(-4, -4)",
+      "(4, 4)"
+    ],
+    "answer": 3,
+    "explanation": "(-x, -y) = (4, 4).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-775",
+    "statement": "What is the Manhattan distance between (1, 0) and (0, 7)?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "8",
+      "7.07",
+      "6",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "|1 - 0| + |0 - 7| = 1 + 7 = 8.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-776",
+    "statement": "What is the sum of the interior angles of a 5-sided polygon?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "72°",
+      "540°",
+      "720°",
+      "900°"
+    ],
+    "answer": 1,
+    "explanation": "(5 - 2) × 180° = 540°.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-779",
+    "statement": "A square is rotated 360° about its centre. How many vertices remain in their original positions?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "A 360° rotation returns all 4 vertices to their original positions.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-780",
+    "statement": "Point (0, 1) is reflected across the y-axis. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(1, 0)",
+      "(0, 1)",
+      "(0, -1)",
+      "(-1, 0)"
+    ],
+    "answer": 1,
+    "explanation": "Points on the y-axis (x = 0) stay unchanged when reflected across the y-axis: (0, 1).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-781",
+    "statement": "Point (5, -1) is rotated 180° about the origin. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(-5, 1)",
+      "(5, 1)",
+      "(-5, -1)",
+      "(-1, 5)"
+    ],
+    "answer": 0,
+    "explanation": "(-x, -y) = (-5, 1).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-782",
+    "statement": "What is the Manhattan distance between (6, 0) and (0, 2)?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "8",
+      "4",
+      "12",
+      "6.32"
+    ],
+    "answer": 0,
+    "explanation": "|6 - 0| + |0 - 2| = 6 + 2 = 8.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-786",
+    "statement": "A square is rotated 270° about its centre. How many vertices remain in their original positions?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "All 4 vertices rotate to adjacent corners, so 0 remain in their original positions.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-787",
+    "statement": "Point (-4, -6) is reflected across the y-axis. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(-6, -4)",
+      "(4, 6)",
+      "(-4, 6)",
+      "(4, -6)"
+    ],
+    "answer": 3,
+    "explanation": "Negate x: (-4, -6) → (4, -6).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-788",
+    "statement": "Point (6, -6) is rotated 180° about the origin. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(6, 6)",
+      "(-6, -6)",
+      "(0, 0)",
+      "(-6, 6)"
+    ],
+    "answer": 3,
+    "explanation": "(-x, -y) = (-6, 6).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-789",
+    "statement": "What is the Manhattan distance between (4, 0) and (0, 7)?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "3",
+      "28",
+      "11",
+      "8.06"
+    ],
+    "answer": 2,
+    "explanation": "|4 - 0| + |0 - 7| = 4 + 7 = 11.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-790",
+    "statement": "What is the sum of the interior angles of a 10-sided polygon?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "1620°",
+      "1800°",
+      "1440°",
+      "36°"
+    ],
+    "answer": 2,
+    "explanation": "(10 - 2) × 180° = 8 × 180° = 1440°.",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-794",
+    "statement": "Point (0, -1) is reflected across the y-axis. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(0, -1)",
+      "(0, 1)",
+      "(1, 0)",
+      "(-1, 0)"
+    ],
+    "answer": 0,
+    "explanation": "x = 0 is on the y-axis, so (0, -1) remains (0, -1).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-795",
+    "statement": "Point (-3, -3) is rotated 180° about the origin. What are its new coordinates?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "very-easy",
+    "options": [
+      "(3, -3)",
+      "(-3, -3)",
+      "(3, 3)",
+      "(-3, 3)"
+    ],
+    "answer": 2,
+    "explanation": "(-x, -y) = (3, 3).",
+    "category": "logical"
+  },
+  {
+    "code": "PB-SP-796",
+    "statement": "What is the Manhattan distance between (4, 0) and (0, 4)?",
+    "topic": "non-verbal-reasoning",
+    "difficulty": "easy",
+    "options": [
+      "16",
+      "5.66",
+      "0",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "|4 - 0| + |0 - 4| = 4 + 4 = 8.",
+    "category": "logical"
+  }
+]

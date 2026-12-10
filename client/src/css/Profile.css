@@ -1,4 +1,3 @@
-
 /* =========================================
    CODESPHERE — STUDENT PROFILE PAGE
    Navy • Warm Orange • Soft Off-white
@@ -129,7 +128,7 @@
   letter-spacing: -1px;
 }
 
-.student-profile-heading > div > p:last-child {
+.student-profile-heading>div>p:last-child {
   margin: 7px 0 0;
   color: var(--profile-muted);
   font-size: 14px;
@@ -285,14 +284,14 @@
   overflow-wrap: anywhere;
 }
 
-.student-identity-content > p {
+.student-identity-content>p {
   margin: 0 0 7px;
   color: var(--profile-muted);
   font-size: 12px;
   overflow-wrap: anywhere;
 }
 
-.student-identity-content > p:nth-of-type(2) {
+.student-identity-content>p:nth-of-type(2) {
   color: var(--profile-orange);
   font-weight: 700;
 }
@@ -373,7 +372,7 @@
   transition: width 0.35s ease;
 }
 
-.profile-sidebar-card > p {
+.profile-sidebar-card>p {
   margin: 13px 0 0;
   color: var(--profile-muted);
   font-size: 12px;
@@ -458,13 +457,11 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: conic-gradient(
-    var(--profile-orange) var(--profile-progress, 0%),
-    #f0e3db 0
-  );
+  background: conic-gradient(var(--profile-orange) var(--profile-progress, 0%),
+      #f0e3db 0);
 }
 
-.profile-next-steps-ring > div {
+.profile-next-steps-ring>div {
   display: flex;
   width: 62px;
   height: 62px;
@@ -559,7 +556,7 @@
   border-top: 1px solid var(--profile-border);
 }
 
-.profile-next-steps-footer > span {
+.profile-next-steps-footer>span {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -568,7 +565,7 @@
   line-height: 1.5;
 }
 
-.profile-next-steps-footer > span i {
+.profile-next-steps-footer>span i {
   color: var(--profile-orange);
   font-size: 12px;
 }
@@ -774,6 +771,7 @@
     opacity: 0;
     transform: translateY(-4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -790,7 +788,7 @@
   gap: 15px;
 }
 
-.profile-information-grid > div {
+.profile-information-grid>div {
   min-width: 0;
   padding: 12px 13px;
   border: 1px solid #edf0f3;
@@ -1111,7 +1109,7 @@
   flex: 1;
 }
 
-.profile-saved-entry-info > strong {
+.profile-saved-entry-info>strong {
   display: block;
   color: var(--profile-navy);
   font-size: 12px;
@@ -1119,7 +1117,7 @@
   overflow-wrap: anywhere;
 }
 
-.profile-saved-entry-info > p {
+.profile-saved-entry-info>p {
   margin: 6px 0 0;
   color: var(--profile-muted);
   font-size: 11px;
@@ -1127,7 +1125,7 @@
   overflow-wrap: anywhere;
 }
 
-.profile-saved-entry-info > small {
+.profile-saved-entry-info>small {
   display: block;
   margin-top: 6px;
   color: var(--profile-muted);
@@ -1199,7 +1197,7 @@
   text-align: center;
 }
 
-.profile-empty-state > i {
+.profile-empty-state>i {
   color: #e5a28a;
   font-size: 25px;
 }
@@ -1292,7 +1290,7 @@
    NEED HELP — BOTTOM OF PAGE
 ========================================= */
 
-.student-profile-main > .profile-help-card {
+.student-profile-main>.profile-help-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1315,7 +1313,7 @@
   line-height: 1.6;
 }
 
-.profile-help-card > a {
+.profile-help-card>a {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -1327,7 +1325,7 @@
   transition: gap 0.2s ease;
 }
 
-.profile-help-card > a:hover {
+.profile-help-card>a:hover {
   gap: 11px;
 }
 
@@ -1398,7 +1396,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .profile-skill-adder > button {
+  .profile-skill-adder>button {
     grid-column: 1 / -1;
     justify-self: start;
   }
@@ -1505,13 +1503,13 @@
     padding: 14px 11px;
   }
 
-  .student-profile-main > .profile-help-card {
+  .student-profile-main>.profile-help-card {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
   }
 
-  .profile-help-card > a {
+  .profile-help-card>a {
     margin-top: 2px;
   }
 }
@@ -1538,7 +1536,7 @@
     font-size: 26px;
   }
 
-  .student-profile-heading > div > p:last-child {
+  .student-profile-heading>div>p:last-child {
     font-size: 12px;
   }
 
@@ -1570,7 +1568,7 @@
     grid-template-columns: 1fr;
   }
 
-  .profile-skill-adder > button {
+  .profile-skill-adder>button {
     grid-column: auto;
     width: 100%;
   }
@@ -1611,6 +1609,7 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .student-profile-page *,
   .student-profile-page *::before,
   .student-profile-page *::after {
@@ -1763,7 +1762,7 @@
   transition: width 0.25s ease;
 }
 
-.resume-processing > small {
+.resume-processing>small {
   display: block;
   margin-top: 9px;
   color: var(--profile-muted);
@@ -1945,7 +1944,7 @@
     flex-basis: calc(100% - 75px);
   }
 
-  .resume-upload-area > button {
+  .resume-upload-area>button {
     width: 100%;
   }
 
@@ -1992,8 +1991,23 @@
 }
 
 /* Resume review: projects and coding profiles */
-.resume-review-list { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; }
-.resume-review-list h4 { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; color: var(--navy, #10243A); font-size: .95rem; font-weight: 800; }
+.resume-review-list {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-review-list h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: var(--navy, #10243A);
+  font-size: .95rem;
+  font-weight: 800;
+}
+
 .resume-review-item {
   display: flex;
   gap: 10px;
@@ -2004,12 +2018,42 @@
   background: #fff;
   cursor: pointer;
 }
-.resume-review-item input { margin-top: 4px; }
-.resume-review-item > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.resume-review-item strong { color: var(--navy, #10243A); }
-.resume-review-item small { color: #617386; overflow-wrap: anywhere; }
-.resume-review-item em { color: #33475B; font-size: .85rem; font-style: normal; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.resume-review-hint { margin: 0; color: #617386; font-size: .8rem; }
+
+.resume-review-item input {
+  margin-top: 4px;
+}
+
+.resume-review-item>span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.resume-review-item strong {
+  color: var(--navy, #10243A);
+}
+
+.resume-review-item small {
+  color: #617386;
+  overflow-wrap: anywhere;
+}
+
+.resume-review-item em {
+  color: #33475B;
+  font-size: .85rem;
+  font-style: normal;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.resume-review-hint {
+  margin: 0;
+  color: #617386;
+  font-size: .8rem;
+}
 
 /* Saved resume */
 .resume-saved {
@@ -2023,13 +2067,31 @@
   border-radius: 14px;
   background: #F3FBF6;
 }
-.resume-saved .resume-file-info { flex: 1; min-width: 160px; }
-.resume-saved .resume-file-info strong { overflow-wrap: anywhere; }
-.resume-saved-actions { display: flex; align-items: center; gap: 6px; }
-.resume-saved-actions a { text-decoration: none; }
+
+.resume-saved .resume-file-info {
+  flex: 1;
+  min-width: 160px;
+}
+
+.resume-saved .resume-file-info strong {
+  overflow-wrap: anywhere;
+}
+
+.resume-saved-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.resume-saved-actions a {
+  text-decoration: none;
+}
 
 /* Profile banner (dashboard sidebar) */
-.student-identity-card.has-cover { padding-top: 0; }
+.student-identity-card.has-cover {
+  padding-top: 0;
+}
+
 .student-cover {
   position: relative;
   width: 100%;
@@ -2038,14 +2100,13 @@
   background-position: center;
   background-size: cover;
 }
+
 .student-cover::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(11, 26, 43, 0.02) 35%,
-    rgba(11, 26, 43, 0.48) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(11, 26, 43, 0.02) 35%,
+      rgba(11, 26, 43, 0.48) 100%);
   content: "";
   pointer-events: none;
 }
@@ -2064,11 +2125,15 @@
     0 0 0 4px rgba(255, 255, 255, 0.45),
     0 12px 26px rgba(21, 54, 83, 0.24);
 }
+
 .student-identity-card.has-cover .student-avatar img {
   display: block;
   max-height: 100%;
 }
-.student-identity-card.has-cover .student-identity-content { padding-top: 9px; }
+
+.student-identity-card.has-cover .student-identity-content {
+  padding-top: 9px;
+}
 
 /* =========================================
    EMAIL PREFERENCES
@@ -2176,7 +2241,7 @@
   cursor: pointer;
 }
 
-.email-preference-switch > span {
+.email-preference-switch>span {
   width: 100%;
   height: 100%;
   border-radius: 999px;
@@ -2184,7 +2249,7 @@
   transition: background 0.2s ease;
 }
 
-.email-preference-switch > span::after {
+.email-preference-switch>span::after {
   display: block;
   width: 18px;
   height: 18px;
@@ -2196,20 +2261,20 @@
   transition: transform 0.2s ease;
 }
 
-.email-preference-switch input:checked + span {
+.email-preference-switch input:checked+span {
   background: var(--profile-orange);
 }
 
-.email-preference-switch input:checked + span::after {
+.email-preference-switch input:checked+span::after {
   transform: translateX(20px);
 }
 
-.email-preference-switch input:focus-visible + span {
+.email-preference-switch input:focus-visible+span {
   outline: 3px solid rgba(223, 84, 47, 0.28);
   outline-offset: 2px;
 }
 
-.email-preference-switch input:disabled + span {
+.email-preference-switch input:disabled+span {
   opacity: 0.65;
 }
 
@@ -2566,4 +2631,40 @@
   .profile-settings-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.student-identity-public-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 16px 18px 14px;
+  border-top: 1px solid #e6edf5;
+}
+
+.student-identity-public-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid #f2b8a6;
+  border-radius: 12px;
+  background: #fff3ef;
+  color: #d9431f;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(232, 85, 47, 0.08);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.student-identity-public-link:hover {
+  background: #e8552f;
+  border-color: #e8552f;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(232, 85, 47, 0.22);
 }

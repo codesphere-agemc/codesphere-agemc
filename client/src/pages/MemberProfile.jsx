@@ -8,6 +8,7 @@ import CodingStats from '../components/CodingStats';
 import ProfileAvatar from '../components/ProfileAvatar';
 import { photoUrlOf } from '../lib/avatar';
 import ProjectCard from '../components/ProjectCard';
+import '../css/Profile.css';
 import '../css/MemberProfile.css';
 
 const CODING_ICONS = {
@@ -255,103 +256,103 @@ export default function MemberProfile({
           </div>
         ) : (
           <>
-            <section className="member-profile-hero">
-              <div className="member-profile-hero-body">
-                {profilePhotoUrl ? (
-                  <button
-                    type="button"
-                    className="member-profile-avatar is-clickable"
-                    onClick={() => setPhotoOpen(true)}
-                    aria-label={`View ${member.name}'s profile photo`}
-                  >
-                    <ProfileAvatar user={member} name={member.name} alt={member.name} />
-                  </button>
-                ) : (
-                  <div className="member-profile-avatar">
-                    <ProfileAvatar user={member} name={member.name} alt={member.name} />
-                  </div>
-                )}
-
-                <div className="member-profile-identity">
-                  <h1>{member.name}</h1>
-                  <div className="member-profile-handle-row">
-                    <span className="member-profile-handle">
-                      @{member.username}
-                    </span>
-                    {joinedDate && (
-                      <span className="member-profile-joined">
-                        <i className="bi bi-calendar3" aria-hidden="true" />
-                        Joined {joinedDate}
-                      </span>
+            <div className="student-profile-layout member-profile-layout">
+              <aside className="student-profile-sidebar member-profile-sidebar">
+                <section className="profile-sidebar-card student-identity-card">
+                  <div className="student-avatar-wrap">
+                    {profilePhotoUrl ? (
+                      <button
+                        type="button"
+                        className="member-profile-avatar is-clickable"
+                        onClick={() => setPhotoOpen(true)}
+                        aria-label={`View ${member.name}'s profile photo`}
+                      >
+                        <ProfileAvatar user={member} name={member.name} alt={member.name} />
+                      </button>
+                    ) : (
+                      <div className="member-profile-avatar">
+                        <ProfileAvatar user={member} name={member.name} alt={member.name} />
+                      </div>
                     )}
                   </div>
-                  {[member.degree, member.department].filter(Boolean).length > 0 && (
-                    <p className="member-profile-headline">
-                      {[member.degree, member.department].filter(Boolean).join(' · ')}
-                    </p>
-                  )}
-                </div>
 
-                <div className="member-profile-hero-actions">
-                  {socialLinks.length > 0 && (
-                    <div className="member-profile-social">
-                      {socialLinks.map((link) => (
-                        <a
-                          key={link.key}
-                          href={openExternalLink(link.href)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={link.label}
-                          title={link.label}
-                          className="member-profile-social-link"
-                        >
-                          <i className={`bi ${link.icon}`} aria-hidden="true" />
-                        </a>
-                      ))}
+                  <div className="student-identity-body">
+                    <h2>{member.name}</h2>
+                    {member.username && <p>@{member.username}</p>}
+                    {[member.degree, member.department].filter(Boolean).length > 0 && (
+                      <p className="member-profile-headline">
+                        {[member.degree, member.department].filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="student-identity-public-wrap member-profile-actions-row">
+                    {socialLinks.length > 0 && (
+                      <div className="member-profile-social member-profile-social--sidebar">
+                        {socialLinks.map((link) => (
+                          <a
+                            key={link.key}
+                            href={openExternalLink(link.href)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={link.label}
+                            title={link.label}
+                            className="member-profile-social-link"
+                          >
+                            <i className={`bi ${link.icon}`} aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                    <button
+                      className="student-identity-public-link"
+                      type="button"
+                      onClick={shareProfile}
+                      aria-label={`Share ${member.name}'s public profile`}
+                    >
+                      <i className="bi bi-share" aria-hidden="true" /> Share profile
+                    </button>
+                  </div>
+
+                  {codingProfiles.length > 0 && (
+                    <div className="member-profile-connect-inline">
+                      <div className="member-profile-link-list">
+                        {codingProfiles.map((profile) => (
+                          <a
+                            key={`${profile.platform}-${profile.url}`}
+                            href={openExternalLink(profile.url)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <i
+                              className={`bi ${
+                                CODING_ICONS[profile.platform] || 'bi-code-slash'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <span>{profile.platform}</span>
+                            <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   )}
 
-                  <button
-                    className="member-profile-share-button"
-                    type="button"
-                    onClick={shareProfile}
-                    aria-label={`Share ${member.name}'s public profile`}
-                  >
-                    <i className="bi bi-share" aria-hidden="true" />
-                    <span>Share profile</span>
-                  </button>
-                </div>
-              </div>
+                  <BadgeStrip username={member.username} />
 
-              <div className="member-profile-stats">
-                <div>
-                  <strong>{projects.length}</strong>
-                  <span>Projects</span>
-                </div>
-                <div>
-                  <strong>{skills.length}</strong>
-                  <span>Skills</span>
-                </div>
-                <div>
-                  <strong>{achievements.length}</strong>
-                  <span>Achievements</span>
-                </div>
-                <div>
-                  <strong>{codingProfiles.length}</strong>
-                  <span>Coding profiles</span>
-                </div>
-              </div>
-            </section>
+                  {joinedDate && (
+                    <div className="student-identity-footer">
+                      <span><i className="bi bi-calendar3" aria-hidden="true" /> Member since</span>
+                      <strong>{joinedDate}</strong>
+                    </div>
+                  )}
+                </section>
 
-            <div className="member-profile-layout">
-              <div className="member-profile-main">
                 <Section title="About" icon="bi-person-lines-fill">
                   <p className="member-profile-bio">
                     {member.bio || 'This member has not added a bio yet.'}
                   </p>
                 </Section>
-
-                <CodingStats username={member.username} />
 
                 {skills.length > 0 && (
                   <Section title="Skills" icon="bi-stars">
@@ -372,6 +373,11 @@ export default function MemberProfile({
                     </div>
                   </Section>
                 )}
+              </aside>
+
+              <div className="member-profile-main">
+
+                <CodingStats username={member.username} />
 
                 <Section title="Academic information" icon="bi-mortarboard-fill">
                   <div className="member-profile-facts">
@@ -384,18 +390,18 @@ export default function MemberProfile({
                     </div>
 
                     <div className="member-profile-fact">
-                      <i className="bi bi-book" aria-hidden="true" />
-                      <div>
-                        <span>Degree</span>
-                        <strong>{member.degree || 'Not added'}</strong>
-                      </div>
-                    </div>
-
-                    <div className="member-profile-fact">
                       <i className="bi bi-diagram-3" aria-hidden="true" />
                       <div>
                         <span>Department / Branch</span>
                         <strong>{member.department || 'Not added'}</strong>
+                      </div>
+                    </div>
+
+                    <div className="member-profile-fact">
+                      <i className="bi bi-book" aria-hidden="true" />
+                      <div>
+                        <span>Degree</span>
+                        <strong>{member.degree || 'Not added'}</strong>
                       </div>
                     </div>
 
@@ -416,16 +422,6 @@ export default function MemberProfile({
                     </div>
                   </div>
                 </Section>
-
-                {projects.length > 0 && (
-                  <Section title="Projects" icon="bi-kanban">
-                    <div className="ph-grid member-profile-ph-grid">
-                      {projects.map((project) => (
-                        <ProjectCard key={project.id || project._id || project.slug} p={project} />
-                      ))}
-                    </div>
-                  </Section>
-                )}
 
                 {achievements.length > 0 && (
                   <Section title="Achievements & certifications" icon="bi-trophy-fill">
@@ -465,52 +461,17 @@ export default function MemberProfile({
                 )}
               </div>
 
-              <aside className="member-profile-rail">
-                <section className="member-profile-section member-profile-badge-card">
-                  <BadgeStrip username={member.username} />
-                </section>
-
-                <Section title="Connect" icon="bi-link-45deg">
-                  <div className="member-profile-link-list">
-                    {socialLinks.map((link) => (
-                      <a
-                        key={link.key}
-                        href={openExternalLink(link.href)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i className={`bi ${link.icon}`} aria-hidden="true" />
-                        <span>{link.label}</span>
-                        <i className="bi bi-arrow-up-right" aria-hidden="true" />
-                      </a>
-                    ))}
-
-                    {codingProfiles.map((profile) => (
-                      <a
-                        key={`${profile.platform}-${profile.url}`}
-                        href={openExternalLink(profile.url)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <i
-                          className={`bi ${
-                            CODING_ICONS[profile.platform] || 'bi-code-slash'
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span>{profile.platform}</span>
-                        <i className="bi bi-arrow-up-right" aria-hidden="true" />
-                      </a>
-                    ))}
-
-                    {socialLinks.length === 0 && codingProfiles.length === 0 && (
-                      <p className="member-profile-empty">
-                        No professional links added yet.
-                      </p>
-                    )}
-                  </div>
-                </Section>
-              </aside>
+              {projects.length > 0 && (
+                <div style={{ gridColumn: '1 / -1', width: '100%' }}>
+                  <Section title="Projects" icon="bi-kanban">
+                    <div className="ph-grid member-profile-ph-grid">
+                      {projects.map((project) => (
+                        <ProjectCard key={project.id || project._id || project.slug} p={project} />
+                      ))}
+                    </div>
+                  </Section>
+                </div>
+              )}
             </div>
           </>
         )}
