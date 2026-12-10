@@ -1218,3 +1218,10 @@
 .resume-upload-card.is-collapsed .profile-collapse-head { margin-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) { .badge-strip-item { transition: none; } }
+
+.badge-strip ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  justify-items: center;
+}
