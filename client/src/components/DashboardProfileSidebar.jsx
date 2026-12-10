@@ -123,6 +123,17 @@ export default function DashboardProfileSidebar({
             <strong>{joinedDate}</strong>
           </div>
         )}
+
+        {username && (
+          <div className="student-identity-public-wrap">
+            <Link
+              to={`/user/${encodeURIComponent(username)}`}
+              className="student-identity-public-link"
+            >
+              <i className="bi bi-eye" aria-hidden="true" /> Profile View As
+            </Link>
+          </div>
+        )}
       </section>
 
       {completion !== undefined && (
@@ -151,7 +162,7 @@ export default function DashboardProfileSidebar({
           <p>A complete profile helps the community discover your work.</p>
 
           {showCompleteButton && (
-            <Link to="/user/profile" className="profile-complete-action-button">
+            <Link to="/user/me" className="profile-complete-action-button">
               Complete Profile <i className="bi bi-arrow-right" aria-hidden="true" />
             </Link>
           )}

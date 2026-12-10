@@ -22,7 +22,7 @@ function getNavigation(user) {
   return [
     { label: 'Overview', path: '/user/overview', icon: 'bi-grid-1x2' },
     {
-      label: 'Search',
+      label: 'Profiles',
       path: user?.username
         ? `/user/${encodeURIComponent(user.username)}`
         : '/user/discover',
@@ -31,7 +31,7 @@ function getNavigation(user) {
     { label: 'My Projects', path: '/user/projects', icon: 'bi-kanban' },
     { label: 'My Events', path: '/user/activities', icon: 'bi-calendar-event' },
     { label: 'My Results', path: '/user/results', icon: 'bi-clipboard-data' },
-    { label: 'My Profile', path: '/user/profile', icon: 'bi-person-lines-fill' },
+    { label: 'Me', path: '/user/me', icon: 'bi-person-lines-fill' },
   ];
 }
 
@@ -458,7 +458,7 @@ export default function UserDashboard() {
   }
 
   if (pathname === '/user/skills') {
-    return <Navigate to="/user/profile" replace />;
+    return <Navigate to="/user/me" replace />;
   }
 
   if (pathname === '/user/badges') {
@@ -470,7 +470,7 @@ export default function UserDashboard() {
   }
 
   if (pathname === '/user/settings') {
-    return <Navigate to="/user/profile" replace />;
+    return <Navigate to="/user/me" replace />;
   }
 
   if (pathname === '/user/discover' && user?.username) {
@@ -490,17 +490,24 @@ export default function UserDashboard() {
           <div className="user-dashboard-sidebar-label">WORKSPACE</div>
 
           <nav className="user-dashboard-navigation" aria-label="Dashboard navigation">
-            {navigation.map((item) => (
-              <DashboardNavigationLink
-                key={item.path}
-                item={item}
-                forceActive={isDashboardMemberProfile && item.label === 'Search'}
-              />
-            ))}
+            {navigation
+              .filter((item) => item.label !== 'Me')
+              .map((item) => (
+                <DashboardNavigationLink
+                  key={item.path}
+                  item={item}
+                  forceActive={isDashboardMemberProfile && item.label === 'Profiles'}
+                />
+              ))}
           </nav>
 
           <div className="user-dashboard-sidebar-bottom">
-            <div className="user-dashboard-account">
+            <NavLink
+              to="/user/me"
+              className={({ isActive }) =>
+                `user-dashboard-account${isActive ? ' active' : ''}`
+              }
+            >
               <ProfileAvatar
                 user={user}
                 name={user?.name || 'U'}
@@ -511,7 +518,12 @@ export default function UserDashboard() {
                 <strong>{user?.name || 'CodeSphere member'}</strong>
                 <span>{user?.username ? `@${user.username}` : 'Member account'}</span>
               </div>
-            </div>
+              <i
+                className="bi bi-gear"
+                style={{ marginLeft: 'auto', fontSize: '1rem', opacity: 0.7 }}
+                aria-hidden="true"
+              />
+            </NavLink>
           </div>
         </aside>
 
@@ -521,7 +533,7 @@ export default function UserDashboard() {
               <DashboardOverviewSection user={user} />
             ) : pathname === '/user/projects' || pathname === '/user/milestone' ? (
               <MyProjectsSection user={user} />
-            ) : pathname === '/user/profile' ? (
+            ) : pathname === '/user/me' ? (
               <ProfileSection view="profile" />
             ) : pathname === '/user/activities' ? (
               <EventRegistrationsSection />
@@ -533,7 +545,7 @@ export default function UserDashboard() {
             ) : isDashboardMemberProfile ? (
               <DashboardDiscover user={user} profileUsername={dashboardMemberUsername} />
             ) : (
-              <Navigate to="/user/profile" replace />
+              <Navigate to="/user/me" replace />
             )}
           </div>
         </div>
@@ -546,13 +558,21 @@ export default function UserDashboard() {
               end
               className={({ isActive }) =>
                 `user-dashboard-mobile-item ${
-                  isActive || (isDashboardMemberProfile && item.label === 'Search')
+                  isActive || (isDashboardMemberProfile && item.label === 'Profiles')
                     ? 'active'
                     : ''
                 }`
               }
             >
-              <i className={`bi ${item.icon}`} aria-hidden="true" />
+              {(item.label === 'Me' || item.path.endsWith('/me')) && user?.profileImage?.url ? (
+                <img
+                  className="user-dashboard-mobile-avatar"
+                  src={user.profileImage.url}
+                  alt=""
+                />
+              ) : (
+                <i className={`bi ${item.icon}`} aria-hidden="true" />
+              )}
               <span>{item.label.replace('My ', '')}</span>
             </NavLink>
           ))}

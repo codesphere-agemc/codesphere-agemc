@@ -193,7 +193,7 @@ function AppRoutes() {
     '/user',
     '/user/overview',
     '/user/milestone',
-    '/user/profile',
+    '/user/me',
     '/user/activities',
     '/user/results',
     '/user/discover',
@@ -286,7 +286,7 @@ function AppRoutes() {
         path="/profile"
         element={
           <ProtectedRoute>
-            <Navigate to="/user/profile" replace />
+            <Navigate to="/user/me" replace />
           </ProtectedRoute>
         }
       />
