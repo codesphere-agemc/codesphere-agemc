@@ -2046,14 +2046,7 @@ export default function Profile({
               </p>
             </div>
 
-            {!isMilestoneView && currentUser?.username ? (
-              <Link
-                to={`/user/${encodeURIComponent(currentUser.username)}`}
-                className="profile-back-link profile-public-link"
-              >
-                <i className="bi bi-box-arrow-up-right" /> View Public Profile
-              </Link>
-            ) : !embedded && !isMilestoneView ? (
+            {!embedded && !isMilestoneView ? (
               <Link to="/" className="profile-back-link">
                 <i className="bi bi-arrow-left" /> Back to website
               </Link>
