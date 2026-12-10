@@ -405,20 +405,6 @@ function ResumeUpload({ profile, onApply, preview = false }) {
       });
     }
   };
-  const [resumeOpen, setResumeOpen] = useState(() => {
-    try {
-      return localStorage.getItem('cs_profile_resume_open') === '1';
-    } catch {
-      return false;
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem('cs_profile_resume_open', resumeOpen ? '1' : '0');
-    } catch {
-      /* ignore */
-    }
-  }, [resumeOpen]);
 
   const [fileName, setFileName] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
