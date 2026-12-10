@@ -617,20 +617,8 @@ function ResumeUpload({ profile, onApply, preview = false }) {
   };
 
   return (
-    <section className={`profile-section-card resume-upload-card ${resumeOpen ? '' : 'is-collapsed'}`}>
-      <button type="button" className="profile-section-heading profile-collapse-head" onClick={() => setResumeOpen(!resumeOpen)} aria-expanded={resumeOpen}>
-        <div>
-          <h2>Resume & CV</h2>
-          <p>{savedResume ? `Saved: ${savedResume.name}` : 'Upload your resume and let us help complete your profile.'}</p>
-        </div>
-        <span className="profile-section-icon">
-          <i className={`bi ${resumeOpen ? 'bi-chevron-up' : 'bi-chevron-down'}`} />
-        </span>
-      </button>
-
-      {resumeOpen && (
-        <>
-          {savedResume && (
+    <section className="profile-section-card resume-upload-card">
+      {savedResume && (
             <div className="resume-saved">
               <span className="resume-file-icon">
                 <i className={`bi ${savedResume.type === 'application/pdf' ? 'bi-file-earmark-pdf' : 'bi-file-earmark-image'}`} />
@@ -880,15 +868,6 @@ function ResumeUpload({ profile, onApply, preview = false }) {
             </div>
           )}
 
-          <div className="resume-privacy-note">
-            <i className="bi bi-shield-lock" />
-            <span>
-              Your resume is read in your browser and saved to your account so you
-              can view it any time. Only you can see it here; delete it whenever you like.
-            </span>
-          </div>
-        </>
-      )}
     </section>
   );
 }
@@ -2079,7 +2058,8 @@ export default function Profile({
                   onPhotoChange={(event) => handleImageChange(event, 'Profile photo')}
                   onPhotoUpload={(file) => uploadProfilePhotoFile(file, 'Profile photo')}
                   onPhotoDelete={handlePhotoDelete}
-                  showBadges={!preview}
+                  showBadges={preview}
+                  meLayout={!preview}
                 />
 
                 <div className="student-profile-main">
