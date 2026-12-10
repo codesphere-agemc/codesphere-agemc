@@ -15,6 +15,7 @@ export default function DashboardProfileSidebar({
   // The single CodeSphere banner (client/public) used for every member.
   defaultBanner = '/default-profile-banner.webp',
   showBadges = false,
+  meLayout = false,
   showLeaderboard = false,
   showCompleteButton = false,
 }) {
@@ -63,41 +64,52 @@ export default function DashboardProfileSidebar({
 
   return (
     <aside className="student-profile-sidebar">
-      <section className="student-identity-card has-cover">
-        <div
-          className="student-cover"
-          style={{ backgroundImage: `url("${encodeURI(defaultBanner)}")` }}
-        />
-        <div
-          className={`student-avatar${canEditPhoto ? ' is-interactive' : ''}`}
-          onClick={canEditPhoto ? openPhotoModal : undefined}
-          onKeyDown={canEditPhoto ? (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              openPhotoModal();
-            }
-          } : undefined}
-          role={canEditPhoto ? 'button' : undefined}
-          tabIndex={canEditPhoto ? 0 : undefined}
-          aria-label={canEditPhoto ? 'View, update, or delete profile photo' : undefined}
-        >
-          <ProfileAvatar user={user} name={name} alt={name} fallback={name.charAt(0).toUpperCase()} />
+      <section className={`student-identity-card${meLayout ? ' is-me-layout' : ' has-cover'}`}>
+        {!meLayout && (
+          <div
+            className="student-cover"
+            style={{ backgroundImage: `url("${encodeURI(defaultBanner)}")` }}
+          />
+        )}
+        <div className={meLayout ? 'student-identity-top-row' : undefined}>
+          <div
+            className={`student-avatar${canEditPhoto ? ' is-interactive' : ''}`}
+            onClick={canEditPhoto ? openPhotoModal : undefined}
+            onKeyDown={canEditPhoto ? (event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openPhotoModal();
+              }
+            } : undefined}
+            role={canEditPhoto ? 'button' : undefined}
+            tabIndex={canEditPhoto ? 0 : undefined}
+            aria-label={canEditPhoto ? 'View, update, or delete profile photo' : undefined}
+          >
+            <ProfileAvatar user={user} name={name} alt={name} fallback={name.charAt(0).toUpperCase()} />
 
-          {canEditPhoto && (
-            <>
-              <span className="profile-photo-hover-overlay" aria-hidden="true">
-                <i className="bi bi-pencil-fill" />
-                <span>Edit</span>
-              </span>
-              <input
-                ref={photoInputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                hidden
-                onChange={onPhotoChange}
-              />
-            </>
-          )}
+            {canEditPhoto && (
+              <>
+                <span className="profile-photo-hover-overlay" aria-hidden="true">
+                  <i className="bi bi-pencil-fill" />
+                  <span>Edit</span>
+                </span>
+                <input
+                  ref={photoInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                  onChange={onPhotoChange}
+                />
+              </>
+            )}
+          </div>
+
+          <div className="student-identity-content">
+            <h2>{name}</h2>
+            {user?.email && <p>{user.email}</p>}
+            {username && <p>@{username}</p>}
+            {!meLayout && showBadges && <BadgeStrip />}
+          </div>
         </div>
 
         <ProfilePhotoModal
@@ -110,17 +122,21 @@ export default function DashboardProfileSidebar({
           busy={photoBusy}
         />
 
-        <div className="student-identity-content">
-          <h2>{name}</h2>
-          {user?.email && <p>{user.email}</p>}
-          {username && <p>@{username}</p>}
-          {showBadges && <BadgeStrip />}
-        </div>
-
         {joinedDate && (
           <div className="student-identity-footer">
             <span><i className="bi bi-calendar3" /> Member since</span>
             <strong>{joinedDate}</strong>
+          </div>
+        )}
+
+        {username && (
+          <div className="student-identity-public-wrap">
+            <Link
+              to={`/user/${encodeURIComponent(username)}`}
+              className="student-identity-public-link"
+            >
+              <i className="bi bi-eye" aria-hidden="true" /> Profile View As
+            </Link>
           </div>
         )}
       </section>
@@ -151,7 +167,7 @@ export default function DashboardProfileSidebar({
           <p>A complete profile helps the community discover your work.</p>
 
           {showCompleteButton && (
-            <Link to="/user/profile" className="profile-complete-action-button">
+            <Link to="/user/me" className="profile-complete-action-button">
               Complete Profile <i className="bi bi-arrow-right" aria-hidden="true" />
             </Link>
           )}

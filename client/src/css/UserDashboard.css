@@ -1076,12 +1076,21 @@
     font-size: 18px;
   }
 
+  .user-dashboard-mobile-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid currentColor;
+  }
+
   .user-dashboard-mobile-item.active {
     background: #fff3ef;
     color: var(--user-primary);
   }
 
-  .user-dashboard-mobile-item.active i {
+  .user-dashboard-mobile-item.active i,
+  .user-dashboard-mobile-item.active .user-dashboard-mobile-avatar {
     transform: translateY(-1px);
   }
 }
