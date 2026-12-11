@@ -167,7 +167,15 @@ function ProfileModal({ row, onClose, catalog }) {
   // Pinned badges first.
   earned.sort((a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)));
   const totalBadges = (catalog?.badges || []).filter((b) => b.type !== 'coming-soon').length;
-  const bugShare = row.xp ? Math.round((row.debugXp / row.xp) * 100) : 0;
+  const xpSegments = [
+    { key: 'debug', label: 'Bugs', icon: 'bi-bug-fill', xp: row.debugXp || 0, color: '#FF6B4A', always: true },
+    { key: 'challenge', label: 'Challenges', icon: 'bi-code-square', xp: row.challengeXp || 0, color: '#0EA5E9', always: true },
+    { key: 'reverse', label: 'Reverse Coding', icon: 'bi-terminal', xp: row.reverseXp || 0, color: '#8B5CF6', always: true },
+    { key: 'aptitude', label: 'Aptitude', icon: 'bi-calculator', xp: row.aptitudeXp || 0, color: '#10B981', always: false },
+    { key: 'project', label: 'Projects', icon: 'bi-kanban', xp: row.projectXp || 0, color: '#F59E0B', always: false },
+  ];
+  const visibleXpSegments = xpSegments.filter((s) => s.always || s.xp > 0);
+  const xpBarTotal = xpSegments.reduce((sum, s) => sum + s.xp, 0) || row.xp || 0;
 
   return (
     <div className="lb-modal-backdrop" onClick={onClose} role="presentation">
@@ -244,13 +252,23 @@ function ProfileModal({ row, onClose, catalog }) {
 
         <div className="lb-modal-xp">
           <div className="lb-modal-xp-label">
-            <span><i className="bi bi-bug-fill" aria-hidden="true" /> Daily bugs {row.debugXp} XP</span>
-            <span><i className="bi bi-code-square" aria-hidden="true" /> Challenges {row.challengeXp} XP</span>
-            {row.aptitudeXp > 0 && <span><i className="bi bi-calculator" aria-hidden="true" /> Aptitude {row.aptitudeXp} XP</span>}
-            {row.projectXp > 0 && <span><i className="bi bi-kanban" aria-hidden="true" /> Projects {row.projectXp} XP</span>}
+            {visibleXpSegments.map((seg) => (
+              <span key={seg.key} className="lb-xp-pill">
+                <i className={`bi ${seg.icon}`} style={{ color: seg.color }} aria-hidden="true" />
+                {seg.label} <strong>{seg.xp} XP</strong>
+              </span>
+            ))}
           </div>
           <div className="lb-modal-xp-bar" aria-hidden="true">
-            <span style={{ width: `${bugShare}%` }} />
+            {xpBarTotal > 0 && xpSegments
+              .filter((seg) => seg.xp > 0)
+              .map((seg) => (
+                <span
+                  key={seg.key}
+                  style={{ width: `${(seg.xp / xpBarTotal) * 100}%`, background: seg.color }}
+                  title={`${seg.label}: ${seg.xp} XP`}
+                />
+              ))}
           </div>
         </div>
 
