@@ -74,6 +74,11 @@ const progressSchema = new Schema(
     streak: { type: Number, default: 0 },
     bestStreak: { type: Number, default: 0 },
     lastActiveDay: { type: String, default: null },
+    // Earned at >10 days (11) and subsequent milestones; each covers one missed day.
+    streakFreezers: { type: Number, default: 0 },
+    freezerGranted: { type: Boolean, default: false },
+    freezerMilestone: { type: Number, default: 0 },
+    lastFreezerUsedDate: { type: String, default: null },
     // Daily goals already rewarded, as "YYYY-MM-DD:goal" keys (no double claims).
     goalsClaimed: [{ type: String }],
     bonusXp: { type: Number, default: 0 }, // goals, streak and test bonuses
