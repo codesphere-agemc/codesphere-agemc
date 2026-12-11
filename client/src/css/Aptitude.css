@@ -414,6 +414,8 @@ span.apt-btn[aria-disabled="true"] { opacity: .6; cursor: default; }
 .apt-week-streak { font-size: .95rem; }
 .apt-week-streak i { color: var(--apt-orange); }
 .apt-week-streak small { margin-left: 4px; color: var(--apt-muted); }
+.apt-week-freezer { margin-left: 4px; color: #0284c7; font-weight: 600; }
+.apt-freezer-note { margin: -8px 0 16px; padding: 10px 14px; border: 1px solid #bae6fd; border-radius: 12px; background: #f0f9ff; color: #0369a1; font-size: .9rem; font-weight: 600; }
 .apt-daily-start { display: grid; gap: 12px; justify-items: start; }
 .apt-daily-start h2 { margin: 0; }
 .apt-daily-bar { position: sticky; top: 76px; z-index: 5; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--apt-line); border-radius: 14px; background: #fff; font-weight: 700; }
