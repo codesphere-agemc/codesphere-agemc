@@ -168,6 +168,9 @@ a.apt-quick:hover { color: var(--apt-navy); border-color: var(--apt-orange); tra
 .apt-qmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .apt-qmeta strong { margin-right: 4px; font-size: 1rem; }
 .apt-qmeta strong span { color: var(--apt-muted); font-weight: 600; }
+.apt-qmeta .apt-qshare { margin-left: auto; }
+.apt-qmeta .apt-qshare .share-btn { padding: 5px 11px; font-size: .8rem; }
+.apt-qmeta .apt-qshare .share-menu { left: auto; right: 0; }
 .apt-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: #eef4fb; color: #1e4f7a; font-size: .74rem; font-weight: 800; }
 .apt-chip.ghost { background: #f1f5f9; color: #475569; }
 .apt-chip.solved { background: #dcfce7; color: #166534; }
