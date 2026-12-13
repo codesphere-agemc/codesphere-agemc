@@ -112,6 +112,8 @@
 }
 
 .debug-arena-code-wrap {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: #0E1B2B;
@@ -129,6 +131,7 @@
 }
 
 .debug-arena-code {
+  flex: 1;
   margin: 0;
   padding: 18px;
   color: #E6EDF3;
@@ -136,6 +139,8 @@
   line-height: 1.65;
   white-space: pre;
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2b425c #0E1B2B;
 }
 
 .debug-arena-code.shake {
