@@ -59,6 +59,17 @@ const CATEGORIES = [
       'Tables', 'Bar Graphs', 'Pie Charts', 'Line Graphs', 'Caselet-based Questions', 'Mixed Graphs', 'Data Comparison',
     ]),
   },
+  {
+    slug: 'technical',
+    name: 'Technical (CS Fundamentals)',
+    short: 'Tech',
+    icon: 'bi-cpu',
+    color: '#0891b2',
+    description: 'Core computer science asked in placement tests: output prediction, data structures, DBMS, operating systems, networks and OOP.',
+    topics: topics([
+      'Programming Output', 'Data Structures and Algorithms', 'DBMS', 'Operating Systems', 'Computer Networks', 'OOP',
+    ]),
+  },
 ];
 
 // Placement tracks: a mix of topics. The pattern of each company's test changes
@@ -67,11 +78,11 @@ const PLACEMENT_TRACKS = [
   { slug: 'tcs-nqt', name: 'TCS NQT', categories: ['quantitative', 'logical', 'verbal'] },
   { slug: 'infosys', name: 'Infosys', categories: ['quantitative', 'logical', 'verbal'] },
   { slug: 'wipro', name: 'Wipro', categories: ['quantitative', 'logical', 'verbal'] },
-  { slug: 'accenture', name: 'Accenture', categories: ['logical', 'verbal', 'quantitative'] },
+  { slug: 'accenture', name: 'Accenture', categories: ['logical', 'verbal', 'quantitative', 'technical'] },
   { slug: 'cognizant', name: 'Cognizant', categories: ['quantitative', 'logical', 'verbal'] },
-  { slug: 'capgemini', name: 'Capgemini', categories: ['quantitative', 'logical', 'verbal'] },
+  { slug: 'capgemini', name: 'Capgemini', categories: ['quantitative', 'logical', 'verbal', 'technical'] },
   { slug: 'deloitte', name: 'Deloitte', categories: ['quantitative', 'logical', 'verbal', 'data-interpretation'] },
-  { slug: 'general', name: 'General Campus Placement', categories: ['quantitative', 'logical', 'verbal', 'data-interpretation'] },
+  { slug: 'general', name: 'General Campus Placement', categories: ['quantitative', 'logical', 'verbal', 'data-interpretation', 'technical'] },
 ];
 
 const DIFFICULTIES = ['very-easy', 'easy', 'medium', 'hard'];

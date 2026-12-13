@@ -11,6 +11,9 @@ const batch4 = require('./batch4');
 const batch5 = require('./batch5');
 const batch6Verbal = require('./batch6_verbal.json');
 const batch6Di = require('./batch6_di.json');
+// Placement-prep set (110k template questions): verified by recomputation, repeats and
+// ambiguous antonyms removed, at most 60 per topic. Adds the Technical category.
+const batch7 = require('./batch7_placement.json');
 const batch7Extracted = require('./batch7_extracted.json');
 const batch8Standard = require('./batch8_standard.json');
 const batch9Standard = require('./batch9_standard.json');

@@ -93,6 +93,15 @@ const TOPICS = {
   'caselet-based-questions': [GFG('data-interpretation-1')],
   'mixed-graphs': [GFG('data-interpretation-questions-aptitude'), IB('data-interpretation/questions-and-answers')],
   'data-comparison': [IB('data-interpretation/table-charts'), GFG('data-interpretation-1')],
+
+  // Technical (CS fundamentals)
+  'programming-output': [IB('c-programming/questions-and-answers'), { site: 'gfg', url: 'https://www.geeksforgeeks.org/quizzes/' }],
+  'data-structures-and-algorithms': [IB('data-structures/questions-and-answers'), { site: 'gfg', url: 'https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/' }],
+  dbms: [IB('database/questions-and-answers'), { site: 'gfg', url: 'https://www.geeksforgeeks.org/dbms/dbms/' }],
+  'operating-systems': [IB('operating-systems'), { site: 'gfg', url: 'https://www.geeksforgeeks.org/operating-systems/operating-systems/' }],
+  'computer-networks': [IB('networking/questions-and-answers'), { site: 'gfg', url: 'https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/' }],
+  oop: [{ site: 'gfg', url: 'https://www.geeksforgeeks.org/java/object-oriented-programming-oops-concept-in-java/' }],
+  'mirror-and-water-images': [GFG('concept-of-mirror-image-non-verbal-reasoning')],
 };
 
 // Whole-category starting points (dashboard).
@@ -101,6 +110,7 @@ const CATEGORY_LINKS = {
   logical: [IB('logical-reasoning/questions-and-answers'), IB('verbal-reasoning/questions-and-answers'), GFG('logical-problems-logical-reasoning-questions-and-answers')],
   verbal: [IB('verbal-ability/questions-and-answers'), GFG('sentence-correction-verbal-ability'), { site: 'prepinsta', url: 'https://prepinsta.com/verbal-ability/' }],
   'data-interpretation': [IB('data-interpretation/questions-and-answers'), GFG('data-interpretation-questions-aptitude')],
+  technical: [IB('c-programming/questions-and-answers'), IB('database/questions-and-answers'), IB('networking/questions-and-answers')],
 };
 
 // More general places: full tests, puzzles, videos.
