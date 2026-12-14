@@ -96,7 +96,9 @@ export default function AptitudeTests() {
         <div className="container apt-body">
           {error && <p className="apt-error">{error}</p>}
           {tests && (() => {
-            const visibleTests = tests.filter((t) => matchesCategory(t, category));
+            const visibleTests = tests
+              .filter((t) => matchesCategory(t, category))
+              .sort((a, b) => Number((a.attemptsUsed || 0) > 0) - Number((b.attemptsUsed || 0) > 0));
             return (
               <>
                 <div className="apt-notebook-bar">
