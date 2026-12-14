@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const { CATEGORIES, PLACEMENT_TRACKS, DIFFICULTIES, topicIndex } = require('../data/aptitudeTopics');
 const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress } = require('../models/Aptitude');
 const { protect } = require('../middleware/authMiddleware');
-const { dateInIndia, shiftDate } = require('../utils/progress');
+const { dateInIndia, shiftDate, highestFreezerMilestone } = require('../utils/progress');
 const resources = require('../data/aptitudeResources');
 const { syncBadges } = require('../utils/badges');
 
@@ -33,10 +33,42 @@ const levelFor = (correct) => {
   return { name: LEVELS[index].name, next: LEVELS[index + 1] || null, index };
 };
 
-// A streak counts only while the last practice day is today or yesterday.
-const liveStreak = (progress, today = dateInIndia()) => (
-  progress && [today, shiftDate(today, -1)].includes(progress.lastActiveDay) ? progress.streak : 0
-);
+// A streak counts while the last active day is today or yesterday, or 2 days ago
+// when the student has a streak freezer to cover the missed day.
+const liveStreak = (progress, today = dateInIndia()) => {
+  if (!progress) return 0;
+  const last = progress.lastActiveDay;
+  if (last === today || last === shiftDate(today, -1)) return progress.streak || 0;
+  if (last === shiftDate(today, -2) && (progress.streakFreezers || 0) > 0) {
+    return progress.streak || 0;
+  }
+  return 0;
+};
+
+async function reconcileAptitudeStreak(progress, today = dateInIndia()) {
+  if (!progress) return progress;
+  const yesterday = shiftDate(today, -1);
+  const twoDaysAgo = shiftDate(today, -2);
+  const last = progress.lastActiveDay;
+  if (!last || last === today || last === yesterday) return progress;
+
+  if (last === twoDaysAgo && (progress.streakFreezers || 0) > 0) {
+    progress.streakFreezers -= 1;
+    progress.lastActiveDay = yesterday;
+    progress.lastFreezerUsedDate = yesterday;
+    await progress.save();
+    return progress;
+  }
+
+  if (progress.streak > 0 || progress.streakFreezers > 0 || progress.freezerGranted || progress.freezerMilestone > 0) {
+    progress.streak = 0;
+    progress.streakFreezers = 0;
+    progress.freezerGranted = false;
+    progress.freezerMilestone = 0;
+    await progress.save();
+  }
+  return progress;
+}
 
 // Totals for one student (or null for a guest).
 async function summaryFor(userId) {
@@ -55,9 +87,11 @@ async function summaryFor(userId) {
     },
   ]);
   const solved = await AptitudeAttempt.distinct('question', { user: uid, correct: true });
-  const progress = await AptitudeProgress.findOne({ user: uid }).lean();
+  const rawProgress = await AptitudeProgress.findOne({ user: uid });
+  const progress = rawProgress ? await reconcileAptitudeStreak(rawProgress) : null;
   const attempts = totals?.attempts || 0;
   const correctAnswers = totals?.correctAnswers || 0;
+  const streak = liveStreak(progress);
   return {
     questionsAttempted: totals?.questions.length || 0,
     questionsSolved: solved.length,
@@ -65,8 +99,9 @@ async function summaryFor(userId) {
     accuracy: attempts ? Math.round((correctAnswers / attempts) * 100) : 0,
     practiceSeconds: totals?.seconds || 0,
     xp: (totals?.xp || 0) + (progress?.bonusXp || 0),
-    streak: liveStreak(progress),
+    streak,
     bestStreak: progress?.bestStreak || 0,
+    streakFreezers: streak > 0 ? (progress?.streakFreezers || 0) : 0,
     bookmarks: progress?.bookmarks?.length || 0,
     mistakes: (progress?.mistakes || []).filter((m) => !m.understood).length,
     level: levelFor(solved.length),
@@ -268,18 +303,42 @@ router.post('/questions/:id/bookmark', protect, async (req, res) => {
 // Update the practice streak and pay any daily goals / streak bonus once.
 async function afterAnswer(userId, today) {
   const yesterday = shiftDate(today, -1);
-  const progress = await AptitudeProgress.findOneAndUpdate(
-    { user: userId },
-    { $setOnInsert: { user: userId } },
-    { upsert: true, returnDocument: 'after' },
+  const progress = await reconcileAptitudeStreak(
+    await AptitudeProgress.findOneAndUpdate(
+      { user: userId },
+      { $setOnInsert: { user: userId } },
+      { upsert: true, returnDocument: 'after' },
+    ),
+    today,
   );
   if (progress.lastActiveDay !== today) {
-    progress.streak = progress.lastActiveDay === yesterday ? progress.streak + 1 : 1;
-    progress.bestStreak = Math.max(progress.bestStreak, progress.streak);
+    const continued = progress.lastActiveDay === yesterday;
+    progress.streak = continued ? (progress.streak || 0) + 1 : 1;
+    progress.bestStreak = Math.max(progress.bestStreak || 0, progress.streak);
     progress.lastActiveDay = today;
+    let streakFreezers = continued ? (progress.streakFreezers || 0) : 0;
+    let freezerMilestone = continued ? (progress.freezerMilestone || (progress.freezerGranted ? 11 : 0)) : 0;
+    const reachedMilestone = highestFreezerMilestone(progress.streak);
+    if (reachedMilestone > freezerMilestone) {
+      streakFreezers += 1;
+      freezerMilestone = reachedMilestone;
+    }
+    const freezerGranted = freezerMilestone > 0;
+    progress.streakFreezers = streakFreezers;
+    progress.freezerMilestone = freezerMilestone;
+    progress.freezerGranted = freezerGranted;
     await AptitudeProgress.updateOne(
       { _id: progress._id, lastActiveDay: { $ne: today } },
-      { $set: { streak: progress.streak, bestStreak: progress.bestStreak, lastActiveDay: today } },
+      {
+        $set: {
+          streak: progress.streak,
+          bestStreak: progress.bestStreak,
+          lastActiveDay: today,
+          streakFreezers,
+          freezerGranted,
+          freezerMilestone,
+        },
+      },
     );
   }
 
@@ -299,7 +358,13 @@ async function afterAnswer(userId, today) {
   if (progress.streak > 0 && progress.streak % STREAK_BONUS.every === 0) {
     await claim(`${today}:streak${progress.streak}`, STREAK_BONUS.xp, `${progress.streak}-day streak`);
   }
-  return { rewards, streak: progress.streak, answeredToday };
+  return {
+    rewards,
+    streak: progress.streak,
+    bestStreak: progress.bestStreak || progress.streak,
+    streakFreezers: progress.streakFreezers || 0,
+    answeredToday,
+  };
 }
 
 // POST /api/aptitude/questions/:id/answer { selected, seconds }
@@ -368,6 +433,7 @@ router.post('/questions/:id/answer', protect, async (req, res) => {
 module.exports = router;
 module.exports.summaryFor = summaryFor;
 module.exports.liveStreak = liveStreak;
+module.exports.reconcileAptitudeStreak = reconcileAptitudeStreak;
 module.exports.afterAnswer = afterAnswer;
 module.exports.newBadgesFor = newBadgesFor;
 module.exports.DAILY_GOALS = DAILY_GOALS;

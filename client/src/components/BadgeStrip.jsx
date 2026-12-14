@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import '../css/Badges.css';
 
-const MAX_SHOWN = 12;
+const MAX_SLOTS = 12;
 
 // Earned badges as small round icons (like GitHub achievements), shown on the
 // profile card under the name. Pinned showcase badges come first.
@@ -32,7 +32,10 @@ export default function BadgeStrip({ username }) {
     : data.badges.filter((b) => b.earned);
   const pinned = new Set(data.showcase || []);
   earned.sort((a, b) => (pinned.has(b.id) - pinned.has(a.id)) || new Date(b.earnedAt) - new Date(a.earnedAt));
-  const shown = earned.slice(0, MAX_SHOWN);
+  const hasOverflow = earned.length > MAX_SLOTS;
+  const shownCount = hasOverflow ? MAX_SLOTS - 1 : earned.length;
+  const shown = earned.slice(0, shownCount);
+  const remainingCount = earned.length - shownCount;
 
   const openAll = () => {
     window.dispatchEvent(new Event('cs:open-progress'));
@@ -87,18 +90,18 @@ export default function BadgeStrip({ username }) {
               )}
             </li>
           ))}
-          {earned.length > MAX_SHOWN && (
+          {hasOverflow && (
             <li>
               {readOnly ? (
                 <span
                   className="badge-strip-item more"
-                  title={`${earned.length - MAX_SHOWN} more achievements`}
+                  title={`${remainingCount} more achievements`}
                 >
-                  +{earned.length - MAX_SHOWN}
+                  +{remainingCount}
                 </span>
               ) : (
                 <button type="button" className="badge-strip-item more" onClick={openAll}>
-                  +{earned.length - MAX_SHOWN}
+                  +{remainingCount}
                 </button>
               )}
             </li>
