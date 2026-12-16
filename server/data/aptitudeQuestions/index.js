@@ -22,8 +22,9 @@ const batch11Di250 = require('./batch11_di_250.json');
 const batch12Mixed = require('./batch12_mixed.json');
 const batch13PracticeBank = require('./batch13_practice_bank.json');
 const batch14_500 = require('./batch14_500.json');
+const batch15GatePyqs = require('./batch15_gate_pyqs.json');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7Extracted, ...batch8Standard, ...batch9Standard, ...batch10GateVerbal, ...batch11Di250, ...batch12Mixed, ...batch13PracticeBank, ...batch14_500];
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7Extracted, ...batch8Standard, ...batch9Standard, ...batch10GateVerbal, ...batch11Di250, ...batch12Mixed, ...batch13PracticeBank, ...batch14_500, ...batch15GatePyqs];
 
 function seededShuffle(items, seedText) {
   let seed = 0;
