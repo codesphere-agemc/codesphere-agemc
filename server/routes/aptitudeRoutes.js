@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const { CATEGORIES, PLACEMENT_TRACKS, DIFFICULTIES, topicIndex } = require('../data/aptitudeTopics');
 const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress } = require('../models/Aptitude');
 const { protect } = require('../middleware/authMiddleware');
-const { dateInIndia, shiftDate, highestFreezerMilestone } = require('../utils/progress');
+const { dateInIndia, shiftDate, highestFreezerMilestone, hasUncreditedRecentFreeze, recordFrozenDay } = require('../utils/progress');
 const resources = require('../data/aptitudeResources');
 const { syncBadges } = require('../utils/badges');
 
@@ -34,13 +34,15 @@ const levelFor = (correct) => {
 };
 
 // A streak counts while the last active day is today or yesterday, or 2 days ago
-// when the student has a streak freezer to cover the missed day.
+// when the student has a streak freezer to cover the missed day (+1 for the frozen day).
 const liveStreak = (progress, today = dateInIndia()) => {
   if (!progress) return 0;
   const last = progress.lastActiveDay;
-  if (last === today || last === shiftDate(today, -1)) return progress.streak || 0;
+  if (last === today || last === shiftDate(today, -1)) {
+    return (progress.streak || 0) + (hasUncreditedRecentFreeze(progress, today) ? 1 : 0);
+  }
   if (last === shiftDate(today, -2) && (progress.streakFreezers || 0) > 0) {
-    return progress.streak || 0;
+    return (progress.streak || 0) + 1;
   }
   return 0;
 };
@@ -50,12 +52,25 @@ async function reconcileAptitudeStreak(progress, today = dateInIndia()) {
   const yesterday = shiftDate(today, -1);
   const twoDaysAgo = shiftDate(today, -2);
   const last = progress.lastActiveDay;
-  if (!last || last === today || last === yesterday) return progress;
+  if (!last) return progress;
+
+  if (last === today || last === yesterday) {
+    if (hasUncreditedRecentFreeze(progress, today)) {
+      progress.streak = (progress.streak || 0) + 1;
+      progress.bestStreak = Math.max(progress.bestStreak || 0, progress.streak);
+      recordFrozenDay(progress, progress.lastFreezerUsedDate);
+      await progress.save();
+    }
+    return progress;
+  }
 
   if (last === twoDaysAgo && (progress.streakFreezers || 0) > 0) {
     progress.streakFreezers -= 1;
+    progress.streak = (progress.streak || 0) + 1;
+    progress.bestStreak = Math.max(progress.bestStreak || 0, progress.streak);
     progress.lastActiveDay = yesterday;
     progress.lastFreezerUsedDate = yesterday;
+    recordFrozenDay(progress, yesterday);
     await progress.save();
     return progress;
   }

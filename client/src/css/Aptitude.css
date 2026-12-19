@@ -413,6 +413,7 @@ span.apt-btn[aria-disabled="true"] { opacity: .6; cursor: default; }
 .apt-week-day span { color: var(--apt-muted); font-size: .7rem; font-weight: 700; text-transform: uppercase; }
 .apt-week-day b { font-size: .86rem; }
 .apt-week-day.is-done { border-color: #93c5fd; background: #eff6ff; }
+.apt-week-day.is-frozen { border-color: #38bdf8; background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0369a1; }
 .apt-week-day.is-perfect { border-color: #16a34a; background: #dcfce7; }
 .apt-week-streak { font-size: .95rem; }
 .apt-week-streak i { color: var(--apt-orange); }
