@@ -249,7 +249,9 @@ a.apt-quick:hover { color: var(--apt-navy); border-color: var(--apt-orange); tra
 
 /* ---------- Mock tests ---------- */
 .apt-test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
-.apt-test { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--apt-line); border-top: 4px solid var(--apt-orange); border-radius: 18px; background: #fff; }
+.apt-test { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--apt-line); border-top: 4px solid var(--apt-orange); border-radius: 18px; background: #fff; transition: opacity .2s ease, background-color .2s ease; }
+.apt-test.is-attempted { border-top-color: #94a3b8; background: #f8fafc; opacity: .72; }
+.apt-test.is-attempted:hover, .apt-test.is-attempted:focus-within { opacity: 1; }
 .apt-test.apt-skeleton.tall { min-height: 230px; }
 .apt-test h2 { margin: 0; font-size: 1.1rem; font-weight: 800; }
 .apt-test > p { font-size: .9rem; line-height: 1.5; }

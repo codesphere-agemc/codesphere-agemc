@@ -133,8 +133,10 @@ export default function AptitudeTests() {
                       <p className="apt-muted">Try selecting another category or view all mock tests.</p>
                     </div>
                   )}
-                  {visibleTests.map((t) => (
-                    <article key={t.id} className="apt-test">
+                  {visibleTests.map((t) => {
+                    const attempted = (t.attemptsUsed || 0) > 0;
+                    return (
+                    <article key={t.id} className={`apt-test${attempted ? ' is-attempted' : ''}`}>
                       <h2>{t.title}</h2>
                       <p className="apt-muted">{t.description}</p>
                       <ul className="apt-test-facts">
@@ -152,7 +154,8 @@ export default function AptitudeTests() {
                         </div>
                       </div>
                     </article>
-                  ))}
+                    );
+                  })}
                 </div>
               </>
             );
