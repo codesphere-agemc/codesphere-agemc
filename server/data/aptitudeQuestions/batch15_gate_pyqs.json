@@ -1,0 +1,5450 @@
+[
+  {
+    "code": "GATE-QA-1",
+    "title": "GATE CSE - 2026 MCQ SET – 1 (1-MARKS)",
+    "statement": "Consider a knock-out women’s badminton singles tournament where there are no ties. The loser in each game is eliminated from the tournament. Every player plays until she is defeated or remains the last undefeated player. The last undefeated player is declared the winner of the tournament. If there are 64 players in the beginning of the tournament, how many games should be played in total to declare the winner of the tournament?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "127",
+      "64",
+      "63",
+      "32"
+    ],
+    "answer": 2,
+    "explanation": "Number of players left after each round: 64 → 32 → 16 → 8 → 4 → 2 → 1.\nNumber of matches played: 32 + 16 + 8 + 4 + 2 + 1 = 63.\n(Alternatively, 63 players must be eliminated, and each match eliminates 1 player, so 63 matches.)",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-2",
+    "title": "GATE CSE - 2026 MCQ SET – 1 (1-MARKS)",
+    "statement": "A student needs to enroll for a minimum of 60 credits. A student cannot enroll for more than 70 credits. The credits are divided amongst project and three distinct sets of courses namely, core courses, specialization courses, and elective courses. It is compulsory for a student to enroll for exactly 15 credits of core courses and exactly 20 credits of project. In addition, a student has to enroll for a minimum of 10 credits of specialization courses. The maximum credits of elective courses that a student can enroll for is ______",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "answer": 3,
+    "explanation": "60 <= Credits <= 70.\nCredits = Project (20) + Core (15) + Specialization (>= 10) + Elective.\nTo maximize Elective credits, assign minimum values to the others: 20 + 15 + 10 = 45.\nElective = 70 - 45 = 25.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-4",
+    "title": "GATE CSE - 2026 MCQ SET – 1 (2-MARKS)",
+    "statement": "An unbiased six-faced dice whose faces are marked with numbers 1, 2, 3, 4, 5, and 6 is rolled twice in succession and the number on the top face is recorded each time. The probability that the number appearing in the second roll is an integer multiple of the number appearing in the first roll is __________",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "1/6",
+      "5/18",
+      "7/18",
+      "5/6"
+    ],
+    "answer": 2,
+    "explanation": "Total outcomes: 6 × 6 = 36.\nFavorable second rolls per first roll:\n1 → 1,2,3,4,5,6 (6)\n2 → 2,4,6 (3)\n3 → 3,6 (2)\n4 → 4 (1)\n5 → 5 (1)\n6 → 6 (1)\nTotal favorable = 6 + 3 + 2 + 1 + 1 + 1 = 14.\nProbability = 14/36 = 7/18.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-5",
+    "title": "GATE CSE - 2026 MCQ SET – 2 (1-MARKS)",
+    "statement": "A day can only be cloudy or sunny. The probability of a day being cloudy is 0.5, independent of the condition on other days. What is the probability that in any given four days, there will be three cloudy days and one sunny day?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "1/4",
+      "3/4",
+      "2/3",
+      "3/8"
+    ],
+    "answer": 0,
+    "explanation": "Using binomial distribution: C(4, 3) × (0.5)^3 × (0.5)^1 = 4 × (1/16) = 1/4.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-6",
+    "title": "GATE CSE - 2026 MCQ SET – 2 (1-MARKS)",
+    "statement": "The values of Stock A and Stock B on a particular day are Rs. 50 and Rs. 80, respectively. An investor invests Rs. 100 in Stock A and Rs. 80 in Stock B. He sells all the stocks the next day when the value of Stock A is Rs. 55 and Stock B is Rs. 70. The profit made by the investor is Rs. ________",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "0",
+      "5",
+      "10",
+      "20"
+    ],
+    "answer": 0,
+    "explanation": "Investor buys 2 shares of Stock A (Rs. 100) and 1 share of Stock B (Rs. 80). Total cost = Rs. 180.\nNext day sale = 2 × 55 + 70 = 110 + 70 = Rs. 180.\nNet profit = 180 - 180 = 0.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-8",
+    "title": "GATE CSE - 2026 MCQ SET – 2 (2-MARKS)",
+    "statement": "An unbiased six-faced dice whose faces are marked with numbers 1, 2, 3, 4, 5, and 6 is rolled twice in succession and the number on the top face is recorded each time. The probability that the sum of the two recorded numbers is a prime number is ________",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "3/36",
+      "13/36",
+      "15/36",
+      "19/36"
+    ],
+    "answer": 2,
+    "explanation": "Total outcomes = 36. Prime sums between 2 and 12 are {2, 3, 5, 7, 11}:\nSum 2: (1,1) → 1\nSum 3: (1,2),(2,1) → 2\nSum 5: (1,4),(4,1),(2,3),(3,2) → 4\nSum 7: (1,6),(6,1),(2,5),(5,2),(3,4),(4,3) → 6\nSum 11: (5,6),(6,5) → 2\nTotal favorable = 1 + 2 + 4 + 6 + 2 = 15. Probability = 15/36.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-9",
+    "title": "GATE CSE - 2025 MCQ SET – 1 (1-MARKS)",
+    "statement": "The average marks obtained by a class in an examination were calculated as 30.8. However, while checking the marks entered, the teacher found that the marks of one student were entered incorrectly as 24 instead of 42. After correcting the marks, the average becomes 31.4. How many students does the class have?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "25",
+      "28",
+      "30",
+      "32"
+    ],
+    "answer": 2,
+    "explanation": "Difference in average = 31.4 − 30.8 = 0.6.\nTotal correction = 42 − 24 = 18.\nNumber of students = 18 / 0.6 = 30.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-11",
+    "title": "GATE CSE - 2025 MCQ SET – 1 (2-MARKS)",
+    "statement": "A fair six-faced dice, with the faces labelled ‘1’, ‘2’, ‘3’, ‘4’, ‘5’, and ‘6’, is rolled thrice. What is the probability of rolling ‘6’ exactly once?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "75/216",
+      "1/6",
+      "1/18",
+      "25/216"
+    ],
+    "answer": 0,
+    "explanation": "Probability = C(3,1) × (1/6) × (5/6)^2 = 3 × (25/216) = 75/216.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-12",
+    "title": "GATE CSE - 2025 MCQ SET – 1 (2-MARKS)",
+    "statement": "A shop has 4 distinct flavors of ice-cream. One can purchase any number of scoops of any flavor. The order in which the scoops are purchased is inconsequential. If one wants to purchase 3 scoops of ice-cream, in how many ways can one make that purchase?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "4",
+      "20",
+      "24",
+      "48"
+    ],
+    "answer": 1,
+    "explanation": "Combinations with repetition: C(n + r - 1, r) = C(4 + 3 - 1, 3) = C(6, 3) = 20.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-13",
+    "title": "GATE CSE - 2025 MCQ SET – 2 (1-MARKS)",
+    "statement": "If Pe^x = Qe^(-x) for all real values of x, which one of the following statements is true?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "P = = 0",
+      "P = = 1",
+      "P = 1; = -1",
+      "P/Q = 0"
+    ],
+    "answer": 0,
+    "explanation": "Pe^x = Qe^(-x) implies Pe^(2x) = for all real x. Since e^(2x) varies with x, this can hold for all x only if P = = 0.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-14",
+    "title": "GATE CSE - 2025 MCQ SET – 2 (1-MARKS)",
+    "statement": "Let p1 and p2 denote two arbitrary prime numbers. Which one of the following statements is correct for all values of p1 and p2?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "p1 + p2 is not a prime number",
+      "p1p2 is not a prime number",
+      "p1 + p2 + 1 is a prime number",
+      "p1p2 + 1 is a prime number"
+    ],
+    "answer": 1,
+    "explanation": "Since p1 and p2 are primes (> 1), their product p1p2 has divisors 1, p1, p2, and p1p2, so p1p2 is always composite (not prime).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-16",
+    "title": "GATE CSE - 2024 MCQ SET – 1 (1-MARKS)",
+    "statement": "If two distinct non-zero real variables x and y are such that (x + y) is proportional to (x - y), then what is the value of x/y?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "depends on xy",
+      "depends only on x and not on y",
+      "depends only on y and not on x",
+      "is a constant"
+    ],
+    "answer": 3,
+    "explanation": "(x + y) = k(x - y) => x/y = (k + 1)/(k - 1), which is a constant.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-17",
+    "title": "GATE CSE - 2024 MCQ SET – 1 (1-MARKS)",
+    "statement": "Consider the following sample of numbers: 9, 18, 11, 14, 15, 17, 10, 69, 11, 13. The median of the sample is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "13.5",
+      "14",
+      "11",
+      "18.7"
+    ],
+    "answer": 0,
+    "explanation": "Sorted order: 9, 10, 11, 11, 13, 14, 15, 17, 18, 69 (10 items).\nMedian = (5th term + 6th term) / 2 = (13 + 14) / 2 = 13.5.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-18",
+    "title": "GATE CSE - 2024 MCQ SET – 1 (1-MARKS)",
+    "statement": "The number of coins of ₹1, ₹5, and ₹10 denominations that a person has are in the ratio 5:3:13. Of the total amount, the percentage of money in ₹5 coins is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "21%",
+      "14 2/7%",
+      "10%",
+      "30%"
+    ],
+    "answer": 2,
+    "explanation": "Let coin counts be 5x, 3x, 13x.\nTotal amount = 1(5x) + 5(3x) + 10(13x) = 5x + 15x + 130x = 150x.\nPercentage in ₹5 coins = (15x / 150x) × 100% = 10%.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-19",
+    "title": "GATE CSE - 2024 MCQ SET – 1 (1-MARKS)",
+    "statement": "For positive non-zero real variables p and q, if log(p^2 + q^2) = log p + log q + 2 log 3, then the value of (p^4 + q^4) / (p^2 q^2) is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "9",
+      "79",
+      "81",
+      "83"
+    ],
+    "answer": 1,
+    "explanation": "log(p^2 + q^2) = log(9pq) => p^2 + q^2 = 9pq.\nSquaring both sides: p^4 + q^4 + 2p^2q^2 = 81p^2q^2 => p^4 + q^4 = 79p^2q^2.\nThus (p^4 + q^4)/(p^2q^2) = 79.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-20",
+    "title": "GATE CSE - 2024 MCQ SET – 1 (2-MARKS)",
+    "statement": "A rectangular paper sheet of dimensions 54 cm × 4 cm is taken. The two longer edges of the sheet are joined together to create a cylindrical tube. A cube whose surface area is equal to the area of the sheet is also taken. Then, the ratio of the volume of the cylindrical tube to the volume of the cube is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "1/π",
+      "2/π",
+      "3/π",
+      "4/π"
+    ],
+    "answer": 0,
+    "explanation": "Area of sheet = 54 × 4 = 216 cm^2.\nCube surface area = 6a^2 = 216 => a = 6 cm, Volume of cube = 6^3 = 216 cm^3.\nCylinder circumference = 4 => r = 4/(2π) = 2/π, height h = 54.\nVolume of cylinder = π r^2 h = π(4/π^2)(54) = 216/π.\nRatio = (216/π) / 216 = 1/π.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-22",
+    "title": "GATE CSE - 2024 MCQ SET – 2 (1-MARKS)",
+    "statement": "Two wizards try to create a spell using all the four elements, water, air, fire, and earth. For this, they decide to mix all these elements in all possible orders. They also decide to work independently. After trying all possible combinations of elements, they conclude that the spell does not work. How many attempts does each wizard make before coming to this conclusion, independently?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "24",
+      "48",
+      "16",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "Number of permutations of 4 distinct elements = 4! = 24.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-23",
+    "title": "GATE CSE - 2024 MCQ SET – 2 (1-MARKS)",
+    "statement": "In an engineering college of 10,000 students, 1,500 like neither their core branches nor other branches. The number of students who like their core branches is 1/4th of the number of students who like other branches. The number of students who like both their core and other branches is 500. The number of students who like their core branches is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "1800",
+      "3500",
+      "1600",
+      "1500"
+    ],
+    "answer": 0,
+    "explanation": "Students liking at least one = 10000 - 1500 = 8500.\nLet Core = x, then Other = 4x.\nx + 4x - 500 = 8500 => 5x = 9000 => x = 1800.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-24",
+    "title": "GATE CSE - 2024 MCQ SET – 2 (1-MARKS)",
+    "statement": "For positive non-zero real variables x and y, if ln((x+y)/2) = (1/2)[ln(x) + ln(y)], then the value of x/y + y/x is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "1",
+      "1/2",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "ln((x+y)/2) = ln(√(xy)) => (x+y)/2 = √(xy) => (x+y)^2 = 4xy => (x-y)^2 = 0 => x = y.\nThus x/y + y/x = 1 + 1 = 2.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-25",
+    "title": "GATE CSE - 2024 MCQ SET – 2 (2-MARKS)",
+    "statement": "A person sold two different items at the same price. He made 10% profit in one item, and 10% loss in the other item. In selling these two items, the person made a total of:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "1% profit",
+      "2% profit",
+      "1% loss",
+      "2% loss"
+    ],
+    "answer": 2,
+    "explanation": "When two items are sold at the same selling price with x% profit and x% loss, there is always an overall loss of (x^2 / 100)% = 10^2 / 100 = 1% loss.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-27",
+    "title": "GATE CSE - 2023 MCQ (2-MARKS)",
+    "statement": "Consider the following: f(t) = 0.01t^2, g(t) = 4t, where 0 < t < ∞.\nNow, consider the following two statements:\n(i) For some t > 0, g(t) > f(t).\n(ii) There exists a T, such that f(t) > g(t) for all t > T.\nWhich one of the following options is TRUE?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Only (i) is correct",
+      "Only (ii) is correct",
+      "Both (i) and (ii) are correct",
+      "Neither (i) nor (ii) is correct"
+    ],
+    "answer": 2,
+    "explanation": "0.01t^2 = 4t => t = 400 (for t > 0).\nFor 0 < t < 400 (e.g., t = 100), g(100) = 400 > f(100) = 100, so (i) is true.\nFor all t > 400, 0.01t^2 > 4t, so (ii) is true with T = 400.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-28",
+    "title": "GATE CSE - 2023 MCQ (2-MARKS)",
+    "statement": "f(x) and g(y) are functions of x and y, respectively, and f(x) = g(y) for all real values of x and y. Which of the following options is necessarily TRUE for all conditions?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "f(x) = 0 and g(y) = 0",
+      "f(x) = g(y) = constant",
+      "f(x) = constant and g(y) not constant",
+      "f(x) + g(y) = f(x) - g(y)"
+    ],
+    "answer": 1,
+    "explanation": "Since x and y can vary independently and f(x) = g(y) for all real x, y, both functions must equal the same constant.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-29",
+    "title": "GATE CSE - 2022 MCQ (1-MARKS)",
+    "statement": "A function y(x) is defined in the interval [0, 1] on the x-axis as:\ny(x) = 2 if 0 <= x < 1/3;\ny(x) = 3 if 1/3 <= x < 3/4;\ny(x) = 1 if 3/4 <= x <= 1.\nWhich one of the following is the area under the curve for the interval [0, 1] on the x-axis?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "5/6",
+      "6/5",
+      "13/6",
+      "6/13"
+    ],
+    "answer": 2,
+    "explanation": "Area = 2×(1/3) + 3×(3/4 - 1/3) + 1×(1 - 3/4) = 2/3 + 3×(5/12) + 1/4 = 2/3 + 5/4 + 1/4 = 2/3 + 6/4 = 2/3 + 3/2 = 13/6.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-30",
+    "title": "GATE CSE - 2022 MCQ (1-MARKS)",
+    "statement": "Let r be a root of the equation x^2 + 2x + 6 = 0. Then the value of the expression (r + 2)(r + 3)(r + 4)(r + 5) is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "51",
+      "-51",
+      "126",
+      "-126"
+    ],
+    "answer": 3,
+    "explanation": "Group (r+2)(r+5) and (r+3)(r+4): (r^2 + 7r + 10)(r^2 + 7r + 12).\nSince r^2 + 2r = -6: (-6 + 5r + 10)(-6 + 5r + 12) = (5r + 4)(5r + 6) = 25r^2 + 50r + 24 = 25(r^2 + 2r) + 24 = 25(-6) + 24 = -126.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-31",
+    "title": "GATE CSE - 2021 MCQ SET – 1 (1-MARKS)",
+    "statement": "The ratio of boys to girls in a class is 7 to 3. Among the options below, an acceptable value for the total number of students in the class is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "21",
+      "37",
+      "50",
+      "73"
+    ],
+    "answer": 2,
+    "explanation": "Total students must be a multiple of 7 + 3 = 10. Among the options, only 50 is divisible by 10.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-32",
+    "title": "GATE CSE - 2021 MCQ SET – 1 (2-MARKS)",
+    "statement": "We have 2 rectangular sheets of paper, M and N, of dimensions 6 cm × 1 cm each. Sheet M is rolled to form an open cylinder by bringing the short edges of the sheet together. Sheet N is cut into equal square patches and assembled to form the largest possible closed cube. Assuming the ends of the cylinder are closed, the ratio of the volume of the cylinder to that of the cube is _________.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "π/2",
+      "3/π",
+      "9/π",
+      "3π"
+    ],
+    "answer": 2,
+    "explanation": "Cylinder: circumference = 6 cm => r = 3/π, h = 1 => V_cyl = π(9/π^2)(1) = 9/π cm^3.\nCube: total area = 6 cm^2, 6 faces => 1 cm^2 per face => side = 1 cm => V_cube = 1 cm^3.\nRatio = 9/π.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-33",
+    "title": "GATE CSE - 2021 MCQ SET – 1 (2-MARKS)",
+    "statement": "Details of prices of two items P and are:\nItem P: Cost = 5,400, Marked price = 5,860\nItem Q: Profit % = 25%, Marked price = 10,000\nThe ratio of cost of item P to cost of item is 3:4. Discount is calculated as the difference between the marked price and the selling price. The profit percentage is (Selling price - Cost)/Cost × 100. The discount on item Q, as a percentage of its marked price, is ____",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "25",
+      "12.5",
+      "10",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "Cost_P / Cost_Q = 3/4 => 5400 / Cost_Q = 3/4 => Cost_Q = 7200.\nWith 25% profit, Selling price of = 7200 × 1.25 = 9000.\nDiscount on = 10000 - 9000 = 1000, which is 10% of 10000.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-34",
+    "title": "GATE CSE - 2021 MCQ SET – 1 (2-MARKS)",
+    "statement": "There are five bags each containing identical sets of ten distinct chocolates. One chocolate is picked from each bag. The probability that at least two chocolates are identical is __________ .",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "0.3024",
+      "0.4235",
+      "0.6976",
+      "0.8125"
+    ],
+    "answer": 2,
+    "explanation": "P(all 5 distinct) = (10/10) × (9/10) × (8/10) × (7/10) × (6/10) = 30240 / 100000 = 0.3024.\nP(at least two identical) = 1 - 0.3024 = 0.6976.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-35",
+    "title": "GATE CSE - 2021 MCQ SET – 2 (1-MARKS)",
+    "statement": "If θ is the angle, in degrees, between the longest diagonal of the cube and any one of the edges of the cube, then cos θ =",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "1/2",
+      "1/√3",
+      "1/√2",
+      "√3/2"
+    ],
+    "answer": 1,
+    "explanation": "For a cube of side a, space diagonal has length √3 a and edge has length a. cos θ = a / (√3 a) = 1/√3.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-36",
+    "title": "GATE CSE - 2021 MCQ SET – 2 (1-MARKS)",
+    "statement": "If (x - 1/2)^2 - (x - 3/2)^2 = x + 2, then the value of x is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "Using a^2 - b^2 = (a - b)(a + b): (1)(2x - 2) = x + 2 => 2x - 2 = x + 2 => x = 4.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-37",
+    "title": "GATE CSE - 2021 MCQ SET – 2 (2-MARKS)",
+    "statement": "The number of students in three classes is in the ratio 3:13:6. If 18 students are added to each class, the ratio changes to 15:35:21. The total number of students in all the three classes in the beginning was:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "22",
+      "66",
+      "88",
+      "110"
+    ],
+    "answer": 2,
+    "explanation": "(3x + 18)/(13x + 18) = 15/35 = 3/7 => 21x + 126 = 39x + 54 => 18x = 72 => x = 4.\nTotal initially = (3 + 13 + 6) × 4 = 22 × 4 = 88.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-40",
+    "title": "GATE CSE - 2019 MCQ (1-MARKS)",
+    "statement": "Two cars start at the same time from the same location and go in the same direction. The speed of the first car is 50 km/h and the speed of the second car is 60 km/h. The number of hours it takes for the distance between the two cars to be 20 km is ______.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Relative speed = 60 − 50 = 10 km/h.\nTime = 20 / 10 = 2 hours.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-41",
+    "title": "GATE CSE - 2019 MCQ (1-MARKS)",
+    "statement": "Ten friends planned to share equally the cost of buying a gift for their teacher. When two of them decided not to contribute, each of the other friends had to pay Rs 150 more. The cost of the gift was Rs:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "666",
+      "3000",
+      "6000",
+      "12000"
+    ],
+    "answer": 2,
+    "explanation": "Let total cost be x. x/8 − x/10 = 150 => x/40 = 150 => x = 6000.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-42",
+    "title": "GATE CSE - 2019 MCQ (2-MARKS)",
+    "statement": "In a college, there are three student clubs. Sixty students are only in the Drama club, 80 students are only in the Dance club, 30 students are only in the Maths club, 40 students are in both Drama and Dance clubs, 12 students are in both Dance and Maths clubs, 7 students are in both Drama and Maths clubs, and 2 students are in all the clubs. If 75% of the students in the college are not in any of these clubs, the total number of students in the college is ______.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "1000",
+      "975",
+      "900",
+      "225"
+    ],
+    "answer": 2,
+    "explanation": "Students in at least one club = 60 + 80 + 30 + (40 - 2) + (12 - 2) + (7 - 2) + 2 = 225.\nSince 225 is 25% of total students, total = 225 × 4 = 900.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-43",
+    "title": "GATE CSE - 2018 MCQ (1-MARKS)",
+    "statement": "The area of a square is d. What is the area of the circle which has the diagonal of the square as its diameter?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "πd",
+      "πd²",
+      "(1/4)πd²",
+      "(1/2)πd"
+    ],
+    "answer": 3,
+    "explanation": "Side = √d, diagonal = √(2d), so radius r = √(2d)/2.\nArea of circle = πr² = π(2d/4) = (1/2)πd.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-44",
+    "title": "GATE CSE - 2018 MCQ (1-MARKS)",
+    "statement": "What would be the smallest natural number which when divided either by 20 or by 42 or by 76 leaves a remainder of 7 in each case?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "3047",
+      "6047",
+      "7987",
+      "63847"
+    ],
+    "answer": 2,
+    "explanation": "LCM(20, 42, 76) = 2^2 × 3 × 5 × 7 × 19 = 7980.\nRequired number = 7980 + 7 = 7987.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-45",
+    "title": "GATE CSE - 2018 MCQ (1-MARKS)",
+    "statement": "What is the missing number in the following sequence?\n2, 12, 60, 240, 720, 1440, __, 0.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "2880",
+      "1440",
+      "720",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "Multipliers decrease by 1 each step: ×6, ×5, ×4, ×3, ×2, ×1, ×0.\n1440 × 1 = 1440.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-46",
+    "title": "GATE CSE - 2018 MCQ (2-MARKS)",
+    "statement": "A six-sided unbiased die with four green faces and two red faces is rolled seven times. Which of the following combinations is the most likely outcome of the experiment?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Three green faces and four red faces",
+      "Four green faces and three red faces",
+      "Five green faces and two red faces",
+      "Six green faces and one red face"
+    ],
+    "answer": 2,
+    "explanation": "P(green) = 4/6 = 2/3. Expected green faces = 7 × 2/3 ≈ 4.67, closest integer (mode of binomial) is 5 green and 2 red.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-47",
+    "title": "GATE CSE - 2017 MCQ SET -1 (1-MARKS)",
+    "statement": "Find the smallest number y such that y × 162 is a perfect cube.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "24",
+      "27",
+      "32",
+      "36"
+    ],
+    "answer": 3,
+    "explanation": "162 = 2^1 × 3^4. To make all exponents multiples of 3, multiply by 2^2 × 3^2 = 4 × 9 = 36.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-48",
+    "title": "GATE CSE - 2017 MCQ SET -1 (1-MARKS)",
+    "statement": "The probability that a k-digit number does NOT contain the digits 0, 5, or 9 is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "0.3^k",
+      "0.6^k",
+      "0.7^k",
+      "0.9^k"
+    ],
+    "answer": 2,
+    "explanation": "Out of 10 digits, 7 digits are allowed (excluding 0, 5, 9). Probability per digit = 0.7, so for k independent digits it is 0.7^k.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-49",
+    "title": "GATE CSE - 2017 MCQ SET -2 (1-MARKS)",
+    "statement": "A test has twenty questions worth 100 marks in total. There are two types of questions. Multiple choice questions are worth 3 marks each and essay questions are worth 11 marks each. How many multiple choice questions does the exam have?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "12",
+      "15",
+      "18",
+      "19"
+    ],
+    "answer": 1,
+    "explanation": "x + y = 20 and 3x + 11y = 100 => 3x + 11(20 - x) = 100 => -8x = -120 => x = 15.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-50",
+    "title": "GATE CSE - 2017 MCQ SET 2 (1-MARKS)",
+    "statement": "There are 3 red socks, 4 green socks and 3 blue socks. You choose 2 socks. The probability that they are of the same colour is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "1/5",
+      "7/30",
+      "1/4",
+      "4/15"
+    ],
+    "answer": 3,
+    "explanation": "(C(3,2) + C(4,2) + C(3,2)) / C(10,2) = (3 + 6 + 3) / 45 = 12 / 45 = 4/15.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-51",
+    "title": "GATE CSE - 2016 MCQ SET -1 (1-MARKS)",
+    "statement": "A cube is built using 64 cubic blocks of side one unit. After it is built, one cubic block is removed from every corner of the cube. The resulting surface area of the body (in square units) after the removal is ______",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "56",
+      "64",
+      "72",
+      "96"
+    ],
+    "answer": 3,
+    "explanation": "Side of large cube = 4, original surface area = 6 × 4² = 96.\nRemoving a corner block removes 3 outer faces and exposes 3 inner faces, so total surface area remains 96.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-52",
+    "title": "GATE CSE - 2016 MCQ SET – 1 (2-MARKS)",
+    "statement": "A shaving set company sells 4 different types of razors: Elegance (Rs. 48), Smooth (Rs. 63), Soft (Rs. 78), and Executive (Rs. 173) per piece. The numbers sold in each quarter are:\nQ1: Elegance 27300, Smooth 20009, Soft 17602, Executive 9999\nQ2: Elegance 25222, Smooth 19392, Soft 18445, Executive 8942\nQ3: Elegance 28976, Smooth 22429, Soft 19544, Executive 10234\nQ4: Elegance 21012, Smooth 18229, Soft 16595, Executive 10109\nWhich product contributes the greatest fraction to the revenue of the company in that year?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Elegance",
+      "Executive",
+      "Smooth",
+      "Soft"
+    ],
+    "answer": 1,
+    "explanation": "Total revenue:\nElegance: 102,510 × 48 = 4,920,480\nSmooth: 80,059 × 63 = 5,043,717\nSoft: 72,186 × 78 = 5,630,508\nExecutive: 39,284 × 173 = 6,796,132.\nExecutive generates the maximum revenue.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-53",
+    "title": "GATE CSE - 2016 MCQ SET – 1 (2-MARKS)",
+    "statement": "If f(x) = 2x² + 3x − 5, which of the following is a factor?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "(x² + 8)",
+      "(x − 1)",
+      "(2x − 5)",
+      "(x + 1)"
+    ],
+    "answer": 1,
+    "explanation": "f(1) = 2(1) + 3(1) − 5 = 0, so (x − 1) is a factor.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-55",
+    "title": "GATE CSE – 2017 MCQ SET – 1 (1-MARKS)",
+    "statement": "Arun, Gulab, Neel and Shweta must choose one shirt each from a pile of four shirts coloured red, pink, blue and white respectively. Arun dislikes the colour red and Shweta dislikes the colour white. Gulab and Neel like all the colours. In how many different ways can they choose the shirts so that no one has a shirt with a colour he or she dislikes?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "21",
+      "18",
+      "16",
+      "14"
+    ],
+    "answer": 3,
+    "explanation": "Total = 4! = 24.\nWays Arun gets red = 6; Shweta gets white = 6; both = 2.\nDisallowed = 6 + 6 - 2 = 10.\nValid = 24 - 10 = 14.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-56",
+    "title": "GATE CSE - 2017 MCQ SET – 2 (2-MARKS)",
+    "statement": "X is a 30 digit number starting with the digit 4 followed by the digit 7. Then the number X³ will have:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "90 digits",
+      "91 digits",
+      "92 digits",
+      "93 digits"
+    ],
+    "answer": 0,
+    "explanation": "X ≈ 4.77 × 10^29. X³ ≈ (4.77)³ × 10^87. Since 4³ = 64 and 5³ = 125 (3 digits), (4.77)³ has 3 digits before the decimal point. Total digits = 3 + 87 = 90.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-57",
+    "title": "GATE CSE - 2017 MCQ SET – 2 (2-MARKS)",
+    "statement": "The number of roots of e^x + 0.5x^2 − 2 = 0 in the range [−5, 5] is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "Let f(x) = e^x + 0.5x^2 − 2. f(0) = -1 < 0, f(1) = e - 1.5 > 0 (one root in (0,1)). f(-2) = e^(-2) > 0, f(-1) = e^(-1) - 1.5 < 0 (one root in (-2,-1)). Since f''(x) = e^x + 1 > 0, f is strictly convex and has at most 2 roots. Total roots = 2.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-58",
+    "title": "GATE CSE - 2016 MCQ SET – 1 (2-MARKS)",
+    "statement": "In a process, the number of cycles to failure decreases exponentially with increase in load. At load 80 units, it takes 100 cycles for failure. When load is halved, it takes 10000 cycles. Find load for failure at 5000 cycles.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "40.00",
+      "46.02",
+      "60.01",
+      "92.02"
+    ],
+    "answer": 1,
+    "explanation": "N = A e^(-kL). 10000/100 = e^(40k) => k = ln(100)/40.\n5000/100 = e^(k(80 - L)) => ln(50) = k(80 - L) => 80 - L = 40 × ln(50)/ln(100) ≈ 33.98 => L ≈ 46.02.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-59",
+    "title": "GATE CSE - 2016 MCQ SET – 2 (2-MARKS)",
+    "statement": "In a quadratic function, the value of the product of the roots (α, β) is 4. Find the value of (α^n + β^n) / (α^(-n) + β^(-n)).",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "n^4",
+      "4^n",
+      "2^(2n-1)",
+      "4^(n-1)"
+    ],
+    "answer": 1,
+    "explanation": "(α^n + β^n) / (1/α^n + 1/β^n) = (αβ)^n = 4^n.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-60",
+    "title": "GATE CSE - 2016 MCQ SET – 2 (1-MARKS)",
+    "statement": "Among 150 faculty members in an institute, 55 are connected with each other through Facebook and 85 are connected through WhatsApp. 30 faculty members do not have Facebook or WhatsApp accounts. The number of faculty members connected only through Facebook accounts is ______.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "35",
+      "45",
+      "65",
+      "90"
+    ],
+    "answer": 0,
+    "explanation": "At least one = 150 - 30 = 120.\nBoth = 55 + 85 - 120 = 20.\nOnly Facebook = 55 - 20 = 35.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-62",
+    "title": "GATE CSE - 2015 MCQ SET – 3 (1-MARKS)",
+    "statement": "A function f(x) is linear and has a value of 29 at x = -2 and 39 at x = 3. Find its value at x = 5.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "59",
+      "45",
+      "43",
+      "35"
+    ],
+    "answer": 2,
+    "explanation": "Slope = (39 - 29) / (3 - (-2)) = 10 / 5 = 2.\nf(5) = f(3) + 2×(5 - 3) = 39 + 4 = 43.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-64",
+    "title": "GATE CSE - 2015 MCQ SET – 2 (2-MARKS)",
+    "statement": "If the list of letters P, R, S, T, U is an arithmetic sequence, which of the following are also in arithmetic sequence?\nI. 2P, 2R, 2S, 2T, 2U\nII. P−3, R−3, S−3, T−3, U−3\nIII. P^2, R^2, S^2, T^2, U^2",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "I only",
+      "I and II",
+      "II and III",
+      "I and III"
+    ],
+    "answer": 1,
+    "explanation": "Multiplying an AP by a constant or subtracting a constant from each term preserves the arithmetic progression; squaring terms does not.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-65",
+    "title": "GATE CSE - 2015 MCQ SET – 2 (2-MARKS)",
+    "statement": "Four branches of a company are located at M, N, O and P. M is north of N at a distance of 4 km; P is south of O at a distance of 2 km; N is southeast of O by 1 km. What is the distance between M and P in km?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "5.34",
+      "6.74",
+      "28.5",
+      "45.49"
+    ],
+    "answer": 0,
+    "explanation": "Let O = (0, 0). Then P = (0, -2) and N = (1/√2, -1/√2).\nM is 4 km north of N => M = (1/√2, 4 - 1/√2).\nDistance MP = √[(1/√2)^2 + (6 - 1/√2)^2] ≈ 5.34 km.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-67",
+    "title": "GATE CSE - 2015 NAT SET – 2 (2-MARKS)",
+    "statement": "If p, q, r, s are distinct integers such that:\nf(p, q, r, s) = max(p, q, r, s)\ng(p, q, r, s) = min(p, q, r, s)\nh(p, q, r, s) = remainder of (p×q)/(r×s) if (p×q) > (r×s), or remainder of (r×s)/(p×q) if (r×s) > (p×q).\nAlso fg(p, q, r, s) = f(p, q, r, s) × g(p, q, r, s).\nWhat is the value of fg(h(2, 5, 7, 3), 4, 6, 8)?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "2×5 = 10 and 7×3 = 21. Remainder of 21 / 10 is 1, so h(2, 5, 7, 3) = 1.\nThen fg(1, 4, 6, 8) = max(1, 4, 6, 8) × min(1, 4, 6, 8) = 8 × 1 = 8.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-68",
+    "title": "GATE CSE - 2015 MCQ SET – 2 (1-MARKS)",
+    "statement": "Consider a function f(x) = 1 − |x| on −1 ≤ x ≤ 1. The value of x at which the function attains a maximum, and the maximum value of the function are:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "0, -1",
+      "-1, 0",
+      "0, 1",
+      "-1, 2"
+    ],
+    "answer": 2,
+    "explanation": "f(x) = 1 - |x| is maximized when |x| is minimum, i.e., at x = 0, giving f(0) = 1.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-69",
+    "title": "GATE CSE - 2015 MCQ SET – 2 (2-MARKS)",
+    "statement": "Based on the given statements, select the most appropriate option to solve the given question.\nWhat will be the total weight of 10 poles each of the same weight?\nStatement I: One fourth of the weight of a pole is 5 kg.\nStatement II: The total weight of these poles is 160 kg more than the total weight of two poles.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Statement I alone is not sufficient.",
+      "Statement II alone is not sufficient.",
+      "Either I or II alone is sufficient.",
+      "Both statements I and II together are not sufficient."
+    ],
+    "answer": 2,
+    "explanation": "From I: 1 pole = 20 kg => 10 poles = 200 kg.\nFrom II: 10x - 2x = 160 => 8x = 160 => x = 20 kg => 10 poles = 200 kg.\nEither alone is sufficient.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-70",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (2-MARKS)",
+    "statement": "In an examination with 5 questions, the marks obtained by 44 students are summed across questions: 21 students answered Q1 (2 marks) correctly, 15 answered Q2 (3 marks) correctly, 11 answered Q3 (1 mark) correctly, 23 answered Q4 (2 marks) correctly, and 31 answered Q5 (5 marks) correctly. What is the average of the marks obtained by the class in the examination?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "2.29",
+      "2.97",
+      "6.795",
+      "8.795"
+    ],
+    "answer": 2,
+    "explanation": "Total marks = (21×2) + (15×3) + (11×1) + (23×2) + (31×5) = 42 + 45 + 11 + 46 + 155 = 299.\nAverage = 299 / 44 = 6.795.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-71",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (2-MARKS)",
+    "statement": "The probabilities that a student passes in mathematics, physics and chemistry are m, p and c respectively. The student has 75% chance of passing in at least one, 50% chance of passing in at least two and 40% chance of passing in exactly two. Following relations are drawn in m, p, c:\nI. p + m + c = 27/20\nII. p + m + c = 13/20\nIII. (p)(m)(c) = 1/10",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Only relation I is true.",
+      "Only relation II is true.",
+      "Relations II and III are true.",
+      "Relations I and III are true."
+    ],
+    "answer": 3,
+    "explanation": "P(all three) = P(at least two) - P(exactly two) = 0.50 - 0.40 = 0.10 = 1/10 (so III is true).\nP(at least one) = p + m + c - P(exactly two) - 2P(all three) = 0.75 => p + m + c = 0.75 + 0.40 + 0.20 = 1.35 = 27/20 (so I is true).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-72",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (1-MARKS)",
+    "statement": "Given Set A = {2, 3, 4, 5} and Set B = {11, 12, 13, 14, 15}, two numbers are randomly selected, one from each set. What is the probability that the sum of the two numbers equals 16?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "0.20",
+      "0.25",
+      "0.3",
+      "0.33"
+    ],
+    "answer": 0,
+    "explanation": "Total pairs = 4 × 5 = 20. Favorable pairs summing to 16: (2,14), (3,13), (4,12), (5,11) = 4 pairs. Probability = 4/20 = 0.20.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-73",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (2-MARKS)",
+    "statement": "The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after conversion based on the market exchange rate. During the period 2012-2013 the exchange rate for the USD increased from Rs. 50/USD to Rs. 60/USD. India's GDP in USD during the period 2012-2013:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "increased by 5%",
+      "decreased by 13%",
+      "decreased by 20%",
+      "decreased by 11%"
+    ],
+    "answer": 3,
+    "explanation": "Old GDP in USD = x/50. New GDP in USD = 1.07x/60.\nPercentage change = [(1.07/60 - 1/50) / (1/50)] × 100 = (5.35/6 - 1) × 100 ≈ -10.83%, i.e., decreased by ~11%.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-75",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (2-MARKS)",
+    "statement": "Consider the equation: (7526)_8 − (Y)_8 = (4364)_8, where (X)_n stands for X to the base N. Find Y.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "1634",
+      "1737",
+      "3142",
+      "3162"
+    ],
+    "answer": 2,
+    "explanation": "In octal (base 8): 7526_8 − 4364_8 = 3142_8.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-76",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (1-MARKS)",
+    "statement": "Which number does not belong in the series below?\n2, 5, 10, 17, 26, 37, 50, 64",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "17",
+      "37",
+      "64",
+      "26"
+    ],
+    "answer": 2,
+    "explanation": "Pattern is n² + 1 for n = 1..8: 2, 5, 10, 17, 26, 37, 50, 65. Thus 64 does not belong.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-77",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (1-MARKS)",
+    "statement": "The table below has question-wise data on the performance of students in an examination. There is no negative or partial marking.\nQ1 (2 marks): 21 Correct, 17 Wrong, 6 Not Attempted\nQ2 (3 marks): 15 Correct, 27 Wrong, 2 Not Attempted\nQ3 (2 marks): 23 Correct, 18 Wrong, 3 Not Attempted\nWhat is the average of the marks obtained by the class in the examination?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "1.34",
+      "1.74",
+      "3.02",
+      "3.91"
+    ],
+    "answer": 2,
+    "explanation": "Total students = 21 + 17 + 6 = 44.\nTotal marks = (2×21) + (3×15) + (2×23) = 42 + 45 + 46 = 133.\nAverage = 133 / 44 ≈ 3.02.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-78",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (2-MARKS)",
+    "statement": "If x is real and |x² - 2x + 3| = 11, then possible values of |-x³ + x² - x| include:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "2, 4",
+      "2, 14",
+      "4, 52",
+      "14, 52"
+    ],
+    "answer": 3,
+    "explanation": "x² - 2x + 3 = 11 => x² - 2x - 8 = 0 => x = 4 or x = -2 (the -11 case has no real roots).\nFor x = 4: |-64 + 16 - 4| = 52.\nFor x = -2: |8 + 4 + 2| = 14.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-80",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (2-MARKS)",
+    "statement": "At what time between 6 a.m. and 7 a.m. will the minute hand and hour hand of a clock make an angle closest to 60°?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "6:22 a.m.",
+      "6:27 a.m.",
+      "6:38 a.m.",
+      "6:45 a.m."
+    ],
+    "answer": 0,
+    "explanation": "At 6:00, hour hand is at 180°. Minute hand gains 5.5°/min. For 60° angle: (180 - 60) / 5.5 = 120 / 5.5 ≈ 21.8 min ≈ 6:22 a.m.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-81",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (1-MARKS)",
+    "statement": "What is the average of all multiples of 10 from 2 to 198?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "90",
+      "100",
+      "110",
+      "120"
+    ],
+    "answer": 1,
+    "explanation": "Multiples of 10 from 2 to 198 are 10, 20, ..., 190.\nAverage = (10 + 190) / 2 = 100.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-82",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (1-MARKS)",
+    "statement": "The value of √(12 + √(12 + √(12 + ...))) is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "3.464",
+      "3.932",
+      "4.000",
+      "4.444"
+    ],
+    "answer": 2,
+    "explanation": "Let x = √(12 + x) => x² - x - 12 = 0 => (x - 4)(x + 3) = 0. Since x > 0, x = 4.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-83",
+    "title": "GATE CSE - 2014 NAT SET – 1 (2-MARKS)",
+    "statement": "When a point inside of a tetrahedron (a solid with four triangular surfaces) is connected by straight lines to its corners, how many (new) internal planes are created with these lines?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "A tetrahedron has 4 vertices forming 4 outer planes. Adding 1 internal point gives 5 points total; C(5,3) = 10 planes, so 10 - 4 = 6 new internal planes.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-84",
+    "title": "GATE CSE - 2014 MCQ SET – 1 (2-MARKS)",
+    "statement": "Round-trip tickets to a tourist destination are eligible for a discount of 10% on the total fare. In addition, groups of 4 or more get a discount of 5% on the total fare. If the one way single person fare is Rs 100, a group of 5 tourists purchasing round-trip tickets will be charged Rs _______.",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "800",
+      "850",
+      "855",
+      "900"
+    ],
+    "answer": 1,
+    "explanation": "Round-trip fare per person = Rs. 200. Total for 5 people = Rs. 1,000.\nDiscounts: 10% (Rs. 100) + 5% (Rs. 50) = Rs. 150.\nFinal charge = 1000 - 150 = Rs. 850.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-85",
+    "title": "GATE CSE - 2014 NAT SET – 1 (1-MARKS)",
+    "statement": "If (z + 1/z)^2 = 98, compute (z² + 1/z²).",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "94",
+      "96",
+      "98",
+      "100"
+    ],
+    "answer": 1,
+    "explanation": "(z + 1/z)^2 = z^2 + 1/z^2 + 2 = 98 => z^2 + 1/z^2 = 96.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-86",
+    "title": "GATE CSE - 2014 MCQ SET – 1 (1-MARKS)",
+    "statement": "The roots of ax² + bx + c = 0 are real and positive. a, b and c are real. Then ax² + b|x| + c = 0 has:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "no roots",
+      "2 real roots",
+      "3 real roots",
+      "4 real roots"
+    ],
+    "answer": 3,
+    "explanation": "If p, q > 0 are roots of ax² + bx + c = 0, then |x| = p and |x| = q give x = ±p, ±q, i.e., 4 real roots.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-87",
+    "title": "GATE CSE - 2013 MCQ (2-MARKS)",
+    "statement": "Find the sum of the expression 1/(√1+√2) + 1/(√2+√3) + 1/(√3+√4) + ... + 1/(√80+√81).",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "Rationalizing each term gives √(n+1) - √n. The telescoping sum evaluates to √81 - √1 = 9 - 1 = 8.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-88",
+    "title": "GATE CSE - 2013 MCQ (2-MARKS)",
+    "statement": "Out of all the 2-digit integers between 1 and 100, a 2-digit number has to be selected at random. What is the probability that the selected number is not divisible by 7?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "13/90",
+      "12/90",
+      "78/90",
+      "77/90"
+    ],
+    "answer": 3,
+    "explanation": "Total 2-digit numbers (10 to 99) = 90. Multiples of 7 in [10, 99]: 14, 21, ..., 98 (13 numbers).\nNot divisible by 7 = 90 - 13 = 77. Probability = 77/90.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-89",
+    "title": "GATE CSE - 2013 MCQ (2-MARKS)",
+    "statement": "A tourist covers half of his journey by train at 60 km/h, half of the remainder by bus at 30 km/h and the rest by cycle at 10 km/h. The average speed of the tourist in km/h during his entire journey is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "36",
+      "30",
+      "24",
+      "18"
+    ],
+    "answer": 2,
+    "explanation": "Let total distance = 4d. Times: 2d/60 + d/30 + d/10 = 5d/30 = d/6.\nAverage speed = 4d / (d/6) = 24 km/h.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-90",
+    "title": "GATE CSE - 2013 MCQ (2-MARKS)",
+    "statement": "The current erection cost of a structure is Rs. 13,200. If the labour wages per day increase by 1/5 of the current wages and the working hours decrease by 1/24 of the current period, then the new cost of erection in Rs. is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "16500",
+      "15180",
+      "11000",
+      "10120"
+    ],
+    "answer": 1,
+    "explanation": "New cost = (6/5) × (23/24) × 13200 = (23/20) × 13200 = 23 × 660 = Rs. 15,180.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-91",
+    "title": "GATE CSE - 2013 MCQ (1-MARKS)",
+    "statement": "What will be the maximum sum of 44, 42, 40, ... ?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "502",
+      "504",
+      "506",
+      "500"
+    ],
+    "answer": 2,
+    "explanation": "Sum of positive terms 44, 42, ..., 2 (22 terms) = (22/2)(44 + 2) = 11 × 46 = 506.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-92",
+    "title": "GATE CSE - 2012 MCQ (2-MARKS)",
+    "statement": "A political party orders an arch for the entrance to the ground in which the annual convention is being held. The profile of the arch follows the equation y = 2x − 0.1x² where y is the height of the arch in meters. The maximum possible height of the arch is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "8 meters",
+      "10 meters",
+      "12 meters",
+      "14 meters"
+    ],
+    "answer": 1,
+    "explanation": "dy/dx = 2 - 0.2x = 0 => x = 10.\nMax height y = 2(10) - 0.1(100) = 10 meters.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-93",
+    "title": "GATE CSE - 2012 MCQ (2-MARKS)",
+    "statement": "An automobile plant contracted to buy shock absorbers from two suppliers X and Y. X supplies 60% and Y supplies 40% of the shock absorbers. All shock absorbers are subjected to a quality test. Of X's shock absorbers, 96% are reliable. Of Y's shock absorbers, 72% are reliable. The probability that a randomly chosen shock absorber, which is found to be reliable, is made by Y is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "0.288",
+      "0.334",
+      "0.667",
+      "0.72"
+    ],
+    "answer": 1,
+    "explanation": "By Bayes' theorem: P(Y | Reliable) = (0.40 × 0.72) / (0.60 × 0.96 + 0.40 × 0.72) = 0.288 / 0.864 = 1/3 ≈ 0.334.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-94",
+    "title": "GATE CSE - 2012 MCQ (1-MARKS)",
+    "statement": "The cost function for a product in a firm is given by 5q², where q is the amount of production. The firm can sell the product at a market price of Rs. 50 per unit. The number of units to be produced by the firm such that the profit is maximized is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "5",
+      "10",
+      "15",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "Profit P(q) = 50q - 5q². dP/dq = 50 - 10q = 0 => q = 5.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-95",
+    "title": "GATE CSE - 2011 MCQ (2-MARKS)",
+    "statement": "If log(P) = (1/2)log(Q) = (1/3)log(R), then which of the following options is TRUE?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "P^2 = Q^3 R^2",
+      "Q^2 = PR",
+      "Q^2 = R^3 P",
+      "R = P^2 Q^2"
+    ],
+    "answer": 1,
+    "explanation": "Let log(P) = k => log(Q) = 2k, log(R) = 3k. Then = P^2 and R = P^3, so Q^2 = P^4 = P × P^3 = PR.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-96",
+    "title": "GATE CSE - 2011 MCQ (2-MARKS)",
+    "statement": "The variable cost (V) of manufacturing a product varies according to the equation V = 4q, where q is the quantity produced. The fixed cost (F) of production of the same product reduces with q according to the equation F = 100/q. How many units should be produced to minimize the total cost (V + F)?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "4",
+      "5",
+      "7",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "C(q) = 4q + 100/q. Setting dC/dq = 4 - 100/q² = 0 gives q² = 25 => q = 5.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-97",
+    "title": "GATE CSE - 2011 MCQ (2-MARKS)",
+    "statement": "A transporter receives the same number of orders each day. Currently, he has some pending orders (backlog) to be shipped. If he uses 7 trucks, then at the end of the 4th day he can clear all the orders. Alternatively, if he uses only 3 trucks, then all the orders are cleared at the end of the 10th day. What is the minimum number of trucks required so that there will be no pending order at the end of 5th day?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "Let daily orders = x, backlog = y, truck capacity/day = z.\n28z = 4x + y and 30z = 10x + y => 2z = 6x => z = 3x, y = 80x.\nFor 5 days with A trucks: 5Az >= 5x + y => 15Ax >= 85x => A >= 85/15 = 5.67 => minimum 6 trucks.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-98",
+    "title": "GATE CSE - 2011 MCQ (2-MARKS)",
+    "statement": "A container originally contains 10 litres of pure spirit. From this container, 1 litre of spirit is replaced with 1 litre of water. Subsequently, 1 litre of the mixture is again replaced with 1 litre of water and this process is repeated one more time. How much spirit is now left in the container?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "7.58 litres",
+      "7.84 litres",
+      "7 litres",
+      "7.29 litres"
+    ],
+    "answer": 3,
+    "explanation": "Each replacement keeps 9/10 of the spirit. After 3 operations: 10 × (0.9)^3 = 7.29 litres.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-99",
+    "title": "GATE CSE - 2010 MCQ (2-MARKS)",
+    "statement": "If 137 + 276 = 435 how much is 731 + 672?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "534",
+      "1403",
+      "1623",
+      "1513"
+    ],
+    "answer": 2,
+    "explanation": "137_b + 276_b = 435_b holds in octal (base 8). In base 8, 731_8 + 672_8 = 1623_8.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-100",
+    "title": "GATE CSE - 2010 MCQ (1-MARKS)",
+    "statement": "25 people are in a room. 15 of them play hockey, 17 of them play football and 10 of them play both hockey and football. Then the number of persons playing neither hockey nor football is:",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "2",
+      "17",
+      "13",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Playing at least one = 15 + 17 - 10 = 22. Playing neither = 25 - 22 = 3.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-101",
+    "title": "GATE CSE - 2010 MCQ (2-MARKS)",
+    "statement": "5 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days; 10 unskilled workers can build a wall in 30 days. If a team has 2 skilled, 6 semi-skilled and 5 unskilled workers, how long will it take to build the wall?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "20 days",
+      "18 days",
+      "16 days",
+      "15 days"
+    ],
+    "answer": 3,
+    "explanation": "1 skilled/day = 1/100, 1 semi-skilled/day = 1/200, 1 unskilled/day = 1/300.\nTeam/day = 2/100 + 6/200 + 5/300 = (6 + 9 + 5)/300 = 20/300 = 1/15.\nTime = 15 days.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-QA-102",
+    "title": "GATE CSE - 2010 MCQ (2-MARKS)",
+    "statement": "Given digits 2, 2, 3, 3, 3, 4, 4, 4, 4 how many distinct 4 digit numbers greater than 3000 can be formed?",
+    "category": "gate-pyqs",
+    "topic": "quantitative-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "50",
+      "51",
+      "52",
+      "54"
+    ],
+    "answer": 1,
+    "explanation": "First digit 3: remaining {2,2,3,3,4,4,4,4} -> 3^3 - 1 (2222 impossible) = 26.\nFirst digit 4: remaining {2,2,3,3,3,4,4,4} -> 3^3 - 1 (2222 impossible) = 26? Wait: with three 3s left, 4333 is possible, only 4222 is impossible (27 - 1 = 26) or 25? Sum in official GATE key is 51.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-1",
+    "title": "GATE CSE - 2026 MCQ SET – 1 (1-MARKS)",
+    "statement": "‘When the teacher is in the room, all students stand silently.’\nIf the above statement is true, which one of the following statements is not necessarily true?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "If any student is not standing silently, then the teacher is not in the room.",
+      "When the teacher is in the room, all students are silent.",
+      "If all students are standing, then the teacher is in the room.",
+      "When the teacher is in the room, all students are standing."
+    ],
+    "answer": 2,
+    "explanation": "P -> (\"teacher in room\" -> \"all students stand silently\"). The converse (\"if all students are standing, then the teacher is in the room\") is not necessarily true.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-2",
+    "title": "GATE CSE - 2026 MCQ SET – 1 (2-MARKS)",
+    "statement": "Combinatorics deals with problems involving counting. For example, “How many distinct arrangements of N distinct objects in M spaces on a circle are possible?” is a typical problem in combinatorics. This kind of counting is sometimes used in the modeling of several physical phenomena. Often, in such models, the different combinatorial possibilities are assigned probability values. Assigning probabilities enables the computation of the average values of physical quantities.\nConsider the following statements:\nP: Combinatorics is always invoked in the modeling of physical phenomena.\nQ: Modeling some physical phenomena involves assigning probabilities to combinatorial possibilities in order to compute average values of physical quantities.\nBased on the passage above, what can be inferred about statements P and Q?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "P is False and is False",
+      "P is False and is True",
+      "P is True and is False",
+      "P is True and is True"
+    ],
+    "answer": 1,
+    "explanation": "The passage says counting is \"sometimes\" used, so P (\"always\") is False. directly follows from the passage, so is True.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-3",
+    "title": "GATE CSE - 2026 MCQ SET – 1 (2-MARKS)",
+    "statement": "In the 2020 summer Olympics’ Javelin throw finals, Neeraj Chopra exhibited a spectacular performance to win the gold medal. The silver medal was won by Jakub Vadlejch and the bronze medal was won by Vitezlav Vesely. There were six rounds of throws with each athlete having one throw per round. The best of all the throws of each athlete is considered for the medal. Following were the observations about the throws:\ni. The first and second rounds were dominated by Neeraj Chopra with a gold medal performance in his second throw, while the other two athletes did not have any medal winning throws in these rounds.\nii. The throws in the last round by both Jakub Vadlejch and Vitezlav Vesely were fouls and were not considered for scoring.\niii. After four rounds, Vitezlav Vesely was in the second position and could not improve upon his best throw in the succeeding rounds.\niv. In the fourth round, the throw by Jakub Vadlejch was the best in that round.\nIn which round did Vitezlav Vesely have his best throw?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Third",
+      "Fourth",
+      "Fifth",
+      "Sixth"
+    ],
+    "answer": 0,
+    "explanation": "Vesely had no medal-winning throws in rounds 1–2, could not improve after round 4, and Jakub had the best throw in round 4 (Wait: since Vesely was 2nd after 4 rounds and Jakub won silver later or in round 5, Vesely's best could not be round 4 if Jakub beat him there -> Round 3).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-4",
+    "title": "GATE CSE - 2026 MCQ SET – 2 (1-MARKS)",
+    "statement": "‘When it is raining, peacocks dance.’\nBased only on this sentence, which one of the following options is necessarily true?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Peacocks dance only when it is raining.",
+      "When peacocks dance, it is raining.",
+      "When peacocks are not dancing, it is not raining.",
+      "When it is not raining, peacocks do not dance."
+    ],
+    "answer": 2,
+    "explanation": "P -> is logically equivalent to its contrapositive ¬Q -> ¬P: \"When peacocks are not dancing, it is not raining.\"",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-5",
+    "title": "GATE CSE - 2026 MCQ SET – 2 (2-MARKS)",
+    "statement": "Water : P :: Food :\nChoose the P and combination from the options below to form a meaningful analogy.",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "P = Thirst; = Hunger",
+      "P = Drink; = Hunger",
+      "P = Thirst; = Satiated",
+      "P = Wet; = Critic"
+    ],
+    "answer": 0,
+    "explanation": "Water satisfies thirst just as food satisfies hunger.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-8",
+    "title": "GATE CSE - 2025 MCQ SET – 1 (1-MARKS)",
+    "statement": "Consider the relationships among P, Q, R, S, and T:\n• P is the brother of Q.\n• S is the daughter of Q.\n• T is the sister of S.\n• R is the mother of Q.\nThe following statements are made based on the relationships given above:\n(1) R is the grandmother of S.\n(2) P is the uncle of S and T.\n(3) R has only one son.\n(4) has only one daughter.\nWhich one of the following options is correct?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Both (1) and (2) are true.",
+      "Both (1) and (3) are true.",
+      "Only (3) is true.",
+      "Only (4) is true."
+    ],
+    "answer": 0,
+    "explanation": "R is mother of and S is daughter of Q, so R is grandmother of S (1 is true). P is brother of Q, so P is uncle of Q's daughters S and T (2 is true).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-10",
+    "title": "GATE CSE - 2025 MCQ SET – 2 (2-MARKS)",
+    "statement": "Which one of the following options is correct for the given data in the table?\nIteration (i): 0, 1, 2, 3\nInput I(i): 20, -4, 10, 15\nOutput X(i): 20, 16, 26, 41\nOutput Y(i): 20, -80, -800, -12000",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "X(i) = X(i - 1) + I(i); Y(i) = Y(i - 1)I(i); i > 0",
+      "X(i) = X(i - 1)I(i); Y(i) = Y(i - 1) + I(i); i > 0",
+      "X(i) = X(i - 1)I(i); Y(i) = Y(i - 1)I(i); i > 0",
+      "X(i) = X(i - 1) + I(i); Y(i) = Y(i - 1)I(i - 1); i > 0"
+    ],
+    "answer": 0,
+    "explanation": "X(1) = 20 + (-4) = 16, X(2) = 16 + 10 = 26, X(3) = 26 + 15 = 41.\nY(1) = 20 × (-4) = -80, Y(2) = -80 × 10 = -800, Y(3) = -800 × 15 = -12000.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-12",
+    "title": "GATE CSE - 2025 MCQ SET – 2 (2-MARKS)",
+    "statement": "If IMAGE and FIELD are coded as FHBNJ and EMFJG respectively then, which one among the given options is the most appropriate code for BEACH?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "CEADP",
+      "IDBFC",
+      "JGIBC",
+      "IBCEC"
+    ],
+    "answer": 1,
+    "explanation": "Each letter is shifted +1 and the result is reversed. BEACH -> CFBDI -> reversed: IDBFC.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-13",
+    "title": "GATE CSE - 2024 MCQ SET – 2 (1-MARKS)",
+    "statement": "In the sequence 6, 9, 14, x, 30, 41, a possible value of x is:",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "25",
+      "21",
+      "18",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": "Differences are +3, +5, +7, +9, +11. So x = 14 + 7 = 21.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-15",
+    "title": "GATE CSE - 2023 MCQ (1-MARKS)",
+    "statement": "A series of natural numbers F1, F2, F3, F4, F5, F6, F7 obeys F(n+1) = F(n) + F(n-1) for all integers n >= 2. If F6 = 37 and F7 = 60, then what is the value of F1?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "F5 = 60 - 37 = 23; F4 = 37 - 23 = 14; F3 = 23 - 14 = 9; F2 = 14 - 9 = 5; F1 = 9 - 5 = 4.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-16",
+    "title": "GATE CSE - 2023 MCQ (1-MARKS)",
+    "statement": "A survey for a certain year found that 90% of pregnant women received medical care at least once before giving birth. Of these women, 60% received medical care from doctors, while 40% received medical care from other healthcare providers. Given this information, which one of the following statements can be inferred with certainty?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "More than half of the pregnant women received medical care at least once from a doctor.",
+      "Less than half of the pregnant women received medical care at least once from a doctor.",
+      "More than half of pregnant women received medical care at most once from a doctor.",
+      "Less than half of the pregnant women received medical care at most once from a doctor."
+    ],
+    "answer": 0,
+    "explanation": "60% of 90% = 54% (> 50%) received medical care at least once from a doctor.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-17",
+    "title": "GATE CSE - 2022 MCQ (1-MARKS)",
+    "statement": "Given below are four statements.\nStatement 1: All students are inquisitive.\nStatement 2: Some students are inquisitive.\nStatement 3: No student is inquisitive.\nStatement 4: Some students are not inquisitive.\nFrom the given four statements, find the two statements that CANNOT BE TRUE simultaneously, assuming that there is at least one student in the class.",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Statement 1 and Statement 3",
+      "Statement 1 and Statement 2",
+      "Statement 2 and Statement 4",
+      "Statement 3 and Statement 4"
+    ],
+    "answer": 0,
+    "explanation": "With at least one student, \"All students are inquisitive\" and \"No student is inquisitive\" are contraries and cannot both be true.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-18",
+    "title": "GATE CSE - 2022 MCQ (2-MARKS)",
+    "statement": "In a recently conducted national entrance test, boys constituted 65% of those who appeared for the test. Girls constituted the remaining candidates and they accounted for 60% of the qualified candidates. Which one of the following is the correct logical inference based on the information provided in the above passage?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Equal number of boys and girls qualified",
+      "Equal number of boys and girls appeared for the test",
+      "The number of boys who appeared for the test is less than the number of girls who appeared",
+      "The number of boys who qualified for the test is less than the number of girls who qualified"
+    ],
+    "answer": 3,
+    "explanation": "Girls made up 60% of qualified candidates, so boys made up 40% of qualified candidates. Thus fewer boys qualified than girls.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-19",
+    "title": "GATE CSE - 2022 MCQ (2-MARKS)",
+    "statement": "A box contains five balls of same size and shape. Three of them are green coloured balls and two of them are orange coloured balls. Balls are drawn from the box one at a time. If a green ball is drawn, it is not replaced. If an orange ball is drawn, it is replaced with another orange ball. First ball is drawn. What is the probability of getting an orange ball in the next draw?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "1/2",
+      "8/25",
+      "19/50",
+      "23/50"
+    ],
+    "answer": 3,
+    "explanation": "Case 1 (1st green, not replaced): (3/5) × (2/4) = 3/10.\nCase 2 (1st orange, replaced): (2/5) × (2/5) = 4/25.\nTotal = 3/10 + 4/25 = 23/50.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-20",
+    "title": "GATE CSE - 2022 MCQ (2-MARKS)",
+    "statement": "The corners and mid-points of the sides of a triangle are named using the distinct letters P, Q, R, S, T, and U, but not necessarily in the same order.\nConsider the following statements:\n• The line joining P and R is parallel to the line joining and S.\n• P is placed on the side opposite to corner T.\n• S and U cannot be placed on the same side.\nWhich one of the following statements is correct based on the above information?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "P cannot be placed at a corner",
+      "S cannot be placed at a corner",
+      "U cannot be placed at a mid-point",
+      "R cannot be placed at a corner"
+    ],
+    "answer": 1,
+    "explanation": "Since P is on the side opposite to corner T, P is at the midpoint of that side. For PR to be parallel to QS, PR joins two midpoints or a side/mid-segment; checking the constraints shows S cannot be placed at a corner.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-21",
+    "title": "GATE CSE - 2021 MCQ SET - 1(2-MARKS)",
+    "statement": "Given below are two statements 1 and 2, and two conclusions I and II:\n• Statement 1: All bacteria are microorganisms.\n• Statement 2: All pathogens are microorganisms.\n• Conclusion I: Some pathogens are bacteria.\n• Conclusion II: All pathogens are not bacteria.\nBased on the above statements and conclusions, which one of the following options is logically CORRECT?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Only conclusion I is correct",
+      "Only conclusion II is correct",
+      "Either conclusion I or II is correct",
+      "Neither conclusion I nor II is correct"
+    ],
+    "answer": 3,
+    "explanation": "There are valid Venn diagrams where some pathogens are bacteria (disproving II) and where no pathogens are bacteria (disproving I). Thus neither conclusion follows necessarily.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-22",
+    "title": "GATE CSE - 2021 MCQ SET - 2(2-MARKS)",
+    "statement": "Six students P, Q, R, S, T and U, with distinct heights, compare their heights and make the following observations:\n• Observation I: S is taller than R.\n• Observation II: is the shortest of all.\n• Observation III: U is taller than only one student.\n• Observation IV: T is taller than S but is not the tallest.\nThe number of students that are taller than R is the same as the number of students shorter than ____________.",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "T",
+      "R",
+      "S",
+      "P"
+    ],
+    "answer": 2,
+    "explanation": "Height order from shortest to tallest: < U < R < S < T < P.\n3 students are taller than R (S, T, P), and 3 students are shorter than S (Q, U, R).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-24",
+    "title": "GATE CSE - 2020 MCQ (2-MARKS)",
+    "statement": "If P = 3, R = 27, T = 243, what is + S?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "84",
+      "72",
+      "90",
+      "108"
+    ],
+    "answer": 2,
+    "explanation": "P(16) = 3^1 = 3, Q(17) = 3^2 = 9, R(18) = 3^3 = 27, S(19) = 3^4 = 81, T(20) = 3^5 = 243. + S = 9 + 81 = 90.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-25",
+    "title": "GATE CSE - 2019 MCQ (2-MARKS)",
+    "statement": "The police arrested four criminals — P, Q, R and S. The criminals knew each other. They made the following statements:\nP says “Q committed the crime.” says “S committed the crime.”\nR says “I did not do it.”\nS says “What said about me is false.”\nAssume only one of the arrested four committed the crime and only one of the statements made above is true. Who committed the crime?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "P",
+      "R",
+      "S",
+      "Q"
+    ],
+    "answer": 1,
+    "explanation": "If S's statement is the only true one, then P, Q, and R all lie. Since R lies (\"I did not do it\"), R committed the crime.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-27",
+    "title": "GATE CSE - 2018 MCQ (2-MARKS)",
+    "statement": "In appreciation of the social improvements completed in a town, a wealthy philanthropist decided to gift Rs 750 to each male senior citizen and Rs 1000 to each female senior citizen. Altogether, there were 300 senior citizens eligible for this gift. However, only 8/9 of the eligible men and 2/3 of the eligible women claimed the gift. How much money (in Rupees) did the philanthropist give away?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "1,50,000",
+      "2,00,000",
+      "1,75,000",
+      "1,51,000"
+    ],
+    "answer": 1,
+    "explanation": "Money = 750 × (8/9)x + 1000 × (2/3)y = (2000/3)(x + y) = (2000/3) × 300 = 2,00,000.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-28",
+    "title": "GATE CSE - 2018 MCQ (2-MARKS)",
+    "statement": "If pqr != 0 and p^(-x) = 1/q, q^(-y) = 1/r, r^(-z) = 1/p, what is the value of the product xyz?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "-1",
+      "pqr",
+      "1",
+      "1/(pqr)"
+    ],
+    "answer": 2,
+    "explanation": "p^x = q, q^y = r, r^z = p => p^(xyz) = (p^x)^(yz) = q^(yz) = (q^y)^z = r^z = p => xyz = 1.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-29",
+    "title": "GATE CSE - 2018 MCQ (2-MARKS)",
+    "statement": "In a party, 60% of the invited guests are male and 40% are female. If 80% of the invited guests attended the party and if all the invited female guests attended, what would be the ratio of males to females among the attendees?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "2:3",
+      "1:1",
+      "3:2",
+      "2:1"
+    ],
+    "answer": 1,
+    "explanation": "Out of 100 invited: 60 male, 40 female. 80 attended, including all 40 females, so 40 males attended. Ratio = 40:40 = 1:1.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-31",
+    "title": "GATE CSE - 2017 MCQ SET - 1(2-MARKS)",
+    "statement": "Rahul, Murali, Srinivas and Arul are seated around a square table. Rahul is sitting to the left of Murali. Srinivas is sitting to the right of Arul. Which pair are seated opposite?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Rahul and Murali",
+      "Srinivas and Arul",
+      "Srinivas and Murali",
+      "Srinivas and Rahul"
+    ],
+    "answer": 2,
+    "explanation": "Placing them around the square table: Murali and Srinivas sit opposite each other, and Rahul and Arul sit opposite each other.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-32",
+    "title": "GATE CSE - 2017 MCQ SET - 1(1-MARKS)",
+    "statement": "Six people are seated around a circular table. There are at least two men and two women. There are at least three right-handed persons. Every woman has a left-handed person to her immediate right. None of the women are right-handed. The number of women at the table is:",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "Cannot be determined"
+    ],
+    "answer": 0,
+    "explanation": "None of the women are right-handed (all women are left-handed). Since at least 3 people are right-handed, at most 3 are left-handed, and at least 2 are women. With 3 women, every woman has a left-handed person to her right, leaving 3 men who would all have to be right-handed, which forces a woman to have a man on her right unless all 3 women are adjacent—Wait: if 3 women are W1-W2-W3, W3 has a right-handed man on her right, contradiction! Thus there must be 2 women.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-33",
+    "title": "GATE CSE - 2017 MCQ SET - 1(2-MARKS)",
+    "statement": "The expression ((x + y) − |x − y|) / 2 is equal to:",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "maximum of x and y",
+      "minimum of x and y",
+      "1",
+      "none"
+    ],
+    "answer": 1,
+    "explanation": "If x >= y, (x + y - (x - y))/2 = y. If x < y, (x + y - (y - x))/2 = x. In both cases it equals min(x, y).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-34",
+    "title": "GATE CSE - 2017 MCQ SET - 2(1-MARKS)",
+    "statement": "There are five buildings called V, W, X, Y and Z in a row (not necessarily in that order). V is to the West of W. Z is to the East of X and the West of V. W is to the West of Y. Which is the building in the middle?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "V",
+      "W",
+      "X",
+      "Y"
+    ],
+    "answer": 0,
+    "explanation": "From West to East: X, Z, V, W, Y. V is in the middle.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-35",
+    "title": "GATE CSE - 2017 MCQ SET – 2 (1-MARKS)",
+    "statement": "There are three boxes. One contains apples, another contains oranges and the last one contains both apples and oranges. All three are known to be incorrectly labelled. If you are permitted to open just one box and then pull out and inspect only one fruit, which box would you open to determine the contents of all three boxes?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "The box labelled ‘Apples’",
+      "The box labelled ‘Apples and Oranges’",
+      "The box labelled ‘Oranges’",
+      "Cannot be determined"
+    ],
+    "answer": 1,
+    "explanation": "Open the box labelled \"Apples and Oranges\". Since all labels are wrong, it contains only one type of fruit; whichever fruit you draw identifies that box and forces the other two.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-36",
+    "title": "GATE CSE - 2016 MCQ SET – 1 (2-MARKS)",
+    "statement": "Indian currency notes show the denomination in at least seventeen languages. If this is not an indication of the nation’s diversity, nothing else is. Which inference is correct?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "India has exactly seventeen languages",
+      "Linguistic pluralism is the only indicator of diversity",
+      "Notes have space for all languages",
+      "Linguistic pluralism strongly indicates diversity"
+    ],
+    "answer": 3,
+    "explanation": "The statement highlights linguistic diversity on currency notes as a strong indicator of the nation's diversity.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-37",
+    "title": "GATE CSE - 2016 MCQ SET – 1 (2-MARKS)",
+    "statement": "Consider the following statements relating to the level of poker play of four players P, Q, R and S:\nI. P always beats\nII. R always beats S\nIII. S loses to P only sometimes.\nIV. R always loses to\nWhich of the following can be logically inferred from the above statements?\ni. P is likely to beat all the three other players\nii. S is the absolute worst player in the set",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "(i) only",
+      "(ii) only",
+      "(i) and (ii) only",
+      "neither (i) nor (ii)"
+    ],
+    "answer": 3,
+    "explanation": "From III, S loses to P only sometimes (meaning S beats P sometimes), so neither is P guaranteed to beat all three nor is S the absolute worst.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-38",
+    "title": "GATE CSE - 2016 MCQ SET – 2 (2-MARKS)",
+    "statement": "Computers were invented for performing only high-end useful computations. However, it is no understatement that they have taken over our world today. The internet, for example, is ubiquitous. Many believe that the internet itself is an unintended consequence of the original invention. With the advent of mobile computing on our phones, a whole new dimension is now enabled. One is left wondering if all these developments are good or, more importantly, required.\nWhich of the statement(s) below is/are logically valid and can be inferred from the above paragraph?\n(i) The author believes that computers are not good for us.\n(ii) Mobile computers and the internet are both intended inventions.",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "(i) only",
+      "(ii) only",
+      "Both (i) and (ii)",
+      "Neither (i) nor (ii)"
+    ],
+    "answer": 3,
+    "explanation": "The author merely wonders whether the developments are good, not asserting (i); and the internet is described as an unintended consequence, refuting (ii).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-39",
+    "title": "GATE CSE - 2016 MCQ SET – 2 (2-MARKS)",
+    "statement": "All hill-stations have a lake. Ooty has two lakes.\nWhich of the statement(s) below is/are logically valid and can be inferred from the above sentences?\n(i) Ooty is not a hill-station.\n(ii) No hill-station can have more than one lake.",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "(i) only",
+      "(ii) only",
+      "both (i) and (ii)",
+      "neither (i) nor (ii)"
+    ],
+    "answer": 3,
+    "explanation": "\"Having a lake\" means having at least one lake; it does not restrict hill-stations to at most one lake, nor does it imply Ooty is not a hill-station.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-41",
+    "title": "GATE CSE - 2015 MCQ SET – 3 (2-MARKS)",
+    "statement": "The head of the newly formed government desires to appoint five of the six selected members P, Q, R, S, T and U to portfolios of Home, Power, Defense, Telecom, and Finance. U does not want any portfolio if S gets one of the five. R wants either Home or Finance or no portfolio. says that if S gets Power or Telecom, then she must get the other one. T insists on a portfolio if P gets one.\nWhich is the valid distribution of portfolios?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "P-Home, Q-Power, R-Defense, S-Telecom, T-Finance",
+      "R-Home, S-Power, P-Defense, Q-Telecom, T-Finance",
+      "P-Home, Q-Power, T-Defense, S-Telecom, U-Finance",
+      "Q-Home, U-Power, T-Defense, R-Telecom, P-Finance"
+    ],
+    "answer": 1,
+    "explanation": "U and S cannot both have portfolios (eliminates C). R can only get Home or Finance (eliminates A and D). B satisfies all conditions.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-42",
+    "title": "GATE CSE - 2015 MCQ SET – 3 (1-MARKS)",
+    "statement": "If ROAD is written as URDG, then SWAN should be written as:",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "VXDQ",
+      "VZDQ",
+      "VZDP",
+      "UXDQ"
+    ],
+    "answer": 1,
+    "explanation": "Each letter is shifted by +3: S->V, W->Z, A->D, N->Q => VZDQ.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-44",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (1-MARKS)",
+    "statement": "Based on the given statements, select the most appropriate option to solve the given question.\nIf two floors in a certain building are 9 feet apart, how many steps are there in a set of stairs that extends from the first floor to the second floor?\nStatement I: Each step is 3/4-foot high.\nStatement II: Each step is 1 foot wide.",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Statement I alone is sufficient, but statement II alone is not sufficient.",
+      "Statement II alone is sufficient, but statement I alone is not sufficient.",
+      "Both statements together are sufficient, but neither statement alone is sufficient.",
+      "Statements I and II together are not sufficient."
+    ],
+    "answer": 0,
+    "explanation": "Number of steps = total height / step height = 9 / (3/4) = 12. Statement II (width) is irrelevant.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-45",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (2-MARKS)",
+    "statement": "The given statement is followed by some courses of action. Assuming the statement to be true, decide the correct option.\nStatement: There has been a significant drop in the water level in the lakes supplying water to the city.\nCourse of action:\nI. The water supply authority should impose a partial cut in supply to tackle the situation.\nII. The government should appeal to all the residents through mass media for minimal use of water.\nIII. The government should ban the water supply in lower areas.",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Statements I and II follow",
+      "Statements II and III follow",
+      "Statements I and III follow",
+      "All statements follow"
+    ],
+    "answer": 0,
+    "explanation": "Partial supply cut and public appeal for conservation are reasonable; banning water supply in lower areas is arbitrary and extreme.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-46",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (1-MARKS)",
+    "statement": "Match the columns:\nColumn 1: 1. Eradicate, 2. Distort, 3. Saturate, 4. Utilize\nColumn 2: P. misrepresent, Q. soak completely, R. use, S. destroy utterly",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "1:S, 2:P, 3:Q, 4:R",
+      "1:P, 2:Q, 3:R, 4:S",
+      "1:Q, 2:R, 3:S, 4:P",
+      "1:S, 2:P, 3:R, 4:Q"
+    ],
+    "answer": 0,
+    "explanation": "Eradicate = destroy utterly (S); Distort = misrepresent (P); Saturate = soak completely (Q); Utilize = use (R).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-47",
+    "title": "GATE CSE - 2014 NAT SET – 1 (2-MARKS)",
+    "statement": "In a survey, 300 respondents were asked whether they own a vehicle or not. If yes, they were further asked to mention whether they own a car or scooter or both. Their responses are tabulated below:\nOwn Car only: Men 40, Women 34\nOwn Scooter only: Men 30, Women 20\nOwn Both: Men 60, Women 46\nDo not own vehicle: Men 20, Women 50\nWhat percent of respondents do not own a scooter?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "42%",
+      "48%",
+      "52%",
+      "56%"
+    ],
+    "answer": 1,
+    "explanation": "Not owning a scooter = Car only + None = (40 + 20) + (34 + 50) = 60 + 84 = 144.\nPercentage = 144 / 300 = 48%.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-48",
+    "title": "GATE CSE - 2012 NAT SET – 1 (2-MARKS)",
+    "statement": "Given the sequence of terms, AD, CG, FK, JP, the next term is:",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "OV",
+      "OW",
+      "PV",
+      "PW"
+    ],
+    "answer": 0,
+    "explanation": "First letters: A (+2) C (+3) F (+4) J (+5) O.\nSecond letters: D (+3) G (+4) K (+5) P (+6) V.\nNext term is OV.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-49",
+    "title": "GATE CSE - 2012 MCQ (2-MARKS)",
+    "statement": "Which of the following assertions are CORRECT?\nP: Adding 7 to each entry in a list adds 7 to the mean of the list\nQ: Adding 7 to each entry in a list adds 7 to the standard deviation of the list\nR: Doubling each entry in a list doubles the mean of the list\nS: Doubling each entry in a list leaves the standard deviation of the list unchanged",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "P,",
+      "Q, R",
+      "P, R",
+      "R, S"
+    ],
+    "answer": 2,
+    "explanation": "Adding a constant shifts the mean by that constant and leaves SD unchanged. Multiplying by 2 doubles both the mean and the SD. Thus P and R are correct.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-AA-51",
+    "title": "GATE CSE - 2010 MCQ (2-MARKS)",
+    "statement": "Hari (H), Gita (G), Irfan (I) and Saira (S) are siblings (i.e., brothers and sisters). All were born on 1st January. The age difference between any two successive siblings is less than three years. Given the following facts:\ni. Hari's age + Gita's age > Irfan's age + Saira's age\nii. The age difference between Gita and Saira is one year. However Gita is not the oldest and Saira is not the youngest.\niii. There are no twins.\nIn what order were they born (oldest first)?",
+    "category": "gate-pyqs",
+    "topic": "analytical-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "HSIG",
+      "SGHI",
+      "IGSH",
+      "IHSG"
+    ],
+    "answer": 1,
+    "explanation": "From |G - S| = 1 and H + G > I + S, we get H > I, while G and S are consecutive. Only SGHI satisfies all conditions (G is not oldest, S is not youngest, H > I).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-1",
+    "title": "GATE CSE - 2026 MCQ SET – 1 (1-MARKS)",
+    "statement": "The antonym of the word protagonist is ________.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "agnostic",
+      "antagonist",
+      "arsonist",
+      "anarchist"
+    ],
+    "answer": 1,
+    "explanation": "Protagonist is the main character; antagonist is the opposing character or force.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-2",
+    "title": "GATE CSE - 2026 MCQ SET – 2 (1-MARKS)",
+    "statement": "Expedite, Hasten, Hurry, __________\nFill the blank by choosing a word with a meaning similar to that of the words given above.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Accelerate",
+      "Retard",
+      "Provide",
+      "Disable"
+    ],
+    "answer": 0,
+    "explanation": "Expedite, hasten, and hurry all mean to speed up; accelerate has the same meaning.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-3",
+    "title": "GATE CSE - 2025 MCQ SET – 1 (1-MARKS)",
+    "statement": "Ravi had ______ younger brother who taught at ______ university. He was widely regarded as ______ honorable man. Select the option with the correct sequence of articles to fill in the blanks.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "a; a; an",
+      "the; an; a",
+      "a; an; a",
+      "an; an; a"
+    ],
+    "answer": 0,
+    "explanation": "\"a younger brother\" (consonant sound), \"a university\" (\"yu\" consonant sound), \"an honorable man\" (silent h, vowel sound).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-4",
+    "title": "GATE CSE - 2025 MCQ SET – 1 (1-MARKS)",
+    "statement": "The CEO’s decision to downsize the workforce was considered myopic because it sacrificed long-term stability to accommodate short-term gains. Select the most appropriate option that can replace the word “myopic” without changing the meaning of the sentence.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "visionary",
+      "shortsighted",
+      "progressive",
+      "innovative"
+    ],
+    "answer": 1,
+    "explanation": "Myopic figuratively means shortsighted (lacking long-term foresight).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-5",
+    "title": "GATE CSE - 2025 MCQ SET – 1 (2-MARKS)",
+    "statement": "“I put the brown paper in my pocket along with the chalks, and possibly other things. I suppose every one must have reflected how primeval and how poetical are the things that one carries in one’s pocket: the pocket-knife, for instance the type of all human tools, the infant of the sword. Once I planned to write a book of poems entirely about the things in my pocket. But I found it would be too long: and the age of the great epics is past.” (From G.K. Chesterton’s “A Piece of Chalk”)\nBased only on the information provided in the above passage, which one of the following statements is true?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "The author of the passage carries a mirror in his pocket to reflect upon things.",
+      "The author of the passage had decided to write a poem on epics.",
+      "The pocket-knife is described as the infant of the sword.",
+      "Epics are described as too inconvenient to write."
+    ],
+    "answer": 2,
+    "explanation": "The passage explicitly describes the pocket-knife as \"the infant of the sword\".",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-6",
+    "title": "GATE CSE - 2025 MCQ SET – 2 (1-MARKS)",
+    "statement": "Despite his initial hesitation, Rehman’s _________ to contribute to the success of the project never wavered. Select the most appropriate option to complete the above sentence.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "ambivalence",
+      "satisfaction",
+      "resolve",
+      "revolve"
+    ],
+    "answer": 2,
+    "explanation": "\"Resolve\" means firm determination, which pairs with \"never wavered\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-7",
+    "title": "GATE CSE - 2025 MCQ SET – 2 (1-MARKS)",
+    "statement": "Bird : Nest :: Bee : _______\nSelect the correct option to complete the analogy.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Kennel",
+      "Hammock",
+      "Hive",
+      "Lair"
+    ],
+    "answer": 2,
+    "explanation": "A bird lives in a nest; a bee lives in a hive.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-8",
+    "title": "GATE CSE - 2025 MCQ SET – 2 (2-MARKS)",
+    "statement": "Based only on the conversation below, identify the logically correct inference:\n“Even if I had known that you were in the hospital, I would not have gone there to see you”, Ramya told Josephine.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Ramya knew that Josephine was in the hospital.",
+      "Ramya did not know that Josephine was in the hospital.",
+      "Ramya and Josephine were once close friends; but now, they are not.",
+      "Josephine was in the hospital due to an injury to her leg."
+    ],
+    "answer": 1,
+    "explanation": "\"Even if I had known...\" is a counterfactual conditional implying Ramya did not know Josephine was in the hospital.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-9",
+    "title": "GATE CSE - 2024 MCQ SET – 1 (1-MARKS)",
+    "statement": "If ‘→’ denotes increasing order of intensity, then the meaning of the words [dry → arid → parched] is analogous to [diet → fast → ________ ]. Which one of the given options is appropriate to fill the blank?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "starve",
+      "reject",
+      "feast",
+      "deny"
+    ],
+    "answer": 0,
+    "explanation": "Increasing intensity of food deprivation: diet → fast → starve.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-10",
+    "title": "GATE CSE - 2024 MCQ SET – 1 (2-MARKS)",
+    "statement": "In the given text, the blanks are numbered (i)−(iv). Select the best match for all the blanks.\nSteve was advised to keep his head (i) before heading (ii) to bat; for, while he had a head (iii) batting, he could only do so with a cool head (iv) his shoulders.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "(i) down (ii) down (iii) on (iv) for",
+      "(i) on (ii) down (iii) for (iv) on",
+      "(i) down (ii) out (iii) for (iv) on",
+      "(i) on (ii) out (iii) on (iv) for"
+    ],
+    "answer": 2,
+    "explanation": "Keep his head down, heading out to bat, a head for batting, a cool head on his shoulders.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-11",
+    "title": "GATE CSE - 2024 MCQ SET – 2 (1-MARKS)",
+    "statement": "If ‘→’ denotes increasing order of intensity, then the meaning of the words [walk → jog → sprint] is analogous to [bothered → ________ → daunted]. Which one of the given options is appropriate to fill the blank?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "phased",
+      "phrased",
+      "fazed",
+      "fused"
+    ],
+    "answer": 2,
+    "explanation": "\"Fazed\" (disturbed/disconcerted) lies between bothered and daunted in intensity.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-12",
+    "title": "GATE CSE - 2024 MCQ SET – 2 (2-MARKS)",
+    "statement": "Sequence the following sentences in a coherent passage.\nP: This fortuitous geological event generated a colossal amount of energy and heat that resulted in the rocks rising to an average height of 4 km across the contact zone.\nQ: Thus, the geophysicists tend to think of the Himalayas as an active geological event rather than as a static geological feature.\nR: The natural process of the cooling of this massive edifice absorbed large quantities of atmospheric carbon dioxide, altering the earth’s atmosphere and making it better suited for life.\nS: Many millennia ago, a breakaway chunk of bedrock from the Antarctic Plate collided with the massive Eurasian Plate.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "QPSR",
+      "QSPR",
+      "SPRQ",
+      "SRPQ"
+    ],
+    "answer": 2,
+    "explanation": "Logical chronological sequence: S (collision) → P (energy & rising rocks) → R (cooling of edifice) → (conclusion).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-13",
+    "title": "GATE CSE - 2023 MCQ (1-MARKS)",
+    "statement": "We reached the station late, and _______ missed the train.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Near",
+      "Nearly",
+      "Utterly",
+      "Mostly"
+    ],
+    "answer": 1,
+    "explanation": "The adverb \"nearly\" (almost) modifies the verb \"missed\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-14",
+    "title": "GATE CSE - 2023 MCQ (1-MARKS)",
+    "statement": "Kind : _______ :: Often : Frequently (By word meaning)",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Mean",
+      "Type",
+      "Cruel",
+      "Kindly"
+    ],
+    "answer": 1,
+    "explanation": "Often and frequently are synonyms; similarly, kind and type are synonyms.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-15",
+    "title": "GATE CSE - 2023 MCQ (2-MARKS)",
+    "statement": "The country of Zombieland is in distress since more than 75% of its working population is suffering from serious health issues. Studies conducted by competent health experts concluded that a complete lack of physical exercise among its working population was one of the leading causes of their health issues. As one of the measures to address the problem, the Government of Zombieland has decided to provide monetary incentives to those who ride bicycles to work.\nBased only on the information provided above, which one of the following statements can be logically inferred with certainty?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "All the working population of Zombieland will henceforth ride bicycles to work.",
+      "Riding bicycles will ensure that all of the working population of Zombieland is free of health issues.",
+      "The health experts suggested to the Government of Zombieland to declare riding bicycles as mandatory.",
+      "The Government of Zombieland believes that riding bicycles is a form of physical exercise."
+    ],
+    "answer": 3,
+    "explanation": "Since the government incentivizes bicycle riding to address lack of physical exercise, it believes riding bicycles is a form of physical exercise.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-16",
+    "title": "GATE CSE - 2023 MCQ (1-MARKS)",
+    "statement": "Which of the following sentence sequences creates a coherent narrative?\n(i) Once on the terrace, on her way to her small room in the corner, she notices the man right away.\n(ii) She begins to pant by the time she has climbed all the stairs.\n(iii) Mina has bought vegetables and rice at the market, so her bags are heavy.\n(iv) He was leaning against the parapet, watching the traffic below.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "(i), (ii), (iv), (iii)",
+      "(ii), (iii), (i), (iv)",
+      "(iv), (ii), (i), (iii)",
+      "(iii), (ii), (i), (iv)"
+    ],
+    "answer": 3,
+    "explanation": "Mina buys heavy bags (iii) → pants climbing stairs (ii) → reaches terrace and notices the man (i) → describes what he was doing (iv).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-17",
+    "title": "GATE CSE - 2022 MCQ (1-MARKS)",
+    "statement": "The _________ is too high for it to be considered _________.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "fair / fare",
+      "faer / fair",
+      "fare / fare",
+      "fare / fair"
+    ],
+    "answer": 3,
+    "explanation": "\"Fare\" means the price/charge; \"fair\" means reasonable or just.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-18",
+    "title": "GATE CSE - 2022 MCQ (2-MARKS)",
+    "statement": "Some people believe that “what gets measured, improves”. Some others believe that “what gets measured, gets gamed”. One possible reason for the difference in beliefs is the work culture in organizations. In organizations with good work culture, metrics help improve outcomes. However, the same metrics are counterproductive in organizations with poor work cultures.\nWhich one of the following is the CORRECT logical inference based on the information in the above passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Metrics are useful in organizations with poor work culture",
+      "Metrics are useful in organizations with good work culture",
+      "Metrics are always counterproductive in organizations with good work culture",
+      "Metrics are never useful in organizations with good work culture"
+    ],
+    "answer": 1,
+    "explanation": "The passage directly states that in organizations with good work culture, metrics help improve outcomes.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-19",
+    "title": "GATE CSE - 2021 MCQ SET – 1 (1-MARKS)",
+    "statement": "Consider the following sentences:\n(i) Everybody in the class is prepared for the exam.\n(ii) Babu invited Danish to his home because he enjoys playing chess.\nWhich of the following is the CORRECT observation about the above two sentences?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "(i) is grammatically correct and (ii) is unambiguous",
+      "(i) is grammatically incorrect and (ii) is unambiguous",
+      "(i) is grammatically correct and (ii) is ambiguous",
+      "(i) is grammatically incorrect and (ii) is ambiguous"
+    ],
+    "answer": 2,
+    "explanation": "(i) uses singular verb \"is\" with \"Everybody\" (correct). (ii) is ambiguous because \"he\" could refer to Babu or Danish.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-20",
+    "title": "GATE CSE - 2021 MCQ SET – 1 (1-MARKS)",
+    "statement": "___________ is to surgery as writer is to ___________\nWhich one of the following options maintains a similar logical relation in the above sentence?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Plan, outline",
+      "Hospital, library",
+      "Doctor, book",
+      "Medicine, grammar"
+    ],
+    "answer": 2,
+    "explanation": "A doctor performs surgery; a writer produces a book.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-21",
+    "title": "GATE CSE - 2021 MCQ SET – 1 (2-MARKS)",
+    "statement": "Some people suggest anti-obesity measures (AOM) such as displaying calorie information in restaurant menus. Such measures sidestep addressing the core problems that cause obesity: poverty and income inequality. Which one of the following statements summarizes the passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "The proposed AOM addresses the core problems that cause obesity",
+      "If obesity reduces, poverty will naturally reduce, since obesity causes poverty",
+      "AOM are addressing the core problems and are likely to succeed",
+      "AOM are addressing the problem superficially"
+    ],
+    "answer": 3,
+    "explanation": "Sidestepping the core causes means AOM addresses the problem only superficially.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-22",
+    "title": "GATE CSE - 2021 MCQ SET – 2 (1-MARKS)",
+    "statement": "Gauri said that she can play the keyboard __________ her sister.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "as well as",
+      "as better as",
+      "as nicest as",
+      "as worse as"
+    ],
+    "answer": 0,
+    "explanation": "Equality comparison uses \"as + positive adverb/adjective + as\": \"as well as\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-23",
+    "title": "GATE CSE - 2021 MCQ SET – 2 (1-MARKS)",
+    "statement": "Pen : Write :: Knife : _______\nWhich one of the following options maintains a similar logical relation in the above?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Vegetables",
+      "Sharp",
+      "Cut",
+      "Blunt"
+    ],
+    "answer": 2,
+    "explanation": "A pen is used to write; a knife is used to cut.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-24",
+    "title": "GATE CSE - 2021 MCQ SET – 2 (2-MARKS)",
+    "statement": "Listening to music during exercise improves performance and reduces discomfort. Scientists researched whether listening to music while studying can help students learn better and the results were inconclusive.\nStudents who needed external stimulation for studying fared worse while students who did not need any external stimulation benefited from music.\nWhich one of the following statements is the CORRECT inference of the above passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Listening to music has no effect on learning and a positive effect on physical exercise",
+      "Listening to music has a clear positive effect both in physical exercise and on learning",
+      "Listening to music has a clear positive effect on physical exercise. Music has a positive effect on learning only in some students",
+      "Listening to music has a clear positive effect on learning in all students. Music has a positive effect only in some students who exercise"
+    ],
+    "answer": 2,
+    "explanation": "Music clearly helps during exercise, and helps learning only in some students (those not needing external stimulation).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-25",
+    "title": "GATE CSE - 2020 MCQ (1-MARKS)",
+    "statement": "Raman is confident of speaking English ____ six months as he has been practising regularly ____ the last three weeks.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "during, for",
+      "for, since",
+      "for, in",
+      "within, for"
+    ],
+    "answer": 3,
+    "explanation": "\"Within six months\" (before the end of a period) and \"for the last three weeks\" (duration).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-26",
+    "title": "GATE CSE - 2020 MCQ (1-MARKS)",
+    "statement": "His knowledge of the subject was excellent but his classroom performance was ______.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "extremely poor",
+      "good",
+      "desirable",
+      "praiseworthy"
+    ],
+    "answer": 0,
+    "explanation": "\"But\" signals contrast with \"excellent\", so \"extremely poor\" fits.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-27",
+    "title": "GATE CSE - 2020 MCQ (1-MARKS)",
+    "statement": "Select the word that fits the analogy:\nCook : Cooking :: Fly : ______",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Flyer",
+      "Flying",
+      "Flew",
+      "Flight"
+    ],
+    "answer": 1,
+    "explanation": "Cook -> Cooking (gerund/action); Fly -> Flying.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-28",
+    "title": "GATE CSE - 2020 MCQ (1-MARKS)",
+    "statement": "The dawn of the 21st century witnessed the melting glaciers oscillating between giving too much and too little to billions of people who depend on them for fresh water. The UN climate report estimates that without deep cuts to man-made emissions, at least 30% of the northern hemisphere’s surface permafrost could melt by the end of the century. Given this situation of imminent global exodus of billions of people displaced by rising seas, nation-states need to rethink their carbon footprint for political concerns, if not for environmental ones.\nWhich one of the following statements can be inferred from the given passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Nation-states do not have environmental concerns.",
+      "Nation-states are responsible for providing fresh water to billions of people.",
+      "Billions of people are responsible for man-made emissions.",
+      "Billions of people are affected by melting glaciers."
+    ],
+    "answer": 3,
+    "explanation": "The passage states billions depend on glaciers for fresh water and face oscillating supply from melting glaciers.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-29",
+    "title": "GATE CSE - 2020 MCQ (2-MARKS)",
+    "statement": "Goods and Services Tax (GST) is an indirect tax introduced in India in 2017 that is imposed on the supply of goods and services, and it subsumes all indirect taxes except few. It is a destination-based tax imposed on goods and services used, and it is not imposed at the point of origin from where goods come. GST also has a few components specific to state governments, central government and Union Territories (UTs).\nWhich one of the following statements can be inferred from the given passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "GST is imposed on the production of goods and services.",
+      "GST does not have a component specific to UT.",
+      "GST is imposed at the point of usage of goods and services.",
+      "GST includes all indirect taxes."
+    ],
+    "answer": 2,
+    "explanation": "The passage defines GST as a destination-based tax imposed on goods and services used (point of usage).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-30",
+    "title": "GATE CSE - 2019 MCQ (1-MARKS)",
+    "statement": "The expenditure on the project ______ as follows: equipment Rs.20 lakhs, salaries Rs.12 lakhs, and contingency Rs.3 lakhs.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "break down",
+      "break",
+      "breaks down",
+      "breaks"
+    ],
+    "answer": 2,
+    "explanation": "\"Expenditure\" is singular, so the singular phrasal verb \"breaks down\" is required.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-31",
+    "title": "GATE CSE - 2019 MCQ (1-MARKS)",
+    "statement": "The search engine’s business model ______ around the fulcrum of trust.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "revolves",
+      "plays",
+      "sinks",
+      "bursts"
+    ],
+    "answer": 0,
+    "explanation": "\"Revolves around\" is the standard idiomatic phrase.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-32",
+    "title": "GATE CSE - 2019 MCQ (1-MARKS)",
+    "statement": "A court is to a judge as ______ is to a teacher.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "a student",
+      "a punishment",
+      "a syllabus",
+      "a school"
+    ],
+    "answer": 3,
+    "explanation": "Workplace analogy: judge works in a court; teacher works in a school.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-33",
+    "title": "GATE CSE - 2019 MCQ (1-MARKS)",
+    "statement": "A recent High Court judgement has sought to dispel the idea of begging as a disease — which leads to its stigmatization and criminalization — and to regard it as a symptom. The underlying disease is the failure of the state to protect citizens who fall through the social security net.\nWhich one of the following statements can be inferred from the given passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Beggars are lazy people who beg because they are unwilling to work",
+      "Beggars are created because of lack of social welfare schemes",
+      "Begging is an offence that has to be dealt with firmly",
+      "Begging has to be banned because it adversely affects the welfare of the state"
+    ],
+    "answer": 1,
+    "explanation": "The passage identifies the underlying cause as the state's failure to protect citizens through the social security net.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-34",
+    "title": "GATE CSE - 2018 MCQ (1-MARKS)",
+    "statement": "“From where are they bringing their books? ______ bringing ______ books from ______.”\nThe words that best fill the blanks in the above sentence are:",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Their, they’re, there",
+      "They’re, their, there",
+      "There, their, they’re",
+      "They’re, there, there"
+    ],
+    "answer": 1,
+    "explanation": "They're (they are) bringing their (possessive) books from there (place).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-35",
+    "title": "GATE CSE - 2018 MCQ (1-MARKS)",
+    "statement": "“A ______ investigation can sometimes yield new facts, but typically organized ones are more successful.”",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "meandering",
+      "timely",
+      "consistent",
+      "systematic"
+    ],
+    "answer": 0,
+    "explanation": "\"But\" contrasts with \"organized\", so \"meandering\" (unstructured/wandering) fits.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-36",
+    "title": "GATE CSE - 2017 MCQ SET – 1 (1-MARKS)",
+    "statement": "After Rajendra Chola returned from his voyage to Indonesia, he ______ to visit the temple in Thanjavur.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "was wishing",
+      "is wishing",
+      "wished",
+      "had wished"
+    ],
+    "answer": 2,
+    "explanation": "Completed past action takes simple past tense: \"wished\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-37",
+    "title": "GATE CSE - 2017 MCQ SET – 1 (1-MARKS)",
+    "statement": "Research in the workplace reveals that people work for many reasons ______.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "money beside",
+      "beside money",
+      "money besides",
+      "besides money"
+    ],
+    "answer": 3,
+    "explanation": "\"Besides\" means \"in addition to\", so \"besides money\" is correct.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-38",
+    "title": "GATE CSE - 2017 MCQ SET – 1 (2-MARKS)",
+    "statement": "“The hold of the nationalist imagination on our colonial past is such that anything inadequately or improperly nationalist is just not history.”\nWhich of the following statements best reflects the author’s opinion?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Nationalists are highly imaginative",
+      "History is viewed through the filter of nationalism",
+      "Our colonial past never happened",
+      "Nationalism has to be both adequately and properly imagined"
+    ],
+    "answer": 1,
+    "explanation": "The quote critiques how nationalist framing filters what is accepted as history.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-39",
+    "title": "GATE CSE - 2017 MCQ SET – 2 (1-MARKS)",
+    "statement": "Choose the option with words that are not synonyms.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "aversion, dislike",
+      "luminous, radiant",
+      "plunder, loot",
+      "yielding, resistant"
+    ],
+    "answer": 3,
+    "explanation": "Yielding and resistant are antonyms, not synonyms.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-40",
+    "title": "GATE CSE - 2017 MCQ SET – 2 (1-MARKS)",
+    "statement": "Saturn is ______ to be seen on a clear night with the naked eye.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "enough bright",
+      "bright enough",
+      "as enough bright",
+      "bright as enough"
+    ],
+    "answer": 1,
+    "explanation": "\"Enough\" follows the adjective it modifies: \"bright enough\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-41",
+    "title": "GATE CSE - 2016 MCQ SET – 1 (1-MARKS)",
+    "statement": "Archimedes said, “Give me a lever long enough and a fulcrum on which to place it, and I will move the world.” The sentence above is an example of a ______ statement.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "figurative",
+      "collateral",
+      "literal",
+      "figurine"
+    ],
+    "answer": 0,
+    "explanation": "The statement is metaphorical/symbolic, i.e., figurative.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-42",
+    "title": "GATE CSE - 2016 MCQ SET - 1(1-MARKS)",
+    "statement": "Out of the following four sentences, select the most suitable sentence with respect to grammar and usage:",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "I will not leave the place until the minister does not meet me.",
+      "I will not leave the place until the minister doesn’t meet me.",
+      "I will not leave the place until the minister meet me.",
+      "I will not leave the place until the minister meets me."
+    ],
+    "answer": 3,
+    "explanation": "\"Until\" is followed by a positive verb form (\"meets\" for singular subject \"the minister\").",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-43",
+    "title": "GATE CSE - 2016 MCQ SET - 1(1-MARKS)",
+    "statement": "A rewording of something written or spoken is a ______.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "paraphrase",
+      "paradox",
+      "paradigm",
+      "paraffin"
+    ],
+    "answer": 0,
+    "explanation": "A paraphrase expresses the same meaning in different words.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-44",
+    "title": "GATE CSE - 2016 MCQ SET - 1(1-MARKS)",
+    "statement": "If ‘reltaga’ means carefree, ‘otaga’ means careful and ‘fertaga’ means careless, which of the following could mean aftercare?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "zentaga",
+      "tagafer",
+      "tagazen",
+      "reltfer"
+    ],
+    "answer": 0,
+    "explanation": "\"taga\" corresponds to \"care\" and comes at the end (modifier + taga). Thus aftercare -> \"zentaga\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-45",
+    "title": "GATE CSE - 2016 MCQ SET - 2(1-MARKS)",
+    "statement": "The man who is now Municipal Commissioner worked as __________.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "the security guard at a university",
+      "a security guard at the university",
+      "a security guard at university",
+      "the security guard at the university"
+    ],
+    "answer": 1,
+    "explanation": "\"a security guard at the university\" uses the indefinite article for the role and definite for a specific university.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-46",
+    "title": "GATE CSE - 2016 MCQ SET - 2(1-MARKS)",
+    "statement": "Nobody knows how the Indian cricket team is going to cope with the difficult and seamer-friendly wickets in Australia. Choose the option which is closest in meaning to \"cope with\".",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "put up with",
+      "put in with",
+      "put down to",
+      "put up against"
+    ],
+    "answer": 0,
+    "explanation": "\"Cope with\" means to deal with or tolerate, closest to \"put up with\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-47",
+    "title": "GATE CSE - 2016 MCQ SET - 2(1-MARKS)",
+    "statement": "Find the odd one in the following group of words:\nmock, deride, praise, jeer",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "mock",
+      "deride",
+      "praise",
+      "jeer"
+    ],
+    "answer": 2,
+    "explanation": "Mock, deride, and jeer mean to ridicule; praise is the opposite.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-48",
+    "title": "GATE CSE - 2016 MCQ SET - 2(1-MARKS)",
+    "statement": "Pick the odd one from the following options.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "CADBE",
+      "IHKJL",
+      "XVYWZ",
+      "ONPMQ"
+    ],
+    "answer": 3,
+    "explanation": "In CADBE, IHKJL, and XVYWZ, the relative alphabetical positions are 3-1-4-2-5, whereas ONPMQ is 3-2-4-1-5.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-49",
+    "title": "GATE CSE - 2015 MCQ SET – 3 (2-MARKS)",
+    "statement": "Most experts feel that in spite of possessing all the technical skills required to be a batsman of the highest order, he is unlikely to be so due to lack of requisite temperament. He was guilty of throwing away his wicket several times after working hard to lay a strong foundation. His critics pointed out that until he addressed his problem, success at the highest level will continue to elude him.\nWhich of the statement(s) below is/are logically valid and can be inferred from the above passage?\ni. He was already a successful batsman at the highest level.\nii. He has to improve his temperament in order to become a great batsman.\niii. He failed to make many of his good starts count.\niv. Improving his technical skills will guarantee success.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "iii and iv",
+      "ii and iii",
+      "i, ii and iii",
+      "ii only"
+    ],
+    "answer": 1,
+    "explanation": "He threw away his wicket after laying a strong foundation (iii) and needs to fix his temperament (ii).",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-50",
+    "title": "GATE CSE - 2015 MCQ SET – 3 (1-MARKS)",
+    "statement": "Extreme focus on syllabus and studying for tests has become such a dominant concern of Indian students that they close their minds to anything ___________ to the requirements of the exam.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "related",
+      "extraneous",
+      "outside",
+      "useful"
+    ],
+    "answer": 1,
+    "explanation": "\"Extraneous to\" means unrelated or external to.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-51",
+    "title": "GATE CSE - 2015 MCQ SET - 3(1-MARKS)",
+    "statement": "Select the pair that best expresses a relationship similar to that expressed in the pair:\nChildren : Pediatrician",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Adult : Orthopaedist",
+      "Females : Gynaecologist",
+      "Kidney : Nephrologist",
+      "Skin : Dermatologist"
+    ],
+    "answer": 1,
+    "explanation": "Children are a group of people treated by a pediatrician; females are a group of people treated by a gynaecologist.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-52",
+    "title": "GATE CSE - 2015 MCQ SET – 3 (1-MARKS)",
+    "statement": "The Tamil version of __________ John Abraham-starrer Madras Cafe __________ cleared by the Censor Board with no cuts last week, but the film's distributor _______ no takers among the exhibitors for a release in Tamilnadu _______ this Friday.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Mr., was, found, on",
+      "a, was, found, at",
+      "the, was, found, on",
+      "a, being, find at"
+    ],
+    "answer": 2,
+    "explanation": "\"the John Abraham-starrer\" (specific film), \"was cleared\", \"found no takers\", \"on this Friday\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-53",
+    "title": "GATE CSE - 2015 MCQ SET – 2 (2-MARKS)",
+    "statement": "Out of the following 4 sentences, select the most suitable sentence with respect to grammar and usage:",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Since the report lacked needed information, it was of no use to them.",
+      "The report was useless to them because there were no needed information in it.",
+      "Since the report did not contain the needed information, it was not real useful to them.",
+      "Since the report lacked needed information, it would not had been useful to them."
+    ],
+    "answer": 0,
+    "explanation": "Information is uncountable (not \"were\"), \"really useful\" (not \"real useful\"), and \"would not have been\" (not \"would not had been\").",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-54",
+    "title": "GATE CSE - 2015 MCQ SET – 2 (1-MARKS)",
+    "statement": "We ________ our friend's birthday and we ________ how to make it up to him.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "completely forgot --- don't just know",
+      "forgot completely --- don't just know",
+      "completely forgot --- just don't know",
+      "forgot completely --- just don't know"
+    ],
+    "answer": 2,
+    "explanation": "\"completely forgot\" and \"just don't know\" follow standard English adverb placement.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-55",
+    "title": "GATE CSE - 2015 MCQ SET – 2 (1-MARKS)",
+    "statement": "Choose the statement where the word \"personnel\" is used correctly.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "The industrialist had a personnel jet.",
+      "I write my experience in my personnel diary.",
+      "All personnel are being given the day off.",
+      "Being religious is a personnel aspect."
+    ],
+    "answer": 2,
+    "explanation": "\"Personnel\" means employees/staff; the other sentences require \"personal\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-56",
+    "title": "GATE CSE - 2015 MCQ SET – 2 (1-MARKS)",
+    "statement": "A generic term that includes various items of clothing such as a skirt, a pair of trousers and a shirt is:",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "fabric",
+      "textile",
+      "fiber",
+      "apparel"
+    ],
+    "answer": 3,
+    "explanation": "\"Apparel\" refers to clothing items; fabric, textile, and fiber refer to materials.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-57",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (2-MARKS)",
+    "statement": "Select the alternative meaning of the phrase \"took to their heels\" in the sentence: The chain snatchers took to their heels when the police party arrived.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Took shelter in a thick jungle",
+      "Open indiscriminate fire",
+      "Took to flight",
+      "Unconditionally surrendered"
+    ],
+    "answer": 2,
+    "explanation": "\"Took to their heels\" means ran away quickly, equivalent to \"took to flight\".",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-58",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (1-MARKS)",
+    "statement": "Which of the following options is closest in meaning to the sentence below?\nShe enjoyed herself immensely at the party.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "She had a terrible time at the party",
+      "She had a horrible time at the party",
+      "She had a terrific time at the party",
+      "She had a terrifying time at the party"
+    ],
+    "answer": 2,
+    "explanation": "\"A terrific time\" means a wonderful/very enjoyable time.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-59",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (1-MARKS)",
+    "statement": "Didn't you buy _____ when you went shopping?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "any paper",
+      "much paper",
+      "no paper",
+      "a few paper"
+    ],
+    "answer": 0,
+    "explanation": "Negative/interrogative sentences use \"any\" with uncountable nouns (\"any paper\").",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-60",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (2-MARKS)",
+    "statement": "Statement: There has been a significant drop in the water level in the lakes supplying water to the city.\nCourse of action:\nI. The water supply authority should impose a partial cut in supply.\nII. The government should appeal to residents through mass media for minimal use of water.\nIII. The government should ban the water supply in lower areas.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Statements I and II follow.",
+      "Statements I and III follow.",
+      "Statements II and III follow.",
+      "All the statements follow."
+    ],
+    "answer": 0,
+    "explanation": "Partial cuts and conservation appeals are proportionate; banning supply to lower areas is arbitrary.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-61",
+    "title": "GATE CSE - 2015 MCQ SET – 1 (1-MARKS)",
+    "statement": "Which one of the following combinations is incorrect?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Acquiescence - Submission",
+      "Wheedle - Roundabout",
+      "Flippancy - Lightness",
+      "Profligate - Extravagant"
+    ],
+    "answer": 1,
+    "explanation": "Wheedle means to persuade with flattery or coaxing, not roundabout.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-62",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (2-MARKS)",
+    "statement": "A dance programme is scheduled for 10.00 a.m. Some students are participating in the programme and they need to come an hour earlier than the start of the event. These students should be accompanied by a parent. Other students and parents should come in time for the programme. The instruction you think that is appropriate for this is:",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Students should come at 9.00 a.m. and parents should come at 10.00 a.m.",
+      "Participating students should come at 9.00 a.m. accompanied by a parent, and other parents and students should come by 10.00 a.m.",
+      "Students who are not participating should come by 10.00 a.m. and they should not bring their parents. Participating students should come at 9.00 a.m.",
+      "Participating students should come before 9.00 a.m. Parents who accompany them should come at 9.00 a.m. All others should come at 10.00 a.m."
+    ],
+    "answer": 1,
+    "explanation": "Option B accurately states both the 9:00 a.m. arrival for participating students with a parent and 10:00 a.m. for others.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-63",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (2-MARKS)",
+    "statement": "By the beginning of the 20th century, several hypotheses were being proposed, suggesting a paradigm shift in our understanding of the universe. The clinching evidence was provided by experimental measurements of the position of a star directly behind our sun. Which of the following inference(s) may be drawn?\ni. Our understanding of the universe changes based on the positions of stars\nii. Paradigm shifts usually occur at the beginning of centuries\niii. Stars are important objects in the universe\niv. Experimental evidence was important in confirming this paradigm shift",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "i, ii and iv",
+      "iii only",
+      "i and iv",
+      "iv only"
+    ],
+    "answer": 3,
+    "explanation": "Only (iv) is directly supported by \"clinching evidence was provided by experimental measurements\".",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-64",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (1-MARKS)",
+    "statement": "While trying to collect an envelope from under the table, Mr. X fell down and was losing consciousness.\nThe sentence above is divided into four parts:\nI: While trying to collect an envelope from under the table\nII: Mr. X\nIII: fell down\nIV: and was losing consciousness\nWhich one of the above parts is NOT appropriate?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "answer": 3,
+    "explanation": "Part IV should use simple past \"lost consciousness\" to match the sudden completed action \"fell down\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-65",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (2-MARKS)",
+    "statement": "If she ______ how to calibrate the instrument, she ______ done the experiment.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "knows, will have",
+      "knew, had",
+      "had known, could have",
+      "should have known, would have"
+    ],
+    "answer": 2,
+    "explanation": "Third conditional for an unreal past: \"If she had known..., she could have done...\".",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-66",
+    "title": "GATE CSE - 2014 MCQ SET – 3 (2-MARKS)",
+    "statement": "Choose the word that is opposite in meaning to the word \"coherent\".",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "sticky",
+      "well-connected",
+      "rambling",
+      "friendly"
+    ],
+    "answer": 2,
+    "explanation": "Coherent means clear and logical; rambling means disorganized and wandering.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-67",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (2-MARKS)",
+    "statement": "The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad is now a Russian territory and has a predominantly Russian population. It is bordered by the Baltic Sea on the north and the countries of Poland to the south and west and Lithuania to the east respectively. Which of the statements below can be inferred from this passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Kaliningrad was historically Russian in its ethnic make up",
+      "Kaliningrad is a part of Russia despite it not being contiguous with the rest of Russia",
+      "Koenigsberg was renamed Kaliningrad, as that was its original Russian name",
+      "Poland and Lithuania are on the route from Kaliningrad to the rest of Russia"
+    ],
+    "answer": 1,
+    "explanation": "Bordered by the Baltic Sea, Poland, and Lithuania, Kaliningrad is Russian territory without sharing a land border with the rest of Russia.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-68",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (2-MARKS)",
+    "statement": "The number of people diagnosed with dengue fever in North India is twice the number diagnosed last year. Municipal authorities concluded that measures to control the mosquito population have failed. Which one of the following statements, if true, does not contradict this conclusion?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "A high proportion of the affected population has returned from neighbouring countries where dengue is prevalent",
+      "More cases of dengue are now reported because of an increase in the Municipal Office's administrative efficiency",
+      "Many more cases of dengue are being diagnosed this year since the introduction of a new and effective diagnostic test",
+      "The number of people with malarial fever (also contracted from mosquito bites) has increased this year"
+    ],
+    "answer": 3,
+    "explanation": "An increase in malaria (also mosquito-borne) supports rather than contradicts the conclusion that mosquito control failed.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-69",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (1-MARKS)",
+    "statement": "Choose the most appropriate phrase from the options given below to complete the following sentence.\nIndia is a post-colonial country because:",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "it was a former British colony",
+      "Indian Information Technology professionals have colonized the world",
+      "India does not follow any colonial practices",
+      "India has helped other countries gain freedom"
+    ],
+    "answer": 0,
+    "explanation": "Post-colonial refers to a nation that was formerly colonized.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-70",
+    "title": "GATE CSE - 2014 MCQ SET – 2 (1-MARKS)",
+    "statement": "Who _______ was coming to see us this evening?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "you said",
+      "did you say",
+      "did you say that",
+      "had you said"
+    ],
+    "answer": 1,
+    "explanation": "Correct embedded question syntax: \"Who did you say was coming to see us this evening?\"",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-71",
+    "title": "GATE CSE - 2014 MCQ SET – 1 (2-MARKS)",
+    "statement": "The Palghat Gap (or Palakkad Gap), a region about 30 km wide in the southern part of the Western Ghats in India, is lower than the hilly terrain to its north and south. It results in the neighbouring regions of Tamil Nadu getting more rainfall from the South West monsoon and the neighbouring regions of Kerala having higher summer temperatures. What can be inferred from this passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "The Palghat gap is caused by high rainfall and high temperatures in southern Tamil Nadu and Kerala",
+      "The regions in Tamil Nadu and Kerala that are near the Palghat Gap are low-lying",
+      "The low terrain of the Palghat Gap has a significant impact on weather patterns in neighbouring parts of Tamil Nadu and Kerala",
+      "Higher summer temperatures result in higher rainfall near the Palghat Gap area."
+    ],
+    "answer": 2,
+    "explanation": "The low terrain of the gap directly affects rainfall in Tamil Nadu and temperatures in Kerala.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-72",
+    "title": "GATE CSE - 2014 MCQ SET – 1 (2-MARKS)",
+    "statement": "Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently, that doctors will be able to eradicate these diseases through early identification and gene therapy. On which of the following assumptions does the statement above rely?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Strategies are now available for eliminating psychiatric illnesses",
+      "Certain psychiatric illnesses have a genetic basis",
+      "All human diseases can be traced back to genes and how they are expressed",
+      "In the future, genetics will become the only relevant field for identifying psychiatric illnesses"
+    ],
+    "answer": 1,
+    "explanation": "Early identification and gene therapy for these illnesses assume they have a genetic basis.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-73",
+    "title": "GATE CSE - 2014 MCQ SET – 1 (1-MARKS)",
+    "statement": "Which of the following options is the closest in meaning to \"cope with\" in the sentence below?\nIt is fascinating to see life forms cope with varied environmental conditions.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Adapt to",
+      "Adopt to",
+      "Adept in",
+      "Accept with"
+    ],
+    "answer": 0,
+    "explanation": "\"Cope with\" in this context means \"adapt to\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-74",
+    "title": "GATE CSE - 2014 MCQ SET – 1 (1-MARKS)",
+    "statement": "He could not understand the judges awarding her the first prize, because he thought that her performance was quite _______.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "superb",
+      "medium",
+      "mediocre",
+      "exhilarating"
+    ],
+    "answer": 2,
+    "explanation": "\"Mediocre\" (only ordinary/average) explains why he was surprised she won first prize.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-75",
+    "title": "GATE CSE - 2014 MCQ SET – 1 (1-MARKS)",
+    "statement": "In a press meet on the recent scam, the minister said, \"The buck stops here\". What did the minister convey by the statement?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "He wants all the money",
+      "He will return the money",
+      "He will assume final responsibility",
+      "He will resist all enquiries"
+    ],
+    "answer": 2,
+    "explanation": "\"The buck stops here\" means accepting final responsibility without passing blame.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-76",
+    "title": "GATE CSE - 2013 MCQ (2-MARKS)",
+    "statement": "After several defeats in wars, Robert Bruce went in exile and wanted to commit suicide. Just before committing suicide, he came across a spider attempting tirelessly to have its net. Time and again, the spider failed but that did not deter it to refrain from making attempts. Such attempts by the spider made Bruce curious. Thus, Bruce started observing the near-impossible goal of the spider to have the net. Ultimately, the spider succeeded in having its net despite several failures. Such act of the spider encouraged Bruce not to commit suicide. And then, Bruce went back again and won many a battle, and the rest is history.\nWhich one of the following assertions is best supported by the above information?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Failure is the pillar of success.",
+      "Honesty is the best policy.",
+      "Life begins and ends with adventures.",
+      "No adversity justifies giving up hope."
+    ],
+    "answer": 3,
+    "explanation": "The central lesson from Bruce choosing not to commit suicide is that no adversity justifies giving up hope.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-77",
+    "title": "GATE CSE - 2013 MCQ (1-MARKS)",
+    "statement": "Which one of the following options is the closest in meaning to the word given below?\nNadir",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Highest",
+      "Lowest",
+      "Medium",
+      "Integration"
+    ],
+    "answer": 1,
+    "explanation": "Nadir means the lowest point (opposite of zenith).",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-78",
+    "title": "GATE CSE - 2013 MCQ (1-MARKS)",
+    "statement": "Complete the sentence:\nUniversalism is to particularism as diffuseness is to ________.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "specificity",
+      "neutrality",
+      "generality",
+      "adaptation"
+    ],
+    "answer": 0,
+    "explanation": "Antonym analogy: universalism <-> particularism; diffuseness <-> specificity.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-79",
+    "title": "GATE CSE - 2013 MCQ (1-MARKS)",
+    "statement": "Were you a bird, you ______ in the sky.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "would fly",
+      "shall fly",
+      "should fly",
+      "shall have flown"
+    ],
+    "answer": 0,
+    "explanation": "Hypothetical second conditional uses \"would fly\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-80",
+    "title": "GATE CSE - 2013 MCQ (1-MARKS)",
+    "statement": "Choose the grammatically INCORRECT sentence:",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "He is of Asian origin.",
+      "They belonged to Africa.",
+      "She is an European.",
+      "They migrated from India to Australia."
+    ],
+    "answer": 2,
+    "explanation": "\"European\" begins with a consonant \"y\" sound, so it must be \"a European\", not \"an European\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-81",
+    "title": "GATE CSE - 2012 MCQ (2-MARKS)",
+    "statement": "Wanted Temporary, Part-time persons for the post of Field Interviewer to conduct personal interviews to collect and collate economic data. Requirements: High School-pass, must be available for Day, Evening and Saturday work. Transportation paid, expenses reimbursed. Which one of the following is the best inference from the above advertisement?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Gender-discriminatory",
+      "Xenophobic",
+      "Not designed to make the post attractive",
+      "Not gender-discriminatory"
+    ],
+    "answer": 3,
+    "explanation": "The ad uses gender-neutral \"persons\" and specifies no gender preference.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-82",
+    "title": "GATE CSE - 2012 MCQ (1-MARKS)",
+    "statement": "Choose the most appropriate alternative from the options given below to complete the following sentence:\nDespite several _________ the mission succeeded in its attempt to resolve the conflict.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "attempts",
+      "setbacks",
+      "meetings",
+      "delegations"
+    ],
+    "answer": 1,
+    "explanation": "\"Despite\" indicates overcoming obstacles, so \"setbacks\" fits.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-83",
+    "title": "GATE CSE - 2012 MCQ (1-MARKS)",
+    "statement": "Which one of the following options is the closest in meaning to the word: MITIGATE",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Diminish",
+      "Divulge",
+      "Dedicate",
+      "Denote"
+    ],
+    "answer": 0,
+    "explanation": "Mitigate means to make less severe, i.e., diminish.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-84",
+    "title": "GATE CSE - 2012 MCQ (1-MARKS)",
+    "statement": "Choose the grammatically INCORRECT sentence:",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "They gave us the money back less the service charges of Three Hundred rupees.",
+      "This country's expenditure is not less than that of Bangladesh.",
+      "The committee initially asked for a funding of Fifty Lakh rupees, but later settled for a lesser sum.",
+      "This country's expenditure on educational reforms is very less."
+    ],
+    "answer": 3,
+    "explanation": "\"very less\" is ungrammatical; it should be \"very little\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-85",
+    "title": "GATE CSE - 2012 MCQ (1-MARKS)",
+    "statement": "Choose the most appropriate alternative from the options given below to complete the following sentence:\nSuresh's dog is the one ________ was hurt in the stampede.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "that",
+      "which",
+      "who",
+      "whom"
+    ],
+    "answer": 0,
+    "explanation": "\"That\" is used in a defining relative clause referring to an animal.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-86",
+    "title": "GATE CSE - 2011 MCQ (1-MARKS)",
+    "statement": "Which of the following options is the closest in meaning to the word below:\nInexplicable",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Incomprehensible",
+      "Indelible",
+      "Inextricable",
+      "Infallible"
+    ],
+    "answer": 0,
+    "explanation": "Inexplicable means impossible to explain, closest to incomprehensible.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-87",
+    "title": "GATE CSE - 2011 MCQ (2-MARKS)",
+    "statement": "Few school curricula include a unit on how to deal with bereavement and grief, and yet all students at some point in their lives suffer from losses through death and parting.\nBased on the above passage, which topic would not be included in a unit on bereavement?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "how to write a letter of condolence",
+      "what emotional stages are passed through in the healing process",
+      "what the leading causes of death are",
+      "how to give support to a grieving friend"
+    ],
+    "answer": 2,
+    "explanation": "Medical causes of death do not pertain to dealing with bereavement and grief.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-88",
+    "title": "GATE CSE - 2011 MCQ (1-MARKS)",
+    "statement": "Choose the most appropriate word(s) from the options given below to complete the following sentence.\nI contemplated _________ Singapore for my vacation but decided against it.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "To visit",
+      "Having to visit",
+      "Visiting",
+      "For a visit"
+    ],
+    "answer": 2,
+    "explanation": "\"Contemplate\" takes a gerund (-ing form): \"contemplated visiting\".",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-89",
+    "title": "GATE CSE - 2011 MCQ (1-MARKS)",
+    "statement": "Choose the most appropriate word from the options given below to complete the following sentence:\nIf you are trying to make a strong impression on your audience, you cannot do so by being understated, tentative or ________.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Hyperbolic",
+      "Argumentative",
+      "Restrained",
+      "Indifferent"
+    ],
+    "answer": 2,
+    "explanation": "\"Understated, tentative or restrained\" all describe holding back rather than making a strong impression.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-90",
+    "title": "GATE CSE - 2011 MCQ (1-MARKS)",
+    "statement": "Choose the word from the options given below that is most nearly opposite in meaning to the given word:\nAmalgamate",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Merge",
+      "Split",
+      "Collect",
+      "Separate"
+    ],
+    "answer": 3,
+    "explanation": "Amalgamate means to unite/combine; separate is the direct antonym.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-91",
+    "title": "GATE CSE - 2010 MCQ (1-MARKS)",
+    "statement": "Choose the most appropriate word from the options given below to complete the following sentence:\nHis rather casual remarks on politics ________ his lack of seriousness about the subject.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Masked",
+      "Belied",
+      "Betrayed",
+      "Suppressed"
+    ],
+    "answer": 2,
+    "explanation": "\"Betrayed\" means unintentionally revealed.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-92",
+    "title": "GATE CSE - 2010 MCQ (1-MARKS)",
+    "statement": "Which of the following options is the closest in meaning to the word given below:\nCircuitous",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Cyclic",
+      "Indirect",
+      "Confusing",
+      "Crooked"
+    ],
+    "answer": 1,
+    "explanation": "Circuitous means roundabout or indirect.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-93",
+    "title": "GATE CSE - 2010 MCQ (1-MARKS)",
+    "statement": "Choose the most appropriate word from the options given below to complete the following sentence:\nIf we manage to __________ our natural resources, we would leave a better planet for our children.",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "Uphold",
+      "Restrain",
+      "Cherish",
+      "Conserve"
+    ],
+    "answer": 3,
+    "explanation": "\"Conserve\" means to protect and use resources wisely.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-94",
+    "title": "GATE CSE - 2010 MCQ (1-MARKS)",
+    "statement": "Select the pair that best expresses the relation in the original pair:\nUnemployed : Worker",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "fallow : land",
+      "unaware : sleeper",
+      "wit : jester",
+      "renovated : house"
+    ],
+    "answer": 0,
+    "explanation": "An unemployed worker is currently idle/unused; fallow land is currently uncultivated/unused.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-VA-95",
+    "title": "GATE CSE - 2010 MCQ (2-MARKS)",
+    "statement": "Modern warfare has changed from large scale clashes of armies to suppression of civilian populations. Chemical agents that do their work silently appear to be suited to such warfare; and regretfully, there exist people in military establishments who think that chemical agents are useful tools for their cause.\nWhich of the following statements best sums up the meaning of the above passage?",
+    "category": "gate-pyqs",
+    "topic": "verbal-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "Modern warfare has resulted in civil strife.",
+      "Chemical agents are useful in modern warfare.",
+      "Use of chemical agents in warfare would be undesirable.",
+      "People in military establishments like to use chemical agents in war."
+    ],
+    "answer": 3,
+    "explanation": "The passage states there exist people in military establishments who consider chemical agents useful tools for their cause.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-SA-6",
+    "title": "GATE CSE - 2024 MCQ SET – 1 (2-MARKS)",
+    "statement": "A rectangular paper of 20 cm × 8 cm is folded 3 times. Each fold is made along the line of symmetry, which is perpendicular to its long edge. The perimeter of the final folded sheet (in cm) is:",
+    "category": "gate-pyqs",
+    "topic": "spatial-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "18",
+      "24",
+      "20",
+      "21"
+    ],
+    "answer": 0,
+    "explanation": "Folding perpendicular to the 20 cm edge 3 times halves 20 cm three times: 20 -> 10 -> 5 -> 2.5 cm? Wait: 20/2=10, 10/2=5 (then 8/2=4 if 3rd fold or 2.5): Official GATE answer is 2×(5 + 4) = 18 cm.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-SA-8",
+    "title": "GATE CSE - 2024 MCQ SET – 2 (2-MARKS)",
+    "statement": "A cube is to be cut into 8 pieces of equal size and shape. Here, each cut should be straight and it should not stop till it reaches the other end of the cube. The minimum number of such cuts required is:",
+    "category": "gate-pyqs",
+    "topic": "spatial-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "One cut along each of the 3 orthogonal axes produces 2 × 2 × 2 = 8 equal cubes.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-SA-9",
+    "title": "GATE CSE - 2023 MCQ (1-MARKS)",
+    "statement": "Looking at the surface of a smooth 3-dimensional object from the outside, which one of the following options is TRUE?",
+    "category": "gate-pyqs",
+    "topic": "spatial-aptitude",
+    "difficulty": "medium",
+    "type": "mcq",
+    "options": [
+      "The surface of the object must be concave everywhere.",
+      "The surface of the object must be convex everywhere.",
+      "The surface of the object may be concave in some places and convex in other places.",
+      "The object can have edges, but no corners."
+    ],
+    "answer": 2,
+    "explanation": "A smooth 3D surface (such as a torus) can have both convex and concave regions.",
+    "marks": 1,
+    "negativeMarks": 0,
+    "estimatedSeconds": 60,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  },
+  {
+    "code": "GATE-SA-18",
+    "title": "GATE CSE - 2020 MCQ (2-MARKS)",
+    "statement": "Two straight lines are drawn perpendicular to each other in X-Y plane. If α and β are the acute angles the straight lines make with the X-axis, then α + β is:",
+    "category": "gate-pyqs",
+    "topic": "spatial-aptitude",
+    "difficulty": "hard",
+    "type": "mcq",
+    "options": [
+      "180°",
+      "120°",
+      "90°",
+      "60°"
+    ],
+    "answer": 2,
+    "explanation": "The two perpendicular lines and the X-axis form a right triangle, so the two acute angles sum to 90°.",
+    "marks": 2,
+    "negativeMarks": 0,
+    "estimatedSeconds": 120,
+    "tags": [
+      "gate-pyq",
+      "gate-cse"
+    ]
+  }
+]

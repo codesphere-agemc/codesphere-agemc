@@ -8,6 +8,8 @@ const {
   nextUnlockAt,
   bugXp,
   highestFreezerMilestone,
+  hasUncreditedRecentFreeze,
+  recordFrozenDay,
   liveStreak,
   debugXpTotal,
 } = require('../utils/progress');
@@ -50,6 +52,14 @@ function revealedBug(bug, entry) {
 
 function stats(progress, today) {
   const completed = progress.completed.filter((entry) => bugsById.has(entry.bugId));
+  const activeDates = [...new Set(completed.map((e) => e.date))];
+  const activeSet = new Set(activeDates);
+  const frozenDates = [
+    ...new Set([
+      ...(progress.frozenDates || []),
+      ...(progress.lastFreezerUsedDate ? [progress.lastFreezerUsedDate] : []),
+    ]),
+  ].filter((d) => !activeSet.has(d));
   return {
     streak: liveStreak(progress, today),
     bestStreak: progress.bestStreak,
@@ -60,7 +70,9 @@ function stats(progress, today) {
     totalBugs: BUGS.length,
     xp: debugXpTotal(progress, levelOf),
     // Days a bug was attempted (these build the streak).
-    activeDates: [...new Set(completed.map((e) => e.date))],
+    activeDates,
+    // Days preserved by a streak freezer.
+    frozenDates,
   };
 }
 
@@ -83,12 +95,26 @@ async function reconcileStreak(progress, today) {
   const yesterday = shiftDate(today, -1);
   const twoDaysAgo = shiftDate(today, -2);
   const last = progress.lastCompletedDate;
-  if (!last || last === today || last === yesterday) return progress;
+  if (!last) return progress;
+
+  if (last === today || last === yesterday) {
+    const completedDates = progress.completed.map((e) => e.date);
+    if (hasUncreditedRecentFreeze(progress, today, completedDates)) {
+      progress.streak = (progress.streak || 0) + 1;
+      progress.bestStreak = Math.max(progress.bestStreak || 0, progress.streak);
+      recordFrozenDay(progress, progress.lastFreezerUsedDate);
+      await progress.save();
+    }
+    return progress;
+  }
 
   if (last === twoDaysAgo && (progress.streakFreezers || 0) > 0) {
     progress.streakFreezers -= 1;
+    progress.streak = (progress.streak || 0) + 1;
+    progress.bestStreak = Math.max(progress.bestStreak || 0, progress.streak);
     progress.lastCompletedDate = yesterday;
     progress.lastFreezerUsedDate = yesterday;
+    recordFrozenDay(progress, yesterday);
     await progress.save();
     return progress;
   }

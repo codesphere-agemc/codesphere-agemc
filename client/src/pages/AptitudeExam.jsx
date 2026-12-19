@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
+import ShareButton from '../components/ShareButton';
 import '../css/Aptitude.css';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -216,6 +217,13 @@ export default function AptitudeExam() {
             <strong id="apt-qnum">Question {current + 1} <span>of {items.length}</span></strong>
             <span className="apt-chip">{q.topicName}</span>
             <span className="apt-chip">+{exam.marksPerQuestion}{exam.negativeMarks ? ` / −${exam.negativeMarks}` : ''}</span>
+            <ShareButton
+              className="apt-qshare"
+              title="Can you solve this?"
+              text={`${q.statement}\n${q.options.map((o, i) => `${LETTERS[i]}. ${o}`).join('\n')}\n\nTry the ${exam.test?.title || 'mock test'} on CodeSphere`}
+              path="/aptitude/tests"
+              copyText
+            />
           </div>
           <p className="apt-statement">{q.statement}</p>
           <div className="apt-options" role="radiogroup" aria-label="Options">

@@ -28,6 +28,31 @@ const sampleTests = require('../data/aptitudeTests');
       updateOne: { filter: { slug }, update: { $set: t, $setOnInsert: { slug, status: 'published' } }, upsert: true },
     })), { ordered: false });
     console.log(`Mock tests: ${tests.upsertedCount} added, ${tests.modifiedCount} updated.`);
+
+    // Fixed 20-question practice sets: the same paper for everyone.
+    const sets = require('../data/aptitudeTestSets.json');
+    const codes = [...new Set(sets.flatMap((s) => s.questionCodes))];
+    const found = await AptitudeQuestion.find({ code: { $in: codes }, status: 'published' }).select('_id code').lean();
+    const idOf = new Map(found.map((q) => [q.code, q._id]));
+    const setOps = [];
+    for (const { slug, questionCodes, order, ...t } of sets) {
+      const missing = questionCodes.filter((c) => !idOf.has(c));
+      if (missing.length) {
+        console.warn(`Skipped ${t.title}: ${missing.length} of its questions are not published (${missing.slice(0, 3).join(', ')}…).`);
+        continue;
+      }
+      setOps.push({
+        updateOne: {
+          filter: { slug },
+          update: { $set: { ...t, questions: questionCodes.map((c) => idOf.get(c)), sections: [] }, $setOnInsert: { slug, status: 'published' } },
+          upsert: true,
+        },
+      });
+    }
+    if (setOps.length) {
+      const r = await AptitudeTest.bulkWrite(setOps, { ordered: false });
+      console.log(`Practice sets: ${r.upsertedCount} added, ${r.modifiedCount} updated (${setOps.length} sets of 20).`);
+    }
   } catch (error) {
     console.error('Seeding failed:', error.message);
     process.exitCode = 1;

@@ -36,7 +36,7 @@ const jwt = req('jsonwebtoken');
   const check = (label, ok, extra = '') => { if (!ok) fails += 1; console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${extra !== '' ? `  (${extra})` : ''}`); };
 
   let r = await call('GET', '/', null, null);
-  check('guests can list published tests', r.status === 200 && r.data.tests.length === 5 && !r.data.tests.some((t) => t.slug === 'draft-test'), r.data.tests?.length);
+  check('guests can list published tests', r.status === 200 && r.data.tests.length === tests.length + 1 && !r.data.tests.some((t) => t.slug === 'draft-test'), r.data.tests?.length);
   check('closed test is marked closed', r.data.tests.find((t) => t.slug === 'closed-test').open === false);
   r = await call('POST', '/quant-quick-mock/start', null, null);
   check('starting needs sign-in', r.status === 401);
