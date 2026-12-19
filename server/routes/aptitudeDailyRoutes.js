@@ -102,10 +102,14 @@ router.get('/daily', optionalAuth, async (req, res) => {
     AptitudeProgress.findOne({ user: req.user._id }),
   ]);
   const progress = rawProgress ? await reconcileAptitudeStreak(rawProgress, day) : null;
+  const frozenSet = new Set([
+    ...(progress?.frozenDates || []),
+    ...(progress?.lastFreezerUsedDate ? [progress.lastFreezerUsedDate] : []),
+  ]);
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = shiftDate(day, i - 6);
     const h = history.find((x) => x.day === d);
-    return { day: d, done: Boolean(h), correct: h?.correctCount || 0, total: h?.answers.length || 0 };
+    return { day: d, done: Boolean(h), frozen: !h && frozenSet.has(d), correct: h?.correctCount || 0, total: h?.answers.length || 0 };
   });
   const streak = liveStreak(progress, day);
   const out = {

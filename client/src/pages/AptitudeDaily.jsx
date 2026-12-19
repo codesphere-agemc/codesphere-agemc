@@ -144,9 +144,13 @@ export default function AptitudeDaily() {
             <section className="apt-week" aria-label="This week">
               <div className="apt-week-days">
                 {info.week.map((d) => (
-                  <div key={d.day} className={`apt-week-day${d.done ? ' is-done' : ''}${d.done && d.correct === d.total ? ' is-perfect' : ''}`}>
+                  <div
+                    key={d.day}
+                    className={`apt-week-day${d.done ? ' is-done' : d.frozen ? ' is-frozen' : ''}${d.done && d.correct === d.total ? ' is-perfect' : ''}`}
+                    title={d.frozen ? 'Streak frozen with Streak Freezer ❄️' : undefined}
+                  >
                     <span>{weekday(d.day)}</span>
-                    <b>{d.done ? `${d.correct}/${d.total}` : '–'}</b>
+                    <b>{d.done ? `${d.correct}/${d.total}` : d.frozen ? '❄️🔥' : '–'}</b>
                   </div>
                 ))}
               </div>

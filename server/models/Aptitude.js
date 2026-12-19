@@ -79,6 +79,8 @@ const progressSchema = new Schema(
     freezerGranted: { type: Boolean, default: false },
     freezerMilestone: { type: Number, default: 0 },
     lastFreezerUsedDate: { type: String, default: null },
+    frozenDates: { type: [String], default: [] },
+    creditedFrozenDates: { type: [String], default: [] },
     // Daily goals already rewarded, as "YYYY-MM-DD:goal" keys (no double claims).
     goalsClaimed: [{ type: String }],
     bonusXp: { type: Number, default: 0 }, // goals, streak and test bonuses
