@@ -1,11 +1,120 @@
+
+/* ============================================================
+   CODESPHERE — BADGE LEADERBOARD
+   Seasonal Theme Support
+============================================================ */
+
 .badge-leaderboard {
+  --bl-bg: #ffffff;
+  --bl-surface: #f8fafc;
+  --bl-text: #183047;
+  --bl-heading: #142d45;
+  --bl-muted: #788797;
+  --bl-border: #e8edf2;
+  --bl-accent: #df542f;
+  --bl-accent-soft: #fff2ec;
+  --bl-accent-border: #f0cbbf;
+  --bl-gold: #a87312;
+  --bl-icon-bg: #fff3d8;
+  --bl-icon-color: #a87312;
+  --bl-shadow: 0 8px 28px rgba(21, 54, 83, 0.055);
+
   min-width: 0;
   padding: 18px 14px;
-  border: 1px solid #e8edf2;
+  border: 1px solid var(--bl-border);
   border-radius: 15px;
-  background: #fff;
-  box-shadow: 0 8px 28px rgba(21, 54, 83, 0.055);
+  background: var(--bl-bg);
+  color: var(--bl-text);
+  box-shadow: var(--bl-shadow);
 }
+
+/* ============================================================
+   THEME PALETTES
+============================================================ */
+
+:root[data-theme="dark"] .badge-leaderboard {
+  --bl-bg: #192f44;
+  --bl-surface: #20384e;
+  --bl-text: #edf4fa;
+  --bl-heading: #edf4fa;
+  --bl-muted: #a4b5c6;
+  --bl-border: rgba(180, 200, 220, 0.15);
+  --bl-accent: #ff815c;
+  --bl-accent-soft: rgba(255, 129, 92, 0.13);
+  --bl-accent-border: rgba(255, 129, 92, 0.3);
+  --bl-gold: #f4c66d;
+  --bl-icon-bg: rgba(255, 196, 92, 0.12);
+  --bl-icon-color: #ffd17d;
+  --bl-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="spring"] .badge-leaderboard {
+  --bl-bg: #1b3935;
+  --bl-surface: #24453f;
+  --bl-text: #e8f8ef;
+  --bl-heading: #e8f8ef;
+  --bl-muted: #a8c8b7;
+  --bl-border: rgba(156, 211, 179, 0.16);
+  --bl-accent: #55d69a;
+  --bl-accent-soft: rgba(85, 214, 154, 0.13);
+  --bl-accent-border: rgba(85, 214, 154, 0.3);
+  --bl-gold: #f1d27b;
+  --bl-icon-bg: rgba(85, 214, 154, 0.12);
+  --bl-icon-color: #75e6ae;
+  --bl-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="summer"] .badge-leaderboard {
+  --bl-bg: #3b3020;
+  --bl-surface: #4a3b26;
+  --bl-text: #fff5df;
+  --bl-heading: #fff5df;
+  --bl-muted: #d1bd91;
+  --bl-border: rgba(238, 195, 111, 0.17);
+  --bl-accent: #ffc45c;
+  --bl-accent-soft: rgba(255, 196, 92, 0.13);
+  --bl-accent-border: rgba(255, 196, 92, 0.3);
+  --bl-gold: #ffdc91;
+  --bl-icon-bg: rgba(255, 196, 92, 0.12);
+  --bl-icon-color: #ffd17d;
+  --bl-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="autumn"] .badge-leaderboard {
+  --bl-bg: #3c2b25;
+  --bl-surface: #4b352c;
+  --bl-text: #fff0e8;
+  --bl-heading: #fff0e8;
+  --bl-muted: #d0aa98;
+  --bl-border: rgba(222, 156, 119, 0.17);
+  --bl-accent: #ed9566;
+  --bl-accent-soft: rgba(237, 149, 102, 0.13);
+  --bl-accent-border: rgba(237, 149, 102, 0.3);
+  --bl-gold: #f2c17c;
+  --bl-icon-bg: rgba(237, 149, 102, 0.12);
+  --bl-icon-color: #f4ad83;
+  --bl-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="winter"] .badge-leaderboard {
+  --bl-bg: #203449;
+  --bl-surface: #294158;
+  --bl-text: #edf6ff;
+  --bl-heading: #edf6ff;
+  --bl-muted: #a8bfd3;
+  --bl-border: rgba(166, 204, 235, 0.17);
+  --bl-accent: #8bc9f5;
+  --bl-accent-soft: rgba(139, 201, 245, 0.13);
+  --bl-accent-border: rgba(139, 201, 245, 0.3);
+  --bl-gold: #d6e5f4;
+  --bl-icon-bg: rgba(139, 201, 245, 0.12);
+  --bl-icon-color: #a8d8fa;
+  --bl-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* ============================================================
+   HEADING
+============================================================ */
 
 .badge-leaderboard-heading {
   display: flex;
@@ -21,23 +130,27 @@
   flex: 0 0 38px;
   place-items: center;
   border-radius: 11px;
-  background: #fff3d8;
-  color: #a87312;
+  background: var(--bl-icon-bg);
+  color: var(--bl-icon-color);
   font-size: 17px;
 }
 
 .badge-leaderboard-heading h2 {
   margin: 0;
-  color: #142d45;
+  color: var(--bl-heading);
   font-size: 15px;
   font-weight: 800;
 }
 
 .badge-leaderboard-heading p {
   margin: 4px 0 0;
-  color: #788797;
+  color: var(--bl-muted);
   font-size: 10px;
 }
+
+/* ============================================================
+   LEADERBOARD LIST
+============================================================ */
 
 .badge-leaderboard-list {
   display: grid;
@@ -62,31 +175,35 @@
 }
 
 a.badge-leaderboard-row:hover {
-  border-color: #e8edf2;
-  background: #f8fafc;
+  border-color: var(--bl-border);
+  background: var(--bl-surface);
   color: inherit;
 }
 
 .badge-leaderboard-row.is-current-user {
-  border-color: #f0cbbf;
-  background: linear-gradient(100deg, #fff2ec, #fffaf8);
+  border-color: var(--bl-accent-border);
+  background: var(--bl-accent-soft);
 }
 
 .badge-leaderboard-row:focus-visible {
-  outline: 3px solid rgba(227, 77, 48, .35);
+  outline: 3px solid var(--bl-accent-border);
   outline-offset: 2px;
 }
 
+/* Rank */
+
 .badge-leaderboard-rank {
-  color: #7d8b99;
+  color: var(--bl-muted);
   font-size: 11px;
   font-weight: 800;
   text-align: center;
 }
 
 .badge-leaderboard-list li:nth-child(-n + 3) .badge-leaderboard-rank {
-  color: #a87312;
+  color: var(--bl-gold);
 }
+
+/* Avatar */
 
 .badge-leaderboard-avatar {
   width: 32px;
@@ -98,11 +215,13 @@ a.badge-leaderboard-row:hover {
 .badge-leaderboard-avatar-fallback {
   display: grid;
   place-items: center;
-  background: #edf2f7;
-  color: #526579;
+  background: var(--bl-surface);
+  color: var(--bl-muted);
   font-size: 12px;
   font-weight: 800;
 }
+
+/* Member information */
 
 .badge-leaderboard-member {
   display: flex;
@@ -113,7 +232,7 @@ a.badge-leaderboard-row:hover {
 
 .badge-leaderboard-member strong {
   overflow: hidden;
-  color: #183047;
+  color: var(--bl-text);
   font-size: 10px;
   font-weight: 750;
   text-overflow: ellipsis;
@@ -123,11 +242,13 @@ a.badge-leaderboard-row:hover {
 .badge-leaderboard-member small,
 .badge-leaderboard-score small {
   overflow: hidden;
-  color: #788797;
+  color: var(--bl-muted);
   font-size: 9px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Score */
 
 .badge-leaderboard-score {
   display: flex;
@@ -139,25 +260,33 @@ a.badge-leaderboard-row:hover {
 }
 
 .badge-leaderboard-score strong {
-  color: #38536b;
+  color: var(--bl-text);
   font-size: 9px;
   font-weight: 800;
 }
 
+/* ============================================================
+   CURRENT USER RANK
+============================================================ */
+
 .badge-leaderboard-own-rank {
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px dashed #e2e8ee;
+  border-top: 1px dashed var(--bl-border);
 }
 
 .badge-leaderboard-own-label {
   display: block;
   margin: 0 0 4px 6px;
-  color: #a34a34;
+  color: var(--bl-accent);
   font-size: 8px;
   font-weight: 850;
   letter-spacing: 1px;
 }
+
+/* ============================================================
+   LOADING / ERROR STATES
+============================================================ */
 
 .badge-leaderboard-state {
   display: flex;
@@ -166,7 +295,7 @@ a.badge-leaderboard-row:hover {
   justify-content: center;
   flex-direction: column;
   gap: 10px;
-  color: #788797;
+  color: var(--bl-muted);
   font-size: 11px;
   text-align: center;
 }
@@ -177,25 +306,39 @@ a.badge-leaderboard-row:hover {
 }
 
 .badge-leaderboard-state.is-error {
-  color: #a33232;
+  color: #e87979;
 }
 
 .badge-leaderboard-retry {
   padding: 6px 10px;
-  border: 1px solid #f1cabc;
+  border: 1px solid var(--bl-accent-border);
   border-radius: 7px;
-  background: #fff8f5;
-  color: #c83c23;
+  background: var(--bl-accent-soft);
+  color: var(--bl-accent);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
 }
+
+.badge-leaderboard-retry:hover {
+  border-color: var(--bl-accent);
+  background: var(--bl-accent-soft);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
 
 @media (max-width: 700px) {
   .badge-leaderboard {
     padding: 16px;
   }
 }
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
   .badge-leaderboard *,

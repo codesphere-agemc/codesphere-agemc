@@ -700,3 +700,1008 @@ html[data-nav-hidden="true"] .hk-toolbar.is-stuck {
 
 .hk-btn.hk-btn-danger { color: #B91C1C; }
 .hk-btn.hk-btn-danger:hover:not(:disabled) { border-color: #B91C1C; background: #FEF2F2; color: #991B1B; }
+
+/* =========================================================
+   HACKATHONS — CODESPHERE SEASONAL THEME SUPPORT
+   Standard Dark • Spring • Summer • Autumn • Winter
+========================================================= */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-page {
+  --hk-line: var(--line);
+  --hk-muted: var(--text-muted);
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+/* ---------- Main sections ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-section-head h2,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-club-body h3,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-card-body h3,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-empty h3,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-past summary,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-admin-head h1 {
+  color: var(--text-main);
+}
+
+/* ---------- Cards and panels ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-club-card,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-card,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-empty,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-block,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-panel,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-project,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-admin-row,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-stats > div,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-card,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-sub-step {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-club-card:hover,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-card:hover {
+  box-shadow: var(--shadow-lg, 0 16px 36px rgba(0, 0, 0, .25));
+}
+
+/* ---------- Card text ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-club-body > p,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-org,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-meta,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-empty p,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-project-team,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-disclaimer {
+  color: var(--text-muted);
+}
+
+/* ---------- Sticky toolbar ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-toolbar {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-toolbar.is-stuck {
+  background: var(--bg);
+  box-shadow: 0 10px 20px -14px rgba(0, 0, 0, .6);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-toolbar.is-stuck::before {
+  background: var(--bg);
+}
+
+/* ---------- Filters and source buttons ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-sources button,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-search,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-filters select,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-pagination button,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-btn,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-icon-btn {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-sources button small,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-filters button span {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-search input {
+  background: transparent;
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-search input::placeholder,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-search input::placeholder {
+  color: var(--text-muted);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-sources button.active {
+  background: var(--src, var(--navy));
+  border-color: var(--src, var(--gold));
+  color: #fff;
+}
+
+/* ---------- Card decorative surfaces ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-card-top {
+  background: linear-gradient(
+    135deg,
+    var(--bg-soft),
+    var(--bg-card)
+  );
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-themes span,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-invite,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-body,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-seg {
+  background: var(--bg-soft);
+  color: var(--text-main);
+  border-color: var(--line);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-themes span {
+  color: var(--text-muted);
+}
+
+/* ---------- Detail page ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-block h2,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-panel h2,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-project h3,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-timeline strong,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-inline-form label,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-members li > span:nth-child(2),
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-form-grid label,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-project summary,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-sub-details h4 {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-prose,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-rich-details,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-project-tagline,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-project-desc {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-rich-details h1,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-rich-details h2,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-rich-details h3,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-rich-details h4 {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-rich-details blockquote {
+  background: var(--bg-soft);
+  border-left-color: var(--gold);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-rich-details th,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-rich-details td {
+  border-color: var(--line);
+}
+
+/* ---------- Form controls ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-form-grid input,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-form-grid select,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-form-grid textarea,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-prize-row input,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-row input,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-inline-form input,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-or input,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-search input,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-search select,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-form input,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-form textarea {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-form-grid input::placeholder,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-form input::placeholder {
+  color: var(--input-placeholder);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-form-grid input:focus,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-form-grid select:focus,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-form-grid textarea:focus,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-form input:focus,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-form textarea:focus {
+  border-color: var(--gold);
+  outline-color: var(--gold);
+}
+
+/* ---------- Submission form ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-drop,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-shot-add {
+  background: var(--bg-soft);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-drop:hover:not(:disabled),
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-drop.is-drag {
+  background: color-mix(in srgb, var(--gold) 12%, var(--bg-card));
+  border-color: var(--gold);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-file-chip {
+  background: color-mix(in srgb, #16A34A 10%, var(--bg-card));
+  border-color: color-mix(in srgb, #16A34A 35%, var(--line));
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-file-chip a {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-sub-check {
+  background: linear-gradient(
+    180deg,
+    var(--bg-card),
+    var(--bg-soft)
+  );
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-sub-progress {
+  background: var(--bg-soft);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-sub-check li {
+  color: var(--text-muted);
+}
+
+/* ---------- Prize cards ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-prize-card {
+  background: var(--bg-soft);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-prize-card strong {
+  color: var(--text-main);
+}
+
+/* ---------- Projects and project links ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-project-links a {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-project-links a:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* ---------- Team and judging ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-filters button {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-filters button.on {
+  background: var(--navy);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-card h4,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judging h4,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-stats strong {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-seg label.on {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judging {
+  border-top-color: var(--line);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-judge-row {
+  border-bottom-color: var(--line);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-review-form {
+  border-top-color: var(--line);
+}
+
+/* ---------- Timeline ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-timeline li::before {
+  background: var(--bg-card);
+  border-color: var(--line);
+}
+
+/* ---------- Buttons and focus ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-btn:hover:not(:disabled),
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .hk-pagination button:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.hk-sources button:focus-visible,
+.hk-btn:focus-visible,
+.hk-pagination button:focus-visible,
+.hk-drop:focus-visible,
+.hk-shot-add:focus-visible,
+.hk-link-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Preserve dark hero contrast ---------- */
+
+.hk-hero,
+.hk-detail-hero {
+  color: #fff;
+}
+
+.hk-hero h1,
+.hk-detail-hero h1 {
+  color: #fff;
+}
+
+/* ---------- Responsive theme-safe surfaces ---------- */
+
+@media (max-width: 767.98px) {
+  :root:is(
+    [data-theme="dark"],
+    [data-theme="spring"],
+    [data-theme="summer"],
+    [data-theme="autumn"],
+    [data-theme="winter"]
+  ) .hk-toolbar {
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+  }
+}

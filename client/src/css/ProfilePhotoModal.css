@@ -460,3 +460,175 @@
     border-top: 1px solid rgba(21, 54, 83, 0.12);
   }
 }
+
+/* =========================================================
+   PROFILE PHOTO MODAL + IMAGE EDITOR — THEME SUPPORT
+   ========================================================= */
+
+:root[data-theme]:not([data-theme="light"]) {
+  --photo-modal-bg: var(--bg-card);
+  --photo-modal-text: var(--text-main);
+  --photo-modal-muted: var(--text-muted);
+  --photo-modal-border: var(--line);
+  --photo-modal-hover: var(--bg-soft);
+  --photo-modal-accent: var(--gold);
+}
+
+/* Main modal */
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal {
+  background: var(--photo-modal-bg);
+  color: var(--photo-modal-text);
+  border-color: var(--photo-modal-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-header h2 {
+  color: var(--photo-modal-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-close {
+  color: var(--photo-modal-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-close:hover:not(:disabled) {
+  background: var(--photo-modal-hover);
+  color: var(--photo-modal-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-close:focus-visible {
+  outline-color: var(--photo-modal-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-preview {
+  background: var(--bg-soft);
+  color: var(--photo-modal-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-footer {
+  border-top-color: var(--photo-modal-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-action {
+  color: var(--photo-modal-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-action:hover:not(:disabled) {
+  background: var(--photo-modal-hover);
+  color: var(--photo-modal-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-action.is-delete:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.14);
+  color: #ff7777;
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-photo-modal-action:focus-visible {
+  outline-color: var(--photo-modal-accent);
+}
+
+/* Image editor layout */
+:root[data-theme]:not([data-theme="light"]) .photo-editor-body {
+  border-top-color: var(--photo-modal-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-controls {
+  background: var(--photo-modal-bg);
+  border-left-color: var(--photo-modal-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-tabs {
+  border-bottom-color: var(--photo-modal-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-tab {
+  color: var(--photo-modal-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-tab:hover {
+  color: var(--photo-modal-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-tab.is-active {
+  color: var(--photo-modal-accent);
+  border-bottom-color: var(--photo-modal-accent);
+}
+
+/* Editor controls */
+:root[data-theme]:not([data-theme="light"]) .photo-editor-icon-btn {
+  background: var(--bg-soft);
+  border-color: var(--photo-modal-border);
+  color: var(--photo-modal-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-icon-btn:hover {
+  background: var(--photo-modal-hover);
+  border-color: var(--photo-modal-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-icon-btn.is-active {
+  background: var(--photo-modal-accent);
+  border-color: var(--photo-modal-accent);
+  color: #17212b;
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-slider-label {
+  color: var(--photo-modal-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-slider-group input[type="range"] {
+  accent-color: var(--photo-modal-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-filter-btn {
+  background: var(--bg-soft);
+  border-color: var(--photo-modal-border);
+  color: var(--photo-modal-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-filter-btn:hover {
+  background: var(--photo-modal-hover);
+  border-color: var(--photo-modal-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-filter-btn.is-active {
+  background: var(--photo-modal-accent);
+  border-color: var(--photo-modal-accent);
+  color: #17212b;
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-reset {
+  color: var(--photo-modal-accent);
+}
+
+/* Editor footer */
+:root[data-theme]:not([data-theme="light"]) .photo-editor-footer {
+  background: var(--photo-modal-bg);
+  border-top-color: var(--photo-modal-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-back {
+  background: var(--bg-soft);
+  border-color: var(--photo-modal-border);
+  color: var(--photo-modal-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-back:hover:not(:disabled) {
+  background: var(--photo-modal-hover);
+  border-color: var(--photo-modal-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-save {
+  background: var(--photo-modal-accent);
+  color: #17212b;
+}
+
+:root[data-theme]:not([data-theme="light"]) .photo-editor-save:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+/* Mobile editor separator */
+@media (max-width: 720px) {
+  :root[data-theme]:not([data-theme="light"]) .photo-editor-controls {
+    border-top-color: var(--photo-modal-border);
+  }
+}

@@ -623,3 +623,434 @@
 .event-view-rules { margin: 18px 0; padding: 16px 18px; border: 1px solid rgba(16, 36, 58, .1); border-radius: 14px; background: rgba(255, 255, 255, .7); }
 .event-view-rules h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.1rem; font-weight: 800; }
 .event-view-rules p { margin: 0; white-space: pre-wrap; }
+
+/* =========================================================
+   EVENT VIEW — SEASONAL THEME SUPPORT
+   Standard Light remains unchanged
+   ========================================================= */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-page {
+  --ev-bg: var(--bg);
+  --ev-panel: var(--bg-card);
+  --ev-gold: var(--gold);
+  --ev-gold-light: var(--gold-light);
+  --ev-text: var(--text-main);
+  --ev-muted: var(--text-muted);
+  background:
+    radial-gradient(ellipse at 75% 4%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 35rem),
+    radial-gradient(ellipse at 14% 20%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 33rem),
+    var(--bg);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-back,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-main,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-details {
+  border-color: var(--line);
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: var(--shadow-md, 0 12px 35px rgba(0, 0, 0, .2));
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-title,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-detail-row p,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-rules h2,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-host strong {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-host {
+  color: var(--text-muted);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description h1,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description h2,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description h3,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description h4 {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description blockquote {
+  border-left-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, var(--bg-soft));
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description th,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description td {
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description a,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-host a {
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-category {
+  border-color: var(--gold-border);
+  background: color-mix(in srgb, var(--gold) 12%, var(--bg-soft));
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-share,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description-toggle,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-button-secondary,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-button-social {
+  border-color: var(--line);
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-share:hover,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description-toggle:hover,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-button-secondary:hover,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-button-social:hover {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, var(--bg-card));
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-detail-row {
+  border-color: var(--line);
+  background: var(--bg-soft);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-detail-row > i {
+  background: color-mix(in srgb, var(--gold) 13%, var(--bg-card));
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-detail-label {
+  color: var(--text-muted);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-details::before {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-status {
+  border-color: color-mix(in srgb, #38b981 28%, var(--line));
+  background: color-mix(in srgb, #38b981 10%, var(--bg-card));
+  color: #83d8ad;
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-status.is-past {
+  border-color: var(--gold-border);
+  background: color-mix(in srgb, var(--gold) 10%, var(--bg-card));
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-button-primary {
+  border-color: var(--gold);
+  background: var(--gold-gradient);
+  color: var(--navy-deep);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-button-primary:hover {
+  color: var(--navy-deep);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-rules {
+  border-color: var(--line);
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-banner {
+  border-color: var(--line);
+  background: var(--bg-soft);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-banner::after {
+  background: rgba(0, 0, 0, .08);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-banner-fallback {
+  background:
+    radial-gradient(ellipse, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%),
+    var(--bg-soft);
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-description-wrap.has-fade::after {
+  background: linear-gradient(180deg, transparent, var(--bg-card) 92%);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-state {
+  color: var(--text-muted);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-state h1 {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .event-view-back:hover {
+  border-color: var(--gold-border);
+  color: var(--gold-light);
+}

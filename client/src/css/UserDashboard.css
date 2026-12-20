@@ -1241,3 +1241,500 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =========================================
+   CODESPHERE — SEASONAL DASHBOARD THEMES
+   Append at the bottom of UserDashboard.css
+========================================= */
+
+/* STANDARD LIGHT */
+:root,
+[data-theme="light"] {
+  --user-bg: #f5f7fb;
+  --user-surface: #ffffff;
+  --user-primary: #e34d30;
+  --user-primary-dark: #c83c23;
+  --user-primary-soft: #fff0eb;
+  --user-navy: #142d45;
+  --user-text: #24394d;
+  --user-muted: #748396;
+  --user-border: #e8edf2;
+  --user-card-shadow: 0 12px 35px rgba(28, 48, 69, 0.045);
+}
+
+/* STANDARD DARK */
+[data-theme="dark"] {
+  --user-bg: #091827;
+  --user-surface: #10243a;
+  --user-primary: #f07850;
+  --user-primary-dark: #ff9874;
+  --user-primary-soft: rgba(240, 120, 80, 0.13);
+  --user-navy: #f1f5f9;
+  --user-text: #dce6f0;
+  --user-muted: #9aabba;
+  --user-border: rgba(173, 193, 214, 0.15);
+  --user-card-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* SPRING DARK */
+[data-theme="spring"] {
+  --user-bg: #0b211d;
+  --user-surface: #12352d;
+  --user-primary: #34d399;
+  --user-primary-dark: #6ee7b7;
+  --user-primary-soft: rgba(52, 211, 153, 0.13);
+  --user-navy: #e4fff2;
+  --user-text: #d5eee3;
+  --user-muted: #9bbcaf;
+  --user-border: rgba(110, 231, 183, 0.17);
+  --user-card-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* SUMMER DARK */
+[data-theme="summer"] {
+  --user-bg: #211b0d;
+  --user-surface: #352b14;
+  --user-primary: #fbbf24;
+  --user-primary-dark: #fcd34d;
+  --user-primary-soft: rgba(251, 191, 36, 0.13);
+  --user-navy: #fff6dc;
+  --user-text: #f3e8c9;
+  --user-muted: #c1b18a;
+  --user-border: rgba(251, 191, 36, 0.17);
+  --user-card-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* AUTUMN DARK */
+[data-theme="autumn"] {
+  --user-bg: #24150e;
+  --user-surface: #382117;
+  --user-primary: #fb923c;
+  --user-primary-dark: #fdba74;
+  --user-primary-soft: rgba(251, 146, 60, 0.13);
+  --user-navy: #fff0df;
+  --user-text: #f2dfce;
+  --user-muted: #c4a58e;
+  --user-border: rgba(251, 146, 60, 0.17);
+  --user-card-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* WINTER DARK */
+[data-theme="winter"] {
+  --user-bg: #101d2b;
+  --user-surface: #192d40;
+  --user-primary: #7dd3fc;
+  --user-primary-dark: #bae6fd;
+  --user-primary-soft: rgba(125, 211, 252, 0.13);
+  --user-navy: #eaf6ff;
+  --user-text: #dceaf5;
+  --user-muted: #a2b8ca;
+  --user-border: rgba(125, 211, 252, 0.17);
+  --user-card-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   MAIN DASHBOARD SURFACES
+========================================= */
+
+.user-dashboard-page {
+  background:
+    radial-gradient(
+      ellipse at 74% 0%,
+      color-mix(in srgb, var(--user-primary) 10%, transparent),
+      transparent 34rem
+    ),
+    var(--user-bg);
+  color: var(--user-text);
+}
+
+.user-dashboard-sidebar,
+.user-dashboard-mobile-nav {
+  background: var(--user-surface);
+  border-color: var(--user-border);
+}
+
+.user-dashboard-sidebar {
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.06);
+}
+
+.user-dashboard-sidebar-label,
+.user-dashboard-account span:not(.user-dashboard-account-avatar) {
+  color: var(--user-muted);
+}
+
+.user-dashboard-nav-item {
+  color: var(--user-muted);
+}
+
+.user-dashboard-nav-item:hover,
+.user-dashboard-nav-item.active {
+  background: color-mix(in srgb, var(--user-primary) 13%, var(--user-surface));
+  color: var(--user-primary);
+}
+
+.user-dashboard-nav-item.active::before {
+  background: linear-gradient(
+    180deg,
+    var(--user-primary-dark),
+    var(--user-primary)
+  );
+}
+
+.user-dashboard-account strong {
+  color: var(--user-navy);
+}
+
+.user-dashboard-sidebar-bottom {
+  border-color: var(--user-border);
+}
+
+/* =========================================
+   HEADINGS AND BUTTONS
+========================================= */
+
+.dashboard-page-kicker {
+  color: var(--user-primary);
+}
+
+.dashboard-page-heading h1,
+.dashboard-section-heading h2 {
+  color: var(--user-navy);
+}
+
+.dashboard-page-heading p,
+.dashboard-section-heading p {
+  color: var(--user-muted);
+}
+
+.dashboard-primary-button {
+  background: var(--user-primary);
+  color: #10243a;
+  box-shadow: 0 5px 13px color-mix(in srgb, var(--user-primary) 20%, transparent);
+}
+
+.dashboard-primary-button:hover {
+  background: var(--user-primary-dark);
+  color: #10243a;
+}
+
+.dashboard-secondary-button {
+  border-color: var(--user-border);
+  background: var(--user-surface);
+  color: var(--user-navy);
+}
+
+.dashboard-secondary-button:hover {
+  border-color: var(--user-primary);
+  background: var(--user-primary-soft);
+  color: var(--user-primary);
+}
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.dashboard-loading-card,
+.dashboard-content-section,
+.dashboard-events-overview,
+.dashboard-overview-badges-block,
+.profile-sidebar-leaderboard-card {
+  border-color: var(--user-border);
+  background: var(--user-surface);
+  color: var(--user-text);
+  box-shadow: var(--user-card-shadow);
+}
+
+.dashboard-loading-card strong,
+.dashboard-events-overview h2,
+.dashboard-overview-badges-header h2,
+.dashboard-event-body h3,
+.dashboard-event-date-badge strong,
+.dashboard-events-stat > strong,
+.dashboard-empty-state h2 {
+  color: var(--user-navy);
+}
+
+.dashboard-loading-card p,
+.dashboard-events-overview > p,
+.dashboard-overview-badges-header p,
+.dashboard-event-description,
+.dashboard-event-meta {
+  color: var(--user-muted);
+}
+
+.dashboard-loading-spinner {
+  border-color: var(--user-primary-soft);
+  border-top-color: var(--user-primary);
+}
+
+.dashboard-overview-badges-icon {
+  background: var(--user-primary-soft);
+  color: var(--user-primary);
+}
+
+/* =========================================
+   PROFILE COMPLETION
+========================================= */
+
+.profile-completion-card .profile-complete-action-button {
+  background: var(--user-primary);
+  color: #10243a;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--user-primary) 20%, transparent);
+}
+
+.profile-completion-card .profile-complete-action-button:hover {
+  background: var(--user-primary-dark);
+  color: #10243a;
+}
+
+/* =========================================
+   EVENT FILTERS
+========================================= */
+
+.dashboard-events-stat {
+  border-color: var(--user-border);
+  background: var(--user-surface);
+  color: var(--user-text);
+}
+
+.dashboard-events-stat:hover,
+.dashboard-events-stat.active {
+  border-color: var(--user-primary);
+  background: var(--user-primary-soft);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--user-primary) 10%, transparent);
+}
+
+.dashboard-events-stat > span:nth-child(2) {
+  color: var(--user-muted);
+}
+
+.dashboard-events-stat:focus-visible,
+.user-dashboard-nav-item:focus-visible,
+.dashboard-event-link:focus-visible,
+.dashboard-primary-button:focus-visible,
+.dashboard-secondary-button:focus-visible {
+  outline-color: color-mix(in srgb, var(--user-primary) 55%, transparent);
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.dashboard-empty-state,
+.dashboard-filter-empty {
+  border-color: var(--user-border);
+  background: color-mix(in srgb, var(--user-surface) 85%, var(--user-bg));
+  color: var(--user-text);
+}
+
+.dashboard-empty-icon {
+  background: var(--user-primary-soft);
+  color: var(--user-primary);
+}
+
+.dashboard-empty-state h2,
+.dashboard-filter-empty strong {
+  color: var(--user-navy);
+}
+
+.dashboard-empty-state p,
+.dashboard-filter-empty p {
+  color: var(--user-muted);
+}
+
+.dashboard-filter-empty > i {
+  color: var(--user-primary);
+}
+
+/* =========================================
+   EVENT CARDS
+========================================= */
+
+.dashboard-event-card {
+  border-color: var(--user-border);
+  background: var(--user-surface);
+  box-shadow: var(--user-card-shadow);
+}
+
+.dashboard-event-card:hover {
+  border-color: var(--user-primary);
+}
+
+.dashboard-event-visual {
+  background: var(--user-primary-soft);
+}
+
+.dashboard-event-image-placeholder {
+  background: linear-gradient(
+    145deg,
+    var(--user-primary-soft),
+    var(--user-surface)
+  );
+  color: var(--user-primary);
+}
+
+.dashboard-event-category {
+  color: var(--user-primary);
+}
+
+.dashboard-event-date-badge {
+  border-color: var(--user-border);
+  background: var(--user-surface);
+}
+
+.dashboard-event-date-badge strong {
+  color: var(--user-navy);
+}
+
+.dashboard-event-date-badge span {
+  color: var(--user-primary);
+}
+
+.dashboard-event-meta span {
+  border-color: var(--user-border);
+  background: color-mix(in srgb, var(--user-surface) 90%, var(--user-bg));
+  color: var(--user-muted);
+}
+
+.dashboard-event-meta i,
+.dashboard-event-link {
+  color: var(--user-primary);
+}
+
+.dashboard-event-link:hover {
+  color: var(--user-primary-dark);
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+.user-dashboard-mobile-item {
+  color: var(--user-muted);
+}
+
+.user-dashboard-mobile-item.active {
+  background: var(--user-primary-soft);
+  color: var(--user-primary);
+}
+
+/* =========================================
+   ERROR STATE
+========================================= */
+
+.dashboard-error {
+  border-color: color-mix(in srgb, #ef7777 35%, var(--user-border));
+  background: color-mix(in srgb, #ef7777 10%, var(--user-surface));
+  color: #e58b8b;
+}
+
+/* =========================================
+   DARK THEME BADGE LEADERBOARD SCROLLBAR
+========================================= */
+
+.profile-sidebar-leaderboard-card .badge-leaderboard-list::-webkit-scrollbar-track {
+  background: var(--user-bg);
+}
+
+.profile-sidebar-leaderboard-card .badge-leaderboard-list::-webkit-scrollbar-thumb {
+  background: var(--user-muted);
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .user-dashboard-page *,
+  .user-dashboard-page *::before,
+  .user-dashboard-page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   DASHBOARD PROFILE SIDEBAR — THEME SUPPORT
+========================================= */
+
+.student-profile-sidebar {
+  color: var(--user-text);
+}
+
+.student-identity-card,
+.profile-sidebar-card {
+  background: var(--user-surface);
+  border: 1px solid var(--user-border);
+  color: var(--user-text);
+  box-shadow: var(--user-card-shadow);
+}
+
+.student-identity-content h2,
+.profile-completion-card h3 {
+  color: var(--user-navy);
+}
+
+.student-identity-content p,
+.student-identity-footer,
+.profile-completion-top,
+.profile-completion-card > p {
+  color: var(--user-muted);
+}
+
+.student-identity-footer {
+  border-top-color: var(--user-border);
+}
+
+.student-identity-public-wrap {
+  border-top-color: var(--user-border);
+}
+
+.student-identity-public-link {
+  color: var(--user-primary);
+  background: var(--user-primary-soft);
+}
+
+.student-identity-public-link:hover {
+  color: var(--user-primary-dark);
+  background: color-mix(
+    in srgb,
+    var(--user-primary) 18%,
+    var(--user-surface)
+  );
+}
+
+.profile-progress-track {
+  background: color-mix(
+    in srgb,
+    var(--user-muted) 20%,
+    var(--user-surface)
+  );
+}
+
+.profile-progress-fill {
+  background: linear-gradient(
+    90deg,
+    var(--user-primary),
+    var(--user-primary-dark)
+  );
+}
+
+.profile-completion-card .profile-complete-action-button {
+  background: var(--user-primary);
+  color: #10243a;
+}
+
+.profile-completion-card .profile-complete-action-button:hover {
+  background: var(--user-primary-dark);
+  color: #10243a;
+}
+
+.profile-photo-hover-overlay {
+  background: color-mix(in srgb, var(--user-surface) 88%, transparent);
+  color: var(--user-navy);
+}
+
+.student-avatar:focus-visible {
+  outline: 3px solid var(--user-primary);
+  outline-offset: 4px;
+}

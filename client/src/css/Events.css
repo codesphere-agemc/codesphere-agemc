@@ -1,9 +1,10 @@
 
 /* ========================================
    CodeSphere — Events
-   Pale Blue / White / Navy / Orange
+   Seven Theme Support
 ======================================== */
 
+/* Theme variables: Standard Light */
 .events-section,
 .events-page {
   --event-bg: #f1f7fc;
@@ -13,22 +14,123 @@
   --event-text: #153653;
   --event-muted: #526b81;
   --event-border: #e1eaf2;
+  --event-soft: #fff3ee;
+  --event-shadow: 0 8px 24px rgba(21, 54, 83, 0.055);
+  --event-shadow-hover: 0 16px 36px rgba(21, 54, 83, 0.11);
+  --event-banner: #edf3f8;
+  --event-arrow-bg: #fff7f3;
+  --event-arrow-border: #f3d8cf;
+  --event-category-text: #b9361d;
 
   color: var(--event-text);
 }
 
-/* Main section background */
+/* Standard Dark */
+:root[data-theme="dark"] .events-section,
+:root[data-theme="dark"] .events-page {
+  --event-bg: #091827;
+  --event-card: #142a40;
+  --event-accent: #f05a36;
+  --event-accent-dark: #ff7957;
+  --event-text: #edf4fb;
+  --event-muted: #a6b8c9;
+  --event-border: rgba(255, 255, 255, 0.1);
+  --event-soft: rgba(240, 90, 54, 0.12);
+  --event-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  --event-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.3);
+  --event-banner: #1b344b;
+  --event-arrow-bg: rgba(240, 90, 54, 0.12);
+  --event-arrow-border: rgba(240, 90, 54, 0.28);
+  --event-category-text: #ff9b80;
+}
+
+/* Spring Dark */
+:root[data-theme="spring"] .events-section,
+:root[data-theme="spring"] .events-page {
+  --event-bg: #0b211e;
+  --event-card: #142e28;
+  --event-accent: #34d399;
+  --event-accent-dark: #6ee7b7;
+  --event-text: #e9fff5;
+  --event-muted: #a7c8b8;
+  --event-border: rgba(110, 231, 183, 0.15);
+  --event-soft: rgba(52, 211, 153, 0.12);
+  --event-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  --event-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.3);
+  --event-banner: #1b3a30;
+  --event-arrow-bg: rgba(52, 211, 153, 0.1);
+  --event-arrow-border: rgba(52, 211, 153, 0.28);
+  --event-category-text: #8df0c5;
+}
+
+/* Summer Dark */
+:root[data-theme="summer"] .events-section,
+:root[data-theme="summer"] .events-page {
+  --event-bg: #241d0c;
+  --event-card: #332912;
+  --event-accent: #fbbf24;
+  --event-accent-dark: #fcd66d;
+  --event-text: #fff8e6;
+  --event-muted: #d1c29b;
+  --event-border: rgba(251, 191, 36, 0.16);
+  --event-soft: rgba(251, 191, 36, 0.12);
+  --event-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --event-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.32);
+  --event-banner: #453718;
+  --event-arrow-bg: rgba(251, 191, 36, 0.1);
+  --event-arrow-border: rgba(251, 191, 36, 0.28);
+  --event-category-text: #ffe08a;
+}
+
+/* Autumn Dark */
+:root[data-theme="autumn"] .events-section,
+:root[data-theme="autumn"] .events-page {
+  --event-bg: #24150e;
+  --event-card: #352116;
+  --event-accent: #fb923c;
+  --event-accent-dark: #fdba74;
+  --event-text: #fff2e7;
+  --event-muted: #d1b19a;
+  --event-border: rgba(251, 146, 60, 0.16);
+  --event-soft: rgba(251, 146, 60, 0.12);
+  --event-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --event-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.32);
+  --event-banner: #482c1c;
+  --event-arrow-bg: rgba(251, 146, 60, 0.1);
+  --event-arrow-border: rgba(251, 146, 60, 0.28);
+  --event-category-text: #ffc18e;
+}
+
+/* Winter Dark */
+:root[data-theme="winter"] .events-section,
+:root[data-theme="winter"] .events-page {
+  --event-bg: #101d2b;
+  --event-card: #1a2d40;
+  --event-accent: #7dd3fc;
+  --event-accent-dark: #bae6fd;
+  --event-text: #eff8ff;
+  --event-muted: #a9bfd1;
+  --event-border: rgba(125, 211, 252, 0.16);
+  --event-soft: rgba(125, 211, 252, 0.12);
+  --event-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --event-shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.32);
+  --event-banner: #243c52;
+  --event-arrow-bg: rgba(125, 211, 252, 0.1);
+  --event-arrow-border: rgba(125, 211, 252, 0.28);
+  --event-category-text: #bae6fd;
+}
+
+/* ========================================
+   Main Section
+======================================== */
 
 .events-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(4rem, 7vw, 6.5rem) 0;
-  /* Fully transparent so the page's background video shows through */
   background: transparent;
 }
-
-/* Subtle background accents */
 
 .events-section::before,
 .events-section::after {
@@ -41,23 +143,12 @@
   pointer-events: none;
   filter: blur(85px);
   opacity: 0.22;
-  /* Hidden: the section is transparent over the video */
   display: none;
 }
 
-.events-section::before {
-  top: 12%;
-  left: -180px;
-  background: #b9dcf6;
-}
-
-.events-section::after {
-  right: -180px;
-  bottom: 5%;
-  background: #ffd8cb;
-}
-
-/* Section heading */
+/* ========================================
+   Heading
+======================================== */
 
 .events-heading {
   max-width: 760px;
@@ -68,7 +159,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #f05a36;
+  color: var(--event-accent);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -79,7 +170,7 @@
   width: 28px;
   height: 2px;
   border-radius: 2px;
-  background: #f05a36;
+  background: var(--event-accent);
 }
 
 .events-title,
@@ -94,7 +185,7 @@
 }
 
 .events-section .gold-text {
-  color: #ed5837;
+  color: var(--event-accent);
 }
 
 .events-subtitle {
@@ -105,7 +196,9 @@
   line-height: 1.8;
 }
 
-/* Responsive event grid */
+/* ========================================
+   Event Grid
+======================================== */
 
 .events-cards-grid {
   display: grid;
@@ -114,8 +207,6 @@
   gap: 18px;
   width: 100%;
 }
-
-/* EventCard is wrapped in a React Router Link */
 
 .events-cards-grid > a {
   display: flex;
@@ -130,7 +221,9 @@
   outline-offset: 4px;
 }
 
-/* Event card */
+/* ========================================
+   Event Card
+======================================== */
 
 .published-event-card {
   display: flex;
@@ -142,7 +235,7 @@
   border: 1px solid var(--event-border);
   border-radius: 15px;
   background: var(--event-card);
-  box-shadow: 0 8px 24px rgba(21, 54, 83, 0.055);
+  box-shadow: var(--event-shadow);
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
@@ -151,7 +244,8 @@
 
 .events-cards-grid > a:hover .published-event-card {
   transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(21, 54, 83, 0.11);
+  border-color: var(--event-accent);
+  box-shadow: var(--event-shadow-hover);
 }
 
 .events-cards-grid > a:hover .published-event-arrow {
@@ -160,7 +254,9 @@
   color: #ffffff;
 }
 
-/* Event banner */
+/* ========================================
+   Event Banner
+======================================== */
 
 .published-event-banner {
   position: relative;
@@ -174,7 +270,7 @@
   overflow: hidden;
   isolation: isolate;
   border-radius: 12px;
-  background: #edf3f8;
+  background: var(--event-banner);
 }
 
 .published-event-banner-blur {
@@ -210,7 +306,7 @@
   padding: 7px 11px;
   border: 1px solid rgba(21, 54, 83, 0.07);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.903);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--event-accent-dark);
   font-size: 0.72rem;
   font-weight: 800;
@@ -219,20 +315,18 @@
 }
 
 .published-event-banner-date-badge .month {
-  margin: 0;
   color: var(--event-accent-dark);
   font-size: 0.7rem;
   font-weight: 800;
 }
 
 .published-event-banner-date-badge .day {
-  margin: 0;
-  color: var(--event-text);
+  color: #153653;
   font-size: 1.35rem;
   line-height: 1.2;
 }
 
-/* Banner image and hover zoom */
+/* Banner image */
 
 .published-event-banner-image {
   display: block;
@@ -250,7 +344,7 @@
   transform: scale(1.04);
 }
 
-/* Fallback when no event image exists */
+/* Fallback banner */
 
 .published-event-banner-fallback {
   display: flex;
@@ -264,10 +358,10 @@
   background:
     radial-gradient(
       ellipse at 50% 40%,
-      rgba(240, 90, 54, 0.1),
+      color-mix(in srgb, var(--event-accent) 12%, transparent),
       transparent 65%
     ),
-    linear-gradient(135deg, #edf4fa, #ffffff);
+    var(--event-banner);
   color: var(--event-text);
 }
 
@@ -287,7 +381,9 @@
   text-transform: uppercase;
 }
 
-/* Card content */
+/* ========================================
+   Card Content
+======================================== */
 
 .published-event-body {
   display: flex;
@@ -303,10 +399,10 @@
   margin-bottom: 10px;
   padding: 5px 9px;
   overflow: hidden;
-  border: 1px solid rgba(240, 90, 54, 0.18);
+  border: 1px solid color-mix(in srgb, var(--event-accent) 25%, transparent);
   border-radius: 6px;
-  background: #fff3ee;
-  color: #b9361d;
+  background: var(--event-soft);
+  color: var(--event-category-text);
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.25px;
@@ -343,7 +439,9 @@
   line-clamp: 2;
 }
 
-/* Event details */
+/* ========================================
+   Event Details
+======================================== */
 
 .published-event-bottom {
   gap: 12px;
@@ -356,7 +454,7 @@
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  color: #435b70;
+  color: var(--event-muted);
   font-size: 0.74rem;
   line-height: 1.5;
 }
@@ -372,10 +470,10 @@
 .published-event-meta i {
   flex: 0 0 auto;
   margin-top: 2px;
-  color: var(--event-accent-dark);
+  color: var(--event-accent);
 }
 
-/* Arrow affordance */
+/* Arrow */
 
 .published-event-arrow {
   display: grid;
@@ -383,9 +481,9 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid #f3d8cf;
+  border: 1px solid var(--event-arrow-border);
   border-radius: 50%;
-  background: #fff7f3;
+  background: var(--event-arrow-bg);
   color: var(--event-accent-dark);
   transition:
     background-color 0.2s ease,
@@ -393,7 +491,9 @@
     color 0.2s ease;
 }
 
-/* Loading, errors, and empty states */
+/* ========================================
+   Loading / Error / Empty States
+======================================== */
 
 .events-status {
   padding: 28px 0;
@@ -402,7 +502,9 @@
   line-height: 1.7;
 }
 
-/* View all events */
+/* ========================================
+   View All Events
+======================================== */
 
 .events-view-all {
   display: flex;
@@ -424,7 +526,7 @@
   font-size: 0.88rem;
   font-weight: 800;
   text-decoration: none;
-  box-shadow: 0 6px 16px rgba(240, 90, 54, 0.16);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--event-accent) 18%, transparent);
   transition:
     transform 0.2s ease,
     background-color 0.2s ease,
@@ -436,7 +538,7 @@
   border-color: var(--event-accent-dark);
   background: var(--event-accent-dark);
   color: #ffffff;
-  box-shadow: 0 9px 22px rgba(217, 67, 36, 0.2);
+  box-shadow: 0 9px 22px color-mix(in srgb, var(--event-accent) 24%, transparent);
 }
 
 .events-view-all-link:focus-visible {
@@ -444,15 +546,163 @@
   outline-offset: 4px;
 }
 
-/* Tablet: three cards per row */
+/* ========================================
+   Events Filter and Search Toolbar
+======================================== */
+
+.events-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.events-category-wrapper {
+  position: relative;
+  display: flex;
+  flex: 0 0 220px;
+  align-items: center;
+  min-width: 0;
+  height: 48px;
+}
+
+.events-category-wrapper > .bi-filter {
+  position: absolute;
+  left: 16px;
+  z-index: 1;
+  pointer-events: none;
+  margin-top: 3px;
+  color: var(--event-accent);
+  font-size: 20px;
+}
+
+.events-category-select {
+  width: 100%;
+  height: 48px;
+  min-height: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--event-border);
+  border-radius: 10px;
+  background: var(--event-card);
+  color: var(--event-text);
+  padding: 0 42px 0 44px;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.events-category-select:focus {
+  border-color: var(--event-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--event-accent) 14%, transparent);
+}
+
+.events-category-select option {
+  background: var(--event-card);
+  color: var(--event-text);
+}
+
+.events-category-arrow {
+  position: absolute;
+  right: 16px;
+  pointer-events: none;
+  color: var(--event-muted);
+  font-size: 12px;
+}
+
+.events-toolbar .events-search-wrapper {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+/* ========================================
+   Event Phase Badges
+======================================== */
+
+.event-phase-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.phase-live {
+  color: #16a34a;
+}
+
+.phase-upcoming {
+  color: #f2551d;
+}
+
+.phase-ended {
+  color: #8995a3;
+}
+
+.phase-live .event-phase-dot {
+  animation: event-live-pulse 1.6s infinite;
+}
+
+@keyframes event-live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(22, 163, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+}
+
+.event-phase-badge {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 12px rgba(16, 36, 58, 0.15);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.published-event-card.is-live {
+  box-shadow:
+    0 0 0 2px rgba(22, 163, 74, 0.55),
+    0 12px 30px rgba(22, 163, 74, 0.18);
+}
+
+.published-event-card.is-ended .published-event-banner-image {
+  filter: grayscale(0.55);
+}
+
+.published-event-card.is-ended {
+  opacity: 0.9;
+}
+
+/* ========================================
+   Responsive Layout
+======================================== */
 
 @media (max-width: 1198px) {
   .events-cards-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-
-/* Smaller tablet: two cards per row */
 
 @media (max-width: 992px) {
   .events-section {
@@ -474,7 +724,18 @@
   }
 }
 
-/* Mobile: one card per row */
+@media (max-width: 600px) {
+  .events-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .events-category-wrapper {
+    flex: none;
+    width: 100%;
+  }
+}
 
 @media (max-width: 575px) {
   .events-section {
@@ -514,7 +775,9 @@
   }
 }
 
-/* Reduced motion */
+/* ========================================
+   Reduced Motion
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .published-event-card,
@@ -522,6 +785,10 @@
   .published-event-arrow,
   .events-view-all-link {
     transition: none;
+  }
+
+  .phase-live .event-phase-dot {
+    animation: none;
   }
 
   .events-cards-grid > a:hover .published-event-card,
@@ -532,134 +799,159 @@
   }
 }
 
+
 /* ========================================
-   Events Filter and Search Toolbar
+   EVENT PHASE BADGES — SEASONAL ACCENTS
 ======================================== */
 
-.events-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  margin-bottom: 16px;
+:root[data-theme="dark"] .phase-upcoming,
+:root[data-theme="dark"] .events-phase-chip.phase-upcoming {
+  color: #f05a36;
 }
 
-/* Category filter */
-
-.events-category-wrapper {
-  position: relative;
-  display: flex;
-  flex: 0 0 220px;
-  align-items: center;
-  min-width: 0;
-  height: 48px;
+:root[data-theme="spring"] .phase-upcoming,
+:root[data-theme="spring"] .events-phase-chip.phase-upcoming {
+  color: #34d399;
 }
 
-.events-category-wrapper > .bi-filter {
-  position: absolute;
-  left: 16px;
-  z-index: 1;
-  pointer-events: none;
-  margin-top: 3px;
-  font-size: 20px;
+:root[data-theme="summer"] .phase-upcoming,
+:root[data-theme="summer"] .events-phase-chip.phase-upcoming {
+  color: #fbbf24;
 }
 
-.events-category-select {
-  width: 100%;
-  height: 48px;
-  min-height: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  border: 1px solid var(--event-border);
-  border-radius: 10px;
-  background: #ffffff;
+:root[data-theme="autumn"] .phase-upcoming,
+:root[data-theme="autumn"] .events-phase-chip.phase-upcoming {
+  color: #fb923c;
+}
+
+:root[data-theme="winter"] .phase-upcoming,
+:root[data-theme="winter"] .events-phase-chip.phase-upcoming {
+  color: #7dd3fc;
+}
+
+/* Keep upcoming badge text readable */
+.event-phase-badge.phase-upcoming {
+  color: #b45309;
+}
+
+:root[data-theme="spring"] .event-phase-badge.phase-upcoming {
+  color: #047857;
+}
+
+:root[data-theme="summer"] .event-phase-badge.phase-upcoming {
+  color: #92400e;
+}
+
+:root[data-theme="autumn"] .event-phase-badge.phase-upcoming {
+  color: #c2410c;
+}
+
+:root[data-theme="winter"] .event-phase-badge.phase-upcoming {
+  color: #0369a1;
+}
+
+/* Preserve live and ended status colours */
+.phase-live {
+  color: #16a34a;
+}
+
+.phase-ended {
+  color: #8995a3;
+}
+
+/* =========================================================
+   EVENTS — FINAL SEASONAL THEME REFINEMENTS
+========================================================= */
+
+.events-section,
+.events-page {
   color: var(--event-text);
-  padding: 0 42px 0 44px;
-  font: inherit;
-  font-size: 0.88rem;
-  cursor: pointer;
-  outline: none;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
-.events-category-select:focus {
+/* Consistent card surfaces */
+.published-event-card {
+  background: var(--event-card);
+  border-color: var(--event-border);
+}
+
+.published-event-card:hover {
   border-color: var(--event-accent);
-  box-shadow: 0 0 0 3px rgba(240, 90, 54, 0.12);
 }
 
-.events-category-arrow {
-  position: absolute;
-  right: 16px;
-  pointer-events: none;
-  font-size: 12px;
+/* Improve banner date badge */
+.published-event-banner-date-badge {
+  background: var(--event-card);
+  border-color: var(--event-border);
+  color: var(--event-accent-dark);
 }
 
-/* Search box */
-
-.events-toolbar .events-search-wrapper {
-  flex: 1;
-  min-width: 0;
-  margin-bottom: 0;
+.published-event-banner-date-badge .month {
+  color: var(--event-accent-dark);
 }
 
-/* Mobile toolbar */
-
-@media (max-width: 600px) {
-  .events-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .events-category-wrapper {
-    flex: none;
-    width: 100%;
-  }
+.published-event-banner-date-badge .day {
+  color: var(--event-text);
 }
 
-/* Event status: green = live, orange = upcoming, grey = ended. */
-.event-phase-dot {
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.phase-live { color: #16a34a; }
-.phase-upcoming { color: #f2551d; }
-.phase-ended { color: #6b7785; }
-.phase-live .event-phase-dot { animation: event-live-pulse 1.6s infinite; }
-@keyframes event-live-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, .55); }
-  70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+/* Improve category and metadata contrast */
+.published-event-category {
+  background: var(--event-soft);
+  color: var(--event-category-text);
 }
 
-.event-phase-badge {
-  position: absolute;
-  z-index: 2;
-  top: 10px;
-  right: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .94);
-  box-shadow: 0 4px 12px rgba(16, 36, 58, .15);
-  font-size: .7rem;
-  font-weight: 800;
-  letter-spacing: .6px;
-  text-transform: uppercase;
+.published-event-meta {
+  color: var(--event-muted);
 }
 
-.published-event-card.is-live { box-shadow: 0 0 0 2px rgba(22, 163, 74, .55), 0 12px 30px rgba(22, 163, 74, .18); }
-.published-event-card.is-ended .published-event-banner-image { filter: grayscale(.55); }
-.published-event-card.is-ended { opacity: .9; }
+/* Buttons */
+.events-view-all-link {
+  background: var(--event-accent);
+  border-color: var(--event-accent);
+  color: #101923;
+}
 
-@media (prefers-reduced-motion: reduce) {
-  .phase-live .event-phase-dot { animation: none; }
+.events-view-all-link:hover {
+  background: var(--event-accent-dark);
+  border-color: var(--event-accent-dark);
+  color: #101923;
+}
+
+/* Search and filter */
+.events-category-select {
+  background: var(--event-card);
+  border-color: var(--event-border);
+  color: var(--event-text);
+}
+
+.events-category-select option {
+  background: var(--event-card);
+  color: var(--event-text);
+}
+
+/* Upcoming phase accent */
+:root[data-theme="dark"] .phase-upcoming {
+  color: #ff7957;
+}
+
+:root[data-theme="spring"] .phase-upcoming {
+  color: #6ee7b7;
+}
+
+:root[data-theme="summer"] .phase-upcoming {
+  color: #fcd66d;
+}
+
+:root[data-theme="autumn"] .phase-upcoming {
+  color: #fdba74;
+}
+
+:root[data-theme="winter"] .phase-upcoming {
+  color: #bae6fd;
+}
+
+/* Accessibility */
+.events-section :is(a, button, select):focus-visible,
+.events-page :is(a, button, select, input):focus-visible {
+  outline-color: var(--event-accent);
+  outline-offset: 3px;
 }

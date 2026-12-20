@@ -245,3 +245,175 @@
 .rec-rich th, .rec-rich td { padding: 6px 10px; border: 1px solid var(--rec-line); text-align: left; }
 
 .rec-head-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* =========================================================
+   CODESPHERE — RECRUITMENT & INTERVIEWS THEME SUPPORT
+========================================================= */
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-page {
+  --rec-navy: var(--text-main);
+  --rec-orange: var(--gold);
+  --rec-orange-soft: color-mix(in srgb, var(--gold) 13%, transparent);
+  --rec-line: var(--line);
+  --rec-muted: var(--text-muted);
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-btn:not(.rec-btn-primary) ,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-icon-btn,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-seg,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-card,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-empty,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-facts > div,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-section,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-apply,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-fieldset,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-admin-row {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-card-body h2,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-section h2,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-apply h2,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-editor h1,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-admin-head h1,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-admin-main h2 {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-card-body p,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-section p,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-applicant-note,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-rich {
+  color: var(--text-muted);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-roles article,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-check {
+  background: var(--bg-soft);
+  border-color: var(--line);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-roles h3,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-type-pick strong,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-check strong {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-type-pick label {
+  border-color: var(--line);
+  background: var(--bg-card);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-type-pick label.on {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, var(--bg-card));
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-type-pick label:focus-within {
+  outline-color: var(--gold);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-fieldset input,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-fieldset select,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-fieldset textarea,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-apply-form select,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-apply-form textarea,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-applicant select,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-admin-review textarea {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-fieldset input::placeholder,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-fieldset textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-fieldset label,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-apply-form label {
+  color: var(--text-muted);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-check {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-applicant {
+  border-color: var(--line);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-rich h1,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-rich h2,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-rich h3,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-rich h4 {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-rich code {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-rich th,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-rich td {
+  border-color: var(--line);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-link,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-org,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-roles h3 small,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-timeline small {
+  color: var(--gold);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-btn-primary {
+  background: var(--gold-gradient);
+  color: #101923;
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-btn-primary:hover:not(:disabled) {
+  color: #101923;
+  filter: brightness(1.08);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-btn:not(.rec-btn-primary):hover:not(:disabled),
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-icon-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-seg button.on {
+  background: var(--gold);
+  color: #101923;
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-banner-pick {
+  background: var(--bg-soft);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-banner-pick:hover {
+  border-color: var(--gold);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-callout.warn {
+  background: color-mix(in srgb, #f59e0b 12%, var(--bg-card));
+  border-color: color-mix(in srgb, #f59e0b 35%, var(--line));
+  color: #fbbf24;
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-apply {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .2);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-btn:focus-visible,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .rec-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}

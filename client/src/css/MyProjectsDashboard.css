@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    My Projects & Milestones Dashboard Styles
    ========================================================================== */
@@ -575,5 +576,307 @@
 @media (max-width: 380px) {
   .my-projects-header-actions {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   MY PROJECTS DASHBOARD — CODESPHERE SEASONAL THEME SUPPORT
+   ========================================================================== */
+
+:root {
+  --mpd-bg: #f8fafc;
+  --mpd-surface: #ffffff;
+  --mpd-surface-soft: #f1f5f9;
+  --mpd-text: #153653;
+  --mpd-muted: #64748b;
+  --mpd-border: #e2e8f0;
+  --mpd-accent: #df542f;
+  --mpd-accent-soft: rgba(223, 84, 47, 0.1);
+  --mpd-icon-bg: rgba(21, 54, 83, 0.1);
+  --mpd-icon-color: #153653;
+  --mpd-shadow: 0 4px 20px rgba(21, 54, 83, 0.04);
+}
+
+/* Standard Light */
+:root[data-theme="light"] {
+  --mpd-bg: #f8fafc;
+  --mpd-surface: #ffffff;
+  --mpd-surface-soft: #f1f5f9;
+  --mpd-text: #153653;
+  --mpd-muted: #64748b;
+  --mpd-border: #e2e8f0;
+  --mpd-accent: #df542f;
+  --mpd-accent-soft: rgba(223, 84, 47, 0.1);
+  --mpd-icon-bg: rgba(21, 54, 83, 0.1);
+  --mpd-icon-color: #153653;
+}
+
+/* Standard Dark */
+:root[data-theme="dark"] {
+  --mpd-bg: #14283b;
+  --mpd-surface: #192f44;
+  --mpd-surface-soft: #20384e;
+  --mpd-text: #edf4fa;
+  --mpd-muted: #a4b5c6;
+  --mpd-border: rgba(180, 200, 220, 0.15);
+  --mpd-accent: #ff815c;
+  --mpd-accent-soft: rgba(255, 129, 92, 0.13);
+  --mpd-icon-bg: rgba(255, 129, 92, 0.12);
+  --mpd-icon-color: #ff997b;
+}
+
+/* Spring Dark */
+:root[data-theme="spring"] {
+  --mpd-bg: #142c2b;
+  --mpd-surface: #1b3935;
+  --mpd-surface-soft: #24453f;
+  --mpd-text: #e8f8ef;
+  --mpd-muted: #a8c8b7;
+  --mpd-border: rgba(156, 211, 179, 0.16);
+  --mpd-accent: #55d69a;
+  --mpd-accent-soft: rgba(85, 214, 154, 0.13);
+  --mpd-icon-bg: rgba(85, 214, 154, 0.12);
+  --mpd-icon-color: #75e6ae;
+}
+
+/* Summer Dark */
+:root[data-theme="summer"] {
+  --mpd-bg: #302719;
+  --mpd-surface: #3b3020;
+  --mpd-surface-soft: #4a3b26;
+  --mpd-text: #fff5df;
+  --mpd-muted: #d1bd91;
+  --mpd-border: rgba(238, 195, 111, 0.17);
+  --mpd-accent: #ffc45c;
+  --mpd-accent-soft: rgba(255, 196, 92, 0.13);
+  --mpd-icon-bg: rgba(255, 196, 92, 0.12);
+  --mpd-icon-color: #ffd17d;
+}
+
+/* Autumn Dark */
+:root[data-theme="autumn"] {
+  --mpd-bg: #30221e;
+  --mpd-surface: #3c2b25;
+  --mpd-surface-soft: #4b352c;
+  --mpd-text: #fff0e8;
+  --mpd-muted: #d0aa98;
+  --mpd-border: rgba(222, 156, 119, 0.17);
+  --mpd-accent: #ed9566;
+  --mpd-accent-soft: rgba(237, 149, 102, 0.13);
+  --mpd-icon-bg: rgba(237, 149, 102, 0.12);
+  --mpd-icon-color: #f4ad83;
+}
+
+/* Winter Dark */
+:root[data-theme="winter"] {
+  --mpd-bg: #182738;
+  --mpd-surface: #203449;
+  --mpd-surface-soft: #294158;
+  --mpd-text: #edf6ff;
+  --mpd-muted: #a8bfd3;
+  --mpd-border: rgba(166, 204, 235, 0.17);
+  --mpd-accent: #8bc9f5;
+  --mpd-accent-soft: rgba(139, 201, 245, 0.13);
+  --mpd-icon-bg: rgba(139, 201, 245, 0.12);
+  --mpd-icon-color: #a8d8fa;
+}
+
+/* Apply theme surfaces and typography */
+:root[data-theme]:not([data-theme="light"]) .my-projects-block,
+:root[data-theme]:not([data-theme="light"]) .my-projects-badges-block {
+  background: var(--mpd-surface);
+  border-color: var(--mpd-border);
+  box-shadow: var(--mpd-shadow);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-section-title h2,
+:root[data-theme]:not([data-theme="light"]) .my-projects-section-subtitle h3,
+:root[data-theme]:not([data-theme="light"]) .my-projects-empty-state h3,
+:root[data-theme]:not([data-theme="light"]) .my-projects-guided-info h4 {
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-section-title p,
+:root[data-theme]:not([data-theme="light"]) .my-projects-section-subtitle p,
+:root[data-theme]:not([data-theme="light"]) .my-projects-guided-meta,
+:root[data-theme]:not([data-theme="light"]) .my-projects-loading {
+  color: var(--mpd-muted);
+}
+
+/* Section icons */
+:root[data-theme]:not([data-theme="light"]) .my-projects-title-icon {
+  background: var(--mpd-accent-soft);
+  color: var(--mpd-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-title-icon.badges-icon {
+  background: var(--mpd-icon-bg);
+  color: var(--mpd-icon-color);
+}
+
+/* Filter pills */
+:root[data-theme]:not([data-theme="light"]) .my-projects-filter-pills {
+  background: var(--mpd-surface-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-filter-pill {
+  color: var(--mpd-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-filter-pill:hover {
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-filter-pill.active {
+  background: var(--mpd-surface);
+  color: var(--mpd-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-filter-pill.active .pill-count {
+  background: var(--mpd-accent-soft);
+  color: var(--mpd-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .pill-count {
+  background: rgba(180, 200, 220, 0.12);
+  color: var(--mpd-muted);
+}
+
+/* Invitations banner */
+:root[data-theme]:not([data-theme="light"]) .my-projects-invites-banner {
+  background: color-mix(in srgb, var(--mpd-accent) 9%, var(--mpd-surface));
+  border-color: color-mix(in srgb, var(--mpd-accent) 30%, transparent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-invites-info {
+  color: var(--mpd-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-invites-info strong {
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-invites-info p {
+  color: var(--mpd-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-invite-chip {
+  background: var(--mpd-surface);
+  border-color: var(--mpd-border);
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-invite-chip:hover {
+  border-color: var(--mpd-accent);
+  color: var(--mpd-accent);
+}
+
+/* Project cards */
+:root[data-theme]:not([data-theme="light"]) .my-project-card-wrapper {
+  background: var(--mpd-bg);
+  border-color: var(--mpd-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-project-card-wrapper:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-project-card-wrapper .ph-card {
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-project-card-wrapper .ph-card h3 {
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-project-card-footer {
+  background: var(--mpd-surface);
+  border-top-color: var(--mpd-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-project-time {
+  color: var(--mpd-muted);
+}
+
+/* Project action buttons */
+:root[data-theme]:not([data-theme="light"]) .my-project-btn-edit {
+  background: var(--mpd-surface-soft);
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-project-btn-edit:hover {
+  background: color-mix(in srgb, var(--mpd-surface-soft) 75%, white);
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-project-btn-view {
+  background: var(--mpd-accent-soft);
+  color: var(--mpd-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-project-btn-view:hover {
+  background: var(--mpd-accent);
+  color: #142233;
+}
+
+/* Review note — retain warning identity */
+:root[data-theme]:not([data-theme="light"]) .my-project-review-note {
+  background: rgba(185, 55, 55, 0.13);
+  border-top-color: rgba(239, 120, 120, 0.2);
+  color: #ffaaaa;
+}
+
+/* Guided projects */
+:root[data-theme]:not([data-theme="light"]) .my-projects-guided-section {
+  border-top-color: var(--mpd-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-guided-item {
+  background: var(--mpd-bg);
+  border-color: var(--mpd-border);
+}
+
+/* Empty state */
+:root[data-theme]:not([data-theme="light"]) .my-projects-empty-state {
+  background: var(--mpd-bg);
+  border-color: var(--mpd-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-empty-icon {
+  background: var(--mpd-accent-soft);
+  color: var(--mpd-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-empty-state h3 {
+  color: var(--mpd-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .my-projects-empty-state p {
+  color: var(--mpd-muted);
+}
+
+/* Keyboard accessibility */
+.my-projects-filter-pill:focus-visible,
+.my-projects-invite-chip:focus-visible,
+.my-project-btn-edit:focus-visible,
+.my-project-btn-view:focus-visible {
+  outline: 2px solid var(--mpd-accent);
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .my-project-card-wrapper,
+  .my-projects-filter-pill,
+  .my-projects-invite-chip,
+  .my-project-btn-edit,
+  .my-project-btn-view {
+    transition: none;
+  }
+
+  .my-project-card-wrapper:hover,
+  .my-projects-invite-chip:hover {
+    transform: none;
   }
 }

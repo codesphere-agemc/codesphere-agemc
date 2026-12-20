@@ -1,6 +1,8 @@
+
 /* ============================================================
-   PUBLIC MEMBER PROFILE — gradient hero + editorial two-column layout
-   ============================================================ */
+   CODESPHERE — PUBLIC MEMBER PROFILE
+   Premium gradient hero + editorial two-column layout
+============================================================ */
 
 .member-profile-page {
   --mp-navy: #0c2033;
@@ -50,7 +52,9 @@
   color: var(--mp-coral);
 }
 
-/* ---------- Hero ---------- */
+/* ============================================================
+   HERO
+============================================================ */
 
 .member-profile-hero {
   position: relative;
@@ -261,11 +265,11 @@
   background: rgba(7, 18, 31, 0.32);
 }
 
-.member-profile-stats>div {
+.member-profile-stats > div {
   min-width: 0;
 }
 
-.member-profile-stats>div:not(:first-child) {
+.member-profile-stats > div:not(:first-child) {
   padding-left: 16px;
   border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -286,7 +290,9 @@
   text-transform: uppercase;
 }
 
-/* ---------- Layout ---------- */
+/* ============================================================
+   MAIN LAYOUT
+============================================================ */
 
 .member-profile-layout {
   display: grid;
@@ -304,7 +310,7 @@
   gap: 18px;
 }
 
-.member-profile-main>.coding-stats-card {
+.member-profile-main > .coding-stats-card {
   margin: 0;
 }
 
@@ -317,7 +323,9 @@
   gap: 18px;
 }
 
-/* ---------- Section cards ---------- */
+/* ============================================================
+   SECTION CARDS
+============================================================ */
 
 .member-profile-section {
   min-width: 0;
@@ -358,7 +366,9 @@
   text-transform: uppercase;
 }
 
-/* ---------- About ---------- */
+/* ============================================================
+   ABOUT
+============================================================ */
 
 .member-profile-bio {
   margin: 0;
@@ -369,7 +379,9 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- Skills ---------- */
+/* ============================================================
+   SKILLS
+============================================================ */
 
 .member-profile-skill-list {
   display: flex;
@@ -451,7 +463,9 @@
   color: #0f7a52;
 }
 
-/* ---------- Academic facts ---------- */
+/* ============================================================
+   ACADEMIC FACTS
+============================================================ */
 
 .member-profile-facts {
   display: grid;
@@ -470,7 +484,7 @@
   background: linear-gradient(150deg, #fbfdff, #f6f9fd);
 }
 
-.member-profile-fact>i {
+.member-profile-fact > i {
   display: grid;
   width: 32px;
   height: 32px;
@@ -482,7 +496,7 @@
   font-size: 14px;
 }
 
-.member-profile-fact>div {
+.member-profile-fact > div {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -505,7 +519,9 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- Projects ---------- */
+/* ============================================================
+   PROJECTS
+============================================================ */
 
 .member-profile-ph-grid {
   display: grid;
@@ -629,7 +645,9 @@
   background: #fff4ef;
 }
 
-/* ---------- Achievements ---------- */
+/* ============================================================
+   ACHIEVEMENTS
+============================================================ */
 
 .member-profile-achievement-list {
   display: grid;
@@ -708,7 +726,9 @@
   background: #fff7df;
 }
 
-/* ---------- Chips / links / misc ---------- */
+/* ============================================================
+   CHIPS / LINKS / MISC
+============================================================ */
 
 .member-profile-chips {
   display: flex;
@@ -753,7 +773,7 @@
   transition: border-color 150ms ease, background 150ms ease;
 }
 
-.member-profile-link-list a>i:first-child {
+.member-profile-link-list a > i:first-child {
   flex: 0 0 auto;
   width: 18px;
   color: var(--mp-coral);
@@ -761,7 +781,7 @@
   text-align: center;
 }
 
-.member-profile-link-list a>span {
+.member-profile-link-list a > span {
   min-width: 0;
   flex: 1;
   overflow: hidden;
@@ -769,7 +789,7 @@
   white-space: nowrap;
 }
 
-.member-profile-link-list a>i:last-child {
+.member-profile-link-list a > i:last-child {
   flex: 0 0 auto;
   color: #9fb0c1;
   font-size: 11px;
@@ -781,7 +801,7 @@
   background: #fff6f1;
 }
 
-.member-profile-link-list a:hover>i:last-child {
+.member-profile-link-list a:hover > i:last-child {
   transform: translate(1px, -1px);
   color: var(--mp-coral);
 }
@@ -803,13 +823,15 @@
   border-top: 0;
 }
 
-.member-profile-badge-card .badge-strip-head>span:first-child {
+.member-profile-badge-card .badge-strip-head > span:first-child {
   font-size: 12.5px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
-/* ---------- Loading / error states ---------- */
+/* ============================================================
+   LOADING / ERROR STATES
+============================================================ */
 
 .member-profile-state {
   min-height: 360px;
@@ -874,7 +896,9 @@ button.member-profile-home-button {
   animation: memberProfileSpin 0.8s linear infinite;
 }
 
-/* ---------- Motion ---------- */
+/* ============================================================
+   MOTION
+============================================================ */
 
 @keyframes memberProfileSpin {
   to {
@@ -906,7 +930,6 @@ button.member-profile-home-button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .member-profile-hero,
   .member-profile-layout {
     animation: none;
@@ -917,7 +940,9 @@ button.member-profile-home-button {
   }
 }
 
-/* ---------- Responsive (container-based so embedded views match) ---------- */
+/* ============================================================
+   RESPONSIVE — CONTAINER BASED
+============================================================ */
 
 @container (max-width: 980px) {
   .member-profile-layout {
@@ -969,7 +994,7 @@ button.member-profile-home-button {
     gap: 12px 6px;
   }
 
-  .member-profile-stats>div:not(:first-child) {
+  .member-profile-stats > div:not(:first-child) {
     border-left: 0;
     padding-left: 0;
   }
@@ -1052,9 +1077,9 @@ button.member-profile-home-button {
   }
 }
 
-/* =========================================
+/* ============================================================
    WHATSAPP-STYLE PROFILE PHOTO LIGHTBOX
-   ========================================= */
+============================================================ */
 
 .member-profile-avatar.is-clickable {
   padding: 0;
@@ -1175,6 +1200,10 @@ button.member-profile-home-button {
   }
 }
 
+/* ============================================================
+   SIDEBAR — PROFILE SOCIAL LINKS AND STATISTICS
+============================================================ */
+
 .member-profile-social--sidebar {
   display: flex;
   flex-wrap: wrap;
@@ -1268,7 +1297,7 @@ button.member-profile-home-button {
   border-color: #f2b8a6;
 }
 
-.member-profile-stats--card>div {
+.member-profile-stats--card > div {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1413,14 +1442,14 @@ button.member-profile-home-button {
   margin: 14px 0 0;
 }
 
-.member-profile-sidebar .student-identity-card>* {
+.member-profile-sidebar .student-identity-card > * {
   box-sizing: border-box;
   width: 100%;
   margin-left: 0;
   margin-right: 0;
 }
 
-.member-profile-sidebar .student-identity-body>*,
+.member-profile-sidebar .student-identity-body > *,
 .member-profile-sidebar .badge-strip,
 .member-profile-sidebar .badge-strip-list {
   width: 100%;
@@ -1457,6 +1486,10 @@ button.member-profile-home-button {
   flex: 1 1 auto;
   min-width: 0;
 }
+
+/* ============================================================
+   REFINED FACTS LAYOUT
+============================================================ */
 
 .member-profile-facts {
   display: grid;
@@ -1694,4 +1727,544 @@ button.member-profile-home-button {
 .member-profile-sidebar .student-identity-body > p:first-of-type {
   color: #e8552f;
   font-weight: 600;
+}
+
+/* ============================================================
+   CODESPHERE — SEVEN THEME SUPPORT
+   Public Member Profile + Profile Sidebar
+============================================================ */
+
+/* ---------- Standard Light ---------- */
+
+.member-profile-page {
+  --mp-page-bg: #f3f7fb;
+  --mp-card: #ffffff;
+  --mp-card-soft: #f8fbff;
+  --mp-text: #183047;
+  --mp-heading: #12293f;
+  --mp-muted: #64748b;
+  --mp-border: #e3eaf2;
+  --mp-accent: #e8552f;
+  --mp-accent-dark: #cf4528;
+  --mp-accent-soft: #fff0e9;
+  --mp-accent-border: #f3c9bd;
+  --mp-shadow: 0 10px 30px rgba(16, 36, 58, 0.05);
+  --mp-input-bg: #ffffff;
+
+  background-color: var(--mp-page-bg);
+  color: var(--mp-text);
+}
+
+/* ---------- Standard Dark ---------- */
+
+:root[data-theme="dark"] .member-profile-page {
+  --mp-page-bg: #091827;
+  --mp-card: #10243a;
+  --mp-card-soft: #142d45;
+  --mp-text: #dce7f2;
+  --mp-heading: #f2f6fb;
+  --mp-muted: #9aacc0;
+  --mp-border: rgba(180, 205, 230, 0.13);
+  --mp-accent: #f07850;
+  --mp-accent-dark: #dc603b;
+  --mp-accent-soft: rgba(240, 120, 80, 0.12);
+  --mp-accent-border: rgba(240, 120, 80, 0.3);
+  --mp-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+  --mp-input-bg: #0d2034;
+}
+
+/* ---------- Spring Dark ---------- */
+
+:root[data-theme="spring"] .member-profile-page {
+  --mp-page-bg: #0b211d;
+  --mp-card: #12352d;
+  --mp-card-soft: #194438;
+  --mp-text: #d9f2e8;
+  --mp-heading: #f0fff8;
+  --mp-muted: #9bc8b5;
+  --mp-border: rgba(120, 220, 175, 0.15);
+  --mp-accent: #34d399;
+  --mp-accent-dark: #10b981;
+  --mp-accent-soft: rgba(52, 211, 153, 0.12);
+  --mp-accent-border: rgba(52, 211, 153, 0.3);
+  --mp-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+  --mp-input-bg: #102e26;
+}
+
+/* ---------- Summer Dark ---------- */
+
+:root[data-theme="summer"] .member-profile-page {
+  --mp-page-bg: #211b0d;
+  --mp-card: #352b14;
+  --mp-card-soft: #40351b;
+  --mp-text: #f8edcf;
+  --mp-heading: #fff8e8;
+  --mp-muted: #c9b98d;
+  --mp-border: rgba(245, 200, 100, 0.16);
+  --mp-accent: #fbbf24;
+  --mp-accent-dark: #d99a12;
+  --mp-accent-soft: rgba(251, 191, 36, 0.12);
+  --mp-accent-border: rgba(251, 191, 36, 0.3);
+  --mp-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+  --mp-input-bg: #2c230f;
+}
+
+/* ---------- Autumn Dark ---------- */
+
+:root[data-theme="autumn"] .member-profile-page {
+  --mp-page-bg: #24150e;
+  --mp-card: #382117;
+  --mp-card-soft: #462a1c;
+  --mp-text: #f5e2d2;
+  --mp-heading: #fff3e8;
+  --mp-muted: #c6a18b;
+  --mp-border: rgba(245, 160, 100, 0.15);
+  --mp-accent: #fb923c;
+  --mp-accent-dark: #e87527;
+  --mp-accent-soft: rgba(251, 146, 60, 0.12);
+  --mp-accent-border: rgba(251, 146, 60, 0.3);
+  --mp-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+  --mp-input-bg: #2e1b12;
+}
+
+/* ---------- Winter Dark ---------- */
+
+:root[data-theme="winter"] .member-profile-page {
+  --mp-page-bg: #101d2b;
+  --mp-card: #192d40;
+  --mp-card-soft: #20384e;
+  --mp-text: #dceafa;
+  --mp-heading: #f2f8ff;
+  --mp-muted: #a3bad0;
+  --mp-border: rgba(160, 205, 245, 0.15);
+  --mp-accent: #7dd3fc;
+  --mp-accent-dark: #38bdf8;
+  --mp-accent-soft: rgba(125, 211, 252, 0.12);
+  --mp-accent-border: rgba(125, 211, 252, 0.3);
+  --mp-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+  --mp-input-bg: #142638;
+}
+
+/* ============================================================
+   THEMED PAGE BACKGROUND
+============================================================ */
+
+.member-profile-page {
+  background:
+    radial-gradient(
+      1000px 440px at 88% -12%,
+      color-mix(in srgb, var(--mp-accent) 10%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      860px 400px at -8% 6%,
+      color-mix(in srgb, var(--mp-accent) 7%, transparent),
+      transparent 60%
+    ),
+    var(--mp-page-bg);
+}
+
+/* ---------- Back navigation ---------- */
+
+.member-profile-back {
+  background: var(--mp-card);
+  border-color: var(--mp-border);
+  color: var(--mp-muted);
+}
+
+.member-profile-back:hover {
+  background: var(--mp-card-soft);
+  border-color: var(--mp-accent-border);
+  color: var(--mp-accent);
+}
+
+/* ============================================================
+   THEMED HERO ACCENTS
+============================================================ */
+
+.member-profile-hero {
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.22),
+    inset 0 3px 0 var(--mp-accent);
+}
+
+.member-profile-joined i,
+.member-profile-section-icon,
+.member-profile-fact > i,
+.member-profile-link-list a > i:first-child {
+  color: var(--mp-accent);
+}
+
+.member-profile-social-link:hover {
+  border-color: var(--mp-accent-border);
+  background: var(--mp-accent-soft);
+}
+
+.member-profile-share-button {
+  background: linear-gradient(
+    135deg,
+    var(--mp-accent),
+    var(--mp-accent-dark)
+  );
+}
+
+.member-profile-share-button:hover {
+  filter: brightness(1.08);
+}
+
+/* ============================================================
+   THEMED MAIN SECTION CARDS
+============================================================ */
+
+.member-profile-section,
+.member-profile-state,
+.member-profile-stats--card,
+.member-profile-sidebar .student-identity-card {
+  background: var(--mp-card);
+  border-color: var(--mp-border);
+  box-shadow: var(--mp-shadow);
+}
+
+.member-profile-section-head h2,
+.member-profile-project h4,
+.member-profile-state h2,
+.member-profile-stats--card strong,
+.member-profile-sidebar .student-identity-body h2,
+.member-profile-sidebar .student-identity-content h2 {
+  color: var(--mp-heading);
+}
+
+.member-profile-bio,
+.member-profile-sidebar .student-identity-body p,
+.member-profile-sidebar .student-identity-content p {
+  color: var(--mp-muted);
+}
+
+/* ============================================================
+   THEMED SKILLS
+============================================================ */
+
+.member-profile-skill {
+  background: var(--mp-card-soft);
+  border-color: var(--mp-border);
+}
+
+.member-profile-skill:hover {
+  background: color-mix(
+    in srgb,
+    var(--mp-card-soft) 75%,
+    var(--mp-accent) 25%
+  );
+  border-color: var(--mp-accent-border);
+}
+
+.member-profile-skill-name {
+  color: var(--mp-text);
+}
+
+/* Keep the skill dot and skill-level text separate */
+.member-profile-skill.is-advanced .member-profile-skill-dot {
+  background: var(--mp-accent);
+}
+
+.member-profile-skill.is-advanced .member-profile-skill-level {
+  color: var(--mp-accent);
+}
+
+/* ============================================================
+   THEMED ACADEMIC FACTS
+============================================================ */
+
+.member-profile-fact {
+  background: var(--mp-card-soft);
+  border-color: var(--mp-border);
+}
+
+.member-profile-fact > i {
+  background: var(--mp-accent-soft);
+}
+
+.member-profile-fact span,
+.member-profile-achievement-copy p {
+  color: var(--mp-muted);
+}
+
+.member-profile-fact strong {
+  color: var(--mp-heading);
+}
+
+/* ============================================================
+   THEMED PROJECT CARDS
+============================================================ */
+
+.member-profile-project {
+  background: var(--mp-card-soft);
+  border-color: var(--mp-border);
+}
+
+.member-profile-project:hover {
+  border-color: var(--mp-accent-border);
+}
+
+.member-profile-project-icon {
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+}
+
+.member-profile-project-type {
+  background: var(--mp-card);
+  color: var(--mp-muted);
+}
+
+.member-profile-project-links a {
+  background: var(--mp-card);
+  border-color: var(--mp-border);
+  color: var(--mp-accent);
+}
+
+.member-profile-project-links a:hover {
+  background: var(--mp-accent-soft);
+  border-color: var(--mp-accent-border);
+}
+
+/* ============================================================
+   THEMED ACHIEVEMENTS
+============================================================ */
+
+.member-profile-achievement {
+  background: color-mix(
+    in srgb,
+    var(--mp-card-soft) 85%,
+    var(--mp-accent) 15%
+  );
+  border-color: var(--mp-accent-border);
+}
+
+.member-profile-achievement-icon {
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+}
+
+.member-profile-achievement-copy h4 {
+  color: var(--mp-heading);
+}
+
+.member-profile-achievement-link {
+  background: var(--mp-card);
+  border-color: var(--mp-accent-border);
+  color: var(--mp-accent);
+}
+
+.member-profile-achievement-link:hover {
+  background: var(--mp-accent-soft);
+  border-color: var(--mp-accent);
+}
+
+/* ============================================================
+   THEMED CHIPS AND LINKS
+============================================================ */
+
+.member-profile-chips span {
+  background: var(--mp-accent-soft);
+  border-color: var(--mp-accent-border);
+  color: var(--mp-accent);
+}
+
+.member-profile-link-list a,
+.member-profile-connect-inline .member-profile-link-list a {
+  background: var(--mp-card-soft);
+  border-color: var(--mp-border);
+  color: var(--mp-text);
+}
+
+.member-profile-link-list a:hover,
+.member-profile-connect-inline .member-profile-link-list a:hover {
+  background: var(--mp-accent-soft);
+  border-color: var(--mp-accent-border);
+  color: var(--mp-accent);
+}
+
+.member-profile-empty {
+  color: var(--mp-muted);
+}
+
+/* ============================================================
+   THEMED PROFILE SIDEBAR
+============================================================ */
+
+.member-profile-sidebar .member-profile-avatar {
+  border-color: var(--mp-accent-soft);
+}
+
+.member-profile-sidebar .student-identity-card {
+  color: var(--mp-text);
+}
+
+.member-profile-sidebar .student-identity-footer {
+  border-color: var(--mp-border);
+  color: var(--mp-muted);
+}
+
+.member-profile-sidebar .student-identity-footer strong {
+  color: var(--mp-heading);
+}
+
+.member-profile-sidebar .student-identity-body > p:first-of-type {
+  color: var(--mp-accent);
+}
+
+.member-profile-sidebar .student-identity-content > p:first-of-type {
+  color: var(--mp-accent);
+}
+
+.member-profile-social--sidebar .member-profile-social-link {
+  background: var(--mp-card-soft);
+  border-color: var(--mp-border);
+  color: var(--mp-text);
+}
+
+.member-profile-social--sidebar .member-profile-social-link:hover {
+  background: var(--mp-accent-soft);
+  border-color: var(--mp-accent-border);
+  color: var(--mp-accent);
+}
+
+.member-profile-connect-inline {
+  border-color: var(--mp-border);
+}
+
+/* Dashboard profile identity card */
+
+.member-profile-sidebar .student-identity-card .student-identity-content h2 {
+  color: var(--mp-heading);
+}
+
+.member-profile-sidebar .student-identity-card .student-identity-content p {
+  color: var(--mp-muted);
+}
+
+.member-profile-sidebar .student-identity-public-wrap {
+  border-color: var(--mp-border);
+}
+
+.member-profile-sidebar .student-identity-public-link {
+  color: var(--mp-accent);
+  border-color: var(--mp-accent-border);
+  background: var(--mp-accent-soft);
+}
+
+/* ============================================================
+   THEMED STATISTICS
+============================================================ */
+
+.member-profile-stats--card > div {
+  background: var(--mp-card-soft);
+}
+
+.member-profile-stats--card span {
+  color: var(--mp-muted);
+}
+
+/* ============================================================
+   THEMED LOADING AND ERROR STATES
+============================================================ */
+
+.member-profile-error-icon {
+  background: var(--mp-accent-soft);
+  color: var(--mp-accent);
+}
+
+.member-profile-spinner {
+  border-color: var(--mp-accent-soft);
+  border-top-color: var(--mp-accent);
+}
+
+.member-profile-home-button {
+  background: linear-gradient(
+    135deg,
+    var(--mp-accent),
+    var(--mp-accent-dark)
+  );
+}
+
+/* ============================================================
+   THEMED KEYBOARD FOCUS
+============================================================ */
+
+.member-profile-share-button:focus-visible,
+.member-profile-back:focus-visible,
+.member-profile-social-link:focus-visible,
+.member-profile-project-links a:focus-visible,
+.member-profile-achievement-link:focus-visible,
+.member-profile-link-list a:focus-visible,
+.member-profile-home-button:focus-visible,
+.member-profile-avatar.is-clickable:focus-visible {
+  outline-color: var(--mp-accent);
+}
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .member-profile-share-button,
+  .member-profile-back,
+  .member-profile-social-link,
+  .member-profile-project,
+  .member-profile-skill,
+  .member-profile-link-list a {
+    transition: none;
+  }
+}
+/* ============================================================
+   MEMBER PROFILE — FINAL THEME REFINEMENTS
+============================================================ */
+
+.member-profile-state p {
+  color: var(--mp-muted);
+}
+
+.member-profile-sidebar .student-identity-public-link {
+  background: var(--mp-accent-soft);
+  border-color: var(--mp-accent-border);
+  color: var(--mp-accent);
+}
+
+.member-profile-sidebar .student-identity-public-link:hover {
+  background: color-mix(
+    in srgb,
+    var(--mp-accent-soft) 70%,
+    var(--mp-accent) 30%
+  );
+  border-color: var(--mp-accent);
+  color: var(--mp-heading);
+}
+
+.member-profile-sidebar .student-identity-card {
+  color: var(--mp-text);
+}
+
+.member-profile-sidebar .student-identity-footer {
+  border-top-color: var(--mp-border);
+}
+
+.member-profile-badge-card {
+  background: var(--mp-card);
+  border-color: var(--mp-border);
+  color: var(--mp-text);
+}
+
+.member-profile-page .coding-stats-card {
+  border-color: var(--mp-border);
+  color: var(--mp-text);
+}
+
+.member-profile-page :is(
+  button,
+  a,
+  input,
+  select,
+  textarea
+):focus-visible {
+  outline-color: var(--mp-accent);
 }

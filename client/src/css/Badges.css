@@ -1225,3 +1225,450 @@
   gap: 8px;
   justify-items: center;
 }
+
+/* ============================================================
+   CODESPHERE BADGES — SIX THEME SUPPORT
+============================================================ */
+
+/* Standard Light */
+:root[data-theme="light"] {
+  --bdg-surface: #ffffff;
+  --bdg-surface-soft: #f8fafc;
+  --bdg-text: #183047;
+  --bdg-heading: #153653;
+  --bdg-muted: #64748b;
+  --bdg-border: #e2e8f0;
+  --bdg-accent: #df542f;
+  --bdg-accent-soft: #fff1e9;
+}
+
+/* Standard Dark */
+:root[data-theme="dark"] {
+  --bdg-surface: #192f44;
+  --bdg-surface-soft: #20384e;
+  --bdg-text: #edf4fa;
+  --bdg-heading: #edf4fa;
+  --bdg-muted: #a4b5c6;
+  --bdg-border: rgba(180, 200, 220, .15);
+  --bdg-accent: #ff815c;
+  --bdg-accent-soft: rgba(255, 129, 92, .13);
+}
+
+/* Spring Dark */
+:root[data-theme="spring"] {
+  --bdg-surface: #1b3935;
+  --bdg-surface-soft: #24453f;
+  --bdg-text: #e8f8ef;
+  --bdg-heading: #e8f8ef;
+  --bdg-muted: #a8c8b7;
+  --bdg-border: rgba(156, 211, 179, .16);
+  --bdg-accent: #55d69a;
+  --bdg-accent-soft: rgba(85, 214, 154, .13);
+}
+
+/* Summer Dark */
+:root[data-theme="summer"] {
+  --bdg-surface: #3b3020;
+  --bdg-surface-soft: #4a3b26;
+  --bdg-text: #fff5df;
+  --bdg-heading: #fff5df;
+  --bdg-muted: #d1bd91;
+  --bdg-border: rgba(238, 195, 111, .17);
+  --bdg-accent: #ffc45c;
+  --bdg-accent-soft: rgba(255, 196, 92, .13);
+}
+
+/* Autumn Dark */
+:root[data-theme="autumn"] {
+  --bdg-surface: #3c2b25;
+  --bdg-surface-soft: #4b352c;
+  --bdg-text: #fff0e8;
+  --bdg-heading: #fff0e8;
+  --bdg-muted: #d0aa98;
+  --bdg-border: rgba(222, 156, 119, .17);
+  --bdg-accent: #ed9566;
+  --bdg-accent-soft: rgba(237, 149, 102, .13);
+}
+
+/* Winter Dark */
+:root[data-theme="winter"] {
+  --bdg-surface: #203449;
+  --bdg-surface-soft: #294158;
+  --bdg-text: #edf6ff;
+  --bdg-heading: #edf6ff;
+  --bdg-muted: #a8bfd3;
+  --bdg-border: rgba(166, 204, 235, .17);
+  --bdg-accent: #8bc9f5;
+  --bdg-accent-soft: rgba(139, 201, 245, .13);
+}
+
+/* Main badge sections */
+:root[data-theme]:not([data-theme="light"]) .bdg-section,
+:root[data-theme]:not([data-theme="light"]) .bdg-modal,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-card {
+  background: var(--bdg-surface);
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+/* General typography */
+:root[data-theme]:not([data-theme="light"]) .bdg-section h2,
+:root[data-theme]:not([data-theme="light"]) .bdg-section h3,
+:root[data-theme]:not([data-theme="light"]) .bdg-tile strong,
+:root[data-theme]:not([data-theme="light"]) .bdg-modal h3,
+:root[data-theme]:not([data-theme="light"]) .badge-toast strong,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-header-text h3,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-subtitle strong,
+:root[data-theme]:not([data-theme="light"]) .adm-staff-item-head strong,
+:root[data-theme]:not([data-theme="light"]) .adm-badge-section-header h4,
+:root[data-theme]:not([data-theme="light"]) .adm-badge-texts strong {
+  color: var(--bdg-heading);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-muted,
+:root[data-theme]:not([data-theme="light"]) .bdg-tile small,
+:root[data-theme]:not([data-theme="light"]) .bdg-panel h3 small,
+:root[data-theme]:not([data-theme="light"]) .bdg-modal-progress small,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-subtitle,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-intro,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-loading,
+:root[data-theme]:not([data-theme="light"]) .adm-staff-item-info small,
+:root[data-theme]:not([data-theme="light"]) .adm-badge-section-header small,
+:root[data-theme]:not([data-theme="light"]) .adm-badge-texts small,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-footer-hint {
+  color: var(--bdg-muted);
+}
+
+/* Skeleton loading */
+:root[data-theme]:not([data-theme="light"]) .bdg-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bdg-surface-soft) 25%,
+    var(--bdg-sd, var(--bdg-surface)) 50%,
+    var(--bdg-surface-soft) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* Badge panels */
+:root[data-theme]:not([data-theme="light"]) .bdg-panel {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-panel h3 i,
+:root[data-theme]:not([data-theme="light"]) .bdg-muted a {
+  color: var(--bdg-accent);
+}
+
+/* Badge tabs */
+:root[data-theme]:not([data-theme="light"]) .bdg-tabs button {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tabs button small {
+  color: var(--bdg-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tabs button.active {
+  background: var(--bdg-accent);
+  border-color: var(--bdg-accent);
+  color: #142233;
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tabs button.active small {
+  color: #142233;
+}
+
+/* Badge tiles */
+:root[data-theme]:not([data-theme="light"]) .bdg-tile {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned {
+  background: var(--bdg-accent-soft);
+  border-color: var(--bdg-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned.tier-bronze,
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned.tier-silver,
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned.tier-gold,
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned.tier-legend {
+  background: var(--bdg-surface-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-pin {
+  color: var(--bdg-accent);
+}
+
+/* Progress bars */
+:root[data-theme]:not([data-theme="light"]) .bdg-bar {
+  background: rgba(180, 200, 220, .18);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-bar > span {
+  background: linear-gradient(90deg, var(--bdg-accent), var(--bdg-accent));
+}
+
+/* Modal */
+:root[data-theme]:not([data-theme="light"]) .bdg-modal-close {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-modal > p {
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tag {
+  background: var(--bdg-surface-soft);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-modal-progress small {
+  color: var(--bdg-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-modal-pin {
+  background: var(--bdg-accent);
+  color: #142233;
+}
+
+/* Badge notifications */
+:root[data-theme]:not([data-theme="light"]) .badge-toast {
+  background: var(--bdg-surface);
+  border-color: var(--bdg-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .badge-toast-emoji {
+  background: var(--bdg-accent-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .badge-toast small {
+  color: var(--bdg-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .badge-toast button {
+  color: var(--bdg-muted);
+}
+
+/* Admin modal */
+:root[data-theme]:not([data-theme="light"]) .adm-modal-header,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-footer {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-modal-close {
+  background: var(--bdg-surface);
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-modal-close:hover {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-accent);
+  color: var(--bdg-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-staff-modal-item,
+:root[data-theme]:not([data-theme="light"]) .adm-badges-list li {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-staff-modal-item:hover {
+  background: var(--bdg-surface);
+  border-color: var(--bdg-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-staff-item-icon {
+  background: var(--bdg-surface);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-badges-panel,
+:root[data-theme]:not([data-theme="light"]) .adm-modal-showcase {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-badges-toggle,
+:root[data-theme]:not([data-theme="light"]) .adm-staff-chip {
+  background: var(--bdg-surface-soft);
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-badges-toggle span {
+  background: var(--bdg-accent-soft);
+  color: var(--bdg-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-badges-list input {
+  background: var(--bdg-surface);
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-badges-message,
+:root[data-theme]:not([data-theme="light"]) .adm-staff-label {
+  color: var(--bdg-text);
+}
+
+/* Compact badge progress */
+:root[data-theme]:not([data-theme="light"]) .bdg-compact-bar {
+  background: linear-gradient(120deg, var(--bdg-surface), var(--bdg-surface-soft));
+  border: 1px solid var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-compact-stats {
+  color: var(--bdg-muted);
+}
+
+/* Profile badge strip */
+:root[data-theme]:not([data-theme="light"]) .badge-strip {
+  border-top-color: var(--bdg-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .badge-strip-head span,
+:root[data-theme]:not([data-theme="light"]) .badge-strip-count {
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .badge-strip-head button,
+:root[data-theme]:not([data-theme="light"]) .badge-strip-count {
+  background: var(--bdg-surface-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .badge-strip-item {
+  background: radial-gradient(
+    circle at 30% 30%,
+    var(--bdg-surface-soft),
+    var(--bdg-surface)
+  );
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .badge-strip-item.more {
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .badge-strip-empty {
+  color: var(--bdg-muted);
+}
+
+/* Focus accessibility */
+.bdg-tabs button:focus-visible,
+.bdg-modal-close:focus-visible,
+.bdg-modal-pin:focus-visible,
+.adm-modal-close:focus-visible,
+.adm-modal-done-btn:focus-visible,
+.adm-staff-modal-item:focus-visible {
+  outline: 3px solid var(--bdg-accent);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   CODESPHERE BADGES — FINAL DARK THEME POLISH
+   ============================================================ */
+
+/* Badge showcase chips */
+:root[data-theme]:not([data-theme="light"]) .bdg-chip {
+  background: var(--bdg-accent-soft);
+  border-color: var(--bdg-border);
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-chip small {
+  color: var(--bdg-muted);
+}
+
+/* Earned badge tiers — retain their individual identities */
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned.tier-bronze {
+  background: rgba(180, 120, 75, .13);
+  border-color: #b77c50;
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned.tier-silver {
+  background: rgba(160, 180, 200, .12);
+  border-color: #91a8bd;
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned.tier-gold {
+  background: rgba(220, 175, 65, .13);
+  border-color: #d9ad45;
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-tile.is-earned.tier-legend {
+  background: rgba(167, 130, 230, .13);
+  border-color: #a783df;
+}
+
+/* Badge detail modal */
+:root[data-theme]:not([data-theme="light"]) .bdg-modal-earned {
+  background: rgba(34, 197, 94, .13);
+  color: #86efac !important;
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-modal-earned span {
+  color: var(--bdg-text);
+}
+
+/* Admin modal content */
+:root[data-theme]:not([data-theme="light"]) .adm-modal-intro {
+  color: var(--bdg-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-modal-body {
+  color: var(--bdg-text);
+}
+
+/* Admin staff active state */
+:root[data-theme]:not([data-theme="light"]) .adm-staff-modal-item.is-active {
+  background: rgba(34, 197, 94, .12);
+  border-color: #4ade80;
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-staff-modal-item.is-active .adm-staff-item-icon {
+  background: rgba(34, 197, 94, .18);
+  color: #86efac;
+}
+
+/* Awarded badge state */
+:root[data-theme]:not([data-theme="light"]) .adm-badges-list li.is-awarded {
+  background: rgba(34, 197, 94, .12);
+  border-color: rgba(74, 222, 128, .4);
+}
+
+/* Admin status labels */
+:root[data-theme]:not([data-theme="light"]) .adm-staff-badge-tag.on {
+  background: rgba(34, 197, 94, .15);
+  color: #86efac;
+}
+
+:root[data-theme]:not([data-theme="light"]) .adm-staff-badge-tag.off {
+  background: var(--bdg-surface);
+  color: var(--bdg-muted);
+}
+
+/* Admin input placeholder */
+:root[data-theme]:not([data-theme="light"]) .adm-badges-list input::placeholder {
+  color: var(--bdg-muted);
+}
+
+/* Better hover feedback */
+:root[data-theme]:not([data-theme="light"]) .bdg-tile:hover {
+  border-color: var(--bdg-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .bdg-modal-pin:hover {
+  filter: brightness(1.08);
+}

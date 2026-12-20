@@ -185,3 +185,144 @@
     margin-top: 0;
   }
 }
+
+/* =========================================================
+   CODING STATS — SEASONAL THEME SUPPORT
+   Standard Light remains unchanged
+   ========================================================= */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stats-card,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stat {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stats-head h2,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stat h3,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stat dd {
+  color: var(--text-main);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stats-head p,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stats-empty,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stats-totals span,
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stat dt {
+  color: var(--text-muted);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stats-totals > div {
+  background: color-mix(in srgb, var(--gold) 11%, var(--bg-soft));
+  border: 1px solid var(--gold-border);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stats-totals strong {
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stat header > i {
+  background: var(--bg-soft);
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stat header a {
+  color: var(--gold-light);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stat dl > div {
+  border-top-color: var(--line);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .coding-stat.is-unavailable p {
+  color: var(--text-muted);
+}

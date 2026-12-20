@@ -1,5 +1,4 @@
 
-
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo-dark.png';
 import '../css/Footer.css';
@@ -41,14 +40,17 @@ const socialLinks = [
   },
 ];
 
-const WHATSAPP_LINK = 'https://chat.whatsapp.com/FDGLH2yMpFuDJJBx448afz';
-const CONTACT_LOCATION = 'Alipurduar Government Engineering and Management College, West Bengal, 736202';
+const WHATSAPP_LINK =
+  'https://chat.whatsapp.com/FDGLH2yMpFuDJJBx448afz';
+
+const CONTACT_LOCATION =
+  'Alipurduar Government Engineering and Management College, West Bengal, 736202';
 
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   CONTACT_LOCATION
 )}`;
 
-// Developers who built this site.
+// Developers who built the CodeSphere website.
 const developers = [
   { name: 'Toumik Haque', github: 'Toumik-Haque' },
   { name: 'Sayan Singha', github: 'Sayan16-code' },
@@ -68,6 +70,7 @@ const Footer = () => {
     <footer className="codesphere-footer">
       <div className="container">
 
+        {/* Main Footer */}
         <div className="footer-main">
 
           {/* Brand Section */}
@@ -86,7 +89,7 @@ const Footer = () => {
             </Link>
 
             <p className="footer-tagline">
-              Learn together. Build together.Grow together.
+              Learn together. Build together. Grow together.
             </p>
 
             <p className="footer-description">
@@ -95,12 +98,16 @@ const Footer = () => {
               ideas into reality.
             </p>
 
+            {/* Email & Location */}
             <div className="footer-email-location">
               <a
                 href="mailto:codesphere@agemc.ac.in"
                 className="footer-email"
               >
-                <i className="bi bi-envelope" aria-hidden="true" />
+                <i
+                  className="bi bi-envelope"
+                  aria-hidden="true"
+                />
                 codesphere@agemc.ac.in
               </a>
 
@@ -110,13 +117,16 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i className="bi bi-geo-alt" aria-hidden="true" />
+                <i
+                  className="bi bi-geo-alt"
+                  aria-hidden="true"
+                />
                 {CONTACT_LOCATION}
               </a>
             </div>
           </div>
 
-          {/* Navigation */}
+          {/* Navigation Section */}
           <div className="footer-navigation">
             <h3>Quick Links</h3>
 
@@ -135,12 +145,12 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Community */}
+          {/* Community Section */}
           <div className="footer-community">
             <h3>Be Part of Our Community</h3>
 
             <p>
-              Connect with fellow developers,exchange ideas,
+              Connect with fellow developers, exchange ideas,
               collaborate on projects, and grow together
               with CodeSphere.
             </p>
@@ -151,8 +161,13 @@ const Footer = () => {
               rel="noopener noreferrer"
               className="footer-cta"
             >
-              <i className="bi bi-whatsapp" aria-hidden="true" />
+              <i
+                className="bi bi-whatsapp"
+                aria-hidden="true"
+              />
+
               Join On WhatsApp
+
               <i
                 className="bi bi-arrow-up-right"
                 aria-hidden="true"
@@ -182,10 +197,14 @@ const Footer = () => {
 
         </div>
 
-        {/* Developers */}
+        {/* Developers Section */}
         <div className="footer-devs">
           <h3>
-            <i className="bi bi-code-slash" aria-hidden="true" /> Meet the Developers
+            <i
+              className="bi bi-code-slash"
+              aria-hidden="true"
+            />
+            Meet the Developers
           </h3>
 
           <ul className="footer-devs-list">
@@ -200,19 +219,29 @@ const Footer = () => {
                 >
                   <img
                     src={`https://github.com/${dev.github}.png?size=96`}
-                    alt=""
+                    alt={`${dev.name} GitHub avatar`}
                     width="44"
                     height="44"
                     loading="lazy"
                     className="footer-dev-avatar"
                   />
+
                   <span className="footer-dev-info">
                     <strong>{dev.name}</strong>
+
                     <span>
-                      <i className="bi bi-github" aria-hidden="true" /> @{dev.github}
+                      <i
+                        className="bi bi-github"
+                        aria-hidden="true"
+                      />
+                      @{dev.github}
                     </span>
                   </span>
-                  <i className="bi bi-arrow-up-right footer-dev-arrow" aria-hidden="true" />
+
+                  <i
+                    className="bi bi-arrow-up-right footer-dev-arrow"
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
             ))}
@@ -228,7 +257,10 @@ const Footer = () => {
 
           <span className="footer-made">
             Made for the community
-            <i className="bi bi-heart-fill" aria-hidden="true" />
+            <i
+              className="bi bi-heart-fill"
+              aria-hidden="true"
+            />
           </span>
         </div>
 

@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import logo from '../assets/logo.png';
 import NotificationBell from './NotificationBell';
 import ProfileAvatar from './ProfileAvatar';
@@ -43,9 +44,11 @@ const navItems = [
 ];
 
 // Mobile drawer: group headings followed by their links.
-const mobileEntries = navItems.flatMap((item) => (item.children
-  ? [{ heading: item.label }, ...item.children]
-  : [item]));
+const mobileEntries = navItems.flatMap((item) => (
+  item.children
+    ? [{ heading: item.label }, ...item.children]
+    : [item]
+));
 
 // Desktop dropdown for a group of links.
 function NavGroup({ item, pathname }) {
@@ -55,10 +58,13 @@ function NavGroup({ item, pathname }) {
 
   useEffect(() => {
     if (!open) return undefined;
+
     const onClick = (e) => !ref.current?.contains(e.target) && setOpen(false);
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
+
     document.addEventListener('mousedown', onClick);
     document.addEventListener('keydown', onKey);
+
     return () => {
       document.removeEventListener('mousedown', onClick);
       document.removeEventListener('keydown', onKey);
@@ -80,10 +86,16 @@ function NavGroup({ item, pathname }) {
       >
         {item.label} <i className="bi bi-chevron-down" aria-hidden="true" />
       </button>
+
       {open && (
         <div className="nav-group-menu">
           {item.children.map((child) => (
-            <NavLink key={child.path} to={child.path} className="nav-group-link" onClick={() => setOpen(false)}>
+            <NavLink
+              key={child.path}
+              to={child.path}
+              className="nav-group-link"
+              onClick={() => setOpen(false)}
+            >
               <i className={`bi ${child.icon}`} aria-hidden="true" />
               <span>
                 <strong>{child.label}</strong>
@@ -102,17 +114,29 @@ function NavGroup({ item, pathname }) {
 function isDarkAt(x, y, nav) {
   for (const el of document.elementsFromPoint(x, y)) {
     if (nav.contains(el)) continue;
-    // Elements can declare their tone (e.g. the code editor's current theme).
-    if (el.dataset?.navTone) return el.dataset.navTone === 'dark';
-    // Media (editor iframe, video, images): judge by the container behind it.
-    if (['VIDEO', 'IMG', 'CANVAS', 'IFRAME'].includes(el.tagName)) continue;
-    const m = getComputedStyle(el).backgroundColor.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);
+
+    if (el.dataset?.navTone) {
+      return el.dataset.navTone === 'dark';
+    }
+
+    if (['VIDEO', 'IMG', 'CANVAS', 'IFRAME'].includes(el.tagName)) {
+      continue;
+    }
+
+    const m = getComputedStyle(el).backgroundColor.match(
+      /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/
+    );
+
     if (!m) continue;
+
     const alpha = m[4] === undefined ? 1 : Number(m[4]);
     if (alpha < 0.5) continue;
+
     const [r, g, b] = [m[1], m[2], m[3]].map(Number);
+
     return 0.2126 * r + 0.7152 * g + 0.0722 * b < 110;
   }
+
   return null;
 }
 
@@ -120,7 +144,15 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const isAdminPage = location.pathname.startsWith('/admin') || location.pathname.startsWith('/user');
+  const { user, logout } = useAuth();
+  const { theme, setTheme, themeOptions } = useTheme();
+
+  const isAdminPage =
+    location.pathname.startsWith('/admin') ||
+    location.pathname.startsWith('/user');
+
+  const isAuthenticated = Boolean(user);
+  const isAdmin = user?.role?.toLowerCase() === 'admin';
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
@@ -130,13 +162,11 @@ const Navbar = () => {
   const desktopDropdownRef = useRef(null);
   const mobileDropdownRef = useRef(null);
   const menuToggleRef = useRef(null);
+  const navRef = useRef(null);
 
-  const { user, logout } = useAuth();
+  const [onDark, setOnDark] = useState(false);
 
-  const isAuthenticated = Boolean(user);
-  const isAdmin = user?.role?.toLowerCase() === 'admin';
-
-  // Staff tools for students who hold a staff role (admins use the dashboard).
+  // Staff tools for students who hold a staff role.
   const staffLinks = isAdmin ? [] : [
     { role: 'moderator', path: '/admin/forum', icon: 'bi-shield-lock', label: 'Forum moderation' },
     { role: 'news-editor', path: '/admin/news', icon: 'bi-newspaper', label: 'Tech News editor' },
@@ -152,16 +182,46 @@ const Navbar = () => {
   const dashboardPath = isAdmin ? '/admin' : '/user';
   const dashboardLabel = isAdmin ? 'Admin Dashboard' : 'Dashboard';
 
+  // Theme selector used in desktop navigation and mobile drawer.
+  const renderThemeSelector = (mobile = false) => (
+    <div className={`navbar-theme-control ${mobile ? 'mobile-theme-control' : ''}`}>
+      <label htmlFor={mobile ? 'mobile-theme-select' : 'desktop-theme-select'}>
+        <i className="bi bi-palette2" aria-hidden="true" />
+        <span>Appearance</span>
+      </label>
+
+      <select
+        id={mobile ? 'mobile-theme-select' : 'desktop-theme-select'}
+        className="navbar-theme-select"
+        value={theme}
+        onChange={(event) => setTheme(event.target.value)}
+        aria-label="Choose website theme"
+      >
+        {themeOptions.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
+  // Navbar scroll behavior.
   useEffect(() => {
     let lastY = window.scrollY;
+
     const handleScroll = () => {
       const y = window.scrollY;
+
       setIsScrolled(y > 20);
-      // Hide while scrolling down, show again on scroll up (small moves ignored).
+
       if (y < 80) setIsHidden(false);
       else if (y > lastY + 8) setIsHidden(true);
       else if (y < lastY - 8) setIsHidden(false);
-      if (Math.abs(y - lastY) > 8 || y < 80) lastY = y;
+
+      if (Math.abs(y - lastY) > 8 || y < 80) {
+        lastY = y;
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -172,40 +232,53 @@ const Navbar = () => {
 
   // Let sticky page toolbars hide/show together with the header.
   const headerHidden = isHidden && !isMenuOpen && !isDropdownOpen;
+
   useEffect(() => {
     document.documentElement.dataset.navHidden = headerHidden ? 'true' : 'false';
   }, [headerHidden]);
 
-  // Light text when the (transparent) header sits over a dark section.
-  const navRef = useRef(null);
-  const [onDark, setOnDark] = useState(false);
+  // Light text when the transparent header sits over a dark section.
   useEffect(() => {
     let frame = 0;
+
     const check = () => {
       frame = 0;
+
       const nav = navRef.current;
       if (!nav) return;
+
       const y = Math.round(nav.getBoundingClientRect().height / 2);
+
       const votes = [0.3, 0.45, 0.6]
         .map((f) => isDarkAt(Math.round(window.innerWidth * f), y, nav))
         .filter((v) => v !== null);
-      setOnDark(votes.length > 0 && votes.filter(Boolean).length * 2 > votes.length);
+
+      setOnDark(
+        votes.length > 0 &&
+        votes.filter(Boolean).length * 2 > votes.length
+      );
     };
+
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check);
     };
+
     schedule();
-    const late = setTimeout(schedule, 400); // after page content renders
+
+    const late = setTimeout(schedule, 400);
+
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(late);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [location.pathname]);
+  }, [location.pathname, theme]);
 
+  // Close account dropdown when clicking outside.
   useEffect(() => {
     const handleClickOutside = (event) => {
       const clickedInsideDesktop =
@@ -228,6 +301,7 @@ const Navbar = () => {
     };
   }, []);
 
+  // Close menus with Escape.
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -238,13 +312,12 @@ const Navbar = () => {
 
     document.addEventListener('keydown', handleKeyDown);
 
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-    };
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Lock background scrolling while mobile drawer is open.
   useEffect(() => {
-    if (!isMenuOpen) return;
+    if (!isMenuOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -254,9 +327,9 @@ const Navbar = () => {
     };
   }, [isMenuOpen]);
 
-  // Close open menus whenever the current route changes (adjusting state
-  // during render avoids an extra effect pass).
+  // Close open menus whenever the current route changes.
   const [lastPathname, setLastPathname] = useState(location.pathname);
+
   if (lastPathname !== location.pathname) {
     setLastPathname(location.pathname);
     setIsDropdownOpen(false);
@@ -284,6 +357,7 @@ const Navbar = () => {
     }
   };
 
+  // Sign-in / account menu.
   const renderAuthMenu = (mobile = false) => {
     if (!isAuthenticated) {
       return (
@@ -295,10 +369,7 @@ const Navbar = () => {
           onClick={mobile ? closeMenu : undefined}
         >
           <span>
-            <i
-              className="bi bi-box-arrow-in-right me-2"
-              aria-hidden="true"
-            />
+            <i className="bi bi-box-arrow-in-right me-2" aria-hidden="true" />
             Sign In
           </span>
 
@@ -361,19 +432,32 @@ const Navbar = () => {
             </Link>
 
             {isAdmin ? (
-              <Link to="/admin/review" className="navbar-dropdown-item" onClick={closeMenu}>
+              <Link
+                to="/admin/review"
+                className="navbar-dropdown-item"
+                onClick={closeMenu}
+              >
                 <i className="bi bi-inbox" aria-hidden="true" />
                 <span>Review hosted listings</span>
               </Link>
             ) : (
-              <Link to="/host" className="navbar-dropdown-item" onClick={closeMenu}>
+              <Link
+                to="/host"
+                className="navbar-dropdown-item"
+                onClick={closeMenu}
+              >
                 <i className="bi bi-megaphone" aria-hidden="true" />
                 <span>My hosted listings</span>
               </Link>
             )}
 
             {staffLinks.map((link) => (
-              <Link key={link.path} to={link.path} className="navbar-dropdown-item" onClick={closeMenu}>
+              <Link
+                key={link.path}
+                to={link.path}
+                className="navbar-dropdown-item"
+                onClick={closeMenu}
+              >
                 <i className={`bi ${link.icon}`} aria-hidden="true" />
                 <span>{link.label}</span>
               </Link>
@@ -397,7 +481,9 @@ const Navbar = () => {
     <>
       <nav
         ref={navRef}
-        className={`navbar navbar-expand-lg py-3 sticky-top codesphere-navbar ${onDark ? 'navbar-on-dark' : ''} ${headerHidden ? 'navbar-hidden' : ''} ${
+        className={`navbar navbar-expand-lg py-3 sticky-top codesphere-navbar ${
+          onDark ? 'navbar-on-dark' : ''
+        } ${headerHidden ? 'navbar-hidden' : ''} ${
           isScrolled ? 'navbar-scrolled' : ''
         }`}
         aria-label="Main navigation"
@@ -446,31 +532,44 @@ const Navbar = () => {
             <i className="bi bi-filter-right" aria-hidden="true" />
           </button>
 
+          {/* Desktop primary navigation */}
           <div className="desktop-navigation d-none d-lg-flex">
             <ul className="navbar-nav align-items-center gap-4">
-              {navItems.map((item) => (item.children ? (
-                <NavGroup key={`${item.label}-${location.pathname}`} item={item} pathname={location.pathname} />
-              ) : (
-                <li className="nav-item" key={item.label}>
-                  <NavLink
-                    className="nav-link"
-                    to={item.path}
-                    end={item.path === '/'}
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              )))}
+              {navItems.map((item) => (
+                item.children ? (
+                  <NavGroup
+                    key={`${item.label}-${location.pathname}`}
+                    item={item}
+                    pathname={location.pathname}
+                  />
+                ) : (
+                  <li className="nav-item" key={item.label}>
+                    <NavLink
+                      className="nav-link"
+                      to={item.path}
+                      end={item.path === '/'}
+                    >
+                      {item.label}
+                    </NavLink>
+                  </li>
+                )
+              ))}
             </ul>
           </div>
 
+          {/* Desktop actions */}
           <div className="desktop-navigation d-none d-lg-flex">
-            <ul className="navbar-nav align-items-center">
+            <ul className="navbar-nav align-items-center gap-2">
+              <li className="nav-item">
+                {renderThemeSelector()}
+              </li>
+
               {isAuthenticated && (
                 <li className="nav-item">
                   <NotificationBell />
                 </li>
               )}
+
               <li className="nav-item ms-lg-2">
                 {renderAuthMenu()}
               </li>
@@ -479,6 +578,7 @@ const Navbar = () => {
         </div>
       </nav>
 
+      {/* Mobile menu overlay */}
       <div
         className={`codesphere-menu-overlay ${
           isMenuOpen ? 'active' : ''
@@ -487,6 +587,7 @@ const Navbar = () => {
         aria-hidden="true"
       />
 
+      {/* Mobile navigation drawer */}
       <aside
         id="codesphere-mobile-menu"
         className={`codesphere-mobile-menu ${
@@ -524,30 +625,45 @@ const Navbar = () => {
         <p className="mobile-menu-caption">EXPLORE CODESPHERE</p>
 
         <ul className="mobile-menu-links">
-          {mobileEntries.map((link) => (link.heading ? (
-            <li key={`heading-${link.heading}`} className="mobile-menu-group">{link.heading}</li>
-          ) : (
-            <li key={link.path}>
-              <NavLink
-                to={link.path}
-                end={link.path === '/'}
-                onClick={closeMenu}
+          {mobileEntries.map((link) => (
+            link.heading ? (
+              <li
+                key={`heading-${link.heading}`}
+                className="mobile-menu-group"
               >
-                <span className="mobile-menu-number">
-                  <i className={`bi ${link.icon || (link.path === '/' ? 'bi-house' : 'bi-envelope')}`} aria-hidden="true" />
-                </span>
+                {link.heading}
+              </li>
+            ) : (
+              <li key={link.path}>
+                <NavLink
+                  to={link.path}
+                  end={link.path === '/'}
+                  onClick={closeMenu}
+                >
+                  <span className="mobile-menu-number">
+                    <i
+                      className={`bi ${
+                        link.icon ||
+                        (link.path === '/' ? 'bi-house' : 'bi-envelope')
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </span>
 
-                <span className="mobile-menu-link-label">
-                  {link.label}
-                </span>
+                  <span className="mobile-menu-link-label">
+                    {link.label}
+                  </span>
 
-                <i className="bi bi-arrow-up-right" aria-hidden="true" />
-              </NavLink>
-            </li>
-          )))}
+                  <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                </NavLink>
+              </li>
+            )
+          ))}
         </ul>
 
         <div className="mobile-menu-footer">
+          {renderThemeSelector(true)}
+
           <p>Learn. Build. Grow.</p>
 
           {renderAuthMenu(true)}

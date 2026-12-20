@@ -976,3 +976,250 @@
   color: inherit;
   font: inherit;
 }
+
+/* =========================================================
+   CODESPHERE PLAYGROUND — DARK & SEASONAL THEME SUPPORT
+   ========================================================= */
+
+:root[data-theme]:not([data-theme="light"]) {
+  --playground-surface: var(--bg-card);
+  --playground-surface-soft: var(--bg-soft);
+  --playground-text: var(--text-main);
+  --playground-muted: var(--text-muted);
+  --playground-border: var(--line);
+  --playground-accent: var(--gold);
+}
+
+/* Main page */
+:root[data-theme]:not([data-theme="light"]) .playground-page {
+  background:
+    radial-gradient(
+      ellipse at 85% 10%,
+      color-mix(in srgb, var(--playground-accent) 12%, transparent),
+      transparent 40%
+    ),
+    linear-gradient(180deg, var(--bg), var(--bg) 70%);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-title,
+:root[data-theme]:not([data-theme="light"]) .playground-examples h2,
+:root[data-theme]:not([data-theme="light"]) .playground-challenges-head h2,
+:root[data-theme]:not([data-theme="light"]) .playground-progress-label,
+:root[data-theme]:not([data-theme="light"]) .playground-challenge h3 {
+  color: var(--playground-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-subtitle,
+:root[data-theme]:not([data-theme="light"]) .playground-muted,
+:root[data-theme]:not([data-theme="light"]) .playground-example-desc,
+:root[data-theme]:not([data-theme="light"]) .playground-challenge p {
+  color: var(--playground-muted);
+}
+
+/* Stats */
+:root[data-theme]:not([data-theme="light"]) .playground-stats div {
+  background: var(--playground-surface);
+  border-color: var(--playground-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-stats strong,
+:root[data-theme]:not([data-theme="light"]) .playground-xp {
+  color: var(--playground-accent);
+}
+
+/* Language picker */
+:root[data-theme]:not([data-theme="light"]) .playground-lang {
+  background: var(--playground-surface);
+  border-color: var(--playground-border);
+  color: var(--playground-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-lang:hover {
+  border-color: var(--playground-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-lang.active {
+  background: var(--lang-color);
+  border-color: var(--lang-color);
+  color: #fff;
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-lang-tagline {
+  color: var(--playground-text);
+}
+
+/* Examples sidebar */
+:root[data-theme]:not([data-theme="light"]) .playground-example {
+  background: var(--playground-surface);
+  border-color: var(--playground-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-example:hover {
+  border-color: var(--playground-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-example.active {
+  border-color: var(--playground-accent);
+  box-shadow: 0 0 0 3px color-mix(
+    in srgb,
+    var(--playground-accent) 18%,
+    transparent
+  );
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-example-title {
+  color: var(--playground-text);
+}
+
+/* Tip panel */
+:root[data-theme]:not([data-theme="light"]) .playground-tip {
+  background: var(--bg-soft);
+  color: var(--playground-text);
+  border: 1px solid var(--playground-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-tip i {
+  color: var(--playground-accent);
+}
+
+/* Challenge cards */
+:root[data-theme]:not([data-theme="light"]) .playground-challenge {
+  background: var(--playground-surface);
+  border-color: var(--playground-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-challenge:hover {
+  border-color: var(--playground-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-challenge.solved {
+  background: color-mix(
+    in srgb,
+    var(--playground-surface) 88%,
+    #16a34a
+  );
+  border-color: rgba(22, 163, 74, .55);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-challenge .playground-hint {
+  background: color-mix(
+    in srgb,
+    var(--playground-accent) 15%,
+    var(--playground-surface)
+  );
+  color: var(--playground-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-done.active {
+  background: rgba(22, 163, 74, .18);
+  color: #4ade80;
+}
+
+/* Challenge buttons */
+:root[data-theme]:not([data-theme="light"]) .playground-solve {
+  background: var(--playground-accent);
+  color: #17212b;
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-solve:hover {
+  filter: brightness(.9);
+  background: var(--playground-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-ghost {
+  background: var(--playground-surface-soft);
+  border-color: var(--playground-border);
+  color: var(--playground-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-ghost:hover {
+  background: var(--playground-surface);
+  border-color: var(--playground-accent);
+}
+
+/* Progress */
+:root[data-theme]:not([data-theme="light"]) .playground-progress-label i {
+  color: var(--playground-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-progress-bar {
+  background: var(--playground-surface-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-progress-bar span {
+  background: linear-gradient(
+    90deg,
+    var(--playground-accent),
+    color-mix(in srgb, var(--playground-accent) 65%, white)
+  );
+}
+
+/* How it works */
+:root[data-theme]:not([data-theme="light"]) .playground-step {
+  background: var(--playground-surface);
+  border: 1px solid var(--playground-border);
+  color: var(--playground-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-step i {
+  color: var(--playground-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-step p {
+  color: var(--playground-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-step-num {
+  color: color-mix(in srgb, var(--playground-text) 7%, transparent);
+}
+
+/* Toast */
+:root[data-theme]:not([data-theme="light"]) .playground-toast {
+  background: var(--playground-surface);
+  border: 1px solid var(--playground-border);
+  color: var(--playground-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-toast i {
+  color: #4ade80;
+}
+
+/* Challenge checker */
+:root[data-theme]:not([data-theme="light"]) .playground-check {
+  background: color-mix(
+    in srgb,
+    var(--playground-accent) 12%,
+    #0a1522
+  );
+  border-bottom-color: rgba(255, 255, 255, .1);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-check-title i {
+  color: var(--playground-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .playground-check-result {
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+
+/* Focus outlines */
+:root[data-theme]:not([data-theme="light"]) .playground-page button:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .playground-page select:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .playground-page a:focus-visible {
+  outline: 2px solid var(--playground-accent);
+  outline-offset: 3px;
+}
+
+/* Run-target picker keeps its dark editor appearance */
+:root[data-theme]:not([data-theme="light"]) .playground-run-target select {
+  background: #0f172a;
+  border-color: rgba(148, 163, 184, .4);
+  color: #e2e8f0;
+}
+
+/* Keep the code editor and output area intentionally dark */
+:root[data-theme]:not([data-theme="light"]) .playground-editor,
+:root[data-theme]:not([data-theme="light"]) .playground-iframe,
+:root[data-theme]:not([data-theme="light"]) .playground-sample {
+  background-color: #0e1b2b;
+}

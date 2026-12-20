@@ -53,3 +53,28 @@
 .video-background-media.is-rotated-right {
   transform: translate(-50%, -50%) rotate(90deg);
 }
+
+
+/* =========================================
+   CODESPHERE VIDEO BACKGROUND — THEME SUPPORT
+========================================= */
+
+/* Standard Light */
+:root[data-theme="light"] .video-background-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 248, 252, 0.88) 0%,
+    rgba(244, 248, 252, 0.68) 48%,
+    rgba(9, 24, 39, 0.18) 100%
+  );
+}
+
+/* All dark and seasonal themes */
+:root[data-theme]:not([data-theme="light"]) .video-background-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(7, 18, 31, 0.82) 0%,
+    rgba(7, 18, 31, 0.62) 48%,
+    rgba(7, 18, 31, 0.38) 100%
+  );
+}

@@ -1,3 +1,4 @@
+
 .hero-section {
   position: relative;
   display: flex;
@@ -28,23 +29,23 @@
   gap: 8px;
   margin-bottom: 28px;
   padding: 8px 15px;
-  border: 1px solid rgba(201, 108, 74, 0.45);
+  border: 1px solid var(--gold-border, rgba(201, 108, 74, 0.45));
   border-radius: 50px;
-  background: rgba(255, 255, 255, .76);
-  color: #d04e12;
+  background: var(--bg-card, rgba(255, 255, 255, .76));
+  color: var(--gold-deep, #d04e12);
   font-size: .7rem;
   font-weight: 800;
   letter-spacing: 1.65px;
-  box-shadow: 0 5px 20px rgba(21, 54, 83, .04);
+  box-shadow: var(--shadow-sm, 0 5px 20px rgba(21, 54, 83, .04));
 }
 
 .verify {
-  color: #f8590f;
+  color: var(--gold, #f8590f);
 }
 
 .hero-title {
   margin: 0;
-  color: #10243A;
+  color: var(--text-main, #10243A);
   font-size: clamp(3.3rem, 6.5vw, 5.7rem);
   font-weight: 800;
   line-height: 1.02;
@@ -55,11 +56,7 @@
 .hero-title-highlight {
   display: inline-block;
   padding-bottom: 8px;
-  background: linear-gradient(
-    110deg,
-    #fd3806 0%,
-    #f82f06 100%
-  );
+  background: var(--gold-gradient, linear-gradient(110deg, #fd3806 0%, #f82f06 100%));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -68,7 +65,7 @@
 .hero-description {
   max-width: 590px;
   margin: 26px 0 0;
-  color: #10243A;
+  color: var(--text-main, #10243A);
   font-size: clamp(.97rem, 1.3vw, 1.1rem);
   font-weight: 500;
   line-height: 1.9;
@@ -116,19 +113,19 @@
 }
 
 .hero-btn-secondary {
-  border-color: rgba(21, 54, 83, .16);
-  background: rgba(255, 255, 255, .8);
-  color: var(--navy) !important;
+  border-color: var(--line, rgba(21, 54, 83, .16));
+  background: var(--bg-card, rgba(255, 255, 255, .8));
+  color: var(--text-main, var(--navy)) !important;
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(8px);
 }
 
 .hero-btn-secondary:hover {
   border-color: var(--gold);
-  background: #fff;
+  background: var(--bg-card, #fff);
 }
 
-/* Minimal social links */
+/* Social links */
 .hero-socials {
   display: flex;
   align-items: center;
@@ -139,7 +136,7 @@
 
 .hero-socials-label {
   margin-right: 5px;
-  color: #536579;
+  color: var(--text-muted, #536579);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -151,28 +148,25 @@
   justify-content: center;
   width: 42px;
   height: 42px;
-  border: 1px solid rgba(16, 36, 58, 0.15);
+  border: 1px solid var(--line, rgba(16, 36, 58, 0.15));
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.88);
-  color: #10243A;
+  background: var(--bg-card, rgba(255, 255, 255, 0.88));
+  color: var(--text-main, #10243A);
   font-size: 1.1rem;
   text-decoration: none;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
 }
 
 .hero-social-link:hover {
   transform: translateY(-3px);
-  border-color: #D94324;
-  background: #D94324;
+  border-color: var(--gold);
+  background: var(--gold);
   color: #FFFFFF;
 }
 
 .hero-social-link:focus-visible {
-  outline: 2px solid #D94324;
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -191,7 +185,6 @@
 .hero-scroll-indicator {
   position: absolute;
   right: 12px;
-  /* bottom: -65px; */
   display: flex;
   align-items: center;
   gap: 13px;
@@ -209,19 +202,15 @@
   border: 1px solid rgba(255, 253, 253, 0.418);
   border-radius: 50%;
   color: white;
-  background-color: #F05A36;
+  background-color: var(--gold, #F05A36);
   font-size: 1rem;
   transition: transform .2s ease, background .2s ease;
 }
 
 .hero-scroll-indicator:hover {
-  color: #F05A36;
+  color: var(--gold-light, #F05A36);
   transform: translateY(3px);
 }
-
-/* .hero-scroll-indicator:hover i {
-  background: rgba(255, 255, 255, 0.818);
-} */
 
 @media (min-width:1200px) {
   .hero-section {
@@ -290,8 +279,6 @@
     min-height: 50px;
   }
 
-  /* add here social icon */
-
   .hero-scroll-indicator {
     right: 12px;
     bottom: -67px;
@@ -307,16 +294,13 @@
 }
 
 @media (prefers-reduced-motion:reduce) {
-
   .hero-btn,
   .hero-scroll-indicator i {
     transition: none;
   }
 }
-/* --------------------------------------------------
-   Playground preview card
--------------------------------------------------- */
 
+/* Playground preview card */
 .hero-playground {
   display: flex;
   flex-direction: column;
@@ -420,7 +404,6 @@
   100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
 }
 
-/* Desktop: text left, playground right */
 @media (min-width: 992px) {
   .hero-container {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
@@ -440,7 +423,6 @@
   }
 }
 
-/* Tablet & phone: card below the intro */
 @media (max-width: 991.98px) {
   .hero-section {
     min-height: auto;
@@ -484,21 +466,72 @@
 
 /* WhatsApp community button */
 .hero-whatsapp {
-  display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin-top: 22px; padding: 10px 16px 10px 10px;
-  border: 1px solid rgba(37, 211, 102, .35); border-radius: 16px; background: rgba(255, 255, 255, .85);
-  color: var(--navy, #10243a); text-decoration: none; box-shadow: 0 8px 22px rgba(18, 140, 126, .14);
-  backdrop-filter: blur(6px); transition: transform .2s, box-shadow .2s, border-color .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin-top: 22px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid rgba(37, 211, 102, .35);
+  border-radius: 16px;
+  background: var(--bg-card, rgba(255, 255, 255, .85));
+  color: var(--text-main, var(--navy));
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(18, 140, 126, .14);
+  backdrop-filter: blur(6px);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
 }
-.hero-whatsapp:hover { color: var(--navy, #10243a); border-color: #25d366; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(18, 140, 126, .22); }
-.hero-whatsapp-icon { display: grid; flex: none; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #25d366; color: #fff; font-size: 1.35rem; }
-.hero-whatsapp-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
-.hero-whatsapp-text strong { font-size: .95rem; font-weight: 800; }
-.hero-whatsapp-text small { color: var(--text-muted, #536579); font-size: .78rem; }
-.hero-whatsapp > .bi-arrow-up-right { color: #128c7e; }
-.hero-whatsapp + .hero-socials { margin-top: 18px; }
-@media (prefers-reduced-motion: reduce) { .hero-whatsapp { transition: none; } }
 
-/* Phones: a compact one-line pill instead of the full card */
+.hero-whatsapp:hover {
+  color: var(--text-main, var(--navy));
+  border-color: #25d366;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(18, 140, 126, .22);
+}
+
+.hero-whatsapp-icon {
+  display: grid;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: #25d366;
+  color: #fff;
+  font-size: 1.35rem;
+}
+
+.hero-whatsapp-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.hero-whatsapp-text strong {
+  font-size: .95rem;
+  font-weight: 800;
+}
+
+.hero-whatsapp-text small {
+  color: var(--text-muted, #536579);
+  font-size: .78rem;
+}
+
+.hero-whatsapp > .bi-arrow-up-right {
+  color: #128c7e;
+}
+
+.hero-whatsapp + .hero-socials {
+  margin-top: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-whatsapp {
+    transition: none;
+  }
+}
+
 @media (max-width: 575.98px) {
   .hero-whatsapp {
     gap: 8px;
@@ -506,9 +539,28 @@
     padding: 6px 12px 6px 6px;
     border-radius: 999px;
   }
-  .hero-whatsapp-icon { width: 28px; height: 28px; border-radius: 50%; font-size: .95rem; }
-  .hero-whatsapp-text strong { font-size: .84rem; white-space: nowrap; }
-  .hero-whatsapp-text small { display: none; }
-  .hero-whatsapp > .bi-arrow-up-right { font-size: .8rem; }
-  .hero-whatsapp + .hero-socials { margin-top: 14px; }
+
+  .hero-whatsapp-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: .95rem;
+  }
+
+  .hero-whatsapp-text strong {
+    font-size: .84rem;
+    white-space: nowrap;
+  }
+
+  .hero-whatsapp-text small {
+    display: none;
+  }
+
+  .hero-whatsapp > .bi-arrow-up-right {
+    font-size: .8rem;
+  }
+
+  .hero-whatsapp + .hero-socials {
+    margin-top: 14px;
+  }
 }

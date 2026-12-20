@@ -842,3 +842,223 @@
     animation-duration: 1.5s;
   }
 }
+
+/* =========================================================
+   CODESPHERE — UPDATE PUBLISHER & DETAIL THEME SUPPORT
+   Standard Dark • Spring • Summer • Autumn • Winter
+========================================================= */
+
+:root[data-theme]:not([data-theme="light"]) {
+  --update-surface: var(--bg-card);
+  --update-soft: var(--bg-soft);
+  --update-text: var(--text-main);
+  --update-muted: var(--text-muted);
+  --update-border: var(--line);
+  --update-accent: var(--gold);
+}
+
+/* Publisher modal */
+:root[data-theme]:not([data-theme="light"]) .update-publisher {
+  background: var(--update-surface);
+  border-color: var(--update-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-publisher-header {
+  background: var(--update-soft);
+  border-color: var(--update-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-publisher-header h2,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-label,
+:root[data-theme]:not([data-theme="light"]) .broadcast-options legend,
+:root[data-theme]:not([data-theme="light"]) .recipient-list strong {
+  color: var(--update-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-publisher-header p,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-hint,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-footer > span,
+:root[data-theme]:not([data-theme="light"]) .update-media-row > small {
+  color: var(--update-muted);
+}
+
+/* Inputs */
+:root[data-theme]:not([data-theme="light"]) .update-publisher-title-input,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-sent-to {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-publisher-title-input::placeholder,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-sent-to::placeholder {
+  color: var(--input-placeholder);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-publisher-title-input:focus,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-sent-to:focus {
+  border-color: var(--update-accent);
+}
+
+/* Recipient dropdown */
+:root[data-theme]:not([data-theme="light"]) .recipient-list {
+  background: var(--update-surface);
+  border-color: var(--update-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .recipient-list li.is-active,
+:root[data-theme]:not([data-theme="light"]) .recipient-list li:hover {
+  background: var(--update-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .recipient-list small {
+  color: var(--update-muted);
+}
+
+/* Broadcast options */
+:root[data-theme]:not([data-theme="light"]) .broadcast-options {
+  background: var(--update-soft);
+  border-color: var(--update-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .broadcast-options label {
+  background: var(--update-surface);
+  border-color: var(--update-border);
+  color: var(--update-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .broadcast-options-simple .broadcast-simple-row,
+:root[data-theme]:not([data-theme="light"]) .broadcast-simple-row span {
+  color: var(--update-accent);
+}
+
+/* TinyMCE editor container */
+:root[data-theme]:not([data-theme="light"]) .update-publisher .tox-tinymce {
+  border-color: var(--update-border);
+}
+
+/* Media upload */
+:root[data-theme]:not([data-theme="light"]) .update-media-picker {
+  background: var(--update-soft);
+  border-color: var(--update-border);
+  color: var(--update-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-file-list li {
+  background: var(--update-soft);
+  border-color: var(--update-border);
+  color: var(--update-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-file-list button {
+  color: var(--update-muted);
+}
+
+/* Publisher footer */
+:root[data-theme]:not([data-theme="light"]) .update-publisher-footer {
+  border-color: var(--update-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-publisher-cancel,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-close {
+  background: var(--update-soft);
+  border-color: var(--update-border);
+  color: var(--update-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-publisher-cancel:hover,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-close:hover:not(:disabled) {
+  border-color: var(--update-accent);
+  color: var(--update-accent);
+}
+
+/* Success and error messages */
+:root[data-theme]:not([data-theme="light"]) .notif-publish-success {
+  background: rgba(34, 197, 94, .12);
+  border-color: rgba(34, 197, 94, .3);
+  color: #86efac;
+}
+
+:root[data-theme]:not([data-theme="light"]) .notif-preference-error,
+:root[data-theme]:not([data-theme="light"]) .update-publisher-error {
+  color: #fca5a5;
+}
+
+/* Update detail page */
+:root[data-theme]:not([data-theme="light"]) .update-detail-page {
+  background:
+    radial-gradient(ellipse at 14% 0, rgba(255, 255, 255, .035), transparent 36%),
+    var(--bg);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-card,
+:root[data-theme]:not([data-theme="light"]) .update-detail-state {
+  background: var(--update-surface);
+  border-color: var(--update-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-header {
+  background: var(--update-soft);
+  border-color: var(--update-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-header h1,
+:root[data-theme]:not([data-theme="light"]) .update-detail-body h1,
+:root[data-theme]:not([data-theme="light"]) .update-detail-body h2,
+:root[data-theme]:not([data-theme="light"]) .update-detail-body h3,
+:root[data-theme]:not([data-theme="light"]) .update-detail-body h4,
+:root[data-theme]:not([data-theme="light"]) .update-detail-media h2,
+:root[data-theme]:not([data-theme="light"]) .update-detail-state h1 {
+  color: var(--update-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-body {
+  color: var(--update-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-header > p,
+:root[data-theme]:not([data-theme="light"]) .update-detail-state {
+  color: var(--update-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-back {
+  color: var(--update-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-back:hover,
+:root[data-theme]:not([data-theme="light"]) .update-detail-body a {
+  color: var(--update-accent);
+}
+
+/* Detail media */
+:root[data-theme]:not([data-theme="light"]) .update-detail-media-item {
+  background: var(--update-soft);
+  border-color: var(--update-border);
+  color: var(--update-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-media-item:hover {
+  border-color: var(--update-accent);
+  color: var(--update-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-media-item img {
+  background: var(--bg-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-pdf-icon {
+  background: var(--update-soft);
+  color: var(--update-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .update-detail-body blockquote {
+  background: var(--update-soft);
+  border-left-color: var(--update-accent);
+}
+
+/* Keyboard accessibility */
+:root[data-theme]:not([data-theme="light"]) .update-publisher button:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .update-detail-page a:focus-visible {
+  outline: 2px solid var(--update-accent);
+  outline-offset: 3px;
+}

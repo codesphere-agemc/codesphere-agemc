@@ -775,3 +775,588 @@
   padding: 7px 9px;
 }
 .bc-admin .bc-pts input { display: inline-block; width: 70px; }
+
+/* =========================================================
+   PROJECT HUB — SEASONAL THEME SUPPORT
+   ========================================================= */
+
+/* Theme-aware variables */
+.ph-page {
+  --p-line: var(--line);
+  --p-muted: var(--text-muted);
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+.ph-card,
+.ph-guided,
+.ph-empty,
+.pe-card,
+.pd-block,
+.ap-card,
+.bc-sub,
+.bc-editor,
+.gc-card,
+.ge-row,
+.pa-metrics div {
+  background: var(--bg-card);
+  border-color: var(--p-line);
+  color: var(--text-main);
+}
+
+.ph-section h2,
+.ph-h2,
+.ph-card h3,
+.ph-guided h3,
+.ph-empty h3,
+.ph-owner,
+.pe-head h1,
+.ap-title,
+.pe-card h2,
+.pe-field > span,
+.pe-facts dd,
+.pd-block h2,
+.pd-block h3,
+.pd-text,
+.pd-list,
+.pd-people,
+.ap-head h2 a,
+.ap-card summary,
+.pa-head h2,
+.pa-wrap h3,
+.pa-metrics strong,
+.pt-task p,
+.pt-assignee,
+.pt-results button span,
+.bc-xp {
+  color: var(--navy);
+}
+
+.ph-summary,
+.pe-readme,
+.pd-readme,
+.pe-preview,
+.pd-updates li,
+.ph-guided-foot {
+  color: var(--text-muted);
+}
+
+.ph-search,
+.ph-filters select,
+.ph-tabs,
+.ph-btn,
+.ph-chip,
+.ph-card-foot,
+.ph-links a,
+.pe-import-row input,
+.pe-field input,
+.pe-field select,
+.pe-field textarea,
+.pe-contrib input,
+.pe-contrib button,
+.pe-cover,
+.pe-shot-add,
+.pd-kinds button,
+.pd-update-form input,
+.pd-update-form textarea,
+.pt-invite input,
+.pt-task-form input,
+.pt-task-form select,
+.pu-comment-form input,
+.pa-head select,
+.bc-type-chips button,
+.bc-form input,
+.bc-form textarea,
+.bc-editor input,
+.bc-editor select,
+.bc-editor textarea,
+.bc-rubric input {
+  border-color: var(--p-line);
+}
+
+.ph-search,
+.ph-filters select,
+.ph-btn,
+.pe-import-row input,
+.pe-field input,
+.pe-field select,
+.pe-field textarea,
+.pe-contrib input,
+.pe-contrib button,
+.pd-kinds button,
+.pd-update-form input,
+.pd-update-form textarea,
+.pt-invite input,
+.pt-task-form input,
+.pt-task-form select,
+.pu-comment-form input,
+.pa-head select,
+.bc-type-chips button,
+.bc-form input,
+.bc-form textarea,
+.bc-editor input,
+.bc-editor select,
+.bc-editor textarea,
+.bc-rubric input {
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+.ph-search input,
+.pe-field input,
+.pe-field select,
+.pe-field textarea,
+.pe-import-row input,
+.pe-contrib input,
+.pd-update-form input,
+.pd-update-form textarea,
+.pt-invite input,
+.pt-task-form input,
+.pt-task-form select,
+.pu-comment-form input,
+.bc-form input,
+.bc-form textarea,
+.bc-editor input,
+.bc-editor select,
+.bc-editor textarea {
+  color: var(--input-text);
+}
+
+.ph-search input::placeholder,
+.pe-field input::placeholder,
+.pe-field textarea::placeholder,
+.pe-import-row input::placeholder,
+.pe-contrib input::placeholder,
+.bc-form input::placeholder,
+.bc-form textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+.ph-tabs button {
+  color: var(--p-muted);
+}
+
+.ph-tabs button.active {
+  color: var(--navy);
+}
+
+.ph-tabs button.active::after {
+  background: var(--gold);
+}
+
+.ph-section h2 i,
+.ph-start,
+.bc-xp i {
+  color: var(--gold);
+}
+
+.ph-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.ph-btn.danger,
+.ph-linkbtn {
+  color: #DC5555;
+}
+
+.ph-linkbtn.muted {
+  color: var(--p-muted);
+}
+
+.ph-card:hover,
+.ph-guided:hover {
+  box-shadow: var(--shadow-lg, 0 16px 36px rgba(0, 0, 0, .14));
+}
+
+.ph-card:focus-within,
+.ph-guided:focus-within {
+  outline-color: var(--gold);
+}
+
+.ph-chip {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.ph-chip.topic {
+  background: color-mix(in srgb, var(--blue) 14%, var(--bg-card));
+  color: var(--blue);
+}
+
+.ph-links a {
+  background: var(--bg-soft);
+  color: var(--navy);
+}
+
+.ph-links a:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+.ph-progress {
+  background: var(--bg-soft);
+}
+
+.ph-progress em {
+  color: var(--navy);
+}
+
+.ph-empty {
+  border-color: var(--p-line);
+}
+
+.ph-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-soft) 25%,
+    var(--bg-card) 50%,
+    var(--bg-soft) 75%
+  );
+  background-size: 200% 100%;
+}
+
+.pe-back {
+  color: var(--p-muted);
+}
+
+.pe-preview {
+  border-color: var(--p-line);
+  background: var(--bg-soft);
+}
+
+.pe-preview a {
+  color: var(--blue);
+}
+
+.pe-story-guide {
+  border-color: var(--p-line);
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.pe-story-guide strong,
+.pe-story-guide li strong {
+  color: var(--navy);
+}
+
+.pe-story-guide ul {
+  color: var(--p-muted);
+}
+
+.pe-contrib-dropdown {
+  border-color: var(--p-line);
+  background: var(--bg-card);
+}
+
+.pe-contrib-dropdown-header {
+  border-color: var(--p-line);
+  background: var(--bg-soft);
+  color: var(--p-muted);
+}
+
+.pe-contrib-item {
+  border-color: var(--p-line);
+  color: var(--text-main);
+}
+
+.pe-contrib-item:hover,
+.pe-contrib-item:focus {
+  background: var(--bg-soft);
+}
+
+.pe-contrib-fullname {
+  color: var(--navy);
+}
+
+.pe-contrib-username {
+  color: var(--blue);
+}
+
+.pe-contrib-email,
+.pe-contrib-no-results {
+  color: var(--p-muted);
+}
+
+.pe-confirm {
+  border: 1px solid var(--p-line);
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.pe-cover {
+  background-color: var(--bg-soft);
+  color: var(--p-muted);
+}
+
+.pe-hint {
+  color: var(--p-muted);
+}
+
+.pd-block h2,
+.pd-block h3 {
+  color: var(--navy);
+}
+
+.pd-by a {
+  color: var(--gold);
+}
+
+.pd-kinds button {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.pd-kinds button.active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #142333;
+}
+
+.pd-updates li {
+  border-color: var(--p-line);
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.pd-updates small,
+.pd-people span,
+.pd-disclaimer {
+  color: var(--p-muted);
+}
+
+.pt-invite-banner,
+.ph-invite {
+  border-color: color-mix(in srgb, var(--blue) 35%, var(--p-line));
+  background: color-mix(in srgb, var(--blue) 10%, var(--bg-card));
+  color: var(--text-main);
+}
+
+.pt-invite-banner > i {
+  color: var(--blue);
+}
+
+.pt-results {
+  border-color: var(--p-line);
+  background: var(--bg-card);
+}
+
+.pt-results button {
+  border-color: var(--p-line);
+  background: var(--bg-card);
+}
+
+.pt-results button:hover {
+  background: var(--bg-soft);
+}
+
+.pt-col {
+  background: var(--bg-soft);
+}
+
+.pt-task {
+  border-color: var(--p-line);
+  background: var(--bg-card);
+}
+
+.pt-task-actions button {
+  color: var(--p-muted);
+}
+
+.pt-task-actions button:hover {
+  background: var(--bg-soft);
+  color: var(--navy);
+}
+
+.pu-comments {
+  border: 1px solid var(--p-line);
+  background: var(--bg-soft);
+}
+
+.pu-comments li {
+  border-color: var(--p-line);
+  color: var(--text-main);
+}
+
+.pu-bar button {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.pu-bar button.on {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 14%, var(--bg-card));
+}
+
+.gc-card,
+.ge-row {
+  border-color: var(--p-line);
+  background: var(--bg-card);
+}
+
+.pa-metrics div {
+  border-color: var(--p-line);
+}
+
+.pa-bar {
+  background: var(--bg-soft);
+}
+
+.bc-type-chips button {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.bc-type-chips button.active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #142333;
+}
+
+.bc-review,
+.bc-sub,
+.bc-editor {
+  border-color: var(--p-line);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.bc-feedback,
+.bc-hint {
+  border-color: var(--p-line);
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.bc-rubric th,
+.bc-rubric td {
+  border-color: var(--p-line);
+}
+
+.bc-rubric th {
+  color: var(--p-muted);
+}
+
+.bc-admin .bc-rubric input,
+.bc-admin .bc-flabel textarea,
+.bc-editor input,
+.bc-editor select,
+.bc-editor textarea {
+  border-color: var(--input-border);
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+.bc-admin .bc-rubric input:focus,
+.bc-editor input:focus,
+.bc-editor select:focus,
+.bc-editor textarea:focus,
+.pe-field input:focus,
+.pe-field select:focus,
+.pe-field textarea:focus {
+  border-color: var(--gold);
+  outline: 2px solid color-mix(in srgb, var(--gold) 20%, transparent);
+}
+
+.ph-page button:focus-visible,
+.ph-page a:focus-visible {
+  outline-color: var(--gold);
+}
+
+/* =========================================================
+   DARK + SEASONAL ACCENT OVERRIDES
+   ========================================================= */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .ph-page {
+  --p-line: var(--line);
+  --p-muted: var(--text-muted);
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+/* Standard Dark — classic orange */
+:root[data-theme="dark"] .ph-page {
+  --ph-accent: #F05A36;
+}
+
+/* Spring — emerald */
+:root[data-theme="spring"] .ph-page {
+  --ph-accent: #34D399;
+}
+
+/* Summer — amber */
+:root[data-theme="summer"] .ph-page {
+  --ph-accent: #FBBF24;
+}
+
+/* Autumn — burnt orange */
+:root[data-theme="autumn"] .ph-page {
+  --ph-accent: #EA783F;
+}
+
+/* Winter — icy blue */
+:root[data-theme="winter"] .ph-page {
+  --ph-accent: #8EC5F0;
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-tabs button.active,
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-section h2 i,
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-start,
+:root[data-theme]:not([data-theme="light"]) .ph-page .bc-xp i {
+  color: var(--ph-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-tabs button.active::after,
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-progress > span {
+  background: var(--ph-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-btn:hover,
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-card:focus-within,
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-guided:focus-within {
+  border-color: var(--ph-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-card:focus-within,
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-guided:focus-within {
+  outline-color: var(--ph-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-btn:hover {
+  color: var(--ph-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-kinds button.active,
+:root[data-theme]:not([data-theme="light"]) .ph-page .pd-kinds button.active,
+:root[data-theme]:not([data-theme="light"]) .ph-page .bc-type-chips button.active {
+  border-color: var(--ph-accent);
+  background: var(--ph-accent);
+  color: #142333;
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-links a:hover {
+  background: var(--ph-accent);
+  color: #142333;
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-page .ph-page button:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .ph-page a:focus-visible {
+  outline-color: var(--ph-accent);
+}
+
+/* Keep the hero and project detail hero intentionally dark. */
+:root[data-theme]:not([data-theme="light"]) .ph-hero,
+:root[data-theme]:not([data-theme="light"]) .pd-hero {
+  color: #fff;
+}
+
+:root[data-theme]:not([data-theme="light"]) .ph-hero h1,
+:root[data-theme]:not([data-theme="light"]) .pd-hero h1 {
+  color: #fff;
+}

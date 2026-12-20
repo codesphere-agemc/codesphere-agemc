@@ -477,3 +477,320 @@
 .avatar-upload-badge.on-hover { opacity: 0; }
 .avatar-upload-btn:hover .avatar-upload-badge, .avatar-upload-btn:focus-visible .avatar-upload-badge { opacity: 1; }
 .avatar-upload-error { position: absolute; top: 100%; left: 0; z-index: 2; width: 220px; margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #FEF1F1; color: #A11B1B; font-size: .78rem; }
+
+/* =========================================================
+   CODESPHERE FORUM SOCIAL — SEASONAL THEME SUPPORT
+   Standard Dark • Spring • Summer • Autumn • Winter
+========================================================= */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) {
+  .fx-page {
+    --fx-line: var(--line);
+    --fx-hover: var(--bg-soft);
+    --fx-muted: var(--text-muted);
+    background: var(--bg);
+    color: var(--text-main);
+  }
+
+  /* Navigation */
+  .fx-nav-title,
+  .fx-nav button {
+    color: var(--text-main);
+  }
+
+  .fx-nav button:hover {
+    background: var(--bg-soft);
+  }
+
+  .fx-nav button.active i {
+    color: var(--gold);
+  }
+
+  .fx-nav-post {
+    background: var(--gold);
+    color: #101923;
+  }
+
+  .fx-nav-post:hover {
+    color: #101923;
+  }
+
+  /* Feed header and tabs */
+  .fx-feed-head {
+    background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+    border-color: var(--line);
+  }
+
+  .fx-feed-head h1 {
+    color: var(--text-main);
+  }
+
+  .fx-tabs button {
+    color: var(--text-muted);
+  }
+
+  .fx-tabs button:hover {
+    background: var(--bg-soft);
+  }
+
+  .fx-tabs button.active {
+    color: var(--text-main);
+  }
+
+  .fx-tabs button.active span::after {
+    background: var(--gold);
+  }
+
+  /* Composer */
+  .fx-composer {
+    color: var(--text-main);
+    border-color: var(--line);
+  }
+
+  .fx-composer:hover .fx-composer-input,
+  .fx-composer-link:hover .fx-composer-input {
+    color: var(--gold);
+  }
+
+  .fx-composer-input {
+    color: var(--text-muted);
+  }
+
+  .fx-btn {
+    background: var(--gold);
+    color: #101923;
+  }
+
+  .fx-btn:hover {
+    color: #101923;
+  }
+
+  /* Filters */
+  .fx-filterbar {
+    border-color: var(--line);
+  }
+
+  .fx-filterbar select {
+    background: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--input-text);
+  }
+
+  .fx-filterbar p {
+    color: var(--text-muted);
+  }
+
+  .fx-clear {
+    background: var(--bg-soft);
+    color: var(--text-main);
+  }
+
+  /* Posts */
+  .fx-post {
+    border-color: var(--line);
+  }
+
+  .fx-post:hover {
+    background: var(--bg-soft);
+  }
+
+  .fx-post.is-pinned {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--gold) 10%, var(--bg-card)),
+      transparent 70%
+    );
+  }
+
+  .fx-post-head strong,
+  .fx-post-link,
+  .fx-empty h3 {
+    color: var(--text-main);
+  }
+
+  .fx-post-link:hover {
+    color: var(--gold);
+  }
+
+  .fx-pinned,
+  .fx-muted {
+    color: var(--text-muted);
+  }
+
+  .fx-chip {
+    background: var(--bg-soft);
+    color: var(--text-muted);
+  }
+
+  .fx-preview {
+    color: var(--text-muted);
+  }
+
+  /* Labels */
+  .fx-label {
+    background: color-mix(in srgb, #3B82F6 15%, var(--bg-card));
+    color: #93C5FD;
+  }
+
+  .fx-label.answered {
+    background: color-mix(in srgb, #16A34A 15%, var(--bg-card));
+    color: #4ADE80;
+  }
+
+  .fx-label.locked {
+    background: var(--bg-soft);
+    color: var(--text-muted);
+  }
+
+  .fx-label.type-question {
+    background: color-mix(in srgb, #D97706 15%, var(--bg-card));
+    color: #FBBF24;
+  }
+
+  /* Hashtags and actions */
+  .fx-hashtag {
+    color: #60A5FA;
+  }
+
+  .fx-act {
+    color: var(--text-muted);
+  }
+
+  .fx-post:hover .fx-act.reply {
+    color: #60A5FA;
+  }
+
+  .fx-post:hover .fx-act.like {
+    color: #F472B6;
+  }
+
+  .fx-post:hover .fx-act.view {
+    color: #34D399;
+  }
+
+  /* Empty and pagination */
+  .fx-empty h3 {
+    color: var(--text-main);
+  }
+
+  .fx-empty p,
+  .fx-pagination {
+    color: var(--text-muted);
+  }
+
+  .fx-pagination button {
+    background: var(--bg-card);
+    border-color: var(--line);
+    color: var(--text-main);
+  }
+
+  .fx-pagination button:hover:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Right rail */
+  .fx-search {
+    background: var(--bg-soft);
+    border-color: var(--line);
+    color: var(--text-muted);
+  }
+
+  .fx-search:focus-within {
+    background: var(--bg-card);
+    border-color: var(--gold);
+  }
+
+  .fx-search input {
+    color: var(--input-text);
+  }
+
+  .fx-search input::placeholder {
+    color: var(--input-placeholder);
+  }
+
+  .fx-box {
+    background: var(--bg-card);
+    border-color: var(--line);
+  }
+
+  .fx-box h2,
+  .fx-trend strong {
+    color: var(--text-main);
+  }
+
+  .fx-box p,
+  .fx-box ul {
+    color: var(--text-muted);
+  }
+
+  .fx-box-link {
+    color: var(--gold);
+  }
+
+  .fx-box-link:hover,
+  .fx-trend:hover,
+  .fx-trend.active {
+    background: var(--bg-soft);
+  }
+
+  .fx-trend small {
+    color: var(--text-muted);
+  }
+
+  /* Avatars and uploads */
+  .fx-avatar.has-photo {
+    background: var(--bg-soft);
+  }
+
+  .avatar-upload-badge {
+    border-color: var(--bg-card);
+    background: var(--gold);
+    color: #101923;
+  }
+
+  .avatar-upload-error {
+    background: #451D22;
+    color: #FCA5A5;
+  }
+
+  /* Skeleton loading */
+  .fx-skeleton .fx-avatar,
+  .fx-skeleton i {
+    background: var(--bg-soft);
+  }
+
+  /* Responsive category chips */
+  .fx-chips {
+    border-color: var(--line);
+  }
+
+  .fx-chips button {
+    background: var(--bg-card);
+    border-color: var(--line);
+    color: var(--text-main);
+  }
+
+  .fx-chips button.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #101923;
+  }
+
+  /* Focus accessibility */
+  .fx-page :is(
+    button,
+    a,
+    input,
+    select,
+    textarea
+  ):focus-visible {
+    outline-color: var(--gold);
+  }
+}

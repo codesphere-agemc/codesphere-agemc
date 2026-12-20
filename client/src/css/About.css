@@ -1,20 +1,107 @@
+
 /* =========================================
    CodeSphere About
-   Video hero → soft light section
+   Seven Theme Support
 ========================================= */
 
+/* Standard Light */
 .about-section {
+  --about-accent: #f05a36;
+  --about-accent-dark: #d94729;
+  --about-text: #153653;
+  --about-muted: #526b81;
+  --about-card: rgba(255, 255, 255, 0.78);
+  --about-border: rgba(255, 255, 255, 0.95);
+  --about-icon-bg: #fff4ef;
+  --about-icon-color: #e65332;
+  --about-number: #71869a;
+  --about-shadow: 0 8px 28px rgba(21, 54, 83, 0.055);
+  --about-shadow-hover: 0 14px 34px rgba(21, 54, 83, 0.09);
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(4.5rem, 8vw, 7rem) 0;
-  color: #153653;
-
-  /* Fully transparent so the page's background video shows through */
+  color: var(--about-text);
   background: transparent;
 }
 
-/* Soft ambient accents */
+/* Standard Dark */
+:root[data-theme="dark"] .about-section {
+  --about-accent: #f05a36;
+  --about-accent-dark: #ff7957;
+  --about-text: #edf4fb;
+  --about-muted: #a6b8c9;
+  --about-card: rgba(20, 42, 64, 0.82);
+  --about-border: rgba(255, 255, 255, 0.1);
+  --about-icon-bg: rgba(240, 90, 54, 0.13);
+  --about-icon-color: #ff987c;
+  --about-number: #91a7bb;
+  --about-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  --about-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+/* Spring Dark */
+:root[data-theme="spring"] .about-section {
+  --about-accent: #34d399;
+  --about-accent-dark: #6ee7b7;
+  --about-text: #e9fff5;
+  --about-muted: #a7c8b8;
+  --about-card: rgba(20, 46, 40, 0.84);
+  --about-border: rgba(110, 231, 183, 0.15);
+  --about-icon-bg: rgba(52, 211, 153, 0.12);
+  --about-icon-color: #6ee7b7;
+  --about-number: #8cb9a7;
+  --about-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  --about-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.3);
+}
+
+/* Summer Dark */
+:root[data-theme="summer"] .about-section {
+  --about-accent: #fbbf24;
+  --about-accent-dark: #fcd66d;
+  --about-text: #fff8e6;
+  --about-muted: #d1c29b;
+  --about-card: rgba(51, 41, 18, 0.86);
+  --about-border: rgba(251, 191, 36, 0.16);
+  --about-icon-bg: rgba(251, 191, 36, 0.12);
+  --about-icon-color: #fcd66d;
+  --about-number: #c5b47e;
+  --about-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --about-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.32);
+}
+
+/* Autumn Dark */
+:root[data-theme="autumn"] .about-section {
+  --about-accent: #fb923c;
+  --about-accent-dark: #fdba74;
+  --about-text: #fff2e7;
+  --about-muted: #d1b19a;
+  --about-card: rgba(53, 33, 22, 0.86);
+  --about-border: rgba(251, 146, 60, 0.16);
+  --about-icon-bg: rgba(251, 146, 60, 0.12);
+  --about-icon-color: #fdba74;
+  --about-number: #c5a18a;
+  --about-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --about-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.32);
+}
+
+/* Winter Dark */
+:root[data-theme="winter"] .about-section {
+  --about-accent: #7dd3fc;
+  --about-accent-dark: #bae6fd;
+  --about-text: #eff8ff;
+  --about-muted: #a9bfd1;
+  --about-card: rgba(26, 45, 64, 0.86);
+  --about-border: rgba(125, 211, 252, 0.16);
+  --about-icon-bg: rgba(125, 211, 252, 0.12);
+  --about-icon-color: #bae6fd;
+  --about-number: #9ab8ce;
+  --about-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --about-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.32);
+}
+
+/* Ambient accents */
 .about-section::before,
 .about-section::after {
   position: absolute;
@@ -26,21 +113,12 @@
   pointer-events: none;
   filter: blur(75px);
   opacity: 0.35;
-  /* Hidden: the section is transparent over the video */
   display: none;
 }
 
-.about-section::before {
-  top: 8%;
-  left: -180px;
-  background: #d8ebfb;
-}
-
-.about-section::after {
-  right: -180px;
-  bottom: 0;
-  background: #ffe4d9;
-}
+/* =========================================
+   Grid
+========================================= */
 
 .about-grid {
   display: grid;
@@ -49,9 +127,9 @@
   gap: clamp(2.5rem, 6vw, 6rem);
 }
 
-/* -----------------------------------------
-   Left content
------------------------------------------ */
+/* =========================================
+   Left Content
+========================================= */
 
 .about-content {
   max-width: 620px;
@@ -62,7 +140,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 1.25rem;
-  color: #f05a36;
+  color: var(--about-accent);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -71,12 +149,13 @@
 .about-eyebrow-line {
   width: 28px;
   height: 2px;
-  background: #f05a36;
+  border-radius: 2px;
+  background: var(--about-accent);
 }
 
 .about-title {
   margin: 0 0 1.4rem;
-  color: #153653;
+  color: var(--about-text);
   font-size: clamp(2.7rem, 5vw, 4.4rem);
   font-weight: 850;
   line-height: 1.08;
@@ -85,20 +164,20 @@
 }
 
 .about-accent {
-  color: #ed5837;
+  color: var(--about-accent);
 }
 
 .about-description {
   max-width: 520px;
   margin: 0 0 1.6rem;
-  color: #425d74;
+  color: var(--about-muted);
   font-size: 1rem;
   line-height: 1.85;
 }
 
-/* -----------------------------------------
+/* =========================================
    CTA
------------------------------------------ */
+========================================= */
 
 .about-link {
   display: inline-flex;
@@ -107,14 +186,18 @@
   gap: 12px;
   min-height: 48px;
   padding: 0.85rem 1.4rem;
-  border: 1px solid #ed5837;
+  border: 1px solid var(--about-accent);
   border-radius: 11px;
-  background: #ed5837;
-  color: #ffffff;
+  background: var(--about-accent);
+  color: #10243a;
   font-size: 0.9rem;
   font-weight: 750;
   text-decoration: none;
-  box-shadow: 0 7px 20px rgba(237, 88, 55, 0.16);
+  box-shadow: 0 7px 20px color-mix(
+    in srgb,
+    var(--about-accent) 16%,
+    transparent
+  );
   transition:
     transform 0.22s ease,
     background-color 0.22s ease,
@@ -123,19 +206,24 @@
 
 .about-link:hover {
   transform: translateY(-2px);
-  background: #d94729;
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(237, 88, 55, 0.24);
+  border-color: var(--about-accent-dark);
+  background: var(--about-accent-dark);
+  color: #10243a;
+  box-shadow: 0 10px 24px color-mix(
+    in srgb,
+    var(--about-accent) 24%,
+    transparent
+  );
 }
 
 .about-link:focus-visible {
-  outline: 3px solid #153653;
+  outline: 3px solid var(--about-accent);
   outline-offset: 4px;
 }
 
-/* -----------------------------------------
+/* =========================================
    Motto
------------------------------------------ */
+========================================= */
 
 .about-motto {
   display: flex;
@@ -144,26 +232,26 @@
   max-width: 500px;
   margin-top: 2rem;
   padding: 0.65rem 0 0.65rem 1rem;
-  border-left: 3px solid #ed5837;
+  border-left: 3px solid var(--about-accent);
 }
 
 .about-motto > i {
   flex-shrink: 0;
-  color: #ed5837;
+  color: var(--about-accent);
   font-size: 1.55rem;
 }
 
 .about-motto p {
   margin: 0.15rem 0 0;
-  color: #425d74;
+  color: var(--about-muted);
   font-size: 0.92rem;
   font-style: italic;
   line-height: 1.7;
 }
 
-/* -----------------------------------------
-   Feature cards — restrained glass effect
------------------------------------------ */
+/* =========================================
+   Feature Cards
+========================================= */
 
 .about-features {
   display: grid;
@@ -176,12 +264,12 @@
   min-width: 0;
   padding: clamp(1.25rem, 2vw, 1.7rem);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--about-border);
   border-radius: 17px;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--about-card);
   box-shadow:
-    0 8px 28px rgba(21, 54, 83, 0.055),
-    0 1px 3px rgba(21, 54, 83, 0.035);
+    var(--about-shadow),
+    0 1px 3px rgba(0, 0, 0, 0.035);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   transition:
@@ -190,15 +278,18 @@
     box-shadow 0.24s ease;
 }
 
-/* Third card spans both columns on desktop */
 .about-feature-card:last-child {
   grid-column: 1 / -1;
 }
 
 .about-feature-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(237, 88, 55, 0.28);
-  box-shadow: 0 14px 34px rgba(21, 54, 83, 0.09);
+  border-color: color-mix(
+    in srgb,
+    var(--about-accent) 38%,
+    transparent
+  );
+  box-shadow: var(--about-shadow-hover);
 }
 
 .about-feature-top {
@@ -210,7 +301,7 @@
 }
 
 .about-feature-number {
-  color: #71869a;
+  color: var(--about-number);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -222,16 +313,20 @@
   height: 45px;
   flex-shrink: 0;
   place-items: center;
-  border: 1px solid rgba(237, 88, 55, 0.15);
+  border: 1px solid color-mix(
+    in srgb,
+    var(--about-accent) 25%,
+    transparent
+  );
   border-radius: 13px;
-  background: #fff4ef;
-  color: #e65332;
+  background: var(--about-icon-bg);
+  color: var(--about-icon-color);
   font-size: 1.25rem;
 }
 
 .about-feature-card h3 {
   margin: 0 0 0.6rem;
-  color: #153653;
+  color: var(--about-text);
   font-size: 1.08rem;
   font-weight: 800;
   line-height: 1.4;
@@ -239,14 +334,14 @@
 
 .about-feature-card p {
   margin: 0;
-  color: #526b81;
+  color: var(--about-muted);
   font-size: 0.88rem;
   line-height: 1.75;
 }
 
-/* -----------------------------------------
+/* =========================================
    Tablet
------------------------------------------ */
+========================================= */
 
 @media (max-width: 991px) {
   .about-section {
@@ -271,9 +366,9 @@
   }
 }
 
-/* -----------------------------------------
+/* =========================================
    Mobile
------------------------------------------ */
+========================================= */
 
 @media (max-width: 600px) {
   .about-section {
@@ -319,9 +414,9 @@
   }
 }
 
-/* -----------------------------------------
-   Reduced motion accessibility
------------------------------------------ */
+/* =========================================
+   Reduced Motion
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .about-feature-card,

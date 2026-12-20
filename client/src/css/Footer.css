@@ -1,35 +1,106 @@
 
 /* =========================================
-   CodeSphere - Modern Premium Footer
+   CodeSphere - Theme Aware Premium Footer
 ========================================= */
 
 .codesphere-footer {
+  --footer-bg-start: var(--navy-deep, #091827);
+  --footer-bg-mid: var(--navy, #10243a);
+  --footer-bg-end: var(--bg, #091827);
+  --footer-text: #ffffff;
+  --footer-muted: #b8c7d8;
+  --footer-border: rgba(255, 255, 255, 0.12);
+  --footer-card: rgba(255, 255, 255, 0.05);
+  --footer-card-hover: rgba(255, 255, 255, 0.1);
+  --footer-accent: var(--gold, #e94b2c);
+  --footer-accent-light: var(--gold-light, #ff8065);
+
   position: relative;
   overflow: hidden;
   padding: 70px 0 0;
   background: linear-gradient(
     145deg,
-    #10243a 0%,
-    #142d47 55%,
-    #0d2034 100%
+    var(--footer-bg-mid) 0%,
+    var(--footer-bg-start) 55%,
+    var(--footer-bg-end) 100%
   );
-  color: #ffffff;
+  color: var(--footer-text);
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
-/* On pages with a background video, let it show through a dark glass tint
-   (white text stays readable) */
+/* =========================================
+   Standard Light Theme
+========================================= */
+
+:root[data-theme="light"] .codesphere-footer {
+  --footer-bg-start: #e9f0f7;
+  --footer-bg-mid: #f4f7fb;
+  --footer-bg-end: #e6edf5;
+  --footer-text: #10243a;
+  --footer-muted: #526579;
+  --footer-border: rgba(16, 36, 58, 0.13);
+  --footer-card: rgba(16, 36, 58, 0.045);
+  --footer-card-hover: rgba(16, 36, 58, 0.09);
+  --footer-accent: #e94b2c;
+  --footer-accent-light: #d94327;
+}
+
+/* =========================================
+   Seasonal Dark Themes
+========================================= */
+
+:root[data-theme="spring"] .codesphere-footer {
+  --footer-accent: #36c98a;
+  --footer-accent-light: #6ce0ae;
+}
+
+:root[data-theme="summer"] .codesphere-footer {
+  --footer-accent: #f4b942;
+  --footer-accent-light: #ffd477;
+}
+
+:root[data-theme="autumn"] .codesphere-footer {
+  --footer-accent: #e87836;
+  --footer-accent-light: #ffab69;
+}
+
+:root[data-theme="winter"] .codesphere-footer {
+  --footer-accent: #8fc9f5;
+  --footer-accent-light: #c4e5ff;
+}
+
+/* =========================================
+   Background Video Support
+========================================= */
+
 body:has(.video-background) .codesphere-footer {
   background: linear-gradient(
     145deg,
-    rgba(16, 36, 58, 0.72) 0%,
-    rgba(20, 45, 71, 0.62) 55%,
-    rgba(13, 32, 52, 0.78) 100%
+    rgba(16, 36, 58, 0.78) 0%,
+    rgba(20, 45, 71, 0.68) 55%,
+    rgba(13, 32, 52, 0.82) 100%
   );
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 
-/* Decorative background elements */
+:root[data-theme="light"] body:has(.video-background) .codesphere-footer {
+  --footer-text: #ffffff;
+  --footer-muted: #dce6f0;
+  --footer-border: rgba(255, 255, 255, 0.15);
+  --footer-card: rgba(255, 255, 255, 0.06);
+  --footer-card-hover: rgba(255, 255, 255, 0.12);
+
+  background: linear-gradient(
+    145deg,
+    rgba(16, 36, 58, 0.85),
+    rgba(13, 32, 52, 0.9)
+  );
+}
+
+/* =========================================
+   Decorative Background Elements
+========================================= */
 
 .codesphere-footer::before {
   content: "";
@@ -51,18 +122,24 @@ body:has(.video-background) .codesphere-footer {
   width: 300px;
   height: 300px;
   border-radius: 50%;
-  background: rgba(233, 75, 44, 0.06);
+  background: color-mix(
+    in srgb,
+    var(--footer-accent) 12%,
+    transparent
+  );
   filter: blur(45px);
   pointer-events: none;
 }
 
-/* Main Layout */
+/* =========================================
+   Main Layout
+========================================= */
 
 .footer-main {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.5fr .75fr 1.1fr;
+  grid-template-columns: 1.5fr 0.75fr 1.1fr;
   gap: 65px;
   padding-bottom: 55px;
 }
@@ -86,21 +163,24 @@ body:has(.video-background) .codesphere-footer {
 
 .footer-tagline {
   margin: 20px 0 10px;
-  color: #ffffff;
+  color: var(--footer-text);
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -.2px;
+  letter-spacing: -0.2px;
 }
 
 .footer-description {
   max-width: 370px;
   margin: 0 0 20px;
-  color: #b8c7d8;
-  font-size: .88rem;
+  color: var(--footer-muted);
+  font-size: 0.88rem;
   line-height: 1.85;
 }
 
-/* Email & Location */
+/* =========================================
+   Email & Location
+========================================= */
+
 .footer-email-location {
   display: grid;
   gap: 10px;
@@ -110,28 +190,31 @@ body:has(.video-background) .codesphere-footer {
 .footer-email,
 .footer-location {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  color: #dce6f0;
-  font-size: .87rem;
+  max-width: 370px;
+  color: var(--footer-muted);
+  font-size: 0.87rem;
   text-decoration: none;
-  transition: color .2s ease;
-  max-width: 370px ;
+  transition: color 0.2s ease;
 }
 
 .footer-email i,
 .footer-location i {
-  color: #ff684b;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--footer-accent);
   font-size: 1rem;
-  margin-bottom: auto;
 }
 
 .footer-email:hover,
 .footer-location:hover {
-  color: #ff8065;
+  color: var(--footer-accent-light);
 }
 
-/* Social Icons */
+/* =========================================
+   Social Icons
+========================================= */
 
 .footer-socials {
   display: flex;
@@ -145,20 +228,24 @@ body:has(.video-background) .codesphere-footer {
   width: 40px;
   height: 40px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, .15);
+  border: 1px solid var(--footer-border);
   border-radius: 11px;
-  background: rgba(255, 255, 255, .06);
-  color: #dce6f0;
+  background: var(--footer-card);
+  color: var(--footer-muted);
   font-size: 1rem;
   text-decoration: none;
-  transition: all .25s ease;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .social-icon-btn:hover {
-  border-color: #ff684b;
-  background: #e94b2c;
-  color: #ffffff;
   transform: translateY(-4px);
+  border-color: var(--footer-accent);
+  background: var(--footer-accent);
+  color: #ffffff;
 }
 
 /* =========================================
@@ -168,7 +255,7 @@ body:has(.video-background) .codesphere-footer {
 .footer-navigation h3,
 .footer-community h3 {
   margin: 7px 0 25px;
-  color: #ffffff;
+  color: var(--footer-text);
   font-size: 1rem;
   font-weight: 750;
 }
@@ -185,22 +272,24 @@ body:has(.video-background) .codesphere-footer {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #b8c7d8;
-  font-size: .88rem;
+  color: var(--footer-muted);
+  font-size: 0.88rem;
   text-decoration: none;
-  transition: color .2s ease, transform .2s ease;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .footer-navigation a i {
-  color: #ff684b;
-  font-size: .78rem;
+  color: var(--footer-accent);
+  font-size: 0.78rem;
   opacity: 0;
   transform: translateX(-5px);
-  transition: all .2s ease;
+  transition: all 0.2s ease;
 }
 
 .footer-navigation a:hover {
-  color: #ffffff;
+  color: var(--footer-text);
   transform: translateX(4px);
 }
 
@@ -215,44 +304,49 @@ body:has(.video-background) .codesphere-footer {
 
 .footer-community p {
   margin: 0 0 23px;
-  color: #b8c7d8;
-  font-size: .88rem;
+  color: var(--footer-muted);
+  font-size: 0.88rem;
   line-height: 1.85;
 }
 
-/* Community Button */
+/* =========================================
+   WhatsApp CTA
+========================================= */
 
 .footer-cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 12px 18px;
-  border: 1px solid rgba(255, 255, 255, .17);
+  border: 1px solid var(--footer-border);
   border-radius: 10px;
-  background: rgba(255, 255, 255, .06);
-  color: #ffffff;
-  font-size: .85rem;
+  background: var(--footer-card);
+  color: var(--footer-text);
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
-  transition: all .25s ease;
+  transition: all 0.25s ease;
+}
+
+.footer-cta i:first-child,
+.footer-cta i:last-child {
+  color: var(--footer-accent);
 }
 
 .footer-cta i:first-child {
-  color: #ff684b;
   font-size: 1rem;
 }
 
 .footer-cta i:last-child {
-  color: #ff684b;
-  font-size: .8rem;
-  transition: transform .2s ease;
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
 }
 
 .footer-cta:hover {
-  border-color: #e94b2c;
-  background: #e94b2c;
-  color: #ffffff;
   transform: translateY(-3px);
+  border-color: var(--footer-accent);
+  background: var(--footer-accent);
+  color: #ffffff;
 }
 
 .footer-cta:hover i {
@@ -261,6 +355,115 @@ body:has(.video-background) .codesphere-footer {
 
 .footer-cta:hover i:last-child {
   transform: translate(3px, -3px);
+}
+
+/* =========================================
+   Developers Section
+========================================= */
+
+.footer-devs {
+  position: relative;
+  z-index: 1;
+  margin-top: 40px;
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--footer-border);
+}
+
+.footer-devs h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--footer-text);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.footer-devs h3 i {
+  color: var(--footer-accent);
+}
+
+.footer-devs-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-dev-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--footer-border);
+  border-radius: 14px;
+  background: var(--footer-card);
+  color: var(--footer-text);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.footer-dev-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(
+    in srgb,
+    var(--footer-accent) 55%,
+    transparent
+  );
+  background: var(--footer-card-hover);
+  color: var(--footer-text);
+}
+
+.footer-dev-avatar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--footer-accent);
+  border-radius: 50%;
+  background: var(--footer-bg-mid);
+  object-fit: cover;
+}
+
+.footer-dev-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.footer-dev-info strong {
+  overflow: hidden;
+  color: var(--footer-text);
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer-dev-info span {
+  overflow: hidden;
+  color: var(--footer-muted);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer-dev-info span i {
+  margin-right: 3px;
+}
+
+.footer-dev-arrow {
+  margin-left: auto;
+  color: var(--footer-accent);
+  transition: transform 0.2s ease;
+}
+
+.footer-dev-card:hover .footer-dev-arrow {
+  transform: translate(2px, -2px);
 }
 
 /* =========================================
@@ -275,12 +478,12 @@ body:has(.video-background) .codesphere-footer {
   justify-content: space-between;
   gap: 15px;
   padding: 22px 0;
-  border-top: 1px solid rgba(255, 255, 255, .12);
+  border-top: 1px solid var(--footer-border);
 }
 
 .footer-bottom span {
-  color: #91a5ba;
-  font-size: .8rem;
+  color: var(--footer-muted);
+  font-size: 0.8rem;
 }
 
 .footer-made {
@@ -290,8 +493,8 @@ body:has(.video-background) .codesphere-footer {
 }
 
 .footer-made i {
-  color: #ff684b;
-  font-size: .78rem;
+  color: var(--footer-accent);
+  font-size: 0.78rem;
 }
 
 /* =========================================
@@ -307,6 +510,10 @@ body:has(.video-background) .codesphere-footer {
   .footer-community {
     grid-column: 1 / -1;
     max-width: 500px;
+  }
+
+  .footer-devs-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -329,114 +536,6 @@ body:has(.video-background) .codesphere-footer {
     width: 190px;
   }
 
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
-}
-
-/* Developers */
-
-.footer-devs {
-  position: relative;
-  margin-top: 40px;
-  padding: 28px 0 32px;
-  border-top: 1px solid rgba(255, 255, 255, .1);
-}
-
-.footer-devs h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 16px;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.footer-devs h3 i {
-  color: var(--gold-light);
-}
-
-.footer-devs-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.footer-dev-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 100%;
-  padding: 12px 14px;
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .05);
-  color: #fff;
-  text-decoration: none;
-  transition: transform .2s ease, background .2s ease, border-color .2s ease;
-}
-
-.footer-dev-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 133, 104, .5);
-  background: rgba(255, 255, 255, .1);
-  color: #fff;
-}
-
-.footer-dev-avatar {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  background: #1c3550;
-  object-fit: cover;
-}
-
-.footer-dev-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.footer-dev-info strong {
-  overflow: hidden;
-  font-size: .95rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.footer-dev-info span {
-  overflow: hidden;
-  color: #B9C7D6;
-  font-size: .8rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.footer-dev-arrow {
-  margin-left: auto;
-  color: var(--gold-light);
-  transition: transform .2s ease;
-}
-
-.footer-dev-card:hover .footer-dev-arrow {
-  transform: translate(2px, -2px);
-}
-
-@media (max-width: 991px) {
-  .footer-devs-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 575px) {
   .footer-devs {
     margin-top: 32px;
     padding-bottom: 24px;
@@ -445,11 +544,31 @@ body:has(.video-background) .codesphere-footer {
   .footer-devs-list {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   Accessibility & Motion
+========================================= */
+
+.codesphere-footer a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-dev-card,
-  .footer-dev-arrow {
-    transition: none;
+  .codesphere-footer *,
+  .codesphere-footer *::before,
+  .codesphere-footer *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

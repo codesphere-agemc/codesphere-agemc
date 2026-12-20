@@ -202,3 +202,75 @@
     transition: none;
   }
 }
+
+/* =========================================================
+   CODESPHERE — SESSION EXPIRED MODAL THEME SUPPORT
+========================================================= */
+
+:root[data-theme]:not([data-theme="light"]) .session-expired-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(240, 90, 54, 0.09), transparent 38%),
+    var(--bg-card);
+  border-color: var(--line);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, .35),
+    inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+:root[data-theme]:not([data-theme="light"]) .session-expired-card h2 {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .session-expired-card p {
+  color: var(--text-muted);
+}
+
+/* Close button */
+:root[data-theme]:not([data-theme="light"]) .session-expired-close {
+  color: var(--text-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .session-expired-close:hover {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+/* Icon and kicker */
+:root[data-theme]:not([data-theme="light"]) .session-expired-icon {
+  background: var(--bg-soft);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+:root[data-theme]:not([data-theme="light"]) .session-expired-kicker {
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+/* Secondary action */
+:root[data-theme]:not([data-theme="light"]) .session-expired-secondary {
+  background: var(--bg-soft);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .session-expired-secondary:hover {
+  background: var(--bg-card);
+  border-color: var(--gold-border);
+}
+
+/* Primary action */
+:root[data-theme]:not([data-theme="light"]) .session-expired-primary {
+  color: #101923;
+}
+
+:root[data-theme]:not([data-theme="light"]) .session-expired-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Focus accessibility */
+:root[data-theme]:not([data-theme="light"]) .session-expired-actions button:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .session-expired-close:focus-visible {
+  outline-color: var(--gold);
+}

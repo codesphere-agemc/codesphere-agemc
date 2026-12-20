@@ -1815,3 +1815,438 @@ button.lb-rules-link { border: 0; background: none; }
 
 .lb-avatar.has-photo { overflow: hidden; }
 .lb-avatar.has-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ============================================================
+   CODESPHERE LEADERBOARD — SEASONAL THEME SUPPORT
+============================================================ */
+
+/* Standard Light */
+:root[data-theme="light"] {
+  --lb-surface: #ffffff;
+  --lb-surface-soft: #f5f8fc;
+  --lb-text: #24394d;
+  --lb-heading: #153653;
+  --lb-muted: #748396;
+  --lb-border: #e2e8f0;
+  --lb-accent: #df542f;
+  --lb-accent-soft: #fff1e9;
+}
+
+/* Standard Dark */
+:root[data-theme="dark"] {
+  --lb-surface: #192f44;
+  --lb-surface-soft: #20384e;
+  --lb-text: #edf4fa;
+  --lb-heading: #f3f7fb;
+  --lb-muted: #a4b5c6;
+  --lb-border: rgba(180, 200, 220, .16);
+  --lb-accent: #ff815c;
+  --lb-accent-soft: rgba(255, 129, 92, .13);
+}
+
+/* Spring Dark */
+:root[data-theme="spring"] {
+  --lb-surface: #1b3935;
+  --lb-surface-soft: #24453f;
+  --lb-text: #e8f8ef;
+  --lb-heading: #effff5;
+  --lb-muted: #a8c8b7;
+  --lb-border: rgba(156, 211, 179, .17);
+  --lb-accent: #55d69a;
+  --lb-accent-soft: rgba(85, 214, 154, .13);
+}
+
+/* Summer Dark */
+:root[data-theme="summer"] {
+  --lb-surface: #3b3020;
+  --lb-surface-soft: #4a3b26;
+  --lb-text: #fff5df;
+  --lb-heading: #fff9e9;
+  --lb-muted: #d1bd91;
+  --lb-border: rgba(238, 195, 111, .18);
+  --lb-accent: #ffc45c;
+  --lb-accent-soft: rgba(255, 196, 92, .13);
+}
+
+/* Autumn Dark */
+:root[data-theme="autumn"] {
+  --lb-surface: #3c2b25;
+  --lb-surface-soft: #4b352c;
+  --lb-text: #fff0e8;
+  --lb-heading: #fff5ef;
+  --lb-muted: #d0aa98;
+  --lb-border: rgba(222, 156, 119, .18);
+  --lb-accent: #ed9566;
+  --lb-accent-soft: rgba(237, 149, 102, .13);
+}
+
+/* Winter Dark */
+:root[data-theme="winter"] {
+  --lb-surface: #203449;
+  --lb-surface-soft: #294158;
+  --lb-text: #edf6ff;
+  --lb-heading: #f5faff;
+  --lb-muted: #a8bfd3;
+  --lb-border: rgba(166, 204, 235, .18);
+  --lb-accent: #8bc9f5;
+  --lb-accent-soft: rgba(139, 201, 245, .13);
+}
+
+/* Main page background */
+:root[data-theme]:not([data-theme="light"]) .lb-page {
+  background:
+    radial-gradient(
+      ellipse at 80% 8%,
+      color-mix(in srgb, var(--lb-accent) 12%, transparent),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 10% 40%,
+      color-mix(in srgb, var(--lb-accent) 7%, transparent),
+      transparent 40%
+    ),
+    linear-gradient(180deg, #101f30, #0d1927 70%);
+  color: var(--lb-text);
+}
+
+/* Headings and general text */
+:root[data-theme]:not([data-theme="light"]) .lb-title,
+:root[data-theme]:not([data-theme="light"]) .lb-podium-name,
+:root[data-theme]:not([data-theme="light"]) .lb-who strong,
+:root[data-theme]:not([data-theme="light"]) .lb-metric strong,
+:root[data-theme]:not([data-theme="light"]) .lb-spot-who strong,
+:root[data-theme]:not([data-theme="light"]) .lb-spot-value,
+:root[data-theme]:not([data-theme="light"]) .lb-how h2,
+:root[data-theme]:not([data-theme="light"]) .lb-panel-head h2,
+:root[data-theme]:not([data-theme="light"]) .lb-os-intro h2,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-head h2,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-stats strong,
+:root[data-theme]:not([data-theme="light"]) .lb-rules-guide summary,
+:root[data-theme]:not([data-theme="light"]) .lb-rules-guide h4,
+:root[data-theme]:not([data-theme="light"]) .lb-table th {
+  color: var(--lb-heading);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-subtitle,
+:root[data-theme]:not([data-theme="light"]) .lb-podium-year,
+:root[data-theme]:not([data-theme="light"]) .lb-podium-metric span,
+:root[data-theme]:not([data-theme="light"]) .lb-rank,
+:root[data-theme]:not([data-theme="light"]) .lb-who > span,
+:root[data-theme]:not([data-theme="light"]) .lb-detail,
+:root[data-theme]:not([data-theme="light"]) .lb-metric span,
+:root[data-theme]:not([data-theme="light"]) .lb-footnote,
+:root[data-theme]:not([data-theme="light"]) .lb-spot-title,
+:root[data-theme]:not([data-theme="light"]) .lb-spot-who span,
+:root[data-theme]:not([data-theme="light"]) .lb-panel-head span,
+:root[data-theme]:not([data-theme="light"]) .lb-os-intro p,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-head p,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-head .lb-modal-since,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-stats span,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-badges p,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-badges h3 span,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-xp-label,
+:root[data-theme]:not([data-theme="light"]) .lb-rules-guide ul,
+:root[data-theme]:not([data-theme="light"]) .lb-rules-guide p,
+:root[data-theme]:not([data-theme="light"]) .lb-table td,
+:root[data-theme]:not([data-theme="light"]) .lb-os-note {
+  color: var(--lb-muted);
+}
+
+/* Rules pills */
+:root[data-theme]:not([data-theme="light"]) .lb-rules li {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-rules strong {
+  color: var(--lb-heading);
+}
+
+/* Controls and tabs */
+:root[data-theme]:not([data-theme="light"]) .lb-tabs,
+:root[data-theme]:not([data-theme="light"]) .lb-board-switch {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-tabs button,
+:root[data-theme]:not([data-theme="light"]) .lb-board-switch button {
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-tabs button.active,
+:root[data-theme]:not([data-theme="light"]) .lb-board-switch button.active {
+  background: var(--lb-accent);
+  color: #142233;
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-tabs button.active i,
+:root[data-theme]:not([data-theme="light"]) .lb-board-switch button.active i,
+:root[data-theme]:not([data-theme="light"]) .lb-board-switch button.active small {
+  color: #142233;
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-board-switch button small {
+  color: var(--lb-muted);
+}
+
+/* Year selector */
+:root[data-theme]:not([data-theme="light"]) .lb-year,
+:root[data-theme]:not([data-theme="light"]) .lb-dropdown-toggle {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-year select {
+  background: var(--lb-surface);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-dropdown-menu {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-dropdown-option {
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-dropdown-option.is-active {
+  background: var(--lb-surface-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-dropdown-option[aria-selected="true"] {
+  color: var(--lb-accent);
+}
+
+/* Your rank card keeps its branded navy appearance */
+:root[data-theme]:not([data-theme="light"]) .lb-me {
+  border: 1px solid var(--lb-border);
+}
+
+/* Podium */
+:root[data-theme]:not([data-theme="light"]) .lb-podium-name {
+  color: var(--lb-heading);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-podium-year,
+:root[data-theme]:not([data-theme="light"]) .lb-podium-metric span {
+  color: var(--lb-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-podium-metric strong,
+:root[data-theme]:not([data-theme="light"]) .lb-podium-spot.is-me .lb-podium-name::after {
+  color: var(--lb-accent);
+}
+
+/* Leaderboard rows */
+:root[data-theme]:not([data-theme="light"]) .lb-row {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-row:hover {
+  border-color: var(--lb-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-row.is-me {
+  background: var(--lb-accent-soft);
+  border-color: var(--lb-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-you {
+  background: var(--lb-accent);
+  color: #142233;
+}
+
+/* Spotlight cards */
+:root[data-theme]:not([data-theme="light"]) .lb-spot {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-spot-xp .lb-spot-title i,
+:root[data-theme]:not([data-theme="light"]) .lb-spot-streak .lb-spot-title i,
+:root[data-theme]:not([data-theme="light"]) .lb-spot-bestStreak .lb-spot-title i {
+  color: var(--lb-accent);
+}
+
+/* Main panels and summary cards */
+:root[data-theme]:not([data-theme="light"]) .lb-panel,
+:root[data-theme]:not([data-theme="light"]) .lb-os-summary div,
+:root[data-theme]:not([data-theme="light"]) .lb-how {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-panel-more {
+  background: var(--lb-surface-soft);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-panel-more:hover {
+  border-color: var(--lb-accent);
+  color: var(--lb-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-panel-me {
+  background: var(--lb-surface-soft);
+  border: 1px solid var(--lb-border);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-panel-me span {
+  color: var(--lb-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-panel-me strong {
+  color: var(--lb-accent);
+}
+
+/* Empty states */
+:root[data-theme]:not([data-theme="light"]) .lb-empty,
+:root[data-theme]:not([data-theme="light"]) .lb-panel-empty {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-empty h2 {
+  color: var(--lb-heading);
+}
+
+/* Loading skeleton */
+:root[data-theme]:not([data-theme="light"]) .lb-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--lb-surface-soft) 25%,
+    var(--lb-surface) 50%,
+    var(--lb-surface-soft) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* Profile modal */
+:root[data-theme]:not([data-theme="light"]) .lb-modal {
+  background: var(--lb-surface);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-modal-close {
+  background: var(--lb-surface-soft);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-modal-close:hover {
+  background: var(--lb-accent-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-modal-ranks div {
+  background: var(--lb-surface-soft);
+  border: 1px solid var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-modal-ranks span {
+  color: var(--lb-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-modal-ranks strong,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-level {
+  color: var(--lb-accent) !important;
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-modal-stats div {
+  background: var(--lb-surface-soft);
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-xp-pill {
+  background: var(--lb-surface-soft);
+  border-color: var(--lb-border);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-modal-xp-bar {
+  background: var(--lb-surface-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-modal-badges li {
+  background: var(--lb-accent-soft);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-level-list li {
+  background: var(--lb-surface-soft);
+  color: var(--lb-text);
+}
+
+/* Rules guide */
+:root[data-theme]:not([data-theme="light"]) .lb-rules-guide details {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-rules-guide summary > span {
+  background: var(--lb-accent);
+  color: #142233;
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-table th,
+:root[data-theme]:not([data-theme="light"]) .lb-table td {
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-example {
+  background: var(--lb-accent-soft);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-badge-list li {
+  background: var(--lb-surface-soft);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-badge-list em {
+  color: var(--lb-muted);
+}
+
+/* Open Source search */
+:root[data-theme]:not([data-theme="light"]) .lb-os-search {
+  background: var(--lb-surface);
+  border-color: var(--lb-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-os-search input {
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-os-search input::placeholder {
+  color: var(--lb-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-os-note {
+  background: var(--lb-surface-soft);
+  border: 1px solid var(--lb-border);
+  color: var(--lb-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .lb-os-note i {
+  color: var(--lb-accent);
+}
+
+/* Focus accessibility */
+:root[data-theme]:not([data-theme="light"]) .lb-row:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .lb-podium-spot:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .lb-spot:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .lb-me-rank:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .lb-modal-close:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .lb-dropdown-toggle:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .lb-panel-more:focus-visible {
+  outline: 3px solid var(--lb-accent);
+  outline-offset: 3px;
+}

@@ -2784,3 +2784,633 @@
   border: none !important;
   box-shadow: none !important;
 }
+
+/* ============================================================
+   CODESPHERE — SEVEN THEME SUPPORT
+   Standard Light / Standard Dark / Seasonal Dark Themes
+============================================================ */
+
+/* ------------------------------
+   STANDARD LIGHT
+------------------------------ */
+
+:root[data-theme="light"] {
+  --profile-navy: #153653;
+  --profile-navy-dark: #102b43;
+  --profile-orange: #df542f;
+  --profile-orange-dark: #c74425;
+  --profile-peach: #fff1e9;
+  --profile-peach-soft: #fff8f4;
+  --profile-bg: #f5f8fb;
+  --profile-white: #ffffff;
+  --profile-text: #26384a;
+  --profile-muted: #788797;
+  --profile-border: #e5ebf0;
+  --profile-danger: #d94848;
+  --profile-shadow: 0 8px 28px rgba(21, 54, 83, 0.055);
+
+  color-scheme: light;
+}
+
+/* ------------------------------
+   STANDARD DARK
+------------------------------ */
+
+:root[data-theme="dark"] {
+  --profile-navy: #f0f5fc;
+  --profile-navy-dark: #dce8f5;
+  --profile-orange: #ff895f;
+  --profile-orange-dark: #ffad8c;
+  --profile-peach: #302b2b;
+  --profile-peach-soft: #292729;
+  --profile-bg: #0b1420;
+  --profile-white: #142233;
+  --profile-text: #e3eaf3;
+  --profile-muted: #9aabbd;
+  --profile-border: #293a4d;
+  --profile-danger: #ff7777;
+  --profile-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+
+  color-scheme: dark;
+}
+
+/* ------------------------------
+   SPRING DARK
+------------------------------ */
+
+:root[data-theme="spring"] {
+  --profile-navy: #e6f8ef;
+  --profile-navy-dark: #c8f0db;
+  --profile-orange: #56d69a;
+  --profile-orange-dark: #7ce5b1;
+  --profile-peach: #193a32;
+  --profile-peach-soft: #172e2a;
+  --profile-bg: #0b1917;
+  --profile-white: #142923;
+  --profile-text: #e0f1e9;
+  --profile-muted: #9db9ad;
+  --profile-border: #29473c;
+  --profile-danger: #ff8585;
+  --profile-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+
+  color-scheme: dark;
+}
+
+/* ------------------------------
+   SUMMER DARK
+------------------------------ */
+
+:root[data-theme="summer"] {
+  --profile-navy: #fff3d9;
+  --profile-navy-dark: #ffe4a8;
+  --profile-orange: #f6b94e;
+  --profile-orange-dark: #ffd078;
+  --profile-peach: #3a3020;
+  --profile-peach-soft: #30291d;
+  --profile-bg: #1a1710;
+  --profile-white: #292319;
+  --profile-text: #f4ead5;
+  --profile-muted: #c0b18f;
+  --profile-border: #493d29;
+  --profile-danger: #ff8585;
+  --profile-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+
+  color-scheme: dark;
+}
+
+/* ------------------------------
+   AUTUMN DARK
+------------------------------ */
+
+:root[data-theme="autumn"] {
+  --profile-navy: #f8e9d9;
+  --profile-navy-dark: #efd2b5;
+  --profile-orange: #df8953;
+  --profile-orange-dark: #f0a878;
+  --profile-peach: #39291f;
+  --profile-peach-soft: #30231d;
+  --profile-bg: #1b1411;
+  --profile-white: #2a1e19;
+  --profile-text: #f1e5dc;
+  --profile-muted: #bda99b;
+  --profile-border: #4a3429;
+  --profile-danger: #ff8585;
+  --profile-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+
+  color-scheme: dark;
+}
+
+/* ------------------------------
+   WINTER DARK
+------------------------------ */
+
+:root[data-theme="winter"] {
+  --profile-navy: #e8f4ff;
+  --profile-navy-dark: #c8e4ff;
+  --profile-orange: #91caff;
+  --profile-orange-dark: #b1dcff;
+  --profile-peach: #203449;
+  --profile-peach-soft: #192b3c;
+  --profile-bg: #0c1724;
+  --profile-white: #152638;
+  --profile-text: #e2edf8;
+  --profile-muted: #9db2c7;
+  --profile-border: #2b4055;
+  --profile-danger: #ff8585;
+  --profile-shadow: 0 8px 28px rgba(0, 0, 0, 0.23);
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   PAGE BACKGROUNDS & MAIN SURFACES
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .student-profile-page:not(.dashboard-profile-embed) {
+  background: var(--profile-bg);
+  color: var(--profile-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .student-profile-page {
+  color: var(--profile-text);
+}
+
+
+:root[data-theme]:not([data-theme="light"]) .student-identity-card,
+:root[data-theme]:not([data-theme="light"]) .profile-sidebar-card,
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps,
+:root[data-theme]:not([data-theme="light"]) .profile-section-card,
+:root[data-theme]:not([data-theme="light"]) .profile-builder-section {
+  background: var(--profile-white);
+  border-color: var(--profile-border);
+  color: var(--profile-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-builder-heading:hover {
+  background: var(--profile-peach-soft);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-builder-content {
+  border-color: var(--profile-border);
+}
+
+/* ============================================================
+   HEADINGS & TEXT
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .student-profile-heading h1,
+:root[data-theme]:not([data-theme="light"]) .profile-section-heading h2,
+:root[data-theme]:not([data-theme="light"]) .profile-section-toggle-title,
+:root[data-theme]:not([data-theme="light"]) .profile-sidebar-card h3,
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps-heading h2,
+:root[data-theme]:not([data-theme="light"]) .profile-help-content h3,
+:root[data-theme]:not([data-theme="light"]) .student-identity-content h2,
+:root[data-theme]:not([data-theme="light"]) .profile-information-grid strong,
+:root[data-theme]:not([data-theme="light"]) .profile-builder-heading-text strong,
+:root[data-theme]:not([data-theme="light"]) .profile-saved-entry-info > strong,
+:root[data-theme]:not([data-theme="light"]) .profile-empty-state h3,
+:root[data-theme]:not([data-theme="light"]) .resume-upload-copy h3,
+:root[data-theme]:not([data-theme="light"]) .resume-file-info strong,
+:root[data-theme]:not([data-theme="light"]) .resume-review-heading h3,
+:root[data-theme]:not([data-theme="light"]) .resume-processing-heading,
+:root[data-theme]:not([data-theme="light"]) .profile-password-field label,
+:root[data-theme]:not([data-theme="light"]) .email-preference-copy strong,
+:root[data-theme]:not([data-theme="light"]) .email-preferences-address strong {
+  color: var(--profile-navy);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-information-grid span,
+:root[data-theme]:not([data-theme="light"]) .profile-builder-heading-text small,
+:root[data-theme]:not([data-theme="light"]) .profile-saved-entry-info > p,
+:root[data-theme]:not([data-theme="light"]) .profile-saved-entry-info > small,
+:root[data-theme]:not([data-theme="light"]) .profile-help-content p,
+:root[data-theme]:not([data-theme="light"]) .resume-upload-copy p,
+:root[data-theme]:not([data-theme="light"]) .resume-upload-copy small,
+:root[data-theme]:not([data-theme="light"]) .resume-file-info small,
+:root[data-theme]:not([data-theme="light"]) .email-preference-copy small {
+  color: var(--profile-muted);
+}
+
+/* ============================================================
+   IDENTITY CARD
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .student-avatar {
+  border-color: var(--profile-white);
+  background: var(--profile-peach);
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .student-identity-footer {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+  color: var(--profile-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .student-identity-footer strong {
+  color: var(--profile-navy);
+}
+
+/* ============================================================
+   BREADCRUMB & NAVIGATION
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .student-profile-breadcrumb a {
+  color: var(--profile-navy);
+}
+
+:root[data-theme]:not([data-theme="light"]) .student-profile-breadcrumb a:hover,
+:root[data-theme]:not([data-theme="light"]) .profile-page-footer a:hover {
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-back-link {
+  background: var(--profile-white);
+  border-color: var(--profile-border);
+  color: var(--profile-navy);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-back-link:hover {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-orange);
+  color: var(--profile-orange);
+}
+
+/* ============================================================
+   PROFILE COMPLETION & PROGRESS
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-progress-track,
+:root[data-theme]:not([data-theme="light"]) .resume-progress-track {
+  background: var(--profile-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps-ring {
+  background: conic-gradient(
+    var(--profile-orange) var(--profile-progress, 0%),
+    var(--profile-border) 0
+  );
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps-ring > div {
+  background: var(--profile-white);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps li {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+  color: var(--profile-text);
+}
+
+/* ============================================================
+   ACCORDION & SECTION ICONS
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-section-icon,
+:root[data-theme]:not([data-theme="light"]) .profile-builder-icon,
+:root[data-theme]:not([data-theme="light"]) .profile-entry-count,
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps-plus {
+  background: var(--profile-peach);
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-builder-section.is-expanded {
+  border-color: var(--profile-orange);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-entry-count {
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-builder-heading-actions {
+  color: var(--profile-muted);
+}
+
+/* ============================================================
+   INFORMATION PANELS
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-information-grid > div {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-information-grid strong {
+  color: var(--profile-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-information-grid span {
+  color: var(--profile-muted);
+}
+
+/* ============================================================
+   FORMS & INPUTS
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-form-field input,
+:root[data-theme]:not([data-theme="light"]) .profile-form-field select,
+:root[data-theme]:not([data-theme="light"]) .profile-form-field textarea,
+:root[data-theme]:not([data-theme="light"]) .resume-review-field input,
+:root[data-theme]:not([data-theme="light"]) .resume-review-field select,
+:root[data-theme]:not([data-theme="light"]) .profile-password-input input {
+  background: var(--profile-bg);
+  border-color: var(--profile-border);
+  color: var(--profile-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-form-field label,
+:root[data-theme]:not([data-theme="light"]) .profile-form-checkbox,
+:root[data-theme]:not([data-theme="light"]) .resume-review-check {
+  color: var(--profile-navy);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-form-field input::placeholder,
+:root[data-theme]:not([data-theme="light"]) .profile-form-field textarea::placeholder {
+  color: var(--profile-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-form-field input:focus,
+:root[data-theme]:not([data-theme="light"]) .profile-form-field select:focus,
+:root[data-theme]:not([data-theme="light"]) .profile-form-field textarea:focus,
+:root[data-theme]:not([data-theme="light"]) .resume-review-field input:focus,
+:root[data-theme]:not([data-theme="light"]) .resume-review-field select:focus,
+:root[data-theme]:not([data-theme="light"]) .profile-password-input input:focus {
+  border-color: var(--profile-orange);
+  background: var(--profile-white);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--profile-orange) 16%, transparent);
+}
+
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-action-button,
+:root[data-theme]:not([data-theme="light"]) .profile-icon-button {
+  background: var(--profile-white);
+  border-color: var(--profile-border);
+  color: var(--profile-navy);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-action-button:hover:not(:disabled),
+:root[data-theme]:not([data-theme="light"]) .profile-icon-button:hover {
+  background: var(--profile-peach);
+  border-color: var(--profile-orange);
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-primary-button,
+:root[data-theme]:not([data-theme="light"]) .profile-complete-action-button,
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps-link {
+  background: var(--profile-orange);
+  border-color: var(--profile-orange);
+  color: #101923;
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-primary-button:hover:not(:disabled),
+:root[data-theme]:not([data-theme="light"]) .profile-complete-action-button:hover,
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps-link:hover {
+  background: var(--profile-orange-dark);
+  border-color: var(--profile-orange-dark);
+  color: #101923;
+}
+
+
+/* ============================================================
+   PROJECTS HUB
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-projects-hub-banner {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+  border-left-color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-projects-hub-banner strong {
+  color: var(--profile-navy);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-projects-hub-banner p {
+  color: var(--profile-muted);
+}
+
+/* ============================================================
+   RESUME UPLOAD & REVIEW
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .resume-upload-area {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .resume-upload-icon,
+:root[data-theme]:not([data-theme="light"]) .resume-file-icon {
+  background: var(--profile-peach);
+  border-color: var(--profile-border);
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .resume-file-row,
+:root[data-theme]:not([data-theme="light"]) .resume-processing,
+:root[data-theme]:not([data-theme="light"]) .resume-review {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .resume-review-heading h3,
+:root[data-theme]:not([data-theme="light"]) .resume-processing-heading {
+  color: var(--profile-navy);
+}
+
+:root[data-theme]:not([data-theme="light"]) .resume-review-heading p,
+:root[data-theme]:not([data-theme="light"]) .resume-processing > small,
+:root[data-theme]:not([data-theme="light"]) .resume-privacy-note {
+  color: var(--profile-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .resume-review-item {
+  background: var(--profile-white);
+  border-color: var(--profile-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .resume-review-item strong {
+  color: var(--profile-navy);
+}
+
+:root[data-theme]:not([data-theme="light"]) .resume-review-item small,
+:root[data-theme]:not([data-theme="light"]) .resume-review-item em,
+:root[data-theme]:not([data-theme="light"]) .resume-review-hint {
+  color: var(--profile-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .resume-found-count {
+  background: var(--profile-peach);
+  border-color: var(--profile-border);
+  color: var(--profile-orange);
+}
+
+/* Saved resume */
+
+:root[data-theme]:not([data-theme="light"]) .resume-saved {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+}
+
+/* ============================================================
+   EMAIL PREFERENCES
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .email-preferences-address {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+  color: var(--profile-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .email-preference-row {
+  background: var(--profile-white);
+  border-color: var(--profile-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .email-preference-row:hover {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .email-preference-icon {
+  background: var(--profile-peach);
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .email-preference-switch > span {
+  background: #536477;
+}
+
+:root[data-theme]:not([data-theme="light"]) .email-preference-switch input:checked + span {
+  background: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .email-preferences-note {
+  border-color: var(--profile-border);
+  color: var(--profile-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .email-preferences-note i {
+  color: var(--profile-orange);
+}
+
+/* ============================================================
+   PASSWORD SETTINGS
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-password-input input {
+  background: var(--profile-bg);
+  border-color: var(--profile-border);
+  color: var(--profile-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-password-input input:focus {
+  background: var(--profile-white);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-password-toggle {
+  color: var(--profile-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-password-toggle:hover:not(:disabled) {
+  background: var(--profile-peach);
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-password-error {
+  background: #402526;
+  border-color: #754044;
+  color: #ffaaaa;
+}
+
+/* ============================================================
+   PUBLIC PROFILE LINK
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .student-identity-public-wrap {
+  border-color: var(--profile-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .student-identity-public-link {
+  background: var(--profile-peach);
+  border-color: var(--profile-orange);
+  color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .student-identity-public-link:hover {
+  background: var(--profile-orange);
+  border-color: var(--profile-orange);
+  color: #142233;
+}
+
+/* ============================================================
+   PROFILE MESSAGES
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-message {
+  background: var(--profile-peach-soft);
+  border-color: var(--profile-border);
+  color: var(--profile-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-message-error {
+  background: #402526;
+  border-color: #754044;
+  color: #ffaaaa;
+}
+
+/* ============================================================
+   HELP CARD & FOOTER
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .student-profile-main > .profile-help-card {
+  background: var(--profile-white);
+  border-color: var(--profile-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-help-card > a,
+:root[data-theme]:not([data-theme="light"]) .profile-page-footer a {
+  color: var(--profile-orange);
+}
+
+/* ============================================================
+   ACCESSIBILITY & FOCUS
+============================================================ */
+
+:root[data-theme]:not([data-theme="light"]) .profile-builder-heading:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .profile-action-button:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .profile-icon-button:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .profile-back-link:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps-link:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .profile-skill-tag button:focus-visible {
+  outline-color: var(--profile-orange);
+}
+
+:root[data-theme]:not([data-theme="light"]) .profile-section-card,
+:root[data-theme]:not([data-theme="light"]) .profile-sidebar-card,
+:root[data-theme]:not([data-theme="light"]) .profile-next-steps,
+:root[data-theme]:not([data-theme="light"]) .student-identity-card {
+  box-shadow: var(--profile-shadow);
+}
+
+/* Keep the dashboard-embedded profile transparent. */
+
+:root[data-theme]:not([data-theme="light"]) .student-profile-page.dashboard-profile-embed {
+  background: transparent;
+}
+
+/* Preserve reduced-motion accessibility. */
+
+@media (prefers-reduced-motion: reduce) {
+  .student-profile-page *,
+  .student-profile-page *::before,
+  .student-profile-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

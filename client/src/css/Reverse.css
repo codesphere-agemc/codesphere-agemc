@@ -1009,3 +1009,296 @@
 .rc-runner i {
   color: var(--gold);
 }
+
+/* =========================================================
+   CODESPHERE — REVERSE CODING THEME SUPPORT
+   Dark • Spring • Summer • Autumn • Winter
+========================================================= */
+
+:root[data-theme]:not([data-theme="light"]) .rc-page {
+  background:
+    radial-gradient(ellipse at 15% 5%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 40%),
+    var(--bg);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-hero h1,
+:root[data-theme]:not([data-theme="light"]) .rc-detail-head h1,
+:root[data-theme]:not([data-theme="light"]) .rc-admin-head h1,
+:root[data-theme]:not([data-theme="light"]) .rc-runner strong {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-progress {
+  color: var(--text-main);
+}
+
+/* Notice and error */
+:root[data-theme]:not([data-theme="light"]) .rc-notice {
+  background: var(--bg-soft);
+  color: var(--text-main);
+  border: 1px solid var(--line);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-error {
+  background: rgba(239, 68, 68, .12);
+  color: #fca5a5;
+}
+
+/* Featured challenge */
+:root[data-theme]:not([data-theme="light"]) .rc-featured {
+  background:
+    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 40%),
+    var(--bg-card);
+  border: 1px solid var(--line);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-featured h2 {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-featured .rc-card-meta {
+  color: var(--text-muted);
+}
+
+/* Starter challenges */
+:root[data-theme]:not([data-theme="light"]) .rc-starter-item {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-starter-item span {
+  color: var(--text-muted);
+}
+
+/* Toolbar and filters */
+:root[data-theme]:not([data-theme="light"]) .rc-tabs {
+  background: var(--bg-card);
+  border-color: var(--line);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-tabs button {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-tabs button.active {
+  background: var(--gold);
+  color: #101923;
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-filters select,
+:root[data-theme]:not([data-theme="light"]) .rc-editor-bar select {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+/* Challenge cards */
+:root[data-theme]:not([data-theme="light"]) .rc-card,
+:root[data-theme]:not([data-theme="light"]) .rc-empty {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-card:hover {
+  border-color: var(--gold-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-card.is-solved {
+  background: color-mix(in srgb, #22c55e 8%, var(--bg-card));
+  border-color: rgba(34, 197, 94, .35);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-card h3,
+:root[data-theme]:not([data-theme="light"]) .rc-card-link {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-card > p {
+  color: var(--text-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-pill {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+/* Difficulty pills */
+:root[data-theme]:not([data-theme="light"]) .rc-pill.level-beginner {
+  background: rgba(34, 197, 94, .13);
+  color: #86efac;
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-pill.level-intermediate {
+  background: rgba(245, 158, 11, .13);
+  color: #fcd34d;
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-pill.level-advanced {
+  background: rgba(239, 68, 68, .13);
+  color: #fca5a5;
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-status.solved {
+  color: #86efac;
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-status.tried {
+  color: #fcd34d;
+}
+
+/* Detail workspace */
+:root[data-theme]:not([data-theme="light"]) .rc-problem,
+:root[data-theme]:not([data-theme="light"]) .rc-editor-panel,
+:root[data-theme]:not([data-theme="light"]) .rc-bottom,
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-problem h2 {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-problem > p {
+  color: var(--text-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-example,
+:root[data-theme]:not([data-theme="light"]) .rc-editorial,
+:root[data-theme]:not([data-theme="light"]) .rc-row {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-hints {
+  border-color: var(--line);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-hint {
+  background: rgba(245, 158, 11, .12);
+  color: #fcd98b;
+}
+
+/* Ghost buttons */
+:root[data-theme]:not([data-theme="light"]) .rc-ghost {
+  background: var(--bg-soft);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-ghost.is-on {
+  background: color-mix(in srgb, var(--gold) 12%, var(--bg-card));
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+/* Results */
+:root[data-theme]:not([data-theme="light"]) .rc-result {
+  background: var(--bg-soft);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-result.tone-ok {
+  background: rgba(34, 197, 94, .09);
+  border-color: rgba(34, 197, 94, .35);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-result.tone-bad {
+  background: rgba(239, 68, 68, .09);
+  border-color: rgba(239, 68, 68, .35);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-result.tone-warn {
+  background: rgba(245, 158, 11, .09);
+  border-color: rgba(245, 158, 11, .35);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-result-head strong {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-result-head span {
+  color: var(--text-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-tests li,
+:root[data-theme]:not([data-theme="light"]) .rc-history li {
+  background: var(--bg-soft);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+/* Admin forms */
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form h2,
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form h3,
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form label {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form h3 small {
+  color: var(--text-muted);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form input:not([type="checkbox"]),
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form select,
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form textarea {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form input::placeholder,
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-langs {
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-langs legend {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-admin-item {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+/* Loading and accessibility */
+:root[data-theme]:not([data-theme="light"]) .rc-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-soft) 25%,
+    var(--bg-card) 50%,
+    var(--bg-soft) 75%
+  );
+  background-size: 200% 100%;
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-guide-links {
+  color: var(--text-main);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-guide-links a {
+  color: var(--gold);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-card:focus-within {
+  outline-color: var(--gold);
+}
+
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form input:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form select:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .rc-admin-form textarea:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .rc-filters select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

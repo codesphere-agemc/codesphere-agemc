@@ -157,3 +157,64 @@
     transition: none !important;
   }
 }
+
+/* =========================================================
+   CODE WINDOW — SEASONAL THEME ACCENTS
+   Preserve the dark editor appearance in every theme
+   ========================================================= */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .code-window {
+  border-color: color-mix(in srgb, var(--gold) 25%, rgba(255, 255, 255, .12));
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, .35),
+    0 0 24px color-mix(in srgb, var(--gold) 7%, transparent);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .code-window-bar .run {
+  background: var(--gold-gradient);
+  color: var(--navy-deep);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .code-window-code .caret {
+  background: var(--gold-light);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--gold-light) 55%, transparent);
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .code-window-langs span {
+  border: 1px solid color-mix(in srgb, var(--gold) 15%, transparent);
+  background: color-mix(in srgb, var(--gold) 7%, rgba(255, 255, 255, .06));
+}
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) .code-window-langs i {
+  filter: brightness(1.25) saturate(1.1);
+}

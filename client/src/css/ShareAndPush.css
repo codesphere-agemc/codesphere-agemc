@@ -54,3 +54,134 @@
 .push-send:disabled, .push-cancel:disabled { opacity: .6; cursor: not-allowed; }
 .push-ok { margin: 0; padding: 9px 12px; border-radius: 10px; background: #e9f8ef; color: #16794a; font-size: .9rem; }
 .push-error { margin: 0; padding: 9px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: .9rem; }
+
+
+/* =========================================================
+   CODESPHERE — SHARE & EMAIL EVERYONE THEME SUPPORT
+========================================================= */
+
+:root[data-theme]:not([data-theme="light"]) {
+  --share-surface: var(--bg-card);
+  --share-soft: var(--bg-soft);
+  --share-text: var(--text-main);
+  --share-muted: var(--text-muted);
+  --share-border: var(--line);
+  --share-accent: var(--gold);
+}
+
+/* Share and push buttons */
+:root[data-theme]:not([data-theme="light"]) .share-btn,
+:root[data-theme]:not([data-theme="light"]) .push-btn {
+  background: var(--share-surface);
+  border-color: var(--share-border);
+  color: var(--share-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .share-btn:hover,
+:root[data-theme]:not([data-theme="light"]) .push-btn:hover {
+  border-color: var(--share-accent);
+}
+
+:root[data-theme]:not([data-theme="light"]) .push-btn {
+  background: var(--share-soft);
+  color: var(--share-accent);
+}
+
+/* Share dropdown */
+:root[data-theme]:not([data-theme="light"]) .share-menu {
+  background: var(--share-surface);
+  border-color: var(--share-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .share-menu a,
+:root[data-theme]:not([data-theme="light"]) .share-menu button {
+  color: var(--share-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .share-menu a:hover,
+:root[data-theme]:not([data-theme="light"]) .share-menu button:hover {
+  background: var(--share-soft);
+  color: var(--share-accent);
+}
+
+/* Preserve white text on dark headers */
+:root[data-theme]:not([data-theme="light"]) .share.on-dark .share-btn {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .3);
+  color: #fff;
+}
+
+:root[data-theme]:not([data-theme="light"]) .share.on-dark .share-btn:hover {
+  background: rgba(255, 255, 255, .2);
+}
+
+/* Confirmation dialog */
+:root[data-theme]:not([data-theme="light"]) .push-panel {
+  background: var(--share-surface);
+  color: var(--share-text);
+  border: 1px solid var(--share-border);
+}
+
+:root[data-theme]:not([data-theme="light"]) .push-panel h3 {
+  color: var(--share-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .push-what {
+  color: var(--share-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .push-muted,
+:root[data-theme]:not([data-theme="light"]) .push-panel label {
+  color: var(--share-muted);
+}
+
+/* Dialog inputs */
+:root[data-theme]:not([data-theme="light"]) .push-panel input:not([type='checkbox']),
+:root[data-theme]:not([data-theme="light"]) .push-panel textarea {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .push-panel input::placeholder,
+:root[data-theme]:not([data-theme="light"]) .push-panel textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+/* Checkbox */
+:root[data-theme]:not([data-theme="light"]) .push-check {
+  color: var(--share-text) !important;
+  accent-color: var(--share-accent);
+}
+
+/* Cancel button */
+:root[data-theme]:not([data-theme="light"]) .push-cancel {
+  background: var(--share-soft);
+  border-color: var(--share-border);
+  color: var(--share-text);
+}
+
+:root[data-theme]:not([data-theme="light"]) .push-cancel:hover:not(:disabled) {
+  border-color: var(--share-accent);
+}
+
+/* Success and error messages */
+:root[data-theme]:not([data-theme="light"]) .push-ok {
+  background: rgba(34, 197, 94, .12);
+  color: #86efac;
+}
+
+:root[data-theme]:not([data-theme="light"]) .push-error {
+  background: rgba(239, 68, 68, .12);
+  color: #fca5a5;
+}
+
+/* Keyboard accessibility */
+:root[data-theme]:not([data-theme="light"]) .share-btn:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .push-btn:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .share-menu a:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .share-menu button:focus-visible,
+:root[data-theme]:not([data-theme="light"]) .push-panel button:focus-visible {
+  outline: 2px solid var(--share-accent);
+  outline-offset: 3px;
+}

@@ -349,3 +349,313 @@
   .events-phase-section { padding: 14px; border-left-width: 4px; margin-bottom: 28px; }
   .events-phase-head p { margin-left: 0; }
 }
+
+/* =========================================================
+   EVENTS PAGE — CODESPHERE THEME SUPPORT
+   Standard Light • Standard Dark • Seasonal Dark
+========================================================= */
+
+/* ---------- DARK THEME PALETTE ---------- */
+
+:root:is(
+  [data-theme="dark"],
+  [data-theme="spring"],
+  [data-theme="summer"],
+  [data-theme="autumn"],
+  [data-theme="winter"]
+) {
+  --events-page-surface: #14283b;
+  --events-page-surface-soft: #192f44;
+  --events-page-text: #edf3f8;
+  --events-page-muted: #a9bac9;
+  --events-page-border: rgba(190, 210, 228, 0.14);
+}
+
+/* ---------- LIGHT THEME ---------- */
+
+:root[data-theme="light"] {
+  --events-page-surface: #ffffff;
+  --events-page-surface-soft: #f5f7fb;
+  --events-page-text: #10243a;
+  --events-page-muted: #64748b;
+  --events-page-border: rgba(21, 54, 83, 0.12);
+}
+
+/* ---------- PAGE HEADING ---------- */
+
+.events-page-title {
+  color: var(--navy);
+}
+
+.events-subtitle,
+.events-results-count {
+  color: var(--text-muted);
+}
+
+/* ---------- SECTION EYEBROW ---------- */
+
+.section-eyebrow {
+  color: var(--gold);
+}
+
+.section-eyebrow-line {
+  background: var(--gold);
+}
+
+/* ---------- TABS ---------- */
+
+.events-tabs {
+  background: var(--events-page-surface);
+  border-color: var(--events-page-border);
+}
+
+.events-tab {
+  color: var(--events-page-muted);
+}
+
+.events-tab:hover:not(.active) {
+  color: var(--navy);
+  background: var(--bg-soft);
+}
+
+.events-tab.active {
+  color: #ffffff;
+  background: var(--gold-gradient);
+}
+
+/* ---------- SEARCH ---------- */
+
+.events-search-input {
+  background: var(--input-bg);
+  color: var(--input-text);
+  border-color: var(--input-border);
+}
+
+.events-search-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.events-search-wrapper > .bi-search,
+.events-search-clear {
+  color: var(--text-muted);
+}
+
+.events-search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 16%, transparent);
+}
+
+.events-search-clear:hover {
+  color: var(--gold);
+}
+
+/* ---------- EMPTY STATE ---------- */
+
+.events-page-empty {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+.events-page-empty > i {
+  color: var(--gold);
+}
+
+.events-page-empty h2 {
+  color: var(--navy);
+}
+
+.events-page-empty p {
+  color: var(--text-muted);
+}
+
+/* ---------- EVENT PHASE LEGEND ---------- */
+
+.events-phase-chip {
+  border-color: currentColor;
+  background: var(--bg-card);
+}
+
+.events-phase-chip.phase-live {
+  color: #16a34a;
+}
+
+.events-phase-chip.phase-upcoming {
+  color: var(--gold);
+}
+
+.events-phase-chip.phase-ended {
+  color: var(--text-muted);
+}
+
+.events-phase-chip strong {
+  color: #ffffff;
+}
+
+.events-phase-chip.phase-live strong {
+  background: #16a34a;
+}
+
+.events-phase-chip.phase-upcoming strong {
+  background: var(--gold-deep);
+}
+
+.events-phase-chip.phase-ended strong {
+  background: #6b7785;
+}
+
+/* ---------- EVENT PHASE SECTIONS ---------- */
+
+.events-phase-section {
+  border-top-color: var(--line);
+  border-right-color: var(--line);
+  border-bottom-color: var(--line);
+  background: color-mix(in srgb, var(--bg-card) 55%, transparent);
+}
+
+.events-phase-head h2 {
+  color: var(--navy);
+}
+
+.events-phase-count {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.events-phase-head p {
+  color: var(--text-muted);
+}
+
+.events-phase-empty {
+  border-color: var(--line);
+  color: var(--text-muted);
+  background: var(--bg-card);
+}
+
+/* ---------- HOST CTA ---------- */
+
+.events-page .events-host-cta {
+  color: var(--text-main);
+}
+
+.events-page .events-host-cta strong {
+  color: var(--navy);
+}
+
+.events-page .events-host-cta p {
+  color: var(--text-muted);
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+.events-phase-chip:focus-visible,
+.events-tab:focus-visible,
+.events-search-clear:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .events-tab,
+  .events-phase-chip {
+    transition: none;
+  }
+
+  .events-phase-chip:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   EVENTS PAGE — FINAL THEME CONTRAST REFINEMENTS
+========================================================= */
+
+.events-page {
+  color: var(--text-main);
+}
+
+.events-page-title,
+.events-phase-head h2,
+.events-page-empty h2 {
+  color: var(--text-main);
+}
+
+.events-tabs {
+  box-shadow: var(--shadow-sm);
+}
+
+.events-tab.active {
+  color: #101923;
+  background: var(--gold);
+  box-shadow: 0 4px 14px color-mix(
+    in srgb,
+    var(--gold) 22%,
+    transparent
+  );
+}
+
+.events-tab:hover:not(.active) {
+  color: var(--text-main);
+}
+
+.events-page-empty {
+  color: var(--text-main);
+}
+
+.events-phase-section {
+  border-color: var(--line);
+  border-left-color: currentColor;
+}
+
+.events-phase-section.phase-live {
+  color: #16a34a;
+}
+
+.events-phase-section.phase-upcoming {
+  color: var(--gold);
+}
+
+.events-phase-section.phase-ended {
+  color: var(--text-muted);
+}
+
+.events-phase-head h2 {
+  color: var(--text-main);
+}
+
+.events-phase-count {
+  color: var(--text-main);
+  background: var(--bg-soft);
+}
+
+.events-phase-head p,
+.events-phase-empty {
+  color: var(--text-muted);
+}
+
+.events-page .events-host-cta {
+  border-color: var(--line);
+}
+
+.events-page .events-host-cta strong {
+  color: var(--text-main);
+}
+
+.events-page .events-host-cta p {
+  color: var(--text-muted);
+}
+
+.events-search-input {
+  color: var(--input-text);
+  background: var(--input-bg);
+}
+
+.events-search-input:focus {
+  border-color: var(--gold);
+}
+
+.events-search-clear:hover {
+  color: var(--gold);
+}

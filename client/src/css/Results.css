@@ -429,3 +429,253 @@
 /* Card with a banner strip on top */
 .res-card.has-banner { padding-top: 0; }
 .res-card-banner { display: block; width: calc(100% + 36px); height: 130px; margin: 0 -18px 4px; object-fit: cover; }
+
+/* =========================================================
+   CODESPHERE — RESULTS PAGE THEME SUPPORT
+   Standard Dark • Spring • Summer • Autumn • Winter
+========================================================= */
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-page,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .my-res {
+  --res-navy: var(--text-main);
+  --res-orange: var(--gold);
+  --res-orange-soft: color-mix(in srgb, var(--gold) 13%, transparent);
+  --res-line: var(--line);
+  --res-muted: var(--text-muted);
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-page {
+  background:
+    radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 40%),
+    var(--bg);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-btn:not(.res-btn-primary):not(.res-btn-ghost),
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-icon-btn,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-seg,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-search,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-card,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-empty,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-stats > div,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-scheme,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-board,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-panel,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-admin-row,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .my-res-card {
+  background: var(--bg-card);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-card h2,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-scheme h2,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-board h2,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-panel h2,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-admin-head h1,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .my-res-body h3 {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-card > p,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-mine p,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-notes p,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-notes-body,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-row-more p {
+  color: var(--text-muted);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-mini-podium li,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-private-note,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-private,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-xl-summary {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-mine {
+  background: color-mix(in srgb, var(--gold) 8%, var(--bg-card));
+  border-color: var(--gold-border);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-mine p,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-breakdown-label span,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-breakdown-adjust {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-ring > div {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-bar,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-weight {
+  background: var(--bg-soft);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-podium {
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 12%, var(--bg-card)), var(--bg-card) 65%);
+  border-color: var(--line);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-podium-step > strong,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-podium-block {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-table-wrap {
+  border-color: var(--line);
+  background: var(--bg-card);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-table th {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  border-color: var(--line);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-table td {
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-table tbody tr:hover td,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-row-more td {
+  background: var(--bg-soft);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-table tr.is-mine td {
+  background: color-mix(in srgb, var(--gold) 10%, var(--bg-card));
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-pct {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-editor input:not([type='radio']):not([type='checkbox']),
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-editor select,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-editor textarea,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-board-tools select,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-search input {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-editor input::placeholder,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-editor textarea::placeholder,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-search input::placeholder {
+  color: var(--input-placeholder);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-form-grid label > span,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-field-label,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-visibility legend {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-visibility label {
+  border-color: var(--line);
+  background: var(--bg-soft);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-visibility label.on {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, var(--bg-card));
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-savebar {
+  background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+  border-color: var(--line);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-drop,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-banner-pick {
+  background: var(--bg-soft);
+  border-color: var(--line);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-xl-file {
+  background: color-mix(in srgb, #16a34a 12%, var(--bg-card));
+  border-color: color-mix(in srgb, #16a34a 35%, var(--line));
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-xl-file strong,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-xl-title {
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-xl-sample {
+  color: var(--text-muted);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-search:focus-within,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-editor input:focus,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-editor select:focus,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-editor textarea:focus {
+  border-color: var(--gold);
+  outline-color: var(--gold-border);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-link,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-org,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-kicker {
+  color: var(--gold);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-btn-primary {
+  background: var(--gold-gradient);
+  color: #101923;
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-btn-primary:hover:not(:disabled) {
+  color: #101923;
+  filter: brightness(1.08);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-btn:not(.res-btn-primary):not(.res-btn-ghost):hover:not(:disabled),
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-icon-btn:hover:not(:disabled),
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-icon-btn.on {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-seg button.on {
+  background: var(--gold);
+  color: #101923;
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-remarks {
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  border-left-color: var(--gold);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-detail-hero {
+  border-bottom: 1px solid var(--line);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-rich-content code {
+  background: var(--bg-soft);
+  color: var(--text-main);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-rich-content th,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-rich-content td {
+  border-color: var(--line);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-banner-pick:hover {
+  border-color: var(--gold);
+}
+
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-btn:focus-visible,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-icon-btn:focus-visible,
+:root:is([data-theme="dark"], [data-theme="spring"], [data-theme="summer"], [data-theme="autumn"], [data-theme="winter"]) .res-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}

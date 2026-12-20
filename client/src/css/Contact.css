@@ -303,3 +303,155 @@
   }
 }
 
+/* =========================================================
+   CODESPHERE CONTACT PAGE — THEME SUPPORT
+========================================================= */
+
+/* Main page */
+.contact-page {
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      color-mix(in srgb, var(--sky) 12%, transparent),
+      transparent 40%
+    ),
+    var(--bg);
+  color: var(--text-main);
+}
+
+/* Headings */
+.contact-title,
+.contact-info h2,
+.contact-form-card h2 {
+  color: var(--navy);
+}
+
+.contact-subtitle,
+.contact-info-description,
+.contact-form-heading p {
+  color: var(--text-muted);
+}
+
+/* Cards */
+.contact-info,
+.contact-form-card {
+  background: var(--bg-card);
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+/* Eyebrows and accent */
+.contact-card-eyebrow,
+.contact-form-label {
+  color: var(--gold);
+}
+
+/* Contact information */
+.contact-info-item strong,
+.contact-field label {
+  color: var(--text-main);
+}
+
+.contact-info-item span,
+.contact-info-link,
+.contact-info-footer {
+  color: var(--text-muted);
+}
+
+.contact-info-icon {
+  background: var(--bg-soft);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.contact-info-link:hover {
+  color: var(--gold);
+}
+
+.contact-info-link:focus-visible {
+  outline-color: var(--gold);
+}
+
+.contact-info-footer {
+  border-top-color: var(--line);
+}
+
+.contact-info-footer i {
+  color: var(--gold);
+}
+
+/* Form fields */
+.contact-field input,
+.contact-field textarea {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(
+    in srgb,
+    var(--gold) 15%,
+    transparent
+  );
+}
+
+/* Submit button */
+.contact-submit {
+  background: var(--gold-gradient);
+  color: var(--navy-deep);
+}
+
+.contact-submit:hover:not(:disabled) {
+  box-shadow: 0 7px 18px color-mix(
+    in srgb,
+    var(--gold) 25%,
+    transparent
+  );
+}
+
+.contact-submit:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Success and error messages */
+.contact-status.success {
+  border-color: color-mix(in srgb, #22c55e 35%, var(--line));
+  background: color-mix(in srgb, #22c55e 10%, var(--bg-card));
+  color: var(--text-main);
+}
+
+.contact-status.error {
+  border-color: color-mix(in srgb, #ef4444 35%, var(--line));
+  background: color-mix(in srgb, #ef4444 10%, var(--bg-card));
+  color: var(--text-main);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .contact-info-link,
+  .contact-submit,
+  .contact-field input,
+  .contact-field textarea {
+    transition: none;
+  }
+
+  .contact-submit:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Contact page heading contrast refinement */
+.contact-title,
+.contact-info h2,
+.contact-form-card h2 {
+  color: var(--text-main);
+}

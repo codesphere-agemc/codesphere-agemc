@@ -1,7 +1,7 @@
+
 /* =========================================
-   CodeSphere Registration — OTP Form
-   Theme: Futuristic Navy + White + Orange
-   Works alongside the global stylesheet
+   CodeSphere Registration — Seasonal Themes
+   Supports all 7 CodeSphere theme modes
 ========================================= */
 
 /* =========================================
@@ -9,11 +9,15 @@
 ========================================= */
 
 .auth-card {
+  width: 100%;
   max-width: 490px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--auth-card-bg);
+  color: var(--text-main);
   box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .auth-brand {
@@ -38,7 +42,7 @@
 }
 
 /* =========================================
-   MODERN THREE-STEP PROGRESS INDICATOR
+   THREE-STEP PROGRESS INDICATOR
 ========================================= */
 
 .auth-steps {
@@ -57,7 +61,7 @@
   right: 16%;
   height: 3px;
   border-radius: 10px;
-  background: #DCE7F0;
+  background: var(--line);
   z-index: 0;
 }
 
@@ -69,7 +73,7 @@
   flex-direction: column;
   align-items: center;
   gap: 9px;
-  color: #8191A1;
+  color: var(--text-muted);
   font-size: 12px;
   font-weight: 700;
   text-align: center;
@@ -81,10 +85,10 @@
   height: 36px;
   display: grid;
   place-items: center;
-  border: 2px solid #DCE7F0;
+  border: 2px solid var(--line);
   border-radius: 50%;
-  background: #FFFFFF;
-  color: #8191A1;
+  background: var(--input-bg);
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 800;
   transition:
@@ -105,19 +109,19 @@
   border-color: var(--gold);
   background: var(--gold-gradient);
   color: #FFFFFF;
-  box-shadow: 0 0 0 5px rgba(240, 90, 54, 0.13);
-  transform: scale(1.04);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 15%, transparent);
+  transform: scale(1.05);
 }
 
 /* Completed step */
 
 .auth-step.completed {
-  color: var(--navy);
+  color: var(--gold-deep);
 }
 
 .auth-step.completed .auth-step-circle {
-  border-color: var(--navy);
-  background: var(--navy);
+  border-color: var(--gold);
+  background: var(--gold);
   color: #FFFFFF;
 }
 
@@ -128,13 +132,13 @@
 .auth-card label {
   display: block;
   margin: 17px 0 7px;
-  color: var(--navy);
+  color: var(--text-main);
   font-size: 0.86rem;
   font-weight: 700;
 }
 
 /* =========================================
-   INPUTS AND DROPDOWN
+   INPUTS AND DROPDOWNS
 ========================================= */
 
 .auth-card input,
@@ -143,11 +147,11 @@
   width: 100%;
   min-height: 49px;
   padding: 12px 14px;
-  border: 1px solid #D0DCE7;
+  border: 1px solid var(--input-border);
   border-radius: 10px;
   outline: none;
-  background: #FFFFFF;
-  color: var(--navy);
+  background: var(--input-bg);
+  color: var(--input-text);
   font-family: inherit;
   font-size: 0.92rem;
   transition:
@@ -157,18 +161,24 @@
 }
 
 .auth-card input::placeholder {
-  color: #74879A;
+  color: var(--input-placeholder);
+  opacity: 1;
 }
 
 .auth-card input:focus,
 .auth-card select:focus {
   border-color: var(--gold);
-  background: #FFFFFF;
-  box-shadow: 0 0 0 4px rgba(240, 90, 54, 0.14);
+  background: var(--input-bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 15%, transparent);
 }
 
 .auth-card select {
   cursor: pointer;
+}
+
+.auth-card select option {
+  background: var(--input-bg);
+  color: var(--input-text);
 }
 
 /* =========================================
@@ -180,11 +190,11 @@
   font-size: 24px;
   font-weight: 800;
   letter-spacing: 9px;
-  color: var(--navy);
+  color: var(--input-text);
 }
 
 /* =========================================
-   PRIMARY ORANGE BUTTON
+   PRIMARY ACTION BUTTON
 ========================================= */
 
 .auth-submit {
@@ -192,7 +202,7 @@
   min-height: 48px;
   margin-top: 22px;
   padding: 12px 18px;
-  border: 1px solid var(--gold-deep);
+  border: 1px solid var(--gold-border);
   border-radius: 10px;
   background: var(--gold-gradient);
   color: #FFFFFF;
@@ -200,7 +210,7 @@
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(217, 67, 36, 0.20);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--gold) 20%, transparent);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -209,8 +219,12 @@
 
 .auth-submit:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(217, 67, 36, 0.28);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--gold) 28%, transparent);
   filter: saturate(1.08);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .auth-submit:disabled {
@@ -230,19 +244,24 @@
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #F4F8FC;
-  color: var(--navy);
+  background: var(--bg-soft);
+  color: var(--text-main);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .auth-card button.auth-home:hover:not(:disabled) {
   border-color: var(--gold);
-  background: #FFF5F1;
+  background: color-mix(in srgb, var(--gold) 10%, var(--bg-soft));
   color: var(--gold-deep);
+  transform: translateY(-1px);
 }
 
 .auth-card button.auth-home:disabled {
@@ -264,15 +283,15 @@
 }
 
 .auth-error {
-  border: 1px solid rgba(175, 49, 49, 0.25);
-  background: #FFF4F3;
-  color: #9E2828;
+  border: 1px solid color-mix(in srgb, var(--error-text) 25%, transparent);
+  background: var(--error-bg);
+  color: var(--error-text);
 }
 
 .auth-success {
-  border: 1px solid rgba(22, 130, 83, 0.18);
-  background: #EDF9F2;
-  color: #16794B;
+  border: 1px solid rgba(22, 130, 83, 0.22);
+  background: rgba(22, 130, 83, 0.10);
+  color: #168253;
 }
 
 /* =========================================
@@ -294,7 +313,7 @@
 }
 
 .auth-switch a:hover {
-  color: var(--navy);
+  color: var(--gold);
   text-decoration: underline;
 }
 
@@ -352,7 +371,7 @@
 
 .password-toggle:hover {
   color: var(--gold-deep);
-  background: rgba(240, 90, 54, 0.10);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
 .password-toggle:focus-visible {
@@ -372,7 +391,7 @@
 .auth-card a:focus-visible,
 .auth-card input:focus-visible,
 .auth-card select:focus-visible {
-  outline: 3px solid rgba(240, 90, 54, 0.35);
+  outline: 3px solid color-mix(in srgb, var(--gold) 40%, transparent);
   outline-offset: 3px;
 }
 
