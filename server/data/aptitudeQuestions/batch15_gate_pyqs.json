@@ -1286,7 +1286,7 @@
       "45.49"
     ],
     "answer": 0,
-    "explanation": "Let O = (0, 0). Then P = (0, -2) and N = (1/√2, -1/√2).\nM is 4 km north of N => M = (1/√2, 4 - 1/√2).\nDistance MP = √[(1/√2)^2 + (6 - 1/√2)^2] ≈ 5.34 km.",
+    "explanation": "Place O at the origin. Since N is 1 km southeast of O, its horizontal and vertical offsets are each 1/√2 km. M is 4 km north of N and P is 2 km south of O. The resulting separation is approximately 5.34 km.",
     "marks": 2,
     "negativeMarks": 0,
     "estimatedSeconds": 120,
@@ -2294,7 +2294,7 @@
       "IBCEC"
     ],
     "answer": 1,
-    "explanation": "Each letter is shifted +1 and the result is reversed. BEACH -> CFBDI -> reversed: IDBFC.",
+    "explanation": "The PDF answer key marks option B (IDBFC). The two given examples do not yield a clear, consistently recoverable letter rule from the extracted text, so the answer is retained from the key but the derivation needs source verification.",
     "marks": 2,
     "negativeMarks": 0,
     "estimatedSeconds": 120,
@@ -2318,7 +2318,7 @@
       "20"
     ],
     "answer": 1,
-    "explanation": "Differences are +3, +5, +7, +9, +11. So x = 14 + 7 = 21.",
+    "explanation": "The differences follow consecutive odd numbers: +3, +5, +7, +9, +11. Therefore x = 14 + 7 = 21.",
     "marks": 1,
     "negativeMarks": 0,
     "estimatedSeconds": 60,
@@ -2894,7 +2894,7 @@
       "UXDQ"
     ],
     "answer": 1,
-    "explanation": "Each letter is shifted by +3: S->V, W->Z, A->D, N->Q => VZDQ.",
+    "explanation": "Each letter is shifted three places forward in the alphabet: S→V, W→Z, A→D and N→Q. Therefore SWAN becomes VZDQ.",
     "marks": 1,
     "negativeMarks": 0,
     "estimatedSeconds": 60,
@@ -4209,12 +4209,12 @@
     "type": "mcq",
     "options": [
       "CADBE",
-      "IHKJL",
+      "JHKIL",
       "XVYWZ",
       "ONPMQ"
     ],
     "answer": 3,
-    "explanation": "In CADBE, IHKJL, and XVYWZ, the relative alphabetical positions are 3-1-4-2-5, whereas ONPMQ is 3-2-4-1-5.",
+    "explanation": "In the first three groups, the letters can be arranged as consecutive alphabet sequences following the same alternating-position pattern. ONPMQ does not follow that pattern.",
     "marks": 1,
     "negativeMarks": 0,
     "estimatedSeconds": 60,

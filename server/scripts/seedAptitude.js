@@ -3,7 +3,7 @@
 // Usage (from server/): node scripts/seedAptitude.js
 require('dotenv').config();
 const mongoose = require('mongoose');
-const { prepared } = require('../data/aptitudeQuestions');
+const { prepared, retired } = require('../data/aptitudeQuestions');
 const { AptitudeQuestion, AptitudeTest } = require('../models/Aptitude');
 const sampleTests = require('../data/aptitudeTests');
 
@@ -28,6 +28,13 @@ const sampleTests = require('../data/aptitudeTests');
       updateOne: { filter: { slug }, update: { $set: t, $setOnInsert: { slug, status: 'published' } }, upsert: true },
     })), { ordered: false });
     console.log(`Mock tests: ${tests.upsertedCount} added, ${tests.modifiedCount} updated.`);
+
+    // Retired questions are archived, never deleted: students' attempts keep working.
+    const retiredCodes = Object.keys(retired);
+    if (retiredCodes.length) {
+      const r = await AptitudeQuestion.updateMany({ code: { $in: retiredCodes }, status: { $ne: 'archived' } }, { $set: { status: 'archived' } });
+      console.log(`Retired questions: ${r.modifiedCount} archived (${retiredCodes.length} on the list).`);
+    }
 
     // Fixed 20-question practice sets: the same paper for everyone.
     const sets = require('../data/aptitudeTestSets.json');

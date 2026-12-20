@@ -3,6 +3,7 @@
 // Usage (from server/): node scripts/checkAptitude.js
 const { raw, prepared } = require('../data/aptitudeQuestions');
 const { topicIndex, DIFFICULTIES } = require('../data/aptitudeTopics');
+const { CODE_RE } = require('../utils/aptitudeValidate');
 
 const problems = [];
 const codes = new Set();
@@ -14,11 +15,14 @@ const number = (text) => {
 
 raw.forEach((q) => {
   const where = q.code || '(no code)';
-  if (!q.code || !/^[A-Z]{2}-[A-Z]+-\d{3}$/.test(q.code)) problems.push(`${where}: bad code`);
+  if (!q.code || !CODE_RE.test(q.code)) problems.push(`${where}: bad code`);
   if (codes.has(q.code)) problems.push(`${where}: duplicate code`);
   codes.add(q.code);
-  const key = q.statement.toLowerCase().replace(/\s+/g, ' ').trim();
-  if (statements.has(key)) problems.push(`${where}: duplicate statement`);
+  // A duplicate is the same question with the same options: generic lines such as
+  // "Choose the correct sentence." legitimately repeat with different options.
+  const squash = (t) => String(t).toLowerCase().replace(/\s+/g, ' ').trim();
+  const key = `${squash(q.statement)}|${(q.options || []).map(squash).sort().join('|')}`;
+  if (statements.has(key)) problems.push(`${where}: duplicate question`);
   statements.add(key);
   const topic = topicIndex.get(q.topic);
   if (!topic) problems.push(`${where}: unknown topic "${q.topic}"`);

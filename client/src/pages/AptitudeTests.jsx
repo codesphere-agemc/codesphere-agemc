@@ -14,6 +14,8 @@ const TEST_FILTERS = [
   ['logical', 'Logical Reasoning'],
   ['quantitative', 'Quantitative'],
   ['data-interpretation', 'Data Interpretation'],
+  ['technical', 'Technical'],
+  ['gate-pyqs', 'GATE PYQs'],
 ];
 const matchesCategory = (test, category) => category === 'all' || test.sections?.some((s) => s.category === category);
 
