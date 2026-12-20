@@ -536,3 +536,12 @@ span.apt-btn[aria-disabled="true"] { opacity: .6; cursor: default; }
 .apt-res { grid-template-columns: minmax(0, 1fr); }
 .apt-res a { min-width: 0; }
 .apt-track { min-width: 0; }
+
+/* Share a mock test (WhatsApp, copy link, phone share sheet). */
+.apt-test-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.apt-test-head h2 { flex: 1; min-width: 0; }
+.apt-test-share { flex: none; }
+.apt-test-share .share-btn { padding: 5px 10px; font-size: .8rem; }
+.apt-test-share .share-menu { right: 0; left: auto; }
+/* The test someone opened from a shared link. */
+.apt-test.is-shared { border-color: var(--apt-orange); box-shadow: 0 0 0 3px rgba(240, 90, 54, .18); }

@@ -15,6 +15,8 @@ const batch6Di = require('./batch6_di.json');
 // ambiguous antonyms removed, at most 60 per topic. Adds the Technical category.
 const batch7 = require('./batch7_placement.json');
 const batch7Extracted = require('./batch7_extracted.json');
+// Original technical questions (DBMS, OS, networks, OOP, data structures).
+const batch8 = require('./batch8_technical');
 const batch8Standard = require('./batch8_standard.json');
 const batch9Standard = require('./batch9_standard.json');
 const batch10GateVerbal = require('./batch10_gate_verbal.json');
@@ -24,7 +26,7 @@ const batch13PracticeBank = require('./batch13_practice_bank.json');
 const batch14_500 = require('./batch14_500.json');
 const batch15GatePyqs = require('./batch15_gate_pyqs.json');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7Extracted, ...batch8Standard, ...batch9Standard, ...batch10GateVerbal, ...batch11Di250, ...batch12Mixed, ...batch13PracticeBank, ...batch14_500, ...batch15GatePyqs];
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7, ...batch7Extracted, ...batch8, ...batch8Standard, ...batch9Standard, ...batch10GateVerbal, ...batch11Di250, ...batch12Mixed, ...batch13PracticeBank, ...batch14_500, ...batch15GatePyqs];
 
 function seededShuffle(items, seedText) {
   let seed = 0;
