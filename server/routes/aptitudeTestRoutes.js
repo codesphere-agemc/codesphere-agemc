@@ -238,8 +238,11 @@ async function resultView(attempt) {
 
 // ---------- Routes ----------
 
+// GET /api/aptitude/tests: mock tests. Topic mini-tests are a separate list
+// (?kind=topic) so they don't bury the full mocks.
 router.get('/', optionalAuth, async (req, res) => {
-  const tests = await AptitudeTest.find({ status: 'published' }).sort({ createdAt: -1 }).lean();
+  const kind = req.query.kind === 'topic' ? 'topic' : { $ne: 'topic' };
+  const tests = await AptitudeTest.find({ status: 'published', kind }).sort({ createdAt: -1 }).lean();
   // Natural order by title, so "Set 2" comes before "Set 10".
   tests.sort((x, y) => x.title.localeCompare(y.title, 'en', { numeric: true }));
   let mine = [];

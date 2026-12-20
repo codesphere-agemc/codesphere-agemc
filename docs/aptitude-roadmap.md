@@ -48,6 +48,8 @@ Done when: the checker reports 0 problems, any question can be edited in the adm
 
 ## Phase 2: Topic mini-tests
 
+> **Done (21 Dec 2026).** 67 topic tests (every topic with 10+ questions; GATE PYQs left for the GATE mock), 10 random questions in 10 minutes, −0.25, unlimited retakes. Built by `data/aptitudeTopicTests.js`, created by the seed. Each topic page has a "Take the 10-question test" card; `/aptitude/tests` has Mock tests / Topic tests tabs (topic tests stay out of the mock list, `?kind=topic`). Thin topics get their test automatically once phase 4 brings them to 10+. Tests: `tests/aptitude/8-topic-tests.test.js`.
+
 **What students get:** every topic page (`/aptitude/topics/:slug`) gets a **"Take a 10-question test"** button: 10 random questions from that topic, 10 minutes, +1 / −0.25, unlimited attempts. Results, review and progress charts work like any mock test.
 
 **How:**

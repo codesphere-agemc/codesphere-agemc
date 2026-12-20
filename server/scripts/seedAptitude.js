@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 const { prepared, retired } = require('../data/aptitudeQuestions');
 const { AptitudeQuestion, AptitudeTest } = require('../models/Aptitude');
 const sampleTests = require('../data/aptitudeTests');
+const { buildTopicTests } = require('../data/aptitudeTopicTests');
 
 (async () => {
   try {
@@ -28,6 +29,14 @@ const sampleTests = require('../data/aptitudeTests');
       updateOne: { filter: { slug }, update: { $set: t, $setOnInsert: { slug, status: 'published' } }, upsert: true },
     })), { ordered: false });
     console.log(`Mock tests: ${tests.upsertedCount} added, ${tests.modifiedCount} updated.`);
+
+    // Topic mini-tests: one per topic with at least 10 questions. Content is
+    // refreshed; an admin's status choice is kept.
+    const topicTests = buildTopicTests(prepared());
+    const tt = await AptitudeTest.bulkWrite(topicTests.map(({ slug, ...t }) => ({
+      updateOne: { filter: { slug }, update: { $set: t, $setOnInsert: { slug, status: 'published' } }, upsert: true },
+    })), { ordered: false });
+    console.log(`Topic tests: ${tt.upsertedCount} added, ${tt.modifiedCount} updated (${topicTests.length} topics).`);
 
     // Retired questions are archived, never deleted: students' attempts keep working.
     const retiredCodes = Object.keys(retired);

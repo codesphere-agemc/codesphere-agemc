@@ -331,6 +331,25 @@ span.apt-btn[aria-disabled="true"] { opacity: .6; cursor: default; }
 .apt-filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .apt-filter-tabs button { padding: 6px 13px; border: 1px solid var(--apt-line); border-radius: 999px; background: #fff; color: var(--apt-navy); font-size: .84rem; font-weight: 700; cursor: pointer; }
 .apt-filter-tabs button.is-on { border-color: var(--apt-navy); background: var(--apt-navy); color: #fff; }
+/* Mock tests / Topic tests switch */
+.apt-view-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; padding: 4px; border: 1px solid var(--apt-line); border-radius: 14px; background: #fff; }
+.apt-view-tabs button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 0; border-radius: 10px; background: transparent; color: var(--apt-navy); font-size: .9rem; font-weight: 800; cursor: pointer; }
+.apt-view-tabs button small { color: var(--apt-muted); font-size: .75rem; font-weight: 700; }
+.apt-view-tabs button.is-on { background: var(--apt-navy); color: #fff; }
+.apt-view-tabs button.is-on small { color: #cbd5e1; }
+/* Topic page: the 10-question test */
+.apt-topic-test { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--apt-line); border-radius: 14px; background: #fffaf7; }
+.apt-topic-test > div { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.apt-topic-test > div span { color: var(--apt-muted); font-size: .88rem; }
+.apt-topic-test-icon { display: grid; flex: none; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #fff1ec; color: var(--apt-orange); font-size: 1.2rem; }
+.apt-topic-test-soon { margin-top: 12px; }
+@media (max-width: 640px) {
+  .apt-topic-test { flex-wrap: wrap; }
+  .apt-topic-test .apt-btn { width: 100%; justify-content: center; }
+  .apt-view-tabs { display: flex; }
+  .apt-view-tabs button { flex: 1; justify-content: center; }
+  .apt-view-tabs button small { display: none; }
+}
 .apt-review-list { display: grid; gap: 14px; }
 .apt-review { border-left: 4px solid #cbd5e1; }
 .apt-review.is-correct { border-left-color: #16a34a; }

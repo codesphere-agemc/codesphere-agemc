@@ -28,7 +28,8 @@ export default function AptitudeTests() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [tests, setTests] = useState(null);
+  // Loaded list, tagged with its view so switching views never shows the other list.
+  const [loaded, setLoaded] = useState({ view: null, tests: null });
   const [attempts, setAttempts] = useState([]);
   const [error, setError] = useState('');
   const [confirm, setConfirm] = useState(null); // test about to start
@@ -38,7 +39,19 @@ export default function AptitudeTests() {
   // A shared link (?test=slug) opens that test: scroll to it, highlight it and,
   // for a signed-in student who can take it, show the "Begin test" box.
   const sharedSlug = searchParams.get('test') || '';
+  // Two lists: full mock tests, and 10-question topic tests (?view=topics).
+  const view = searchParams.get('view') === 'topics' || sharedSlug.startsWith('topic-') ? 'topics' : 'mocks';
+  const tests = loaded.view === view ? loaded.tests : null;
   const openedShared = useRef('');
+
+  const setView = (next) => {
+    const p = new URLSearchParams(searchParams);
+    p.delete('test');
+    p.delete('category');
+    if (next === 'topics') p.set('view', 'topics');
+    else p.delete('view');
+    setSearchParams(p);
+  };
 
   const setCategory = (next) => {
     const p = new URLSearchParams(searchParams);
@@ -49,12 +62,12 @@ export default function AptitudeTests() {
 
   useEffect(() => {
     let cancelled = false;
-    apiRequest('/aptitude/tests').then((r) => !cancelled && setTests(r.tests)).catch((e) => !cancelled && setError(e.message));
+    apiRequest(`/aptitude/tests${view === 'topics' ? '?kind=topic' : ''}`).then((r) => !cancelled && setLoaded({ view, tests: r.tests })).catch((e) => !cancelled && setError(e.message));
     if (user) apiRequest('/aptitude/tests/attempts').then((r) => !cancelled && setAttempts(r.attempts)).catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [user, view]);
 
   useEffect(() => {
     if (location.hash === '#previous' && attempts.length) document.getElementById('previous')?.scrollIntoView();
@@ -114,13 +127,21 @@ export default function AptitudeTests() {
             </div>
             <div className="apt-hero-count">
               <strong>{tests ? tests.length : '…'}</strong>
-              <span>mock tests available</span>
+              <span>{view === 'topics' ? 'topic tests available' : 'mock tests available'}</span>
             </div>
           </div>
         </header>
 
         <div className="container apt-body">
           {error && <p className="apt-error">{error}</p>}
+          <div className="apt-view-tabs" role="tablist" aria-label="Kind of test">
+            <button type="button" role="tab" aria-selected={view === 'mocks'} className={view === 'mocks' ? 'is-on' : ''} onClick={() => setView('mocks')}>
+              <i className="bi bi-stopwatch" aria-hidden="true" /> Mock tests
+            </button>
+            <button type="button" role="tab" aria-selected={view === 'topics'} className={view === 'topics' ? 'is-on' : ''} onClick={() => setView('topics')}>
+              <i className="bi bi-bullseye" aria-hidden="true" /> Topic tests <small>10 questions · 10 min</small>
+            </button>
+          </div>
           {tests && (() => {
             const visibleTests = tests
               .filter((t) => matchesCategory(t, category))
@@ -131,6 +152,8 @@ export default function AptitudeTests() {
                   <div className="apt-filter-tabs" role="tablist" aria-label="Filter mock tests by category">
                     {TEST_FILTERS.map(([key, label]) => {
                       const count = tests.filter((t) => matchesCategory(t, key)).length;
+                      // Hide empty categories (e.g. GATE in topic tests), unless it is the one selected.
+                      if (count === 0 && key !== 'all' && key !== category) return null;
                       return (
                         <button
                           key={key}
@@ -147,8 +170,8 @@ export default function AptitudeTests() {
                   </div>
                   <span className="apt-muted">
                     {category === 'all'
-                      ? `${tests.length} mock test${tests.length === 1 ? '' : 's'}`
-                      : `${visibleTests.length} of ${tests.length} mock tests`}
+                      ? `${tests.length} ${view === 'topics' ? 'topic' : 'mock'} test${tests.length === 1 ? '' : 's'}`
+                      : `${visibleTests.length} of ${tests.length} ${view === 'topics' ? 'topic' : 'mock'} tests`}
                   </span>
                 </div>
                 <div className="apt-test-grid">
