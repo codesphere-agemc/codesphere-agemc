@@ -107,7 +107,8 @@ async function broadcastUpdate({
 }) {
   try {
     const isEvent = type === 'event' || notificationType === 'event' || String(link || '').startsWith('/events');
-    const shouldSendEmail = Boolean(sendEmail) && isEvent;
+    const isAnnouncement = type === 'announcement' || (notificationType === 'announcement' && String(link || '').startsWith('/updates/'));
+    const shouldSendEmail = Boolean(sendEmail) && (isEvent || isAnnouncement);
 
     const query = { role: 'user' };
     if (Array.isArray(recipientUserIds)) query._id = { $in: recipientUserIds };

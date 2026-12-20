@@ -86,7 +86,9 @@ const jwt = req('jsonwebtoken');
   r = await call('GET', '/practice?status=new&topic=percentage');
   check('new filter excludes answered ones', r.data.total === inTopic('percentage') - 1, r.data.total);
   r = await call('GET', '/practice?topic=percentage');
-  check('state shows correct for solved question', r.data.questions.find((x) => x.code === 'QA-PCT-001').state === 'correct');
+  check('unsolved questions come first', r.data.questions.every((x) => x.state !== 'correct'));
+  r = await call('GET', `/practice?topic=percentage&page=${r.data.pages}`);
+  check('state shows correct for solved question (moved to bottom)', r.data.questions.find((x) => x.code === 'QA-PCT-001')?.state === 'correct');
 
   // Daily goal: answer 5+ questions today → +10 once.
   const five = (await AptitudeQuestion.find({ topic: 'number-series' }).lean()).slice(0, 3);

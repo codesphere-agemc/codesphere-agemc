@@ -211,10 +211,36 @@
 
 .recipient-list li {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
   padding: 7px 10px;
   border-radius: 8px;
   cursor: pointer;
+}
+
+.recipient-avatar {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.recipient-avatar--fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0ea;
+  color: #d9431f;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.recipient-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .recipient-list li.is-active {

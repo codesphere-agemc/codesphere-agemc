@@ -110,7 +110,7 @@ export default function ReverseCoding() {
       ? rawList.filter((c) => c.solved)
       : rawList;
   const list = [...filteredList].sort((a, b) => Number(Boolean(a.solved)) - Number(Boolean(b.solved)));
-  const featured = tab === 'All' && !topic && !language && !status ? rawList.find((c) => c.featured) : null;
+  const featured = tab === 'All' && !topic && !language && !status ? rawList.find((c) => c.featured && !c.solved) : null;
   const starter = tab === 'All' && !topic && !language && !status ? rawList.filter((c) => c.level === 'Beginner' && !c.solved).slice(0, 3) : [];
 
   return (

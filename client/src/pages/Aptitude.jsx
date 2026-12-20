@@ -104,7 +104,11 @@ export default function Aptitude() {
                   <Stat icon="bi-check2-circle" value={summary.questionsSolved} label="Solved correctly" />
                   <Stat icon="bi-bullseye" value={`${summary.accuracy}%`} label="Accuracy" />
                   <Stat icon="bi-hourglass-split" value={formatDuration(summary.practiceSeconds)} label="Practice time" />
-                  <Stat icon="bi-fire" value={`${summary.streak} day${summary.streak === 1 ? '' : 's'}`} label="Current streak" />
+                  <Stat
+                    icon="bi-fire"
+                    value={`${summary.streak} day${summary.streak === 1 ? '' : 's'}`}
+                    label={summary.streakFreezers > 0 ? `Current streak · ${summary.streakFreezers} ❄️ freezer` : 'Current streak'}
+                  />
                   <Stat icon="bi-gem" value={summary.xp} label="Aptitude XP" />
                 </>
               ) : Array.from({ length: 6 }, (_, i) => <div key={i} className="apt-stat apt-skeleton" />)}

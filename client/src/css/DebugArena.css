@@ -112,6 +112,8 @@
 }
 
 .debug-arena-code-wrap {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: #0E1B2B;
@@ -129,6 +131,7 @@
 }
 
 .debug-arena-code {
+  flex: 1;
   margin: 0;
   padding: 18px;
   color: #E6EDF3;
@@ -136,6 +139,8 @@
   line-height: 1.65;
   white-space: pre;
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2b425c #0E1B2B;
 }
 
 .debug-arena-code.shake {
@@ -385,6 +390,43 @@
 .debug-arena-day.done .dot {
   border: 2px solid var(--gold);
   background: #FFF1EC;
+}
+
+.debug-arena-day.frozen .dot {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #38bdf8;
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 55%, #7dd3fc 100%);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.9), 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+.debug-arena-day.frozen .dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(186, 230, 253, 0.18) 55%, rgba(255, 255, 255, 0.45) 100%);
+  pointer-events: none;
+}
+
+.debug-arena-day.frozen .frozen-flame {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.debug-arena-day.frozen .frozen-flame .flame {
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.95)) saturate(0.85) brightness(1.06);
+}
+
+.debug-arena-day.frozen .frozen-flame .ice-coat {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  font-size: 0.7rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(14, 116, 144, 0.5));
 }
 
 .debug-arena-day.today .dot {

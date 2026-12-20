@@ -70,6 +70,17 @@ const CATEGORIES = [
       'Programming Output', 'Data Structures and Algorithms', 'DBMS', 'Operating Systems', 'Computer Networks', 'OOP',
     ]),
   },
+  {
+    slug: 'gate-pyqs',
+    name: 'GATE PYQs',
+    short: 'GATE PYQs',
+    icon: 'bi-mortarboard',
+    color: '#0ea5e9',
+    description: 'Previous year GATE General Aptitude questions across quantitative, analytical, verbal and spatial aptitude.',
+    topics: topics([
+      'Quantitative Aptitude', 'Analytical Aptitude', 'Verbal Aptitude', 'Spatial Aptitude',
+    ]),
+  },
 ];
 
 // Placement tracks: a mix of topics. The pattern of each company's test changes
