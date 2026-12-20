@@ -61,6 +61,8 @@ Done when: a topic page starts a 10-question test and the results page shows it;
 
 ## Phase 3: Company-pattern and GATE mocks
 
+> **Done (21 Dec 2026).** Six new mocks in `data/aptitudeCompanyMocks.js` (loaded with the sample tests): TCS NQT full pattern (Q20 L20 V15, 75 min), Infosys full pattern (L15 Q10 V20, 60), Accenture (V15 L15 Q10 T10, 60), Capgemini (Q15 L15 V10 T10, 60), Wipro (Q16 L14 V22, 48), each about 2/3 medium and 1/3 hard; and the GATE General Aptitude mock (5 medium + 5 hard previous-year questions, 30 min, −0.33). The older TCS NQT and Infosys mocks are kept (they have attempts). GATE questions show their paper and year ("GATE CSE 2024 · Set 2") in the exam and the solutions. Tests: `tests/aptitude/9-company-mocks.test.js`.
+
 **Company-pattern mocks** (random questions each attempt, so they can be retaken):
 
 | Mock | Sections (questions) | Time |

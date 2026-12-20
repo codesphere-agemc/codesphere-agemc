@@ -389,4 +389,6 @@ module.exports = [
     shuffleOptions: true,
     maxAttempts: 0,
   },
+  // Company-pattern mocks and the GATE General Aptitude mock.
+  ...require('./aptitudeCompanyMocks'),
 ];

@@ -331,6 +331,7 @@ span.apt-btn[aria-disabled="true"] { opacity: .6; cursor: default; }
 .apt-filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .apt-filter-tabs button { padding: 6px 13px; border: 1px solid var(--apt-line); border-radius: 999px; background: #fff; color: var(--apt-navy); font-size: .84rem; font-weight: 700; cursor: pointer; }
 .apt-filter-tabs button.is-on { border-color: var(--apt-navy); background: var(--apt-navy); color: #fff; }
+.apt-chip.apt-chip-source { background: #fff4e0; color: #8a5300; }
 /* Mock tests / Topic tests switch */
 .apt-view-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; padding: 4px; border: 1px solid var(--apt-line); border-radius: 14px; background: #fff; }
 .apt-view-tabs button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 0; border-radius: 10px; background: transparent; color: var(--apt-navy); font-size: .9rem; font-weight: 800; cursor: pointer; }
