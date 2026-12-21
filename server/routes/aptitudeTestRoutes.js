@@ -240,6 +240,8 @@ async function resultView(attempt) {
 
 router.get('/', optionalAuth, async (req, res) => {
   const tests = await AptitudeTest.find({ status: 'published' }).sort({ createdAt: -1 }).lean();
+  // Natural order by title, so "Set 2" comes before "Set 10".
+  tests.sort((x, y) => x.title.localeCompare(y.title, 'en', { numeric: true }));
   let mine = [];
   if (req.user) {
     await closeOverdue(req.user._id);

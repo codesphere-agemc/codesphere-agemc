@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import ShareButton from '../components/ShareButton';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import '../css/Aptitude.css';
@@ -32,6 +33,10 @@ export default function AptitudeTests() {
   const [starting, setStarting] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const category = TEST_FILTERS.some(([k]) => k === searchParams.get('category')) ? searchParams.get('category') : 'all';
+  // A shared link (?test=slug) opens that test: scroll to it, highlight it and,
+  // for a signed-in student who can take it, show the "Begin test" box.
+  const sharedSlug = searchParams.get('test') || '';
+  const openedShared = useRef('');
 
   const setCategory = (next) => {
     const p = new URLSearchParams(searchParams);
@@ -53,6 +58,25 @@ export default function AptitudeTests() {
     if (location.hash === '#previous' && attempts.length) document.getElementById('previous')?.scrollIntoView();
   }, [location.hash, attempts.length]);
 
+  useEffect(() => {
+    if (!sharedSlug || !tests || openedShared.current === sharedSlug) return;
+    const t = tests.find((x) => x.slug === sharedSlug);
+    if (!t) return;
+    openedShared.current = sharedSlug;
+    document.getElementById(`test-${t.slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const canStart = user && !t.inProgress && t.open && !(t.maxAttempts && t.attemptsUsed >= t.maxAttempts);
+    if (canStart) setTimeout(() => setConfirm(t), 0);
+  }, [sharedSlug, tests, user]);
+
+  const closeConfirm = () => {
+    setConfirm(null);
+    if (sharedSlug) {
+      const p = new URLSearchParams(searchParams);
+      p.delete('test');
+      setSearchParams(p, { replace: true });
+    }
+  };
+
   const start = async () => {
     setStarting(true);
     setError('');
@@ -67,7 +91,7 @@ export default function AptitudeTests() {
   };
 
   const action = (t) => {
-    if (!user) return <Link to="/login" state={{ from: '/aptitude/tests' }} className="apt-btn apt-btn-primary">Sign in to start</Link>;
+    if (!user) return <Link to="/login" state={{ from: `/aptitude/tests?test=${encodeURIComponent(t.slug)}` }} className="apt-btn apt-btn-primary">Sign in to start</Link>;
     if (t.inProgress) return <Link to={`/aptitude/exam/${t.inProgress}`} className="apt-btn apt-btn-primary"><i className="bi bi-play-fill" aria-hidden="true" /> Resume</Link>;
     if (!t.open) return <span className="apt-btn" aria-disabled="true">Closed</span>;
     if (t.maxAttempts && t.attemptsUsed >= t.maxAttempts) return <span className="apt-btn" aria-disabled="true">No attempts left</span>;
@@ -96,7 +120,9 @@ export default function AptitudeTests() {
         <div className="container apt-body">
           {error && <p className="apt-error">{error}</p>}
           {tests && (() => {
-            const visibleTests = tests.filter((t) => matchesCategory(t, category));
+            const visibleTests = tests
+              .filter((t) => matchesCategory(t, category))
+              .sort((a, b) => Number((a.attemptsUsed || 0) > 0) - Number((b.attemptsUsed || 0) > 0));
             return (
               <>
                 <div className="apt-notebook-bar">
@@ -131,9 +157,20 @@ export default function AptitudeTests() {
                       <p className="apt-muted">Try selecting another category or view all mock tests.</p>
                     </div>
                   )}
-                  {visibleTests.map((t) => (
-                    <article key={t.id} className="apt-test">
-                      <h2>{t.title}</h2>
+                  {visibleTests.map((t) => {
+                    const attempted = (t.attemptsUsed || 0) > 0;
+                    return (
+                    <article key={t.id} id={`test-${t.slug}`} className={`apt-test${attempted ? ' is-attempted' : ''}${t.slug === sharedSlug ? ' is-shared' : ''}`}>
+                      <div className="apt-test-head">
+                        <h2>{t.title}</h2>
+                        <ShareButton
+                          className="apt-test-share"
+                          label="Share"
+                          title={`${t.title} · CodeSphere mock test`}
+                          text={`${t.questionCount} questions in ${t.durationMinutes} min. Take it here`}
+                          path={`/aptitude/tests?test=${encodeURIComponent(t.slug)}`}
+                        />
+                      </div>
                       <p className="apt-muted">{t.description}</p>
                       <ul className="apt-test-facts">
                         <li><i className="bi bi-list-ol" aria-hidden="true" /> {t.questionCount} questions</li>
@@ -150,7 +187,8 @@ export default function AptitudeTests() {
                         </div>
                       </div>
                     </article>
-                  ))}
+                    );
+                  })}
                 </div>
               </>
             );
@@ -195,7 +233,7 @@ export default function AptitudeTests() {
                 <li>When time runs out, the test is submitted for you.</li>
               </ul>
               <div className="apt-modal-actions">
-                <button type="button" className="apt-btn" onClick={() => setConfirm(null)} disabled={starting}>Cancel</button>
+                <button type="button" className="apt-btn" onClick={closeConfirm} disabled={starting}>Cancel</button>
                 <button type="button" className="apt-btn apt-btn-primary" onClick={start} disabled={starting}>{starting ? 'Starting…' : 'Begin test'}</button>
               </div>
             </div>
