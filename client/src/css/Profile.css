@@ -2668,3 +2668,119 @@
   color: #ffffff;
   box-shadow: 0 6px 14px rgba(232, 85, 47, 0.22);
 }
+
+.student-identity-top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 18px 12px;
+  text-align: left;
+}
+
+.student-identity-top-row .student-avatar {
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+.student-identity-top-row .student-identity-content {
+  padding: 0 !important;
+  text-align: left;
+  min-width: 0;
+}
+
+.student-identity-top-row .student-identity-content h2,
+.student-identity-top-row .student-identity-content p {
+  word-break: break-word;
+}
+
+.student-identity-card.is-me-layout {
+  padding-top: 0 !important;
+}
+
+.student-identity-top-row {
+  padding: 16px 18px 10px;
+}
+
+.profile-photo-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-photo-modal-footer-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-photo-modal-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  line-height: 1.2;
+}
+
+.profile-photo-modal-footer,
+.profile-photo-modal-footer-left {
+  gap: 10px !important;
+}
+
+.profile-photo-modal-action {
+  margin: 0 !important;
+}
+
+.profile-photo-modal-footer {
+  justify-content: flex-start !important;
+}
+
+.profile-photo-modal-footer {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 12px !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.profile-photo-modal-footer-left {
+  display: contents !important;
+}
+
+.profile-photo-modal-action {
+  width: 100%;
+}
+
+.resume-upload-card {
+  padding: 18px 20px !important;
+}
+
+.resume-upload-card .profile-section-heading {
+  margin-bottom: 12px;
+}
+
+.resume-upload-card .resume-dropzone {
+  padding: 14px 16px;
+  border-style: dashed;
+}
+
+.resume-upload-card .resume-saved {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.resume-upload-card .resume-privacy-note {
+  margin-top: 10px;
+  font-size: 0.78rem;
+}
+
+.resume-upload-card {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}

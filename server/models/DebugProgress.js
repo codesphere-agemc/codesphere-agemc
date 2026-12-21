@@ -43,6 +43,8 @@ const debugProgressSchema = new mongoose.Schema(
     freezerGranted: { type: Boolean, default: false },
     freezerMilestone: { type: Number, default: 0 },
     lastFreezerUsedDate: { type: String, default: null },
+    frozenDates: { type: [String], default: [] },
+    creditedFrozenDates: { type: [String], default: [] },
   },
   { timestamps: true },
 );

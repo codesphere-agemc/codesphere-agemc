@@ -15,6 +15,7 @@ export default function DashboardProfileSidebar({
   // The single CodeSphere banner (client/public) used for every member.
   defaultBanner = '/default-profile-banner.webp',
   showBadges = false,
+  meLayout = false,
   showLeaderboard = false,
   showCompleteButton = false,
 }) {
@@ -63,41 +64,52 @@ export default function DashboardProfileSidebar({
 
   return (
     <aside className="student-profile-sidebar">
-      <section className="student-identity-card has-cover">
-        <div
-          className="student-cover"
-          style={{ backgroundImage: `url("${encodeURI(defaultBanner)}")` }}
-        />
-        <div
-          className={`student-avatar${canEditPhoto ? ' is-interactive' : ''}`}
-          onClick={canEditPhoto ? openPhotoModal : undefined}
-          onKeyDown={canEditPhoto ? (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              openPhotoModal();
-            }
-          } : undefined}
-          role={canEditPhoto ? 'button' : undefined}
-          tabIndex={canEditPhoto ? 0 : undefined}
-          aria-label={canEditPhoto ? 'View, update, or delete profile photo' : undefined}
-        >
-          <ProfileAvatar user={user} name={name} alt={name} fallback={name.charAt(0).toUpperCase()} />
+      <section className={`student-identity-card${meLayout ? ' is-me-layout' : ' has-cover'}`}>
+        {!meLayout && (
+          <div
+            className="student-cover"
+            style={{ backgroundImage: `url("${encodeURI(defaultBanner)}")` }}
+          />
+        )}
+        <div className={meLayout ? 'student-identity-top-row' : undefined}>
+          <div
+            className={`student-avatar${canEditPhoto ? ' is-interactive' : ''}`}
+            onClick={canEditPhoto ? openPhotoModal : undefined}
+            onKeyDown={canEditPhoto ? (event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openPhotoModal();
+              }
+            } : undefined}
+            role={canEditPhoto ? 'button' : undefined}
+            tabIndex={canEditPhoto ? 0 : undefined}
+            aria-label={canEditPhoto ? 'View, update, or delete profile photo' : undefined}
+          >
+            <ProfileAvatar user={user} name={name} alt={name} fallback={name.charAt(0).toUpperCase()} />
 
-          {canEditPhoto && (
-            <>
-              <span className="profile-photo-hover-overlay" aria-hidden="true">
-                <i className="bi bi-pencil-fill" />
-                <span>Edit</span>
-              </span>
-              <input
-                ref={photoInputRef}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                hidden
-                onChange={onPhotoChange}
-              />
-            </>
-          )}
+            {canEditPhoto && (
+              <>
+                <span className="profile-photo-hover-overlay" aria-hidden="true">
+                  <i className="bi bi-pencil-fill" />
+                  <span>Edit</span>
+                </span>
+                <input
+                  ref={photoInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                  onChange={onPhotoChange}
+                />
+              </>
+            )}
+          </div>
+
+          <div className="student-identity-content">
+            <h2>{name}</h2>
+            {user?.email && <p>{user.email}</p>}
+            {username && <p>@{username}</p>}
+            {!meLayout && showBadges && <BadgeStrip />}
+          </div>
         </div>
 
         <ProfilePhotoModal
@@ -109,13 +121,6 @@ export default function DashboardProfileSidebar({
           onSaveEdited={onPhotoUpload ? handleSaveEdited : undefined}
           busy={photoBusy}
         />
-
-        <div className="student-identity-content">
-          <h2>{name}</h2>
-          {user?.email && <p>{user.email}</p>}
-          {username && <p>@{username}</p>}
-          {showBadges && <BadgeStrip />}
-        </div>
 
         {joinedDate && (
           <div className="student-identity-footer">

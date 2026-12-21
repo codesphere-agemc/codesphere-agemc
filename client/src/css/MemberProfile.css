@@ -1660,3 +1660,38 @@ button.member-profile-home-button {
 .member-profile-achievement-actions {
   flex: 0 0 auto;
 }
+
+@media (min-width: 901px) {
+  .member-profile-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);
+  }
+}
+
+@media (min-width: 901px) {
+  .student-profile-layout.member-profile-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);
+  }
+}
+
+@media (min-width: 901px) {
+  .student-profile-layout.member-profile-layout {
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .member-profile-sidebar .member-profile-avatar {
+    width: 88px;
+    height: 88px;
+    min-width: 88px;
+    min-height: 88px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+}
+
+.member-profile-sidebar .student-identity-body > p:first-of-type {
+  color: #e8552f;
+  font-weight: 600;
+}
