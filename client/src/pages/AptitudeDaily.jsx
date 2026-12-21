@@ -68,7 +68,14 @@ export default function AptitudeDaily() {
       try { localStorage.removeItem(draftKey(info.day)); } catch { /* ignore */ }
       setOutcome(r);
       setRun(null);
-      setInfo((i) => ({ ...i, state: 'done', streak: r.streak || i.streak, week: i.week?.map((d, idx) => (idx === 6 ? { ...d, done: true, correct: r.result.correctCount, total: r.result.total } : d)) }));
+      setInfo((i) => ({
+        ...i,
+        state: 'done',
+        streak: r.streak ?? i.streak,
+        bestStreak: r.bestStreak ?? i.bestStreak,
+        streakFreezers: r.streakFreezers ?? i.streakFreezers,
+        week: i.week?.map((d, idx) => (idx === 6 ? { ...d, done: true, correct: r.result.correctCount, total: r.result.total } : d)),
+      }));
     } catch (e) {
       setError(e.message);
       sentRef.current = false;
@@ -137,14 +144,29 @@ export default function AptitudeDaily() {
             <section className="apt-week" aria-label="This week">
               <div className="apt-week-days">
                 {info.week.map((d) => (
-                  <div key={d.day} className={`apt-week-day${d.done ? ' is-done' : ''}${d.done && d.correct === d.total ? ' is-perfect' : ''}`}>
+                  <div
+                    key={d.day}
+                    className={`apt-week-day${d.done ? ' is-done' : d.frozen ? ' is-frozen' : ''}${d.done && d.correct === d.total ? ' is-perfect' : ''}`}
+                    title={d.frozen ? 'Streak frozen with Streak Freezer ❄️' : undefined}
+                  >
                     <span>{weekday(d.day)}</span>
-                    <b>{d.done ? `${d.correct}/${d.total}` : '–'}</b>
+                    <b>{d.done ? `${d.correct}/${d.total}` : d.frozen ? '❄️🔥' : '–'}</b>
                   </div>
                 ))}
               </div>
-              <div className="apt-week-streak"><i className="bi bi-fire" aria-hidden="true" /> <b>{info.streak}</b> day streak <small>best {info.bestStreak}</small></div>
+              <div className="apt-week-streak">
+                <i className="bi bi-fire" aria-hidden="true" /> <b>{info.streak}</b> day streak <small>best {info.bestStreak}</small>
+                {info.streakFreezers > 0 && (
+                  <span className="apt-week-freezer" title="Covers one missed day automatically (earned at 11, 50, 100, 175, 250, 365+ days)">
+                    {' · '}❄️ <b>{info.streakFreezers}</b> freezer{info.streakFreezers === 1 ? '' : 's'}
+                  </span>
+                )}
+              </div>
             </section>
+          )}
+
+          {info?.freezerSavedYesterday && (
+            <p className="apt-freezer-note">❄️ A Streak Freezer covered yesterday&apos;s missed day and kept your {info.streak}-day streak alive!</p>
           )}
 
           {info?.available && !user && (
@@ -164,7 +186,7 @@ export default function AptitudeDaily() {
                 <li><i className="bi bi-gem" aria-hidden="true" /> Up to {info.xpMax} XP</li>
                 <li><i className="bi bi-stars" aria-hidden="true" /> +10 bonus for all correct</li>
               </ul>
-              <p className="apt-muted small">The timer starts when you press Start and keeps running if you leave. Answers are sent when you submit or when time runs out.</p>
+              <p className="apt-muted small">The timer starts when you press Start and keeps running if you leave. Answers are sent when you submit or when time runs out. Reach 11+ days to earn a Streak Freezer.</p>
               <button type="button" className="apt-btn apt-btn-primary" onClick={start} disabled={busy}><i className="bi bi-play-fill" aria-hidden="true" /> {busy ? 'Starting…' : 'Start'}</button>
             </section>
           )}

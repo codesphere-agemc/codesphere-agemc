@@ -4,7 +4,7 @@ const { DIFFICULTIES, PLACEMENT_TRACKS, topicIndex } = require('../data/aptitude
 
 const CODE_RE = /^[A-Z]{2}-[A-Z0-9]{1,6}-\d{3,4}$/;
 const STATUSES = ['draft', 'published', 'archived'];
-const CATEGORY_PREFIX = { quantitative: 'QA', logical: 'LR', verbal: 'VA', 'data-interpretation': 'DI' };
+const CATEGORY_PREFIX = { quantitative: 'QA', logical: 'LR', verbal: 'VA', 'data-interpretation': 'DI', technical: 'TC' };
 const TRACK_SLUGS = new Set(PLACEMENT_TRACKS.map((t) => t.slug));
 
 const str = (v) => (v === null || v === undefined ? '' : String(v).trim());

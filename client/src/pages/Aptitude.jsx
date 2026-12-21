@@ -14,7 +14,7 @@ const QUICK = [
   { title: 'Practice Questions', text: 'Pick a topic and difficulty, answer, see the solution.', icon: 'bi-ui-checks-grid', to: '/aptitude/practice' },
   { title: 'Mock Tests', text: 'Timed tests with negative marking, like the real thing.', icon: 'bi-stopwatch', to: '/aptitude/tests' },
   { title: 'Placement Preparation', text: 'TCS NQT, Infosys, Wipro, Accenture and more.', icon: 'bi-briefcase', to: '#placement' },
-  { title: 'Topic-wise Learning', text: '65 topics across 4 categories.', icon: 'bi-grid-3x3-gap', to: '#categories' },
+  { title: 'Topic-wise Learning', text: 'Every topic, grouped by category.', icon: 'bi-grid-3x3-gap', to: '#categories' },
   { title: 'Previous Tests', text: 'Review every test you have taken.', icon: 'bi-clock-history', to: '/aptitude/tests#previous' },
   { title: 'Leaderboard', text: 'Weekly and all-time aptitude rankings.', icon: 'bi-bar-chart-steps', to: '/aptitude/leaderboard' },
   { title: 'Daily Challenge', text: 'A fresh set every day. Keep your streak.', icon: 'bi-lightning-charge', to: '/aptitude/daily' },
@@ -104,7 +104,11 @@ export default function Aptitude() {
                   <Stat icon="bi-check2-circle" value={summary.questionsSolved} label="Solved correctly" />
                   <Stat icon="bi-bullseye" value={`${summary.accuracy}%`} label="Accuracy" />
                   <Stat icon="bi-hourglass-split" value={formatDuration(summary.practiceSeconds)} label="Practice time" />
-                  <Stat icon="bi-fire" value={`${summary.streak} day${summary.streak === 1 ? '' : 's'}`} label="Current streak" />
+                  <Stat
+                    icon="bi-fire"
+                    value={`${summary.streak} day${summary.streak === 1 ? '' : 's'}`}
+                    label={summary.streakFreezers > 0 ? `Current streak · ${summary.streakFreezers} ❄️ freezer` : 'Current streak'}
+                  />
                   <Stat icon="bi-gem" value={summary.xp} label="Aptitude XP" />
                 </>
               ) : Array.from({ length: 6 }, (_, i) => <div key={i} className="apt-stat apt-skeleton" />)}

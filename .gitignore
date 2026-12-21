@@ -37,3 +37,6 @@ docs/quantitative.json
 docs/logical.json
 docs/verbal.json
 docs/data-interpretation.json
+
+# Raw placement-prep question dumps (curated copy lives in server/data/aptitudeQuestions)
+placement_prep_*_questions.json
