@@ -702,3 +702,178 @@
   padding-bottom: 0 !important;
   border-top: none !important;
 }
+
+:root[data-theme='winter'] .hero-eyebrow {
+  background: rgba(240, 243, 250, 0.94) !important;
+  border-color: rgba(177, 201, 239, 0.75) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .hero-eyebrow .verify {
+  color: #638ECB !important;
+}
+
+:root[data-theme='winter'] .hero-title-highlight {
+  color: #395886 !important;
+  background: linear-gradient(135deg, #8AAEE0 0%, #638ECB 55%, #395886 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme='winter'] .hx-today-item .hx-today-go {
+  background: linear-gradient(135deg, #8AAEE0 0%, #638ECB 55%, #395886 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+}
+
+:root[data-theme='winter'] .hx-today-item .hx-today-go,
+:root[data-theme='winter'] .hx-today-item:hover .hx-today-go {
+  box-shadow: 0 4px 14px rgba(99, 142, 203, 0.45) !important;
+}
+
+:root[data-theme='winter'] .video-background-overlay {
+  background: linear-gradient(90deg,
+      rgba(240, 243, 250, 0.72) 0%,
+      rgba(213, 222, 239, 0.45) 48%,
+      rgba(57, 88, 134, 0.25) 100%) !important;
+}
+
+:root[data-theme='winter'] #hx-today-title,
+:root[data-theme='winter'] .hx-today .hx-panel-head h2 {
+  color: #F0F3FA !important;
+  text-shadow: 0 2px 10px rgba(39, 62, 97, 0.45);
+}
+
+/* Bright winter color for Hero welcome name & desktop navbar active/hover */
+:root[data-theme='winter'] .hero-title-highlight {
+  color: #8AAEE0 !important;
+  background: linear-gradient(135deg, #B1C9EF 0%, #8AAEE0 55%, #638ECB 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[data-theme='winter'] .codesphere-navbar .desktop-navigation .nav-link:hover,
+:root[data-theme='winter'] .codesphere-navbar .desktop-navigation .nav-link.active,
+:root[data-theme='winter'] .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link:hover,
+:root[data-theme='winter'] .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link.active {
+  color: #8AAEE0 !important;
+}
+
+:root[data-theme='winter'] .desktop-navigation .nav-link::after,
+:root[data-theme='winter'] .desktop-navigation .nav-link:hover::after,
+:root[data-theme='winter'] .desktop-navigation .nav-link.active::after {
+  background: #8AAEE0 !important;
+}
+
+/* Crisp high-contrast winter accent for cloudy background */
+:root[data-theme='winter'] .hero-title-highlight {
+  color: #2B569E !important;
+  background: linear-gradient(135deg, #3B6EC2 0%, #2B569E 55%, #1E407A 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[data-theme='winter'] .codesphere-navbar .desktop-navigation .nav-link:hover,
+:root[data-theme='winter'] .codesphere-navbar .desktop-navigation .nav-link.active,
+:root[data-theme='winter'] .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link:hover,
+:root[data-theme='winter'] .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link.active {
+  color: #2B569E !important;
+}
+
+:root[data-theme='winter'] .desktop-navigation .nav-link::after,
+:root[data-theme='winter'] .desktop-navigation .nav-link:hover::after,
+:root[data-theme='winter'] .desktop-navigation .nav-link.active::after {
+  background: #3B6EC2 !important;
+}
+
+:root[data-theme='winter'] #hx-board-title {
+  color: #FFFFFF !important;
+}
+
+:root[data-theme='winter'] #hx-board-title i {
+  color: #8AAEE0 !important;
+}
+
+:root[data-theme='winter'] .hx-today-icon {
+  background: rgba(213, 222, 239, 0.85) !important;
+  border: 1px solid rgba(177, 201, 239, 0.7) !important;
+}
+
+:root[data-theme='winter'] .hx-board-xp,
+:root[data-theme='winter'] .hx-xp {
+  color: #B1C9EF !important;
+}
+
+:root[data-theme='winter'] .hx-progress-chip,
+:root[data-theme='winter'] .hx-chip {
+  background: rgba(240, 243, 250, 0.9) !important;
+  border-color: rgba(177, 201, 239, 0.7) !important;
+  color: #273E61 !important;
+}
+
+:root[data-theme='winter'] .hx-progress-chip strong,
+:root[data-theme='winter'] .hx-chip strong {
+  color: #2B569E !important;
+}
+
+:root[data-theme='winter'] .hx-board-more:hover,
+:root[data-theme='winter'] .hx-board-link:hover,
+:root[data-theme='winter'] .hx-board-foot a:hover {
+  color: #B1C9EF !important;
+  background: rgba(177, 201, 239, 0.16) !important;
+  border-color: rgba(177, 201, 239, 0.45) !important;
+}
+
+:root[data-theme='winter'] .hx-board-tabs a:hover {
+  color: #B1C9EF !important;
+  background: rgba(177, 201, 239, 0.16) !important;
+  border-color: rgba(177, 201, 239, 0.45) !important;
+}
+
+:root[data-theme='winter'] .hx-board-tabs a:hover {
+  box-shadow: 0 0 14px rgba(138, 174, 224, 0.45) !important;
+}
+
+:root[data-theme='winter'] .hx-today-signin,
+:root[data-theme='winter'] .hx-today-foot a,
+:root[data-theme='winter'] .hx-today a[href='/login'] {
+  color: #D5DEEF !important;
+}
+
+:root[data-theme='winter'] .hx-today-signin:hover,
+:root[data-theme='winter'] .hx-today-foot a:hover,
+:root[data-theme='winter'] .hx-today a[href='/login']:hover {
+  color: #F0F3FA !important;
+}
+
+:root[data-theme='winter'] .hx-intent-go,
+:root[data-theme='winter'] .hx-intent-card .hx-intent-go {
+  background: linear-gradient(135deg, #8AAEE0 0%, #638ECB 55%, #395886 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  box-shadow: 0 4px 14px rgba(99, 142, 203, 0.45) !important;
+}
+
+:root[data-theme='winter'] .hx-card-cta {
+  background: linear-gradient(135deg, #8AAEE0 0%, #638ECB 55%, #395886 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  box-shadow: 0 4px 14px rgba(99, 142, 203, 0.45) !important;
+}
+
+:root[data-theme='winter'] .hx-card h2 {
+  color: #B1C9EF !important;
+}
+
+:root[data-theme='winter'] .hx-card h2 i {
+  color: #B1C9EF !important;
+}
+
+:root[data-theme='winter'] .hx-card:hover,
+:root[data-theme='winter'] .hx-card:focus-within {
+  border-color: rgba(177, 201, 239, 0.65) !important;
+  box-shadow: 0 14px 34px rgba(99, 142, 203, 0.28) !important;
+}
