@@ -128,13 +128,15 @@ export default function WinterSnowfall() {
         </svg>
 
         {/* Left pine trees */}
-        <svg className="winter-pine winter-pine-left-1" viewBox="0 0 60 90">
-          <polygon points="30,4 8,42 52,42" fill="#0F3A56" />
-          <polygon points="30,22 5,64 55,64" fill="#0C2F47" />
-          <polygon points="30,42 2,84 58,84" fill="#082236" />
+        <svg className="winter-pine winter-pine-left-1" viewBox="0 0 60 94">
+          <rect x="26.5" y="76" width="7" height="16" rx="1.5" fill="#5C3A21" />
+          <polygon points="30,4 8,40 52,40" fill="#0F3A56" />
+          <polygon points="30,22 5,60 55,60" fill="#0C2F47" />
+          <polygon points="30,40 2,78 58,78" fill="#082236" />
           <polygon points="30,4 19,24 41,24" fill="#E6F4FE" opacity="0.9" />
         </svg>
         <svg className="winter-pine winter-pine-left-2" viewBox="0 0 60 90">
+          <rect x="26.5" y="66" width="7" height="20" rx="1.5" fill="#5C3A21" />
           <polygon points="30,8 10,44 50,44" fill="#164E6E" />
           <polygon points="30,26 6,68 54,68" fill="#0F3A56" />
           <polygon points="30,8 20,26 40,26" fill="#FFFFFF" opacity="0.85" />
@@ -163,6 +165,7 @@ export default function WinterSnowfall() {
 
         {/* Center-left & center-right connected winter elements */}
         <svg className="winter-pine winter-pine-mid-1" viewBox="0 0 60 90">
+          <rect x="26.5" y="66" width="7" height="20" rx="1.5" fill="#5C3A21" />
           <polygon points="30,8 10,44 50,44" fill="#164E6E" />
           <polygon points="30,26 6,68 54,68" fill="#0F3A56" />
           <polygon points="30,8 20,26 40,26" fill="#FFFFFF" opacity="0.85" />
@@ -177,16 +180,18 @@ export default function WinterSnowfall() {
         </svg>
 
         <svg className="winter-pine winter-pine-mid-2" viewBox="0 0 60 90">
+          <rect x="26.5" y="62" width="7" height="22" rx="1.5" fill="#5C3A21" />
           <polygon points="30,4 8,42 52,42" fill="#0F3A56" />
           <polygon points="30,22 5,64 55,64" fill="#0C2F47" />
           <polygon points="30,4 19,24 41,24" fill="#E6F4FE" opacity="0.9" />
         </svg>
 
         {/* Right pine tree + waving snowman */}
-        <svg className="winter-pine winter-pine-right-1" viewBox="0 0 60 90">
-          <polygon points="30,4 8,42 52,42" fill="#0F3A56" />
-          <polygon points="30,22 5,64 55,64" fill="#0C2F47" />
-          <polygon points="30,42 2,84 58,84" fill="#082236" />
+        <svg className="winter-pine winter-pine-right-1" viewBox="0 0 60 94">
+          <rect x="26.5" y="76" width="7" height="16" rx="1.5" fill="#5C3A21" />
+          <polygon points="30,4 8,40 52,40" fill="#0F3A56" />
+          <polygon points="30,22 5,60 55,60" fill="#0C2F47" />
+          <polygon points="30,40 2,78 58,78" fill="#082236" />
           <polygon points="30,4 19,24 41,24" fill="#E6F4FE" opacity="0.9" />
         </svg>
 

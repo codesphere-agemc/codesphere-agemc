@@ -486,3 +486,121 @@
     transform: scale(1.25);
   }
 }
+
+/* Full Navbar Winter Vibe */
+:root[data-theme='winter'] .navbar-custom {
+  background: rgba(240, 243, 250, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(177, 201, 239, 0.55) !important;
+}
+
+:root[data-theme='winter'] .navbar-custom .nav-link {
+  color: #273E61;
+}
+
+:root[data-theme='winter'] .navbar-custom .nav-link:hover,
+:root[data-theme='winter'] .navbar-custom .nav-link.active {
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .navbar-custom .nav-link::after {
+  background: #638ECB !important;
+}
+
+:root[data-theme='winter'] .navbar-login-button,
+:root[data-theme='winter'] .mobile-menu-join {
+  background: linear-gradient(135deg, #8AAEE0 0%, #638ECB 55%, #395886 100%) !important;
+  border-color: #638ECB !important;
+}
+
+:root[data-theme='winter'] .navbar-dropdown-menu,
+:root[data-theme='winter'] .codesphere-mobile-menu {
+  background: rgba(240, 243, 250, 0.96) !important;
+  border-color: rgba(177, 201, 239, 0.65) !important;
+}
+
+:root[data-theme='winter'] .notif-count {
+  background: #638ECB !important;
+  color: #F0F3FA !important;
+  border-color: #F0F3FA !important;
+}
+
+/* Navbar links in Winter mode */
+:root[data-theme='winter'] .navbar-custom .nav-link,
+:root[data-theme='winter'] .navbar-custom .navbar-dropdown-toggle {
+  color: #273E61 !important;
+}
+
+:root[data-theme='winter'] .navbar-custom .nav-link:hover,
+:root[data-theme='winter'] .navbar-custom .nav-link.active,
+:root[data-theme='winter'] .navbar-custom .navbar-dropdown-toggle:hover {
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .navbar-dropdown-item:hover {
+  background: rgba(213, 222, 239, 0.5) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .codesphere-navbar .desktop-navigation .nav-link:hover,
+:root[data-theme='winter'] .codesphere-navbar .desktop-navigation .nav-link.active,
+:root[data-theme='winter'] .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link:hover,
+:root[data-theme='winter'] .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link.active {
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .desktop-navigation .nav-link:hover::after,
+:root[data-theme='winter'] .desktop-navigation .nav-link.active::after {
+  background: #638ECB !important;
+}
+
+:root[data-theme='winter'] .desktop-navigation .nav-link::after {
+  background: #638ECB !important;
+}
+
+/* Navbar dropdown items in Winter mode */
+:root[data-theme='winter'] .navbar-dropdown-item,
+:root[data-theme='winter'] .navbar-dropdown-item i {
+  color: #273E61 !important;
+}
+
+:root[data-theme='winter'] .navbar-dropdown-item:hover,
+:root[data-theme='winter'] .navbar-dropdown-item.active {
+  background: rgba(213, 222, 239, 0.6) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .navbar-dropdown-item:hover i,
+:root[data-theme='winter'] .navbar-dropdown-item.active i {
+  color: #638ECB !important;
+}
+
+:root[data-theme='winter'] .navbar-dropdown-menu i,
+:root[data-theme='winter'] .navbar-dropdown-menu svg,
+:root[data-theme='winter'] .navbar-dropdown-icon {
+  color: #638ECB !important;
+}
+
+:root[data-theme='winter'] .nav-group i,
+:root[data-theme='winter'] .nav-group-menu i {
+  color: #638ECB !important;
+}
+
+:root[data-theme='winter'] .nav-group-menu a:hover,
+:root[data-theme='winter'] .nav-group-menu a.active {
+  background: rgba(213, 222, 239, 0.55) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .nav-group-menu i,
+:root[data-theme='winter'] .nav-group-menu .nav-group-icon {
+  background: rgba(213, 222, 239, 0.7) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .nav-group-menu a:hover i,
+:root[data-theme='winter'] .nav-group-menu a.active i {
+  background: rgba(177, 201, 239, 0.85) !important;
+  color: #273E61 !important;
+}

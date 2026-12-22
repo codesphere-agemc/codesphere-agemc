@@ -93,7 +93,7 @@
 .desktop-navigation .nav-link:hover,
 .desktop-navigation .nav-link:focus-visible,
 .desktop-navigation .nav-link.active {
-  color: #D94324;
+  color: var(--gold-deep, #D94324);
 }
 
 .desktop-navigation .nav-link::after {
@@ -103,7 +103,7 @@
   left: 0;
   height: 2px;
   border-radius: 2px;
-  background: #F05A36;
+  background: var(--gold, #F05A36);
   content: "";
   transform: scaleX(0);
   transform-origin: left;
@@ -253,7 +253,7 @@
   width: 40px;
   height: 40px;
   background: #FDF1E8;
-  color: #D94324;
+  color: var(--gold-deep, #D94324);
 }
 
 .profile-dropdown-user-info,
@@ -318,11 +318,11 @@
 
 .profile-dropdown-link:hover {
   background: #F4F7FA;
-  color: #D94324;
+  color: var(--gold-deep, #D94324);
 }
 
 .profile-dropdown-link:hover > i:first-child {
-  color: #D94324;
+  color: var(--gold-deep, #D94324);
 }
 
 .profile-link-arrow {
@@ -458,7 +458,7 @@
 }
 
 .mobile-menu-close:focus-visible {
-  outline: 2px solid #D94324;
+  outline: 2px solid var(--gold-deep, #D94324);
   outline-offset: 4px;
 }
 
@@ -510,19 +510,19 @@
 
 .mobile-menu-links a:hover,
 .mobile-menu-links a.active {
-  color: #D94324;
+  color: var(--gold-deep, #D94324);
   background: #FFF4F0;
   border-color: #FBE5DE;
 }
 
 .mobile-menu-links a.active .mobile-menu-number {
   background: #FFE5DC;
-  color: #D94324;
+  color: var(--gold-deep, #D94324);
   font-weight: 800;
 }
 
 .mobile-menu-links a.active > i {
-  color: #D94324;
+  color: var(--gold-deep, #D94324);
 }
 
 .mobile-menu-number {
@@ -607,7 +607,7 @@
 }
 
 .mobile-account-link:hover {
-  color: #D94324;
+  color: var(--gold-deep, #D94324);
 }
 
 .mobile-logout-link {
@@ -890,7 +890,7 @@
   height: 34px;
   border-radius: 10px;
   background: #FFF1EC;
-  color: #F05A36;
+  color: var(--gold, #F05A36);
   font-size: 1rem;
 }
 
@@ -955,7 +955,7 @@
   padding: 0 5px;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: #F05A36;
+  background: var(--gold, #F05A36);
   color: #fff;
   font-size: .66rem;
   font-weight: 800;
@@ -995,7 +995,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #F05A36;
+  color: var(--gold, #F05A36);
   font-size: .8rem;
   font-weight: 700;
 }
@@ -1091,7 +1091,7 @@
 
 .notif-list a > i {
   flex-shrink: 0;
-  color: #F05A36;
+  color: var(--gold, #F05A36);
   font-size: 1.05rem;
 }
 
