@@ -1591,3 +1591,27 @@
   padding: 0 !important;
   justify-content: center !important;
 }
+
+.winter-lights-wire {
+  bottom: 22px !important;
+}
+
+.winter-lights-wire {
+  bottom: 14px !important;
+  height: 52px !important;
+}
+
+.winter-lights-wire {
+  bottom: 12px !important;
+  height: 36px !important;
+}
+
+.winter-lamp-extra-left {
+  left: 35.5%;
+  right: auto;
+}
+
+.winter-lamp-extra-right {
+  left: 69%;
+  right: auto;
+}
