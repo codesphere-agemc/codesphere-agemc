@@ -877,3 +877,161 @@
   border-color: rgba(177, 201, 239, 0.65) !important;
   box-shadow: 0 14px 34px rgba(99, 142, 203, 0.28) !important;
 }
+
+/* Warm fairy lights & visible wire */
+.winter-lights-wire {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  width: 100%;
+  height: 44px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.winter-fairy-light {
+  fill: #FDE68A;
+  filter: drop-shadow(0 0 6px #F59E0B) drop-shadow(0 0 12px rgba(251, 191, 36, 0.85));
+  animation: warmLightBlink 2.2s ease-in-out infinite;
+}
+
+.winter-fairy-light.light-2,
+.winter-fairy-light.light-5,
+.winter-fairy-light.light-8 {
+  fill: #FBBF24;
+  animation-delay: 0.7s;
+}
+
+.winter-fairy-light.light-3,
+.winter-fairy-light.light-6,
+.winter-fairy-light.light-9 {
+  fill: #F59E0B;
+  animation-delay: 1.4s;
+}
+
+@keyframes warmLightBlink {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.winter-cabin-right {
+  left: 74%;
+  bottom: 12px;
+  width: 48px;
+  height: 38px;
+}
+
+.winter-fence {
+  position: absolute;
+  left: 41%;
+  bottom: 12px;
+  z-index: 2;
+  width: 68px;
+  height: 22px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(7, 25, 43, 0.2));
+}
+
+.winter-lamp-left {
+  left: 21%;
+  right: auto;
+}
+
+.winter-lights-wire {
+  bottom: 24px !important;
+  height: 48px !important;
+}
+
+.winter-lights-wire path {
+  stroke: #0F2942 !important;
+  stroke-width: 2.8 !important;
+  stroke-opacity: 0.9 !important;
+}
+
+.winter-lights-wire {
+  z-index: 4 !important;
+  bottom: 28px !important;
+}
+
+.winter-fairy-light {
+  filter: drop-shadow(0 0 8px #F59E0B) drop-shadow(0 0 14px rgba(251, 191, 36, 0.95)) !important;
+}
+
+/* Festive Christmas fairy lights */
+.winter-fairy-light.light-1 {
+  fill: #EF4444 !important;
+  filter: drop-shadow(0 0 7px #EF4444) drop-shadow(0 0 12px rgba(239, 68, 68, 0.85)) !important;
+}
+
+.winter-fairy-light.light-2 {
+  fill: #22C55E !important;
+  filter: drop-shadow(0 0 7px #22C55E) drop-shadow(0 0 12px rgba(34, 197, 94, 0.85)) !important;
+}
+
+.winter-fairy-light.light-3 {
+  fill: #FBBF24 !important;
+  filter: drop-shadow(0 0 7px #F59E0B) drop-shadow(0 0 12px rgba(251, 191, 36, 0.9)) !important;
+}
+
+.winter-lights-wire {
+  height: 56px !important;
+  bottom: 26px !important;
+  overflow: visible !important;
+}
+
+/* Recent updates from the community in Winter mode */
+:root[data-theme='winter'] .ru-pill {
+  border-color: rgba(177, 201, 239, 0.7) !important;
+  background: rgba(240, 243, 250, 0.95) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .ru-go {
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .ru-tone-orange .ru-banner {
+  background: linear-gradient(135deg, #395886, #8AAEE0) !important;
+}
+
+:root[data-theme='winter'] .ru-ended i {
+  color: #638ECB !important;
+}
+
+:root[data-theme='winter'] .ru-card:focus-visible {
+  outline-color: rgba(99, 142, 203, 0.5) !important;
+}
+
+/* Happening now / Events section in Winter mode */
+:root[data-theme='winter'] .events-section {
+  --event-accent: #638ECB;
+  --event-accent-dark: #395886;
+}
+
+:root[data-theme='winter'] .events-badge,
+:root[data-theme='winter'] .event-tag,
+:root[data-theme='winter'] .events-eyebrow {
+  color: #395886 !important;
+  border-color: rgba(177, 201, 239, 0.7) !important;
+  background: rgba(240, 243, 250, 0.95) !important;
+}
+
+:root[data-theme='winter'] .events-live-dot {
+  background: #638ECB !important;
+}
+
+:root[data-theme='winter'] .ru-eyebrow {
+  background: rgba(240, 243, 250, 0.94) !important;
+  border-color: rgba(177, 201, 239, 0.75) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .ru-live {
+  background: #638ECB !important;
+  box-shadow: 0 0 0 4px rgba(177, 201, 239, 0.45) !important;
+}

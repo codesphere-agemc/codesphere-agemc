@@ -163,6 +163,15 @@ export default function WinterSnowfall() {
           <polygon points="9,10 15.75,4 22.5,10" fill="#0F2942" />
         </svg>
 
+        {/* Left-center winter lamp post */}
+        <svg className="winter-lamp winter-lamp-left" viewBox="0 0 32 72">
+          <rect x="14" y="20" width="3.5" height="48" rx="1.5" fill="#0F2942" />
+          <rect x="10" y="64" width="11.5" height="4" rx="2" fill="#0F2942" />
+          <circle cx="15.75" cy="15" r="9" fill="rgba(251, 191, 36, 0.28)" />
+          <rect x="11" y="10" width="9.5" height="11" rx="2" fill="#FDE68A" stroke="#0F2942" strokeWidth="1.5" />
+          <polygon points="9,10 15.75,4 22.5,10" fill="#0F2942" />
+        </svg>
+
         {/* Center-left & center-right connected winter elements */}
         <svg className="winter-pine winter-pine-mid-1" viewBox="0 0 60 90">
           <rect x="26.5" y="66" width="7" height="20" rx="1.5" fill="#5C3A21" />
@@ -184,6 +193,29 @@ export default function WinterSnowfall() {
           <polygon points="30,4 8,42 52,42" fill="#0F3A56" />
           <polygon points="30,22 5,64 55,64" fill="#0C2F47" />
           <polygon points="30,4 19,24 41,24" fill="#E6F4FE" opacity="0.9" />
+        </svg>
+
+        {/* Cozy winter cottage on right-center */}
+        <svg className="winter-cabin winter-cabin-right" viewBox="0 0 80 64">
+          <rect x="18" y="10" width="8" height="16" fill="#475569" />
+          <circle className="winter-smoke winter-smoke-1" cx="22" cy="7" r="3" fill="rgba(255,255,255,0.65)" />
+          <circle className="winter-smoke winter-smoke-2" cx="25" cy="3" r="4" fill="rgba(255,255,255,0.45)" />
+          <rect x="14" y="28" width="52" height="30" rx="2" fill="#273E61" />
+          <polygon points="8,30 40,8 72,30" fill="#0F2942" />
+          <path d="M7,30 Q40,6 73,30" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <rect x="44" y="38" width="11" height="11" rx="1.5" fill="#FBBF24" />
+          <rect x="24" y="37" width="10" height="21" rx="1.5" fill="#78350F" />
+        </svg>
+
+        {/* Frosted village fence */}
+        <svg className="winter-fence" viewBox="0 0 90 28">
+          <rect x="6" y="6" width="5" height="20" rx="1" fill="#78350F" />
+          <rect x="26" y="6" width="5" height="20" rx="1" fill="#78350F" />
+          <rect x="46" y="6" width="5" height="20" rx="1" fill="#78350F" />
+          <rect x="66" y="6" width="5" height="20" rx="1" fill="#78350F" />
+          <rect x="2" y="11" width="76" height="3" rx="1" fill="#92400E" />
+          <rect x="2" y="18" width="76" height="3" rx="1" fill="#92400E" />
+          <path d="M4,6 Q16,3 30,6 Q46,3 72,6" stroke="#FFFFFF" strokeWidth="2.5" fill="none" strokeLinecap="round" />
         </svg>
 
         {/* Right pine tree + waving snowman */}
@@ -211,13 +243,35 @@ export default function WinterSnowfall() {
           <circle cx="36" cy="58" r="1.5" fill="#0F2942" />
         </svg>
 
-        {/* Twinkling ice sparkles */}
-        <span className="winter-sparkle winter-sparkle-1" />
-        <span className="winter-sparkle winter-sparkle-2" />
-        <span className="winter-sparkle winter-sparkle-3" />
-        <span className="winter-sparkle winter-sparkle-4" />
-        <span className="winter-sparkle winter-sparkle-5" />
-        <span className="winter-sparkle winter-sparkle-6" />
+        {/* Twinkling warm fairy lights on visible wire */}
+        <svg className="winter-lights-wire" viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path
+            d="M302,14 Q511,46 720,14 Q990,46 1260,14"
+            fill="none"
+            stroke="#0F2942"
+            strokeWidth="3"
+          />
+          <circle className="winter-fairy-light light-1" cx="45" cy="34" r="6" />
+          <circle className="winter-fairy-light light-2" cx="110" cy="40" r="6" />
+          <circle className="winter-fairy-light light-3" cx="180" cy="40" r="6" />
+          <circle className="winter-fairy-light light-1" cx="250" cy="38" r="6" />
+          <circle className="winter-fairy-light light-2" cx="315" cy="32" r="6" />
+          <circle className="winter-fairy-light light-3" cx="385" cy="23" r="6" />
+          <circle className="winter-fairy-light light-1" cx="455" cy="15" r="6" />
+          <circle className="winter-fairy-light light-2" cx="530" cy="12" r="6" />
+          <circle className="winter-fairy-light light-3" cx="605" cy="15" r="6" />
+          <circle className="winter-fairy-light light-1" cx="675" cy="21" r="6" />
+          <circle className="winter-fairy-light light-2" cx="745" cy="30" r="6" />
+          <circle className="winter-fairy-light light-3" cx="815" cy="37" r="6" />
+          <circle className="winter-fairy-light light-1" cx="890" cy="40" r="6" />
+          <circle className="winter-fairy-light light-2" cx="965" cy="37" r="6" />
+          <circle className="winter-fairy-light light-3" cx="1035" cy="30" r="6" />
+          <circle className="winter-fairy-light light-1" cx="1105" cy="22" r="6" />
+          <circle className="winter-fairy-light light-2" cx="1175" cy="15" r="6" />
+          <circle className="winter-fairy-light light-3" cx="1250" cy="12" r="6" />
+          <circle className="winter-fairy-light light-1" cx="1325" cy="15" r="6" />
+          <circle className="winter-fairy-light light-2" cx="1395" cy="22" r="6" />
+        </svg>
 
         <svg
           className="winter-snow-wave winter-snow-wave-front"
