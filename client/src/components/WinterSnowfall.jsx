@@ -6,7 +6,34 @@ export default function WinterSnowfall() {
   const { theme } = useTheme();
   const location = useLocation();
   const canvasRef = useRef(null);
+  const audioRef = useRef(null);
   const [hasFooter, setHasFooter] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const isLanding = location.pathname === '/';
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (theme === 'winter' && isLanding) {
+      audio.volume = 0.85;
+      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  }, [theme, isLanding]);
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.volume = 0.85;
+      audio.play().then(() => setIsPlaying(true)).catch(() => {});
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  };
 
   useEffect(() => {
     if (theme !== 'winter') {
@@ -107,6 +134,20 @@ export default function WinterSnowfall() {
           zIndex: 9999,
         }}
       />
+      {isLanding && (
+        <>
+          <audio ref={audioRef} src="/maybe in another life.mp3.mpeg" loop preload="auto" />
+          <button
+            type="button"
+            className="winter-music-btn"
+            onClick={toggleMusic}
+            aria-label={isPlaying ? 'Pause winter background music' : 'Play winter background music'}
+            title={isPlaying ? 'Pause winter music' : 'Play winter music'}
+          >
+            <i className={`bi ${isPlaying ? 'bi-music-note-beamed' : 'bi-volume-mute-fill'}`} aria-hidden="true" />
+          </button>
+        </>
+      )}
       {hasFooter && (
         <div className="winter-snow-land" aria-hidden="true">
         <div className="winter-snow-aurora" />

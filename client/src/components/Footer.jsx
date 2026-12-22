@@ -2,8 +2,6 @@
 
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo-dark.png';
-import winterLogo from '../assets/CodeSphere Winter Logo.png';
-import { useTheme } from '../context/ThemeContext';
 import '../css/Footer.css';
 
 const navLinks = [
@@ -58,8 +56,6 @@ const developers = [
 ];
 
 const Footer = () => {
-  const { theme } = useTheme();
-  const activeLogo = theme === 'winter' ? winterLogo : logo;
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -83,7 +79,7 @@ const Footer = () => {
               aria-label="CodeSphere Home"
             >
               <img
-                src={activeLogo}
+                src={logo}
                 alt="CodeSphere - Coding Community"
                 className="footer-logo-img"
               />
