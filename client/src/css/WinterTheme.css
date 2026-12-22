@@ -217,12 +217,10 @@
 .winter-snow-aurora {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(186, 230, 253, 0.25) 55%,
-    transparent 100%
-  );
+  background: linear-gradient(to top,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(186, 230, 253, 0.25) 55%,
+      transparent 100%);
   animation: winterAurora 7s ease-in-out infinite alternate;
 }
 
@@ -603,4 +601,98 @@
 :root[data-theme='winter'] .nav-group-menu a.active i {
   background: rgba(177, 201, 239, 0.85) !important;
   color: #273E61 !important;
+}
+
+/* Mobile nav links & icons in Winter mode */
+:root[data-theme='winter'] .codesphere-mobile-menu a,
+:root[data-theme='winter'] .codesphere-mobile-menu button {
+  color: #273E61 !important;
+}
+
+:root[data-theme='winter'] .codesphere-mobile-menu a:hover,
+:root[data-theme='winter'] .codesphere-mobile-menu a.active {
+  background: rgba(213, 222, 239, 0.55) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .codesphere-mobile-menu i {
+  color: #638ECB !important;
+}
+
+:root[data-theme='winter'] .codesphere-mobile-menu .active,
+:root[data-theme='winter'] .mobile-menu-link.active,
+:root[data-theme='winter'] .mobile-menu-sublink.active {
+  background: rgba(177, 201, 239, 0.65) !important;
+  color: #273E61 !important;
+  border-color: #638ECB !important;
+}
+
+:root[data-theme='winter'] .codesphere-mobile-menu .active i,
+:root[data-theme='winter'] .mobile-menu-link.active i,
+:root[data-theme='winter'] .mobile-menu-sublink.active i {
+  background: rgba(240, 243, 250, 0.9) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .codesphere-mobile-menu .active>*:first-child,
+:root[data-theme='winter'] .mobile-menu-link.active .mobile-menu-icon,
+:root[data-theme='winter'] .mobile-menu-sublink.active .mobile-menu-icon {
+  background: rgba(240, 243, 250, 0.9) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .codesphere-navbar a,
+:root[data-theme='winter'] .codesphere-navbar button,
+:root[data-theme='winter'] .codesphere-mobile-menu a,
+:root[data-theme='winter'] .codesphere-mobile-menu button {
+  box-shadow: none !important;
+}
+
+:root[data-theme='winter'] .navbar-login-button,
+:root[data-theme='winter'] .mobile-menu-join {
+  box-shadow: 0 8px 20px rgba(99, 142, 203, 0.28) !important;
+}
+
+
+:root[data-theme='winter'] .notif-item button:hover,
+:root[data-theme='winter'] .notif-delete:hover,
+:root[data-theme='winter'] .notif-remove:hover {
+  background: rgba(177, 201, 239, 0.45) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .notif-item.is-unread {
+  background: #D5DEEF !important;
+}
+
+:root[data-theme='winter'] .notif-item.is-unread:hover {
+  background: #C3D3EC !important;
+}
+
+:root[data-theme='winter'] .notif-item-link>i,
+:root[data-theme='winter'] .notif-item-icon,
+:root[data-theme='winter'] .notif-item-link>*:first-child {
+  background: transparent !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .notif-head button {
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .notif-head button:hover {
+  background: rgba(213, 222, 239, 0.55) !important;
+  color: #273E61 !important;
+}
+
+:root[data-theme='winter'] .notif-item button:hover,
+:root[data-theme='winter'] .notif-delete:hover,
+:root[data-theme='winter'] .notif-remove:hover {
+  background: rgba(240, 243, 250, 0.95) !important;
+  color: #395886 !important;
+  box-shadow: 0 0 14px rgba(138, 174, 224, 0.75) !important;
+}
+
+:root[data-theme='winter'] .codesphere-mobile-menu {
+  padding-bottom: 72px !important;
 }
