@@ -678,7 +678,7 @@
   height: 18px;
   padding: 0 6px;
   border-radius: 999px;
-  background: var(--admin-primary, #F05A36);
+  background: var(--admin-primary, var(--gold, #F05A36));
   color: #fff;
   font-size: 0.72rem;
   font-weight: 800;
@@ -738,7 +738,7 @@
 }
 
 .adm-modal-header-text h3 i {
-  color: var(--admin-primary, #F05A36);
+  color: var(--admin-primary, var(--gold, #F05A36));
 }
 
 .adm-modal-subtitle {
@@ -798,7 +798,7 @@
 
 .adm-modal-loading .spin {
   font-size: 1.8rem;
-  color: var(--admin-primary, #F05A36);
+  color: var(--admin-primary, var(--gold, #F05A36));
   animation: pe-spin 0.8s linear infinite;
 }
 
@@ -982,7 +982,7 @@
   padding: 8px 20px;
   border: 0;
   border-radius: 10px;
-  background: var(--admin-primary, #F05A36);
+  background: var(--admin-primary, var(--gold, #F05A36));
   color: #ffffff;
   font-size: 0.88rem;
   font-weight: 700;
@@ -1209,7 +1209,7 @@
   transition: transform .15s ease;
 }
 .badge-strip-item:hover { transform: translateY(-2px) scale(1.06); }
-.badge-strip-item.is-pinned { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(240, 90, 54, .2); }
+.badge-strip-item.is-pinned { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold, #F05A36) calc(.2 * 100%), transparent); }
 .badge-strip-item.more { color: var(--navy); font-size: .75rem; font-weight: 800; }
 .badge-strip-empty { margin: 0; color: var(--text-muted, #617386); font-size: .82rem; }
 

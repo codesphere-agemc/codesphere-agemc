@@ -9,7 +9,7 @@
 }
 .share-btn:hover, .push-btn:hover { border-color: #10243a; }
 .push-btn { border-color: #ffd0c0; background: #fff4ef; color: #c2410c; }
-.push-btn:hover { border-color: #f05a36; background: #ffe9e1; }
+.push-btn:hover { border-color: var(--gold, #F05A36); background: #ffe9e1; }
 
 .share-menu {
   position: absolute; z-index: 50; top: calc(100% + 6px); left: 0; display: grid; min-width: 180px;
@@ -37,7 +37,7 @@
   text-align: left;
 }
 .push-panel h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.15rem; font-weight: 800; }
-.push-panel h3 i { color: #f05a36; }
+.push-panel h3 i { color: var(--gold, #F05A36); }
 .push-what { margin: 0; font-weight: 700; }
 .push-muted { margin: 0; color: #5b7083; font-size: .88rem; }
 .push-panel label { display: grid; gap: 5px; color: #5b7083; font-size: .84rem; font-weight: 700; }
@@ -50,7 +50,7 @@
 .push-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .push-cancel, .push-send { padding: 9px 16px; border-radius: 11px; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .push-cancel { border: 1px solid #e3eaf2; background: #fff; color: #10243a; }
-.push-send { display: inline-flex; align-items: center; gap: 7px; border: 0; background: linear-gradient(135deg, #ff7a52, #f05a36); color: #fff; }
+.push-send { display: inline-flex; align-items: center; gap: 7px; border: 0; background: linear-gradient(135deg, #ff7a52, var(--gold, #F05A36)); color: #fff; }
 .push-send:disabled, .push-cancel:disabled { opacity: .6; cursor: not-allowed; }
 .push-ok { margin: 0; padding: 9px 12px; border-radius: 10px; background: #e9f8ef; color: #16794a; font-size: .9rem; }
 .push-error { margin: 0; padding: 9px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: .9rem; }

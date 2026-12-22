@@ -59,7 +59,7 @@
 }
 
 .cg-steps-nav button.active {
-  border-color: rgba(240, 90, 54, .35);
+  border-color: color-mix(in srgb, var(--gold, #F05A36) calc(.35 * 100%), transparent);
   background: #fff;
   color: var(--os-navy);
   box-shadow: 0 8px 22px rgba(16, 36, 58, .07);
@@ -82,7 +82,7 @@
 .cg-steps-nav button.active .cg-step-num {
   background: var(--os-orange);
   color: #fff;
-  box-shadow: 0 0 0 4px rgba(240, 90, 54, .18);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold, #F05A36) calc(.18 * 100%), transparent);
 }
 
 .cg-steps-nav button.done .cg-step-num {
@@ -267,7 +267,7 @@
 
 .cg-flow-node.active {
   border-color: var(--os-orange);
-  box-shadow: 0 10px 24px rgba(240, 90, 54, .18);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--gold, #F05A36) calc(.18 * 100%), transparent);
   transform: translateY(-4px);
 }
 
@@ -292,7 +292,7 @@
   height: 12px;
   border-radius: 50%;
   background: var(--os-orange);
-  box-shadow: 0 0 0 4px rgba(240, 90, 54, .25);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold, #F05A36) calc(.25 * 100%), transparent);
   opacity: 0;
   transform: translate(-50%, -50%);
 }
@@ -389,7 +389,7 @@
   height: 1em;
   margin-left: 2px;
   vertical-align: text-bottom;
-  background: #FF8568;
+  background: var(--gold-light, #FF8568);
   animation: cg-blink 1s steps(1) infinite;
 }
 

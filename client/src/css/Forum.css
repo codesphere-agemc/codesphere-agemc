@@ -237,7 +237,7 @@
 }
 
 .forum-card:hover {
-  border-color: rgba(240, 90, 54, .4);
+  border-color: color-mix(in srgb, var(--gold, #F05A36) calc(.4 * 100%), transparent);
   transform: translateY(-2px);
 }
 
@@ -710,7 +710,7 @@
 .forum-form select:focus,
 .forum-reason:focus {
   border-color: var(--gold);
-  outline: 3px solid rgba(240, 90, 54, .15);
+  outline: 3px solid color-mix(in srgb, var(--gold, #F05A36) calc(.15 * 100%), transparent);
 }
 
 .forum-composer-actions {

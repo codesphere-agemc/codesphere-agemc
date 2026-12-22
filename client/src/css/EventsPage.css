@@ -54,7 +54,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 1.25rem;
-  color: #f05a36;
+  color: var(--gold, #F05A36);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -63,7 +63,7 @@
 .section-eyebrow-line {
   width: 28px;
   height: 2px;
-  background: #f05a36;
+  background: var(--gold, #F05A36);
 }
 
 .events-page-title {

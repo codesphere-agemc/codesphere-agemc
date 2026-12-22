@@ -384,7 +384,7 @@ body:has(.video-background) .codesphere-footer {
 
 .footer-dev-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 133, 104, .5);
+  border-color: color-mix(in srgb, var(--gold-light, #FF8568) calc(.5 * 100%), transparent);
   background: rgba(255, 255, 255, .1);
   color: #fff;
 }

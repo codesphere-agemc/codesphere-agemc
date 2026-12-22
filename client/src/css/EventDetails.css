@@ -371,13 +371,13 @@
 .event-view-button-primary {
   border: 1px solid var(--gold-deep);
   background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-  box-shadow: 0 8px 20px rgba(240, 90, 54, .25);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--gold, #F05A36) calc(.25 * 100%), transparent);
   color: #fff;
 }
 
 .event-view-button-primary:hover {
   color: #fff;
-  box-shadow: 0 12px 26px rgba(240, 90, 54, .34);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--gold, #F05A36) calc(.34 * 100%), transparent);
 }
 
 .event-view-button-secondary {
@@ -391,7 +391,7 @@
   border-color: var(--gold);
   background: #fff4ef;
   color: var(--gold-deep);
-  box-shadow: 0 10px 22px rgba(240, 90, 54, .14);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--gold, #F05A36) calc(.14 * 100%), transparent);
 }
 
 .event-view-button-social {
@@ -413,7 +413,7 @@
   border-color: var(--gold-border);
   background: #fff6f2;
   color: var(--navy);
-  box-shadow: 0 10px 22px rgba(240, 90, 54, .12);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--gold, #F05A36) calc(.12 * 100%), transparent);
 }
 
 .event-view-state {

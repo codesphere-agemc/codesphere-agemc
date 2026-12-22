@@ -7,8 +7,8 @@
 .opensource-page {
   --os-navy: #10243A;
   --os-deep: #091827;
-  --os-orange: #F05A36;
-  --os-orange-light: #FF8568;
+  --os-orange: var(--gold, #F05A36);
+  --os-orange-light: var(--gold-light, #FF8568);
   --os-muted: #617287;
   --os-line: rgba(16, 36, 58, 0.12);
 
@@ -97,7 +97,7 @@
   align-items: center;
   gap: 10px;
   padding: 11px 18px;
-  border: 1px solid rgba(240, 90, 54, 0.24);
+  border: 1px solid color-mix(in srgb, var(--gold, #F05A36) calc(0.24 * 100%), transparent);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.56);
   color: #53677D;
@@ -212,7 +212,7 @@
 
 .os-visual-orbit {
   position: absolute;
-  border: 1px solid rgba(240, 90, 54, 0.48);
+  border: 1px solid color-mix(in srgb, var(--gold, #F05A36) calc(0.48 * 100%), transparent);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -986,7 +986,7 @@
   display: flex;
   align-items: center;
   gap: 17px;
-  border: 1px solid rgba(240, 90, 54, 0.14);
+  border: 1px solid color-mix(in srgb, var(--gold, #F05A36) calc(0.14 * 100%), transparent);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.75);
 }

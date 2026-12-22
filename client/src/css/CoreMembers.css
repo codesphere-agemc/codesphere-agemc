@@ -32,7 +32,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 1.25rem;
-  color: #f05a36;
+  color: var(--gold, var(--gold, #F05A36));
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -41,7 +41,7 @@
 .team-eyebrow-line {
   width: 28px;
   height: 2px;
-  background: #f05a36;
+  background: var(--gold, var(--gold, #F05A36));
 }
 
 .team-section .section-eyebrow-line {
@@ -49,7 +49,7 @@
   width: 28px;
   height: 2px;
   border-radius: 2px;
-  background: #f05a36;
+  background: var(--gold, var(--gold, #F05A36));
 }
 
 .team-heading h2,
@@ -109,7 +109,7 @@
 }
 
 .team-arrow:focus-visible {
-  outline: 2px solid #f05a36;
+  outline: 2px solid var(--gold, var(--gold, #F05A36));
   outline-offset: 3px;
 }
 
@@ -522,7 +522,7 @@
 .team-page {
   padding-bottom: 90px;
   background:
-    radial-gradient(circle at 12% 6%, rgba(240, 90, 54, 0.12), transparent 30%),
+    radial-gradient(circle at 12% 6%, color-mix(in srgb, var(--gold, var(--gold, #F05A36)) calc(0.12 * 100%), transparent), transparent 30%),
     radial-gradient(circle at 88% 16%, rgba(215, 236, 249, 0.9), transparent 35%),
     linear-gradient(180deg, #f7fbfe, #fff 60%);
 }
@@ -555,7 +555,7 @@
 
 .team-category-kicker {
   display: inline-block;
-  color: #f05a36;
+  color: var(--gold, var(--gold, #F05A36));
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -578,7 +578,7 @@
   right: 0;
   left: 0;
   height: 4px;
-  background: linear-gradient(90deg, #f05a36, #ffb08f);
+  background: linear-gradient(90deg, var(--gold, var(--gold, #F05A36)), #ffb08f);
   content: "";
 }
 
@@ -598,7 +598,7 @@
   padding: 5px 11px;
   border-radius: 999px;
   background: #fff1ec;
-  color: #d94324;
+  color: var(--gold-deep, var(--gold-deep, #D94324));
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.35;
