@@ -696,3 +696,9 @@
 :root[data-theme='winter'] .codesphere-mobile-menu {
   padding-bottom: 72px !important;
 }
+
+:root[data-theme='winter'] .ph-card-foot {
+  background: transparent !important;
+  padding-bottom: 0 !important;
+  border-top: none !important;
+}
