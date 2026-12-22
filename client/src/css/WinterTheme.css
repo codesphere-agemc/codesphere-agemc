@@ -1035,3 +1035,62 @@
   background: #638ECB !important;
   box-shadow: 0 0 0 4px rgba(177, 201, 239, 0.45) !important;
 }
+
+:root[data-theme='winter'] .section-eyebrow {
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .section-eyebrow-line {
+  background: #638ECB !important;
+}
+
+:root[data-theme='winter'] .events-title span,
+:root[data-theme='winter'] .events-title strong {
+  color: #2B569E !important;
+  background: linear-gradient(135deg, #3B6EC2 0%, #2B569E 55%, #1E407A 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[data-theme='winter'] .event-category,
+:root[data-theme='winter'] .event-badge,
+:root[data-theme='winter'] .event-card .badge {
+  background: rgba(240, 243, 250, 0.94) !important;
+  border-color: rgba(177, 201, 239, 0.75) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .event-card-tag,
+:root[data-theme='winter'] .event-pill,
+:root[data-theme='winter'] .events-section [class*='tag'] {
+  background: rgba(240, 243, 250, 0.94) !important;
+  border-color: rgba(177, 201, 239, 0.75) !important;
+  color: #395886 !important;
+}
+
+:root[data-theme='winter'] .event-type,
+:root[data-theme='winter'] .event-chip,
+:root[data-theme='winter'] .event-card [class*='category'],
+:root[data-theme='winter'] .event-card [class*='type'] {
+  background: linear-gradient(135deg, #D5DEEF 0%, #B1C9EF 100%) !important;
+  color: #273E61 !important;
+  border: 1px solid rgba(99, 142, 203, 0.45) !important;
+}
+
+:root[data-theme='winter'] .published-event-category {
+  background: rgba(177, 201, 239, 0.24) !important;
+  color: #395886 !important;
+  border: 1px solid rgba(99, 142, 203, 0.32) !important;
+}
+
+:root[data-theme='winter'] .published-event-arrow {
+  background: rgba(177, 201, 239, 0.25) !important;
+  color: #395886 !important;
+  border-color: rgba(99, 142, 203, 0.35) !important;
+}
+
+:root[data-theme='winter'] .published-event-card:hover .published-event-arrow {
+  background: #395886 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(57, 88, 134, 0.35) !important;
+}
