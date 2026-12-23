@@ -371,13 +371,13 @@
 .event-view-button-primary {
   border: 1px solid var(--gold-deep);
   background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--gold, #F05A36) calc(.25 * 100%), transparent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--gold) 25%, transparent);
   color: #fff;
 }
 
 .event-view-button-primary:hover {
   color: #fff;
-  box-shadow: 0 12px 26px color-mix(in srgb, var(--gold, #F05A36) calc(.34 * 100%), transparent);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--gold) 34%, transparent);
 }
 
 .event-view-button-secondary {
@@ -389,9 +389,9 @@
 
 .event-view-button-secondary:hover {
   border-color: var(--gold);
-  background: #fff4ef;
+  background: var(--warm-fff4ef);
   color: var(--gold-deep);
-  box-shadow: 0 10px 22px color-mix(in srgb, var(--gold, #F05A36) calc(.14 * 100%), transparent);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--gold) 14%, transparent);
 }
 
 .event-view-button-social {
@@ -411,9 +411,9 @@
 
 .event-view-button-social:hover {
   border-color: var(--gold-border);
-  background: #fff6f2;
+  background: var(--warm-fff6f2);
   color: var(--navy);
-  box-shadow: 0 10px 22px color-mix(in srgb, var(--gold, #F05A36) calc(.12 * 100%), transparent);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
 .event-view-state {
@@ -584,7 +584,7 @@
 }
 
 .event-view-description a {
-  color: #e34d30;
+  color: var(--warm-e34d30);
   text-decoration: underline;
   overflow-wrap: anywhere;
 }
@@ -593,7 +593,7 @@
   border-left: 4px solid #f07868;
   padding: 8px 12px;
   margin: 10px 0;
-  background: #fff0ed;
+  background: var(--warm-fff0ed);
   border-radius: 0 8px 8px 0;
 }
 

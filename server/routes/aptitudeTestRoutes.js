@@ -23,6 +23,13 @@ const shuffle = (list) => {
   return a;
 };
 
+// Where a previous-year question came from, e.g. "GATE CSE 2026 · Set 1".
+function pyqSource(q) {
+  if (q.category !== 'gate-pyqs' || !q.title) return '';
+  const m = q.title.match(/GATE\s+(\w+)\s*[-–]\s*((?:19|20)\d\d)(?:.*?SET\s*[-–]?\s*(\d))?/i);
+  return m ? `GATE ${m[1].toUpperCase()} ${m[2]}${m[3] ? ` · Set ${m[3]}` : ''}` : q.title;
+}
+
 const isOpen = (t, now = new Date()) => (!t.opensAt || t.opensAt <= now) && (!t.closesAt || t.closesAt > now);
 
 function testCard(t, mine = []) {
@@ -155,7 +162,7 @@ async function ownAttempt(req, res) {
 async function examView(attempt) {
   const test = await AptitudeTest.findById(attempt.test).select('title slug durationMinutes').lean();
   const qs = await AptitudeQuestion.find({ _id: { $in: attempt.items.map((i) => i.question) } })
-    .select('code statement options category topic difficulty').lean();
+    .select('code title statement options category topic difficulty').lean();
   const byId = new Map(qs.map((q) => [String(q._id), q]));
   return {
     id: String(attempt._id),
@@ -174,6 +181,7 @@ async function examView(attempt) {
         options: it.order.map((o) => q.options[o]),
         category: q.category,
         topicName: topicIndex.get(q.topic)?.name || q.topic,
+        source: pyqSource(q),
         selected: it.selected == null ? null : it.order.indexOf(it.selected),
         review: it.review,
         visited: it.visited,
@@ -187,7 +195,7 @@ async function examView(attempt) {
 async function resultView(attempt) {
   const test = await AptitudeTest.findById(attempt.test).select('title slug maxAttempts').lean();
   const qs = await AptitudeQuestion.find({ _id: { $in: attempt.items.map((i) => i.question) } })
-    .select('code statement options answer explanation shortcut category topic difficulty').lean();
+    .select('code title statement options answer explanation shortcut category topic difficulty').lean();
   const byId = new Map(qs.map((q) => [String(q._id), q]));
   const topics = new Map();
   const items = attempt.items.map((it) => {
@@ -204,6 +212,7 @@ async function resultView(attempt) {
       statement: q.statement,
       options: it.order.map((o) => q.options[o]),
       topicName: name,
+      source: pyqSource(q),
       difficulty: q.difficulty,
       selected: shown(it.selected),
       answer: shown(q.answer),
@@ -238,8 +247,11 @@ async function resultView(attempt) {
 
 // ---------- Routes ----------
 
+// GET /api/aptitude/tests: mock tests. Topic mini-tests are a separate list
+// (?kind=topic) so they don't bury the full mocks.
 router.get('/', optionalAuth, async (req, res) => {
-  const tests = await AptitudeTest.find({ status: 'published' }).sort({ createdAt: -1 }).lean();
+  const kind = req.query.kind === 'topic' ? 'topic' : { $ne: 'topic' };
+  const tests = await AptitudeTest.find({ status: 'published', kind }).sort({ createdAt: -1 }).lean();
   // Natural order by title, so "Set 2" comes before "Set 10".
   tests.sort((x, y) => x.title.localeCompare(y.title, 'en', { numeric: true }));
   let mine = [];
@@ -372,3 +384,4 @@ router.post('/:slug/start', protect, async (req, res) => {
 });
 
 module.exports = router;
+module.exports.pyqSource = pyqSource;

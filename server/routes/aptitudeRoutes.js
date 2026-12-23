@@ -3,7 +3,8 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const { CATEGORIES, PLACEMENT_TRACKS, DIFFICULTIES, topicIndex } = require('../data/aptitudeTopics');
-const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress } = require('../models/Aptitude');
+const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress, AptitudeTest } = require('../models/Aptitude');
+const { topicTestSlug } = require('../data/aptitudeTopicTests');
 const { protect } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate, highestFreezerMilestone, hasUncreditedRecentFreeze, recordFrozenDay } = require('../utils/progress');
 const resources = require('../data/aptitudeResources');
@@ -158,6 +159,9 @@ router.get('/topics/:slug', async (req, res) => {
   ]);
   const byDifficulty = Object.fromEntries(rows.map((r) => [r._id, r.n]));
   const category = CATEGORIES.find((c) => c.slug === topic.category);
+  // The topic's 10-question mini-test, if it has one.
+  const miniTest = await AptitudeTest.findOne({ slug: topicTestSlug(topic.slug), kind: 'topic', status: 'published' })
+    .select('slug title durationMinutes sections').lean();
   res.json({
     topic: {
       ...topic,
@@ -169,6 +173,7 @@ router.get('/topics/:slug', async (req, res) => {
     },
     siblings: category.topics.map((t) => ({ slug: t.slug, name: t.name })),
     resources: resources.topicLinks(topic.slug),
+    test: miniTest ? { slug: miniTest.slug, title: miniTest.title, durationMinutes: miniTest.durationMinutes, questionCount: miniTest.sections.reduce((s, x) => s + x.count, 0) } : null,
   });
 });
 

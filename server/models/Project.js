@@ -150,6 +150,19 @@ const eventSchema = new Schema({
 });
 
 // ---------- Guided projects (authored by CodeSphere) ----------
+// Optional in-depth guide: how to think about the problem, ways to build it, how to use AI.
+const guideSchema = new Schema({
+  users: String,
+  mvp: String,
+  thinking: [{ _id: false, title: String, detail: String }],
+  approaches: [{ _id: false, title: String, description: String, pros: String, cons: String, bestFor: String }],
+  ai: [{ _id: false, stage: String, how: String, prompt: String, check: String }],
+  aiFeature: String, // where AI does (or doesn't) belong inside the product
+  team: [{ _id: false, role: String, work: String }],
+  pitfalls: [String],
+  nextSteps: [String],
+}, { _id: false });
+
 const guidedSchema = new Schema({
   slug: { type: String, required: true, unique: true },
   title: { type: String, required: true, maxlength: 100 },
@@ -170,6 +183,9 @@ const guidedSchema = new Schema({
   }],
   starterRepo: { type: String, default: '' },
   submissionCriteria: [String],
+  series: { type: String, enum: ['', 'community'], default: '' }, // 'community' = "Solve a problem around you"
+  suggestedYear: { type: String, maxlength: 20, default: '' },
+  guide: guideSchema,
   status: { type: String, enum: ['draft', 'published'], default: 'published' },
   order: { type: Number, default: 100 },
 }, { timestamps: true });

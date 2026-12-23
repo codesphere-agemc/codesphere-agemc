@@ -62,7 +62,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 1.25rem;
-  color: var(--gold, var(--gold, #F05A36));
+  color: var(--gold);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -71,7 +71,7 @@
 .about-eyebrow-line {
   width: 28px;
   height: 2px;
-  background: var(--gold, var(--gold, #F05A36));
+  background: var(--gold);
 }
 
 .about-title {
@@ -224,7 +224,7 @@
   place-items: center;
   border: 1px solid rgba(237, 88, 55, 0.15);
   border-radius: 13px;
-  background: #fff4ef;
+  background: var(--warm-fff4ef);
   color: #e65332;
   font-size: 1.25rem;
 }

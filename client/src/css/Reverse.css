@@ -6,7 +6,7 @@
   min-height: 70vh;
   padding: 116px 0 70px;
   background:
-    radial-gradient(ellipse at 15% 5%, color-mix(in srgb, var(--gold, #F05A36) calc(.08 * 100%), transparent), transparent 40%),
+    radial-gradient(ellipse at 15% 5%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 40%),
     radial-gradient(ellipse at 85% 10%, rgba(215, 236, 249, .9), transparent 40%),
     linear-gradient(180deg, #f7fbfe, #fff 70%);
 }
@@ -92,7 +92,7 @@
   padding: clamp(18px, 3vw, 28px);
   border-radius: 22px;
   background:
-    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--gold, #F05A36) calc(.25 * 100%), transparent), transparent 40%),
+    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--gold) 25%, transparent), transparent 40%),
     linear-gradient(135deg, var(--navy), #1d3a5a);
   color: #DCE6F0;
 }
@@ -234,7 +234,7 @@
 
 .rc-card:hover {
   transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--gold, #F05A36) calc(.4 * 100%), transparent);
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 .rc-card:focus-within {
@@ -400,7 +400,7 @@
 
 .rc-ghost.is-on {
   border-color: var(--gold-border);
-  background: #FFF6F2;
+  background: var(--warm-fff6f2);
   color: var(--gold);
 }
 

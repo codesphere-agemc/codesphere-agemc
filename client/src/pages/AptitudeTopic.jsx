@@ -77,6 +77,20 @@ export default function AptitudeTopic() {
                   <span>Questions for this topic are being written. Each comes with a hint, a step-by-step solution and a shortcut.</span>
                 </div>
               )}
+              {data.test ? (
+                <div className="apt-topic-test">
+                  <span className="apt-topic-test-icon" aria-hidden="true"><i className="bi bi-stopwatch" /></span>
+                  <div>
+                    <strong>Test yourself on {t.name}</strong>
+                    <span>{data.test.questionCount} random questions in {data.test.durationMinutes} minutes, with negative marking. New questions every attempt.</span>
+                  </div>
+                  <Link to={`/aptitude/tests?view=topics&test=${encodeURIComponent(data.test.slug)}`} className="apt-btn apt-btn-primary">
+                    <i className="bi bi-play-fill" aria-hidden="true" /> Take the {data.test.questionCount}-question test
+                  </Link>
+                </div>
+              ) : t.questions > 0 && t.category !== 'gate-pyqs' && (
+                <p className="apt-muted small apt-topic-test-soon">A 10-question topic test unlocks once this topic has 10 questions.</p>
+              )}
               {data.resources?.length > 0 && (
                 <div className="apt-res-block">
                   <h2>Learn more elsewhere</h2>

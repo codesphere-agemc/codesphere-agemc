@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import '../css/ExplorePlatform.css';
 
 // Landing page map of everything on CodeSphere: a 3D "solar system" where each
@@ -119,6 +120,7 @@ function OrbitStage({ active, onPick }) {
   const activeRef = useRef(active);
   const pickRef = useRef(onPick);
   const [failed, setFailed] = useState(false);
+  const { christmas: winter } = useTheme(); // the Christmas version's aurora look
 
   useEffect(() => {
     pickRef.current = onPick;
@@ -135,6 +137,7 @@ function OrbitStage({ active, onPick }) {
           active: activeRef.current,
           onPick: (index) => pickRef.current(index),
           still: reducedMotion(),
+          winter,
         });
       })
       .catch((error) => {
@@ -146,7 +149,7 @@ function OrbitStage({ active, onPick }) {
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
-  }, []);
+  }, [winter]);
 
   useEffect(() => {
     activeRef.current = active;

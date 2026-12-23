@@ -2,7 +2,11 @@
 // bulk import. Returns { value, errors } — errors are plain sentences.
 const { DIFFICULTIES, PLACEMENT_TRACKS, topicIndex } = require('../data/aptitudeTopics');
 
-const CODE_RE = /^[A-Z]{2}-[A-Z0-9]{1,6}-\d{3,4}$/;
+// Uppercase letters and digits in dash-separated parts, up to 24 characters.
+// New questions get the standard form (QA-PCT-004) from nextCode(); older
+// batches use other prefixes (GATE-QA-1, DI-12, B8-QA-ALG-3), which stay valid
+// because renaming a live code would orphan students' attempts.
+const CODE_RE = /^(?=.{4,24}$)[A-Z][A-Z0-9]*(?:-[A-Z0-9]+){1,4}$/;
 const STATUSES = ['draft', 'published', 'archived'];
 const CATEGORY_PREFIX = { quantitative: 'QA', logical: 'LR', verbal: 'VA', 'data-interpretation': 'DI', technical: 'TC' };
 const TRACK_SLUGS = new Set(PLACEMENT_TRACKS.map((t) => t.slug));
@@ -76,7 +80,7 @@ function validateQuestion(input = {}, opts = {}) {
   if (!STATUSES.includes(status)) errors.push('Status must be draft, published or archived.');
 
   const code = str(pick('code', 'Code')).toUpperCase();
-  if (code && !CODE_RE.test(code)) errors.push(`Code "${code}" should look like QA-PCT-004.`);
+  if (code && !CODE_RE.test(code)) errors.push(`Code "${code}" should look like QA-PCT-004 (capital letters and digits separated by dashes).`);
 
   const estimatedSeconds = num(pick('estimatedSeconds', 'estimated_seconds', 'seconds'), 60, 10, 1800);
   const marks = num(pick('marks'), 1, 0, 20);

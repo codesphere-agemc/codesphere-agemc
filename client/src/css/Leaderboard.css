@@ -5,7 +5,7 @@
   padding: 120px 0 80px;
   background:
     radial-gradient(ellipse at 80% 8%, rgba(242, 176, 30, .16), transparent 40%),
-    radial-gradient(ellipse at 10% 40%, color-mix(in srgb, var(--gold, #F05A36) calc(.08 * 100%), transparent), transparent 40%),
+    radial-gradient(ellipse at 10% 40%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 40%),
     linear-gradient(180deg, #f7fbfe, #fff 70%);
 }
 
@@ -359,7 +359,7 @@
 
 .lb-row.is-me {
   border-color: var(--gold);
-  background: #FFF6F2;
+  background: var(--warm-fff6f2);
 }
 
 .lb-rank {
@@ -1171,7 +1171,7 @@
 .lb-example {
   padding: 10px 12px;
   border-radius: 10px;
-  background: #FFF6F2;
+  background: var(--warm-fff6f2);
   font-size: .9rem;
 }
 

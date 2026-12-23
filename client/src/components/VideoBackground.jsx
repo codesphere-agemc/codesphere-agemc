@@ -6,8 +6,8 @@ import { useTheme } from '../context/ThemeContext';
 
 // rotate: 'left' or 'right' turns a sideways-recorded video upright (90deg).
 const VideoBackground = ({ src, rotate }) => {
-  const { theme } = useTheme();
-  const activeSrc = src || (theme === 'winter' ? winterCampusVideo : campusVideo);
+  const { snowfall } = useTheme();
+  const activeSrc = src || (snowfall ? winterCampusVideo : campusVideo);
   const videoRef = useRef(null);
 
   useEffect(() => {

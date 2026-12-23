@@ -7,8 +7,8 @@
 .opensource-page {
   --os-navy: #10243A;
   --os-deep: #091827;
-  --os-orange: var(--gold, #F05A36);
-  --os-orange-light: var(--gold-light, #FF8568);
+  --os-orange: var(--gold);
+  --os-orange-light: var(--gold-light);
   --os-muted: #617287;
   --os-line: rgba(16, 36, 58, 0.12);
 
@@ -97,7 +97,7 @@
   align-items: center;
   gap: 10px;
   padding: 11px 18px;
-  border: 1px solid color-mix(in srgb, var(--gold, #F05A36) calc(0.24 * 100%), transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.56);
   color: #53677D;
@@ -180,7 +180,7 @@
 
 .os-hero-contribute > i:last-child {
   margin-left: 5px;
-  color: #FF9A7E;
+  color: var(--warm-ff9a7e);
   transition: transform 220ms ease;
 }
 
@@ -212,7 +212,7 @@
 
 .os-visual-orbit {
   position: absolute;
-  border: 1px solid color-mix(in srgb, var(--gold, #F05A36) calc(0.48 * 100%), transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 48%, transparent);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -370,7 +370,7 @@
 }
 
 .os-repo-file-list > div > i {
-  color: #FF9A7E;
+  color: var(--warm-ff9a7e);
   font-size: 15px;
 }
 
@@ -395,7 +395,7 @@
 }
 
 .os-repo-bottom a {
-  color: #FF9A7E;
+  color: var(--warm-ff9a7e);
   font-weight: 800;
   text-decoration: none;
 }
@@ -517,7 +517,7 @@
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: #FFF0EA;
+  background: var(--warm-fff0ea);
   color: var(--os-orange);
   font-size: 20px;
 }
@@ -986,7 +986,7 @@
   display: flex;
   align-items: center;
   gap: 17px;
-  border: 1px solid color-mix(in srgb, var(--gold, #F05A36) calc(0.14 * 100%), transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 14%, transparent);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.75);
 }
@@ -998,7 +998,7 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  background: #FFF0EA;
+  background: var(--warm-fff0ea);
   color: var(--os-orange);
   font-size: 21px;
 }
@@ -1661,7 +1661,7 @@
 .os-level-all { --level-accent: #10243A; }
 .os-level-beginner { --level-accent: #16A34A; --level-tint: #ECFDF3; }
 .os-level-intermediate { --level-accent: #D97706; --level-tint: #FFF7E6; }
-.os-level-advanced { --level-accent: #DC4A2B; --level-tint: #FFF1EC; }
+.os-level-advanced { --level-accent: #DC4A2B; --level-tint: var(--warm-fff1ec); }
 
 .os-level-group {
   margin-bottom: 28px;

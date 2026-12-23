@@ -9,7 +9,7 @@
   --profile-orange: #df542f;
   --profile-orange-dark: #c74425;
   --profile-peach: #fff1e9;
-  --profile-peach-soft: #fff8f4;
+  --profile-peach-soft: var(--warm-fff8f4);
   --profile-bg: #f5f8fb;
   --profile-white: #ffffff;
   --profile-text: #26384a;
@@ -702,7 +702,7 @@
 }
 
 .profile-builder-heading:hover {
-  background: #fffaf7;
+  background: var(--warm-fffaf7);
 }
 
 .profile-builder-icon {
@@ -972,7 +972,7 @@
   gap: 14px;
   padding: 16px 20px;
   border: 1px solid #E2E8F0;
-  border-left: 4px solid var(--profile-orange, var(--gold, #F05A36));
+  border-left: 4px solid var(--profile-orange, var(--gold));
   border-radius: 12px;
   background: #FAFCFE;
 }
@@ -1636,7 +1636,7 @@
   padding: 22px;
   border: 1px dashed #e9c6b7;
   border-radius: 12px;
-  background: linear-gradient(115deg, #fffaf7, #fff4ee);
+  background: linear-gradient(115deg, var(--warm-fffaf7), #fff4ee);
 }
 
 .resume-upload-icon {
@@ -2651,7 +2651,7 @@
   padding: 11px 16px;
   border: 1.5px solid #f2b8a6;
   border-radius: 12px;
-  background: #fff3ef;
+  background: var(--warm-fff3ef);
   color: #d9431f;
   font-size: 0.88rem;
   font-weight: 700;

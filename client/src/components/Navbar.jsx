@@ -6,6 +6,8 @@ import { useTheme } from '../context/ThemeContext';
 import logo from '../assets/logo.png';
 import winterLogo from '../assets/CodeSphere Winter Logo.png';
 import NotificationBell from './NotificationBell';
+import ThemeToggle from './ThemeToggle';
+import { FairyLights } from './Festive';
 import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
 
@@ -134,8 +136,9 @@ const Navbar = () => {
   const menuToggleRef = useRef(null);
 
   const { user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
-  const activeLogo = theme === 'winter' ? winterLogo : logo;
+  // Winter and Christmas use the winter logo (snow and a Santa hat are drawn in it).
+  const { snowfall, christmas } = useTheme();
+  const activeLogo = snowfall || christmas ? winterLogo : logo;
 
   const isAuthenticated = Boolean(user);
   const isAdmin = user?.role?.toLowerCase() === 'admin';
@@ -432,11 +435,10 @@ const Navbar = () => {
             />
           </Link>
 
-          {isAuthenticated && (
-            <div className="d-lg-none ms-auto me-2">
-              <NotificationBell compact />
-            </div>
-          )}
+          <div className="d-lg-none ms-auto me-2 d-flex align-items-center gap-2">
+            <ThemeToggle compact />
+            {isAuthenticated && <NotificationBell compact />}
+          </div>
 
           <button
             ref={menuToggleRef}
@@ -469,18 +471,9 @@ const Navbar = () => {
           </div>
 
           <div className="desktop-navigation d-none d-lg-flex">
-            <ul className="navbar-nav align-items-center">
-              <li className="nav-item me-2">
-                <button
-                  type="button"
-                  className="theme-toggle-btn"
-                  onClick={toggleTheme}
-                  title={theme === 'winter' ? 'Switch to Original Theme' : 'Switch to Winter Snowfall Theme'}
-                  aria-label={theme === 'winter' ? 'Switch to Original Theme' : 'Switch to Winter Snowfall Theme'}
-                >
-                  <i className={`bi ${theme === 'winter' ? 'bi-snow' : 'bi-sun'}`} aria-hidden="true" />
-                  <span>{theme === 'winter' ? 'Winter' : 'Default'}</span>
-                </button>
+            <ul className="navbar-nav align-items-center gap-2">
+              <li className="nav-item">
+                <ThemeToggle />
               </li>
               {isAuthenticated && (
                 <li className="nav-item">
@@ -493,6 +486,7 @@ const Navbar = () => {
             </ul>
           </div>
         </div>
+        <FairyLights />
       </nav>
 
       <div
@@ -565,6 +559,8 @@ const Navbar = () => {
 
         <div className="mobile-menu-footer">
           <p>Learn. Build. Grow.</p>
+
+          <ThemeToggle withLabel />
 
           {renderAuthMenu(true)}
 

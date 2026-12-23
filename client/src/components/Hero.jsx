@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
+import WinterHero from './WinterHero';
+import { SantaSleigh } from './Festive';
 import '../css/Hero.css';
 import '../css/HeroHub.css';
 
@@ -201,6 +204,7 @@ function MiniLeaderboard({ board, loading }) {
 
 const Hero = () => {
   const { user } = useAuth();
+  const { christmas: winter, festive, snowfall } = useTheme();
   const [stats, setStats] = useState(null);
   const [daily, setDaily] = useState(null);
   const [nextEvent, setNextEvent] = useState(null);
@@ -231,11 +235,14 @@ const Hero = () => {
   const firstName = user?.name?.split(/\s+/)[0];
 
   return (
-    <section className="hero-section hx" id="home">
+    // The Winter version puts the hero at dusk, so the fixed navbar switches to light text over it.
+    <section className={`hero-section hx ${festive ? 'is-festive' : ''}`} id="home" data-nav-tone={snowfall ? 'dark' : undefined}>
+      {winter && <WinterHero />}
+      {festive && <SantaSleigh />}
       <div className="container hx-grid">
         <div className="hx-main">
           <div className="hero-eyebrow">
-            <span>THE ENGINEERS' LOGIC CLUB</span>
+            <span>{snowfall ? 'The Engineers\u2019 Logic Club' : "THE ENGINEERS' LOGIC CLUB"}</span>
             <i className="bi bi-patch-check-fill verify" style={{ fontSize: '1rem' }} />
           </div>
 

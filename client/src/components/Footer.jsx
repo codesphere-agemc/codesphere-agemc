@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo-dark.png';
 import '../css/Footer.css';
+import { FestiveGreeting } from './Festive';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -218,6 +219,8 @@ const Footer = () => {
             ))}
           </ul>
         </div>
+
+        <FestiveGreeting />
 
         {/* Bottom Bar */}
         <div className="footer-bottom">

@@ -3,6 +3,12 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
+// Some local networks refuse Node's SRV lookups for mongodb+srv:// URIs
+// (querySrv ECONNREFUSED), so use public DNS outside production.
+if (process.env.NODE_ENV !== 'production') {
+  require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+}
+
 const app = express();
 
 const imagekit = require("./config/imagekit");
@@ -25,6 +31,8 @@ app.get('/api/health', (req, res) => {
   res.json({
     success: true,
     message: 'CodeSphere API is running',
+    // Render sets RENDER_GIT_COMMIT; the deploy check workflow reads it.
+    commit: process.env.RENDER_GIT_COMMIT || null,
   });
 });
 
@@ -64,6 +72,7 @@ const aptitudeDailyRoutes = require('./routes/aptitudeDailyRoutes');
 const aptitudeAdminRoutes = require('./routes/aptitudeAdminRoutes');
 const buildChallengeRoutes = require('./routes/buildChallengeRoutes');
 const shareRoutes = require('./routes/shareRoutes');
+const siteRoutes = require('./routes/siteRoutes');
 const { startProjectSync } = require('./utils/projectSync');
 const { startHackathonSync } = require('./utils/hackathonSync');
 const { startNewsScheduler } = require('./utils/newsIngest');
@@ -107,6 +116,7 @@ app.use('/api/aptitude', aptitudeDailyRoutes);
 app.use('/api/aptitude', aptitudeRoutes);
 app.use('/api/push', pushRoutes); // admin: email any item to everyone
 app.use('/api/share', shareRoutes);
+app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
 const PORT = process.env.PORT || 5000;
 

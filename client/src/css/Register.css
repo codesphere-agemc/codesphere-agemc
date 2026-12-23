@@ -105,7 +105,7 @@
   border-color: var(--gold);
   background: var(--gold-gradient);
   color: #FFFFFF;
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold, #F05A36) calc(0.13 * 100%), transparent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 13%, transparent);
   transform: scale(1.04);
 }
 
@@ -164,7 +164,7 @@
 .auth-card select:focus {
   border-color: var(--gold);
   background: #FFFFFF;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold, #F05A36) calc(0.14 * 100%), transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 14%, transparent);
 }
 
 .auth-card select {
@@ -200,7 +200,7 @@
   font-size: 0.9rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--gold-deep, #D94324) calc(0.20 * 100%), transparent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--gold-deep) 20%, transparent);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -209,7 +209,7 @@
 
 .auth-submit:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--gold-deep, #D94324) calc(0.28 * 100%), transparent);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--gold-deep) 28%, transparent);
   filter: saturate(1.08);
 }
 
@@ -241,7 +241,7 @@
 
 .auth-card button.auth-home:hover:not(:disabled) {
   border-color: var(--gold);
-  background: #FFF5F1;
+  background: var(--warm-fff5f1);
   color: var(--gold-deep);
 }
 
@@ -352,7 +352,7 @@
 
 .password-toggle:hover {
   color: var(--gold-deep);
-  background: color-mix(in srgb, var(--gold, #F05A36) calc(0.10 * 100%), transparent);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .password-toggle:focus-visible {
@@ -372,7 +372,7 @@
 .auth-card a:focus-visible,
 .auth-card input:focus-visible,
 .auth-card select:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--gold, #F05A36) calc(0.35 * 100%), transparent);
+  outline: 3px solid color-mix(in srgb, var(--gold) 35%, transparent);
   outline-offset: 3px;
 }
 

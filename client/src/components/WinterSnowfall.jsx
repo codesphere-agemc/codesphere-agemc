@@ -1,124 +1,421 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { reducedMotion } from '../lib/theme';
+import WinterSnowLand from './WinterSnowLand';
+
+// Winter version: falling snow over every page, the snowy village along the
+// bottom on pages with a footer, and music on the home page.
+//
+// The snow is live: a breeze with gusts (and the mouse) pushes it around, it
+// swirls away from the cursor, drifts up on the ground over time and slowly
+// settles, and the pointer can sweep the drift. The same wind leans the
+// village's trees and smoke through the --wind CSS variable.
+
+const COL = 4; // Width of one column of settled snow, px.
+const PILE_MAX = 18; // Deepest the drift gets, px.
+const PILE_BASE = 3; // Drift sits this far above the bottom edge, px.
+
+function createSnow(canvas, { landRef, landVisible, still }) {
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let width = 0;
+  let height = 0;
+  let pile = new Float32Array(0);
+  let frame = 0;
+  let wind = 0;
+  let gust = 0;
+  let gustTarget = 0;
+  let nextGustAt = performance.now() + 6000;
+  let pointerWind = 0;
+  let pointer = null;
+  let lastScroll = window.scrollY;
+  let lastWindPush = 0;
+  const spray = [];
+
+  const resize = () => {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Keep the drift's shape when the width changes.
+    const old = pile;
+    pile = new Float32Array(Math.ceil(width / COL) + 1);
+    for (let i = 0; i < pile.length; i += 1) {
+      pile[i] = old.length ? old[Math.min(old.length - 1, Math.floor((i / pile.length) * old.length))] : 0;
+    }
+  };
+  resize();
+
+  const count = Math.min(110, Math.floor(width / 13));
+  const flakes = Array.from({ length: count }, () => {
+    const depth = Math.random(); // 0 far … 1 near
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      depth,
+      r: 1 + depth * 3.4,
+      speedY: 0.35 + depth * 1.05 + Math.random() * 0.25,
+      opacity: 0.35 + depth * 0.55,
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: 0.008 + Math.random() * 0.018,
+      spin: Math.random() * Math.PI,
+      crystal: depth > 0.82, // the nearest flakes are drawn as six-armed crystals
+    };
+  });
+
+  // A still picture of a drift for people who prefer less motion.
+  if (still) {
+    for (let i = 0; i < pile.length; i += 1) pile[i] = 6 + Math.sin(i / 9) * 3 + Math.sin(i / 23) * 2;
+  }
+
+  const groundAt = (x) => {
+    const i = Math.max(0, Math.min(pile.length - 1, Math.round(x / COL)));
+    return height - PILE_BASE - pile[i];
+  };
+
+  const settle = (x, r) => {
+    const c = Math.round(x / COL);
+    const spread = 5;
+    for (let k = -spread; k <= spread; k += 1) {
+      const i = c + k;
+      if (i < 0 || i >= pile.length) continue;
+      const fall = (1 - Math.abs(k) / (spread + 1)) * r * 0.9;
+      pile[i] += fall * (1 - pile[i] / PILE_MAX); // slows down as the drift gets deep
+    }
+  };
+
+  const updatePile = () => {
+    // Soft drifts: snow slides off steep edges, and slowly settles (melts).
+    const next = new Float32Array(pile.length);
+    for (let i = 0; i < pile.length; i += 1) {
+      const l = pile[i - 1] ?? pile[i];
+      const r = pile[i + 1] ?? pile[i];
+      next[i] = (pile[i] + 0.12 * (l + r - 2 * pile[i])) * 0.99935;
+    }
+    pile = next;
+  };
+
+  const updateWind = (now) => {
+    if (now > nextGustAt) {
+      gustTarget = (Math.random() < 0.5 ? -1 : 1) * (0.8 + Math.random() * 1.4);
+      setTimeout(() => { gustTarget = 0; }, 1200 + Math.random() * 2200);
+      nextGustAt = now + 7000 + Math.random() * 14000;
+    }
+    gust += (gustTarget - gust) * 0.02;
+    pointerWind *= 0.965;
+    const breeze = Math.sin(now / 9000) * 0.35 + Math.sin(now / 3700) * 0.12;
+    wind = breeze + gust + pointerWind;
+    // Tell the village a few times a second, not every frame.
+    if (now - lastWindPush > 220 && landRef.current) {
+      landRef.current.style.setProperty('--wind', Math.max(-2.5, Math.min(2.5, wind)).toFixed(2));
+      lastWindPush = now;
+    }
+  };
+
+  const drawFlake = (f) => {
+    ctx.globalAlpha = f.opacity;
+    if (!f.crystal) {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+    const len = f.r * 1.5;
+    ctx.save();
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.spin);
+    ctx.beginPath();
+    for (let a = 0; a < 3; a += 1) {
+      ctx.rotate(Math.PI / 3);
+      ctx.moveTo(-len, 0);
+      ctx.lineTo(len, 0);
+      // small barbs near each tip
+      ctx.moveTo(len * 0.55, 0);
+      ctx.lineTo(len * 0.8, len * 0.22);
+      ctx.moveTo(len * 0.55, 0);
+      ctx.lineTo(len * 0.8, -len * 0.22);
+      ctx.moveTo(-len * 0.55, 0);
+      ctx.lineTo(-len * 0.8, len * 0.22);
+      ctx.moveTo(-len * 0.55, 0);
+      ctx.lineTo(-len * 0.8, -len * 0.22);
+    }
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  const drawPile = () => {
+    const top = height - PILE_BASE;
+    const grad = ctx.createLinearGradient(0, top - PILE_MAX, 0, height);
+    grad.addColorStop(0, '#FFFFFF');
+    grad.addColorStop(1, '#DCEEFC');
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, height);
+    for (let i = 0; i < pile.length; i += 1) ctx.lineTo(i * COL, top - pile[i]);
+    ctx.lineTo(width, height);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    // A faint blue edge so the drift reads against the white bank.
+    ctx.beginPath();
+    for (let i = 0; i < pile.length; i += 1) {
+      if (i === 0) ctx.moveTo(0, top - pile[0]);
+      else ctx.lineTo(i * COL, top - pile[i]);
+    }
+    ctx.strokeStyle = 'rgba(125, 175, 220, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Glints: now and then a point on the drift catches the light.
+    const t = performance.now() / 700;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.shadowColor = 'rgba(186, 230, 253, 0.95)';
+    ctx.shadowBlur = 8;
+    for (let i = 7; i < pile.length; i += 29) {
+      const a = still ? 0.5 : Math.max(0, Math.sin(t + i * 1.7)) ** 12;
+      if (a < 0.05) continue;
+      const x = i * COL;
+      const y = top - pile[i] + 2.5;
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.moveTo(x - 3.5 * a, y);
+      ctx.lineTo(x, y - 0.8);
+      ctx.lineTo(x + 3.5 * a, y);
+      ctx.lineTo(x, y + 0.8);
+      ctx.closePath();
+      ctx.moveTo(x, y - 3.5 * a);
+      ctx.lineTo(x + 0.8, y);
+      ctx.lineTo(x, y + 3.5 * a);
+      ctx.lineTo(x - 0.8, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    const showPile = landVisible.current;
+    if (showPile) {
+      ctx.shadowBlur = 0;
+      drawPile();
+    }
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.lineWidth = 1.1;
+    ctx.shadowColor = 'rgba(186, 230, 253, 0.85)';
+    ctx.shadowBlur = 6;
+    for (const f of flakes) drawFlake(f);
+
+    ctx.shadowBlur = 0;
+    for (const p of spray) {
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const step = (now) => {
+    frame += 1;
+    updateWind(now);
+    const showPile = landVisible.current;
+
+    for (const f of flakes) {
+      f.sway += f.swaySpeed;
+      f.spin += 0.004 + wind * 0.002;
+      f.y += f.speedY;
+      f.x += Math.sin(f.sway) * 0.35 + wind * (0.35 + f.depth * 0.9);
+
+      // Swirl away from the cursor.
+      if (pointer) {
+        const dx = f.x - pointer.x;
+        const dy = f.y - pointer.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 6400 && d2 > 1) {
+          const d = Math.sqrt(d2);
+          const push = ((80 - d) / 80) * 1.6;
+          f.x += (dx / d) * push;
+          f.y += (dy / d) * push * 0.6;
+        }
+      }
+
+      if (showPile && f.y >= groundAt(f.x)) {
+        settle(f.x, f.r);
+        f.y = -10 - Math.random() * 40;
+        f.x = Math.random() * width;
+      } else if (f.y > height + 10) {
+        f.y = -10;
+        f.x = Math.random() * width;
+      }
+      if (f.x > width + 12) f.x = -12;
+      if (f.x < -12) f.x = width + 12;
+    }
+
+    for (let i = spray.length - 1; i >= 0; i -= 1) {
+      const p = spray[i];
+      p.vy += 0.12;
+      p.x += p.vx + wind * 0.3;
+      p.y += p.vy;
+      p.life -= 0.022;
+      if (p.life <= 0 || p.y > height) spray.splice(i, 1);
+    }
+
+    if (showPile && frame % 2 === 0) updatePile();
+    draw();
+  };
+
+  // Moving the pointer stirs the air; low over the drift, it sweeps snow up.
+  const onPointerMove = (e) => {
+    const moveX = e.movementX || 0;
+    pointerWind = Math.max(-2.5, Math.min(2.5, pointerWind + moveX * 0.012));
+    pointer = { x: e.clientX, y: e.clientY };
+    if (!landVisible.current || Math.abs(moveX) < 2) return;
+    const ground = groundAt(e.clientX);
+    if (e.clientY < ground - 26 || e.clientY > height) return;
+    const c = Math.round(e.clientX / COL);
+    let swept = 0;
+    for (let k = -3; k <= 3; k += 1) {
+      const i = c + k;
+      if (i < 0 || i >= pile.length) continue;
+      const take = Math.min(pile[i], Math.abs(moveX) * 0.08);
+      pile[i] -= take;
+      swept += take;
+    }
+    for (let n = 0; n < Math.min(6, swept * 0.8) && spray.length < 80; n += 1) {
+      spray.push({
+        x: e.clientX,
+        y: ground,
+        vx: Math.sign(moveX) * (0.8 + Math.random() * 2) + (Math.random() - 0.5),
+        vy: -1.5 - Math.random() * 2.2,
+        r: 0.8 + Math.random() * 1.6,
+        life: 1,
+      });
+    }
+  };
+  const onPointerLeave = () => { pointer = null; };
+
+  // Scrolling moves the near flakes a little with the page, as if they were in it.
+  const onScroll = () => {
+    const delta = Math.max(-60, Math.min(60, window.scrollY - lastScroll));
+    lastScroll = window.scrollY;
+    for (const f of flakes) {
+      f.y -= delta * 0.22 * f.depth;
+      if (f.y < -14) f.y = height + 11; // respawns at the top on the next frame
+    }
+  };
+
+  let rafId = 0;
+  const loop = (now) => {
+    step(now);
+    rafId = requestAnimationFrame(loop);
+  };
+
+  const onResize = () => {
+    resize();
+    if (still) draw();
+  };
+  window.addEventListener('resize', onResize);
+
+  if (still) {
+    draw();
+  } else {
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerleave', onPointerLeave);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    rafId = requestAnimationFrame(loop);
+  }
+
+  return {
+    redraw: draw,
+    destroy() {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerleave', onPointerLeave);
+      window.removeEventListener('scroll', onScroll);
+    },
+  };
+}
 
 export default function WinterSnowfall() {
-  const { theme } = useTheme();
+  const { snowfall } = useTheme();
   const location = useLocation();
   const canvasRef = useRef(null);
+  const landRef = useRef(null);
+  const landVisible = useRef(false);
+  const snowRef = useRef(null);
   const audioRef = useRef(null);
   const [hasFooter, setHasFooter] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const isLanding = location.pathname === '/';
 
+  // Music on the home page. isPlaying follows the audio element's own events.
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
-    if (theme === 'winter' && isLanding) {
+    if (!audio) return undefined;
+
+    if (snowfall && isLanding) {
       audio.volume = 0.85;
-      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
-    } else {
-      audio.pause();
-      setIsPlaying(false);
+      const startAudio = () => {
+        audio.play().catch(() => {});
+      };
+      audio.play().catch(() => {
+        window.addEventListener('pointerdown', startAudio, { once: true });
+        window.addEventListener('touchstart', startAudio, { once: true });
+        window.addEventListener('keydown', startAudio, { once: true });
+      });
+      return () => {
+        window.removeEventListener('pointerdown', startAudio);
+        window.removeEventListener('touchstart', startAudio);
+        window.removeEventListener('keydown', startAudio);
+      };
     }
-  }, [theme, isLanding]);
+
+    audio.pause();
+    return undefined;
+  }, [snowfall, isLanding]);
 
   const toggleMusic = () => {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
       audio.volume = 0.85;
-      audio.play().then(() => setIsPlaying(true)).catch(() => {});
+      audio.play().catch(() => {});
     } else {
       audio.pause();
-      setIsPlaying(false);
     }
   };
 
+  // The village shows on pages with a footer.
   useEffect(() => {
-    if (theme !== 'winter') {
-      setHasFooter(false);
-      return;
-    }
-    const checkFooter = () => {
-      setHasFooter(Boolean(document.querySelector('footer')));
-    };
-    checkFooter();
+    if (!snowfall) return undefined;
+    const checkFooter = () => setHasFooter(Boolean(document.querySelector('footer')));
     const id = requestAnimationFrame(checkFooter);
     return () => cancelAnimationFrame(id);
-  }, [theme, location.pathname]);
+  }, [snowfall, location.pathname]);
 
   useEffect(() => {
-    if (theme !== 'winter') return undefined;
+    landVisible.current = snowfall && hasFooter;
+    snowRef.current?.redraw();
+  }, [snowfall, hasFooter]);
 
-    const canvas = canvasRef.current;
-    if (!canvas) return undefined;
-
-    const ctx = canvas.getContext('2d');
-    let animationFrameId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
-    const flakeCount = Math.min(90, Math.floor(width / 16));
-    const flakes = Array.from({ length: flakeCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 3.2 + 1.2,
-      speedY: Math.random() * 1.1 + 0.45,
-      speedX: (Math.random() - 0.5) * 0.6,
-      opacity: Math.random() * 0.55 + 0.35,
-      sway: Math.random() * Math.PI * 2,
-    }));
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (const f of flakes) {
-        f.sway += 0.015;
-        f.y += f.speedY;
-        f.x += f.speedX + Math.sin(f.sway) * 0.35;
-
-        // Softly settle / sparkle near the snow land at the bottom
-        if (f.y > height - 24 && f.y < height - 6) {
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r * 1.4, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity * 0.5})`;
-          ctx.fill();
-        }
-
-        if (f.y > height + 10) {
-          f.y = -10;
-          f.x = Math.random() * width;
-        }
-        if (f.x > width + 10) f.x = -10;
-        if (f.x < -10) f.x = width + 10;
-
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-        ctx.shadowColor = 'rgba(186, 230, 253, 0.8)';
-        ctx.shadowBlur = 6;
-        ctx.fill();
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
+  useEffect(() => {
+    if (!snowfall || !canvasRef.current) return undefined;
+    const snow = createSnow(canvasRef.current, { landRef, landVisible, still: reducedMotion() });
+    snowRef.current = snow;
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', handleResize);
+      snow.destroy();
+      snowRef.current = null;
     };
-  }, [theme]);
+  }, [snowfall]);
 
-  if (theme !== 'winter') return null;
+  if (!snowfall) return null;
 
   return (
     <>
@@ -136,7 +433,14 @@ export default function WinterSnowfall() {
       />
       {isLanding && (
         <>
-          <audio ref={audioRef} src="/maybe in another life.mp3.mpeg" loop preload="auto" />
+          <audio
+            ref={audioRef}
+            src="/maybe%20in%20another%20life.mp3.mpeg"
+            loop
+            preload="auto"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+          />
           <button
             type="button"
             className="winter-music-btn"
@@ -148,224 +452,7 @@ export default function WinterSnowfall() {
           </button>
         </>
       )}
-      {hasFooter && (
-        <div className="winter-snow-land" aria-hidden="true">
-        <div className="winter-snow-aurora" />
-
-        <svg
-          className="winter-snow-wave winter-snow-wave-far"
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-        >
-          <path d="M0,48 C220,92 460,12 720,54 C980,96 1220,18 1440,50 L1440,120 L0,120 Z" />
-        </svg>
-
-        <svg
-          className="winter-snow-wave winter-snow-wave-back"
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-        >
-          <path d="M0,64 C240,108 480,20 720,64 C960,108 1200,28 1440,60 L1440,120 L0,120 Z" />
-        </svg>
-
-        {/* Left pine trees */}
-        <svg className="winter-pine winter-pine-left-1" viewBox="0 0 60 94">
-          <rect x="26.5" y="76" width="7" height="16" rx="1.5" fill="#5C3A21" />
-          <polygon points="30,4 8,40 52,40" fill="#0F3A56" />
-          <polygon points="30,22 5,60 55,60" fill="#0C2F47" />
-          <polygon points="30,40 2,78 58,78" fill="#082236" />
-          <polygon points="30,4 19,24 41,24" fill="#E6F4FE" opacity="0.9" />
-        </svg>
-        <svg className="winter-pine winter-pine-left-2" viewBox="0 0 60 90">
-          <rect x="26.5" y="66" width="7" height="20" rx="1.5" fill="#5C3A21" />
-          <polygon points="30,8 10,44 50,44" fill="#164E6E" />
-          <polygon points="30,26 6,68 54,68" fill="#0F3A56" />
-          <polygon points="30,8 20,26 40,26" fill="#FFFFFF" opacity="0.85" />
-        </svg>
-
-        {/* Cozy winter cabin with glowing window & chimney smoke */}
-        <svg className="winter-cabin" viewBox="0 0 80 64">
-          <rect x="54" y="10" width="8" height="16" fill="#475569" />
-          <circle className="winter-smoke winter-smoke-1" cx="58" cy="7" r="3" fill="rgba(255,255,255,0.65)" />
-          <circle className="winter-smoke winter-smoke-2" cx="61" cy="3" r="4" fill="rgba(255,255,255,0.45)" />
-          <rect x="14" y="28" width="52" height="30" rx="2" fill="#1E3A5F" />
-          <polygon points="8,30 40,8 72,30" fill="#0F2942" />
-          <path d="M7,30 Q40,6 73,30" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <rect x="24" y="38" width="11" height="11" rx="1.5" fill="#FBBF24" />
-          <rect x="46" y="37" width="10" height="21" rx="1.5" fill="#78350F" />
-        </svg>
-
-        {/* Glowing winter lamp post */}
-        <svg className="winter-lamp" viewBox="0 0 32 72">
-          <rect x="14" y="20" width="3.5" height="48" rx="1.5" fill="#0F2942" />
-          <rect x="10" y="64" width="11.5" height="4" rx="2" fill="#0F2942" />
-          <circle cx="15.75" cy="15" r="9" fill="rgba(251, 191, 36, 0.28)" />
-          <rect x="11" y="10" width="9.5" height="11" rx="2" fill="#FDE68A" stroke="#0F2942" strokeWidth="1.5" />
-          <polygon points="9,10 15.75,4 22.5,10" fill="#0F2942" />
-        </svg>
-
-        {/* Left-center winter lamp post */}
-        <svg className="winter-lamp winter-lamp-left" viewBox="0 0 32 72">
-          <rect x="14" y="20" width="3.5" height="48" rx="1.5" fill="#0F2942" />
-          <rect x="10" y="64" width="11.5" height="4" rx="2" fill="#0F2942" />
-          <circle cx="15.75" cy="15" r="9" fill="rgba(251, 191, 36, 0.28)" />
-          <rect x="11" y="10" width="9.5" height="11" rx="2" fill="#FDE68A" stroke="#0F2942" strokeWidth="1.5" />
-          <polygon points="9,10 15.75,4 22.5,10" fill="#0F2942" />
-        </svg>
-
-        {/* Center-left & center-right connected winter elements */}
-        <svg className="winter-pine winter-pine-mid-1" viewBox="0 0 60 90">
-          <rect x="26.5" y="66" width="7" height="20" rx="1.5" fill="#5C3A21" />
-          <polygon points="30,8 10,44 50,44" fill="#164E6E" />
-          <polygon points="30,26 6,68 54,68" fill="#0F3A56" />
-          <polygon points="30,8 20,26 40,26" fill="#FFFFFF" opacity="0.85" />
-        </svg>
-
-        <svg className="winter-lamp winter-lamp-mid" viewBox="0 0 32 72">
-          <rect x="14" y="20" width="3.5" height="48" rx="1.5" fill="#0F2942" />
-          <rect x="10" y="64" width="11.5" height="4" rx="2" fill="#0F2942" />
-          <circle cx="15.75" cy="15" r="9" fill="rgba(251, 191, 36, 0.28)" />
-          <rect x="11" y="10" width="9.5" height="11" rx="2" fill="#FDE68A" stroke="#0F2942" strokeWidth="1.5" />
-          <polygon points="9,10 15.75,4 22.5,10" fill="#0F2942" />
-        </svg>
-
-        <svg className="winter-pine winter-pine-mid-2" viewBox="0 0 60 90">
-          <rect x="26.5" y="62" width="7" height="22" rx="1.5" fill="#5C3A21" />
-          <polygon points="30,4 8,42 52,42" fill="#0F3A56" />
-          <polygon points="30,22 5,64 55,64" fill="#0C2F47" />
-          <polygon points="30,4 19,24 41,24" fill="#E6F4FE" opacity="0.9" />
-        </svg>
-
-        {/* Cozy winter cottage on right-center */}
-        <svg className="winter-cabin winter-cabin-right" viewBox="0 0 80 64">
-          <rect x="18" y="10" width="8" height="16" fill="#475569" />
-          <circle className="winter-smoke winter-smoke-1" cx="22" cy="7" r="3" fill="rgba(255,255,255,0.65)" />
-          <circle className="winter-smoke winter-smoke-2" cx="25" cy="3" r="4" fill="rgba(255,255,255,0.45)" />
-          <rect x="14" y="28" width="52" height="30" rx="2" fill="#273E61" />
-          <polygon points="8,30 40,8 72,30" fill="#0F2942" />
-          <path d="M7,30 Q40,6 73,30" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <rect x="44" y="38" width="11" height="11" rx="1.5" fill="#FBBF24" />
-          <rect x="24" y="37" width="10" height="21" rx="1.5" fill="#78350F" />
-        </svg>
-
-        {/* Frosted village fence */}
-        <svg className="winter-fence" viewBox="0 0 90 28">
-          <rect x="6" y="6" width="5" height="20" rx="1" fill="#78350F" />
-          <rect x="26" y="6" width="5" height="20" rx="1" fill="#78350F" />
-          <rect x="46" y="6" width="5" height="20" rx="1" fill="#78350F" />
-          <rect x="66" y="6" width="5" height="20" rx="1" fill="#78350F" />
-          <rect x="2" y="11" width="76" height="3" rx="1" fill="#92400E" />
-          <rect x="2" y="18" width="76" height="3" rx="1" fill="#92400E" />
-          <path d="M4,6 Q16,3 30,6 Q46,3 72,6" stroke="#FFFFFF" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-        </svg>
-
-        {/* Additional poles for large screens */}
-        <svg className="winter-lamp winter-lamp-extra-left" viewBox="0 0 32 72">
-          <rect x="14" y="20" width="3.5" height="48" rx="1.5" fill="#0F2942" />
-          <rect x="10" y="64" width="11.5" height="4" rx="2" fill="#0F2942" />
-          <circle cx="15.75" cy="15" r="9" fill="rgba(251, 191, 36, 0.28)" />
-          <rect x="11" y="10" width="9.5" height="11" rx="2" fill="#FDE68A" stroke="#0F2942" strokeWidth="1.5" />
-          <polygon points="9,10 15.75,4 22.5,10" fill="#0F2942" />
-        </svg>
-
-        <svg className="winter-lamp winter-lamp-extra-right" viewBox="0 0 32 72">
-          <rect x="14" y="20" width="3.5" height="48" rx="1.5" fill="#0F2942" />
-          <rect x="10" y="64" width="11.5" height="4" rx="2" fill="#0F2942" />
-          <circle cx="15.75" cy="15" r="9" fill="rgba(251, 191, 36, 0.28)" />
-          <rect x="11" y="10" width="9.5" height="11" rx="2" fill="#FDE68A" stroke="#0F2942" strokeWidth="1.5" />
-          <polygon points="9,10 15.75,4 22.5,10" fill="#0F2942" />
-        </svg>
-
-        {/* Right pine tree + waving snowman */}
-        <svg className="winter-pine winter-pine-right-1" viewBox="0 0 60 94">
-          <rect x="26.5" y="76" width="7" height="16" rx="1.5" fill="#5C3A21" />
-          <polygon points="30,4 8,40 52,40" fill="#0F3A56" />
-          <polygon points="30,22 5,60 55,60" fill="#0C2F47" />
-          <polygon points="30,40 2,78 58,78" fill="#082236" />
-          <polygon points="30,4 19,24 41,24" fill="#E6F4FE" opacity="0.9" />
-        </svg>
-
-        <svg className="winter-snowman" viewBox="0 0 72 80">
-          <circle cx="36" cy="56" r="16" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.5" />
-          <circle cx="36" cy="34" r="11" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.5" />
-          <rect x="27" y="21" width="18" height="3" rx="1.5" fill="#0F2942" />
-          <rect x="30" y="11" width="12" height="11" rx="2" fill="#0F2942" />
-          <rect x="30" y="18" width="12" height="2.5" fill="#38BDF8" />
-          <circle cx="32.5" cy="32" r="1.4" fill="#0F2942" />
-          <circle cx="39.5" cy="32" r="1.4" fill="#0F2942" />
-          <polygon points="36,34 43,36 36,37.5" fill="#F97316" />
-          <path d="M27,43 Q36,47 45,43" stroke="#0284C7" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-          <line className="winter-snowman-arm" x1="22" y1="49" x2="10" y2="39" stroke="#78350F" strokeWidth="2.2" strokeLinecap="round" />
-          <line x1="50" y1="49" x2="60" y2="43" stroke="#78350F" strokeWidth="2.2" strokeLinecap="round" />
-          <circle cx="36" cy="51" r="1.5" fill="#0F2942" />
-          <circle cx="36" cy="58" r="1.5" fill="#0F2942" />
-        </svg>
-
-        {/* Twinkling warm fairy lights on visible wire */}
-        <svg
-          className="winter-lights-wire"
-          viewBox="0 0 1440 70"
-          preserveAspectRatio="none"
-          style={{
-            position: 'fixed',
-            left: 0,
-            right: 0,
-            bottom: '22px',
-            width: '100vw',
-            height: '48px',
-            zIndex: 10001,
-            pointerEvents: 'none',
-          }}
-        >
-          <path
-            d="M0,22 Q151,42 302,14 Q406,42 511,14 Q615,42 720,14 Q857,42 994,14 Q1127,42 1260,14 Q1350,42 1440,22"
-            fill="none"
-            stroke="#0F2942"
-            strokeWidth="3"
-          />
-          <circle className="winter-fairy-light light-1" cx="45" cy="27" r="4.5" />
-          <circle className="winter-fairy-light light-2" cx="105" cy="31" r="4.5" />
-          <circle className="winter-fairy-light light-3" cx="165" cy="32" r="4.5" />
-          <circle className="winter-fairy-light light-1" cx="225" cy="28" r="4.5" />
-          <circle className="winter-fairy-light light-2" cx="270" cy="21" r="4.5" />
-          <circle className="winter-fairy-light light-1" cx="340" cy="21" r="4.5" />
-          <circle className="winter-fairy-light light-2" cx="395" cy="26" r="4.5" />
-          <circle className="winter-fairy-light light-3" cx="450" cy="29" r="4.5" />
-          <circle className="winter-fairy-light light-1" cx="511" cy="30" r="4.5" />
-          <circle className="winter-fairy-light light-2" cx="570" cy="29" r="4.5" />
-          <circle className="winter-fairy-light light-3" cx="625" cy="26" r="4.5" />
-          <circle className="winter-fairy-light light-1" cx="680" cy="21" r="4.5" />
-          <circle className="winter-fairy-light light-2" cx="775" cy="21" r="4.5" />
-          <circle className="winter-fairy-light light-3" cx="845" cy="26" r="4.5" />
-          <circle className="winter-fairy-light light-1" cx="915" cy="29" r="4.5" />
-          <circle className="winter-fairy-light light-2" cx="990" cy="30" r="4.5" />
-          <circle className="winter-fairy-light light-3" cx="1065" cy="29" r="4.5" />
-          <circle className="winter-fairy-light light-1" cx="1135" cy="26" r="4.5" />
-          <circle className="winter-fairy-light light-2" cx="1205" cy="21" r="4.5" />
-          <circle className="winter-fairy-light light-3" cx="1305" cy="23" r="4.5" />
-          <circle className="winter-fairy-light light-1" cx="1355" cy="28" r="4.5" />
-          <circle className="winter-fairy-light light-2" cx="1405" cy="26" r="4.5" />
-        </svg>
-
-        <svg
-          className="winter-snow-wave winter-snow-wave-front"
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="snowBankGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
-              <stop offset="65%" stopColor="#E6F4FE" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#CBE7FC" stopOpacity="0.95" />
-            </linearGradient>
-          </defs>
-          <path
-            fill="url(#snowBankGrad)"
-            d="M0,80 C300,32 600,112 900,68 C1140,34 1320,86 1440,72 L1440,120 L0,120 Z"
-          />
-        </svg>
-      </div>
-      )}
+      {hasFooter && <WinterSnowLand landRef={landRef} />}
     </>
   );
 }

@@ -89,7 +89,7 @@ const metaForPath = async (rawPath) => {
 
   if (section === 'projects') {
     if (slug === 'guided' && segments[2]) {
-      const guided = await GuidedProject.findOne({ slug: segments[2] })
+      const guided = await GuidedProject.findOne({ slug: segments[2], status: 'published' })
         .select('title summary')
         .lean();
       if (guided) {
