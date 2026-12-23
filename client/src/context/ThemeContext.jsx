@@ -1,8 +1,8 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { THEME_STORAGE_KEY, WINTER_SEASON_ON } from '../lib/theme';
+import { THEME_STORAGE_KEY, WINTER_SEASON_ON, isFestiveSeason } from '../lib/theme';
 
-const ThemeContext = createContext({ winter: false, toggleWinter: () => {} });
+const ThemeContext = createContext({ winter: false, festive: false, toggleWinter: () => {} });
 
 function initialWinter() {
   try {
@@ -36,7 +36,16 @@ export function ThemeProvider({ children }) {
     });
   }, []);
 
-  return <ThemeContext.Provider value={{ winter, toggleWinter }}>{children}</ThemeContext.Provider>;
+  // Christmas decorations: Winter on, and inside the festive dates.
+  const festive = winter && isFestiveSeason();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (festive) root.dataset.festive = 'true';
+    else delete root.dataset.festive;
+  }, [festive]);
+
+  return <ThemeContext.Provider value={{ winter, festive, toggleWinter }}>{children}</ThemeContext.Provider>;
 }
 
 export const useTheme = () => useContext(ThemeContext);

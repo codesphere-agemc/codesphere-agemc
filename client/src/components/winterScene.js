@@ -5,6 +5,7 @@
 // Loaded with import() so three.js is only fetched when Winter is on.
 import * as THREE from 'three';
 import { glowTexture } from './exploreScene';
+import { createFestiveLights, createGiftOrbit, createVillage } from './christmasScene';
 
 const AURORA = { mint: 0x2be6c8, cyan: 0x1aa7c8, violet: 0x7c8cf8, snow: 0xeaf6ff };
 
@@ -191,9 +192,9 @@ function createIceSphere(texture) {
 
 /**
  * @param {HTMLCanvasElement} canvas
- * @param {{ mode: 'hero' | 'snow', still: boolean, phone: boolean }} options
+ * @param {{ mode: 'hero' | 'snow', still: boolean, phone: boolean, festive?: boolean }} options
  */
-export function createWinterScene(canvas, { mode, still, phone }) {
+export function createWinterScene(canvas, { mode, still, phone, festive = false }) {
   const hero = mode === 'hero';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: hero && !phone, alpha: true, powerPreference: 'low-power' });
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -231,6 +232,17 @@ export function createWinterScene(canvas, { mode, still, phone }) {
     scene.add(ice.group);
   }
 
+  // Christmas: the village along the bottom of the hero, gifts on the ring.
+  let village = null;
+  let orbit = null;
+  if (hero && festive) {
+    scene.add(createFestiveLights());
+    village = createVillage(texture);
+    scene.add(village.group);
+    orbit = createGiftOrbit();
+    ice.group.add(orbit.group);
+  }
+
   // Layout, in screen pixels of the canvas. Wide screens: a large, dim moon
   // high on the right, glowing through the frosted side panels. Narrow
   // screens: a small orb in the empty top-right corner, clear of the text.
@@ -252,6 +264,16 @@ export function createWinterScene(canvas, { mode, still, phone }) {
     placeAt(ice.group, wide ? w * 0.8 : w - 62, wide ? 250 : 112, depth, w, h);
     ice.group.scale.setScalar(ringPx / (1.9 * unitsToPx(depth, h)));
     ice.setAlpha(wide ? 0.6 : 0.85);
+
+    if (village) {
+      // About 2.7 units tall and 12 wide; fit it to the bottom band the hero
+      // keeps free for it (see .hx.is-festive in winter.css).
+      const heightPx = Math.min(wide ? 165 : 120, (w * 0.96 * 2.7) / 12);
+      const ppu = unitsToPx(0, h);
+      placeAt(village.group, w / 2, h - (wide ? 28 : 22), 0, w, h);
+      village.group.scale.setScalar(heightPx / (2.7 * ppu));
+      village.setPointScale(heightPx / 165);
+    }
   };
 
   const resize = () => {
@@ -293,6 +315,8 @@ export function createWinterScene(canvas, { mode, still, phone }) {
       ice.group.rotation.x = -pointer.y * 0.25;
       ice.frost.rotation.y = -elapsed * 0.08;
       ice.ring.rotation.z = elapsed * 0.15;
+      orbit?.update(elapsed);
+      village?.update(elapsed);
       camera.position.set(pointer.x * 0.4, pointer.y * 0.25, 10);
       camera.lookAt(0, 0, 0);
     }

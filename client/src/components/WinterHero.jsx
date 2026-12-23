@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
 import { isPhone, lowPower, reducedMotion } from '../lib/theme';
 
 // Mounts a Winter three.js scene on a canvas. three.js and the scene code are
@@ -8,6 +9,7 @@ import { isPhone, lowPower, reducedMotion } from '../lib/theme';
 export function useWinterScene(mode) {
   const canvasRef = useRef(null);
   const [fallback] = useState(() => lowPower());
+  const { festive } = useTheme();
 
   useEffect(() => {
     if (fallback) return undefined;
@@ -16,14 +18,14 @@ export function useWinterScene(mode) {
     import('./winterScene')
       .then(({ createWinterScene }) => {
         if (cancelled || !canvasRef.current) return;
-        scene = createWinterScene(canvasRef.current, { mode, still: reducedMotion(), phone: isPhone() });
+        scene = createWinterScene(canvasRef.current, { mode, still: reducedMotion(), phone: isPhone(), festive });
       })
       .catch((error) => console.error('Winter scene unavailable:', error));
     return () => {
       cancelled = true;
       scene?.dispose();
     };
-  }, [mode, fallback]);
+  }, [mode, fallback, festive]);
 
   return { canvasRef, fallback };
 }

@@ -7,6 +7,17 @@
 export const WINTER_SEASON_ON = true;
 export const THEME_STORAGE_KEY = 'codesphere_theme';
 
+// Christmas decorations (trees, snowman, gifts, Santa, the cake greeting) are
+// part of the Winter theme only during the festive season: 1 Dec - 6 Jan.
+// 'auto' follows those dates; true or false forces them on or off.
+export const FESTIVE = 'auto';
+
+export function isFestiveSeason(date = new Date()) {
+  if (FESTIVE !== 'auto') return FESTIVE;
+  const month = date.getMonth();
+  return month === 11 || (month === 0 && date.getDate() <= 6);
+}
+
 // Pages where falling snow would get in the way: editors, exams, timed practice.
 const NO_SNOW = [
   /^\/playground/,

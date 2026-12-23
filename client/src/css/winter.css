@@ -373,3 +373,129 @@
     backdrop-filter: none !important;
   }
 }
+
+/* ============================================================
+   Christmas decorations (festive season of the Winter theme;
+   <html data-festive="true">, components/Festive.jsx)
+   ============================================================ */
+
+/* Hero: room at the bottom for the 3D village (trees, snowman, gifts, cake). */
+.hero-section.hx.is-festive { padding-bottom: clamp(150px, 16vw, 200px); }
+[data-festive="true"] .hero-section.hx.is-festive::after { height: 26px; }
+
+/* Santa's sleigh: crosses the sky about every 36 seconds. */
+.santa-flight {
+  position: absolute;
+  top: clamp(78px, 11vw, 130px);
+  left: 0;
+  z-index: 0;
+  width: 300px;
+  pointer-events: none;
+  transform: translateX(-340px);
+  animation: santa-fly 36s linear 4s infinite;
+  filter: drop-shadow(0 0 10px rgba(191, 247, 238, .45));
+}
+
+.santa-bob { animation: santa-bob 2.4s ease-in-out infinite; }
+.santa-flight svg { display: block; width: 100%; height: auto; transform: scaleX(-1); } /* drawn facing left */
+.santa-trail circle { animation: santa-sparkle 1s ease-in-out infinite alternate; }
+.santa-trail circle:nth-child(2) { animation-delay: .3s; }
+.santa-trail circle:nth-child(3) { animation-delay: .6s; }
+
+@keyframes santa-fly {
+  0% { transform: translate(-340px, 40px) rotate(-4deg); }
+  38% { transform: translate(calc(100vw + 40px), -30px) rotate(-7deg); }
+  38.01%, 100% { transform: translate(calc(100vw + 40px), -30px) rotate(-7deg); visibility: hidden; }
+}
+
+@keyframes santa-bob { 50% { translate: 0 -6px; } }
+@keyframes santa-sparkle { to { opacity: .2; } }
+
+@media (max-width: 767px) {
+  .santa-flight { width: 190px; top: 64px; }
+}
+
+/* Santa hat on the logo. */
+.navbar-brand { position: relative; }
+
+.santa-hat {
+  position: absolute;
+  top: -11px;
+  left: -6px;
+  z-index: 1;
+  transform: rotate(-22deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+  pointer-events: none;
+}
+
+/* Fairy lights hanging under the navbar. */
+.fairy-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.fairy-wire { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fairy-wire path { stroke: rgba(15, 34, 56, .35); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.navbar-on-dark .fairy-wire path { stroke: rgba(234, 246, 255, .35); }
+
+.fairy-bulb {
+  position: absolute;
+  top: 9px;
+  width: 7px;
+  height: 10px;
+  margin-left: -3.5px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--bulb, #F2C14E);
+  box-shadow: 0 0 8px 2px var(--bulb, #F2C14E);
+  animation: fairy-twinkle 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -.37s);
+}
+
+.fairy-bulb:nth-child(4n + 2) { --bulb: #D94848; }
+.fairy-bulb:nth-child(4n + 3) { --bulb: #2BE6C8; }
+.fairy-bulb:nth-child(4n + 4) { --bulb: #F2C14E; }
+.fairy-bulb:nth-child(4n + 5) { --bulb: #7C8CF8; }
+
+@keyframes fairy-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; box-shadow: 0 0 2px 0 var(--bulb, #F2C14E); }
+}
+
+@media (max-width: 767px) {
+  .fairy-bulb:nth-child(odd) { display: none; }
+}
+
+/* Footer greeting with the Christmas cake, gifts and tree. */
+.festive-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 26px;
+  margin: 8px 0 26px;
+  padding: 18px 22px;
+  border: 1px solid rgba(207, 228, 242, .16);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(43, 230, 200, .14), transparent 45%),
+    rgba(255, 255, 255, .04);
+}
+
+.festive-art { flex: 0 0 auto; max-width: 100%; height: auto; }
+
+.festive-greeting strong { display: block; color: #fff; font-size: 1.15rem; }
+.festive-greeting span { color: #B8C7D8; font-size: .92rem; }
+
+.festive-twinkle { animation: fairy-twinkle 2.2s ease-in-out infinite; }
+.festive-twinkle:nth-of-type(2n) { animation-delay: -1.1s; }
+.festive-flame { transform-origin: 124px 36px; animation: festive-flicker .5s ease-in-out infinite alternate; }
+
+@keyframes festive-flicker { to { transform: scaleY(.82); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-flight { display: none; }
+  .fairy-bulb, .festive-twinkle, .festive-flame { animation: none; }
+}
