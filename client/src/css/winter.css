@@ -513,3 +513,21 @@
 [data-theme="winter"] .about-motto { border-left-color: var(--gold); }
 [data-theme="winter"] .about-motto > i { color: var(--gold); }
 [data-theme="winter"] .about-feature-icon { border-color: color-mix(in srgb, var(--gold) 18%, transparent); }
+[data-theme="winter"] .student-identity-public-link { border-color: color-mix(in srgb, var(--gold) 35%, transparent); background: color-mix(in srgb, var(--gold) 7%, #fff); color: var(--gold); box-shadow: 0 2px 6px color-mix(in srgb, var(--gold) 10%, transparent); }
+[data-theme="winter"] .student-identity-public-link:hover { border-color: var(--gold); background: var(--gold); color: #fff; box-shadow: 0 6px 14px color-mix(in srgb, var(--gold) 24%, transparent); }
+[data-theme="winter"] .member-profile-spinner { border-color: color-mix(in srgb, var(--gold) 14%, #fff); border-top-color: var(--gold); }
+[data-theme="winter"] .admin-stat-card { background: linear-gradient(145deg, #fff 70%, #f1f8fc); }
+[data-theme="winter"] .admin-stat-card:hover { border-color: #a9d3e3; }
+[data-theme="winter"] .admin-stat-icon { background: linear-gradient(135deg, #e8f5f8, #d6ecf3); }
+
+/* Pale peach tints (mobile menu, profile, contact, open-source decor) */
+[data-theme="winter"] .mobile-menu-links a:hover,
+[data-theme="winter"] .mobile-menu-links a.active { background: #EAF6F9; border-color: #CFE7EF; }
+[data-theme="winter"] .mobile-menu-links a.active .mobile-menu-number { background: #D9EEF4; }
+[data-theme="winter"] .student-avatar { background: #E8F4F9; }
+[data-theme="winter"] .profile-progress-fill { background: linear-gradient(90deg, #5FD4E0, var(--gold)); }
+[data-theme="winter"] .resume-upload-area { border-color: #BFDDEA; background: linear-gradient(115deg, #F7FBFD, #EAF5FA); }
+[data-theme="winter"] .contact-info-icon { background: #EAF6F9; }
+[data-theme="winter"] .os-floating-symbol { background: linear-gradient(145deg, #fff, #DDF0F6); }
+[data-theme="winter"] .apt-lb-me a { color: var(--gold); }
+[data-theme="winter"] .profile-photo-modal-preview { background: #E8F4F9; color: var(--gold); }
