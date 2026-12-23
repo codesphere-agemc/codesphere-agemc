@@ -31,6 +31,8 @@ app.get('/api/health', (req, res) => {
   res.json({
     success: true,
     message: 'CodeSphere API is running',
+    // Render sets RENDER_GIT_COMMIT; the deploy check workflow reads it.
+    commit: process.env.RENDER_GIT_COMMIT || null,
   });
 });
 
