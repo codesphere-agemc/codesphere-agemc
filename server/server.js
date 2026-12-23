@@ -3,6 +3,12 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
+// Some local networks refuse Node's SRV lookups for mongodb+srv:// URIs
+// (querySrv ECONNREFUSED), so use public DNS outside production.
+if (process.env.NODE_ENV !== 'production') {
+  require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+}
+
 const app = express();
 
 const imagekit = require("./config/imagekit");
