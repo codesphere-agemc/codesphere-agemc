@@ -499,3 +499,17 @@
   .santa-flight { display: none; }
   .fairy-bulb, .festive-twinkle, .festive-flame { animation: none; }
 }
+
+/* Leftover warm accents written as literals (About, Events, Team, Aptitude) */
+[data-theme="winter"] :is(.events-section, .team-section, .about-section) .gold-text,
+[data-theme="winter"] .about-accent,
+[data-theme="winter"] .about-feature-icon,
+[data-theme="winter"] .published-event-category { color: var(--gold); }
+[data-theme="winter"] .about-link { border-color: var(--gold); background: var(--gold); }
+[data-theme="winter"] .hk-hero h1 .gold-text { color: #2BE6C8; }
+[data-theme="winter"] .apt-hero-link,
+[data-theme="winter"] .apt-level i,
+[data-theme="winter"] .explore-eyebrow i { color: #5FD4E0; }
+[data-theme="winter"] .about-motto { border-left-color: var(--gold); }
+[data-theme="winter"] .about-motto > i { color: var(--gold); }
+[data-theme="winter"] .about-feature-icon { border-color: color-mix(in srgb, var(--gold) 18%, transparent); }
