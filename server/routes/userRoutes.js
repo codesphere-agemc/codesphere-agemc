@@ -340,14 +340,9 @@ router.get('/search', protect, async (req, res) => {
 // GET /api/users/profile
 router.get('/profile', protect, async (req, res) => {
   try {
-    const user = await User.findById(req.user._id).select('-password');
-
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'User not found.',
-      });
-    }
+    // Admins live in their own collection and have no developer profile:
+    // return the signed-in admin (loaded by protect, password excluded).
+    const user = await User.findById(req.user._id).select('-password') || req.user;
 
     return res.json({
       success: true,
