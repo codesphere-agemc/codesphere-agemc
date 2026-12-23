@@ -65,14 +65,22 @@
       }
     </script>
     <script>
-      // Apply the Winter theme before the page paints, so it never flashes
-      // the other theme. Mirrors src/lib/theme.js (storage key, season default).
+      // Apply the site version (Default, Christmas, Winter) before the page
+      // paints, so it never flashes another look. React then checks it against
+      // the versions admins have turned on (src/context/ThemeContext.jsx).
+      // Mirrors src/lib/theme.js: storage keys, ids and the first-visit default.
       (function () {
-        var seasonOn = true;
-        var saved = null;
-        try { saved = localStorage.getItem('codesphere_theme'); } catch (e) { /* storage blocked */ }
-        if (saved === 'winter' || (saved !== 'default' && seasonOn)) {
-          document.documentElement.setAttribute('data-theme', 'winter');
+        var DATA_THEME = { christmas: 'winter', winter: 'snowfall' };
+        var version = null;
+        try {
+          version = localStorage.getItem('codesphere_theme_applied');
+          if (!version) {
+            var legacy = localStorage.getItem('codesphere_theme');
+            version = legacy === 'default' ? 'default' : 'christmas';
+          }
+        } catch (e) { version = 'christmas'; /* storage blocked */ }
+        if (DATA_THEME[version]) {
+          document.documentElement.setAttribute('data-theme', DATA_THEME[version]);
         }
       })();
     </script>
@@ -89,6 +97,7 @@
         };
       }
     </script>
+  <link rel="prefetch" href="/maybe%20in%20another%20life.mp3.mpeg" />
   </head>
   <body>
     <div id="root"></div>

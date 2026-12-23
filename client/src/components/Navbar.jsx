@@ -2,10 +2,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import logo from '../assets/logo.png';
+import winterLogo from '../assets/CodeSphere Winter Logo.png';
 import NotificationBell from './NotificationBell';
 import ThemeToggle from './ThemeToggle';
-import { FairyLights, LogoFrost, SantaHat } from './Festive';
+import { FairyLights } from './Festive';
 import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
 
@@ -134,6 +136,9 @@ const Navbar = () => {
   const menuToggleRef = useRef(null);
 
   const { user, logout } = useAuth();
+  // Winter and Christmas use the winter logo (snow and a Santa hat are drawn in it).
+  const { snowfall, christmas } = useTheme();
+  const activeLogo = snowfall || christmas ? winterLogo : logo;
 
   const isAuthenticated = Boolean(user);
   const isAdmin = user?.role?.toLowerCase() === 'admin';
@@ -424,12 +429,10 @@ const Navbar = () => {
             }}
           >
             <img
-              src={logo}
+              src={activeLogo}
               alt="CodeSphere Logo"
               className="navbar-logo-img"
             />
-            <LogoFrost src={logo} />
-            <SantaHat />
           </Link>
 
           <div className="d-lg-none ms-auto me-2 d-flex align-items-center gap-2">
@@ -515,7 +518,7 @@ const Navbar = () => {
               });
             }}
           >
-            <img src={logo} alt="CodeSphere Logo" />
+            <img src={activeLogo} alt="CodeSphere Logo" />
           </Link>
 
           <button

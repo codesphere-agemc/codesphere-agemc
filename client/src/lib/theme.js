@@ -1,11 +1,58 @@
-// Seasonal Winter theme ("Aurora night + frost").
+// Site versions: looks of the whole site that visitors switch between from the
+// navbar. Admins turn each one on or off for everyone at /admin/site-versions
+// (server: utils/themeVersions.js, keep the ids in step). Admins can always
+// switch to every version, to preview one before turning it on.
 //
-// WINTER_SEASON_ON: whether Winter is on for visitors who haven't chosen.
-// Set it to false when the season ends; anyone who turned Winter on with the
-// navbar switch keeps it until they turn it off.
-// index.html reads the same storage key before React loads (keep them in step).
-export const WINTER_SEASON_ON = true;
-export const THEME_STORAGE_KEY = 'codesphere_theme';
+// dataTheme is what <html data-theme> gets: 'winter' is the aurora theme in
+// css/winter.css, 'snowfall' the snowy-day theme in css/WinterTheme.css.
+export const VERSIONS = [
+  {
+    id: 'default',
+    label: 'Default',
+    icon: 'bi-sun',
+    dataTheme: null,
+    description: 'The everyday CodeSphere look: campus video and warm orange.',
+  },
+  {
+    id: 'christmas',
+    label: 'Christmas',
+    icon: 'bi-tree',
+    dataTheme: 'winter',
+    description: 'Aurora night sky with 3D snow; trees, Santa and fairy lights from 1 Dec to 6 Jan.',
+  },
+  {
+    id: 'winter',
+    label: 'Winter',
+    icon: 'bi-snow',
+    dataTheme: 'snowfall',
+    description: 'Snowy campus video, falling snow, the winter logo and music on the home page.',
+  },
+];
+export const VERSION_IDS = VERSIONS.map((v) => v.id);
+export const versionById = (id) => VERSIONS.find((v) => v.id === id) || VERSIONS[0];
+
+// Until the server answers (or if it can't), and matching its own default:
+// Default and Christmas are live, Christmas is what first-time visitors see.
+export const FALLBACK_CONFIG = { active: ['default', 'christmas'], defaultVersion: 'christmas' };
+
+// THEME_STORAGE_KEY: the version this visitor picked.
+// APPLIED_STORAGE_KEY: the version last shown, read by index.html before React
+// loads so the page never flashes another look (keep them in step).
+// CONFIG_STORAGE_KEY: the last list of active versions from the server.
+export const THEME_STORAGE_KEY = 'codesphere_theme_version';
+export const APPLIED_STORAGE_KEY = 'codesphere_theme_applied';
+export const CONFIG_STORAGE_KEY = 'codesphere_theme_config';
+// Before versions existed the switch saved 'winter' (meaning today's Christmas
+// version) or 'default' here.
+export const LEGACY_STORAGE_KEY = 'codesphere_theme';
+
+// The version to show: the visitor's pick if they may use it, else the
+// first-visit default, else the first version they may use.
+export function resolveVersion(picked, available, defaultVersion) {
+  if (available.includes(picked)) return picked;
+  if (available.includes(defaultVersion)) return defaultVersion;
+  return available[0] || 'default';
+}
 
 // Christmas decorations (trees, snowman, gifts, Santa, the cake greeting) are
 // part of the Winter theme only during the festive season: 1 Dec - 6 Jan.

@@ -72,6 +72,7 @@ const aptitudeDailyRoutes = require('./routes/aptitudeDailyRoutes');
 const aptitudeAdminRoutes = require('./routes/aptitudeAdminRoutes');
 const buildChallengeRoutes = require('./routes/buildChallengeRoutes');
 const shareRoutes = require('./routes/shareRoutes');
+const siteRoutes = require('./routes/siteRoutes');
 const { startProjectSync } = require('./utils/projectSync');
 const { startHackathonSync } = require('./utils/hackathonSync');
 const { startNewsScheduler } = require('./utils/newsIngest');
@@ -115,6 +116,7 @@ app.use('/api/aptitude', aptitudeDailyRoutes);
 app.use('/api/aptitude', aptitudeRoutes);
 app.use('/api/push', pushRoutes); // admin: email any item to everyone
 app.use('/api/share', shareRoutes);
+app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
 const PORT = process.env.PORT || 5000;
 

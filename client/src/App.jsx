@@ -12,6 +12,8 @@ import {
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NoticeProvider } from './context/NoticeContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
+import WinterSnowfall from './components/WinterSnowfall';
+import ChristmasMusic from './components/ChristmasMusic';
 
 import VideoBackground from './components/VideoBackground';
 import BadgeCelebration from './components/BadgeCelebration';
@@ -77,6 +79,7 @@ import Recruitments from './pages/Recruitments';
 import RecruitmentDetail from './pages/RecruitmentDetail';
 import RecruitmentEditor from './pages/RecruitmentEditor';
 import AdminRecruitments from './pages/AdminRecruitments';
+import AdminSiteVersions from './pages/AdminSiteVersions';
 import Results from './pages/Results';
 import ResultDetail from './pages/ResultDetail';
 import AdminResults from './pages/AdminResults';
@@ -89,11 +92,11 @@ import { useSeo } from './lib/seo';
 
 function HomePage() {
   useSeo({ path: '/' });
-  // In the Winter theme the hero's 3D night sky replaces the campus video.
-  const { winter } = useTheme();
+  // In the Christmas version the hero's 3D night sky replaces the campus video.
+  const { christmas } = useTheme();
   return (
     <>
-      {!winter && <VideoBackground />}
+      {!christmas && <VideoBackground />}
       <Navbar />
 
       <main>
@@ -264,6 +267,7 @@ function AppRoutes() {
       <Route path="/recruitments/:id/edit" element={<ProtectedRoute anyRole><RecruitmentEditor /></ProtectedRoute>} />
       <Route path="/recruitments/:slug" element={<RecruitmentDetail />} />
       <Route path="/admin/recruitments" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminRecruitments /></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/admin/site-versions" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminSiteVersions /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
       <Route path="/admin/aptitude" element={<ProtectedRoute staff="aptitude-editor"><AdminToolLayout><AdminAptitude /></AdminToolLayout></ProtectedRoute>} />
@@ -358,16 +362,19 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
 
-      <ThemeProvider>
-        <AuthProvider>
+      <AuthProvider>
+        {/* Inside AuthProvider: admins may switch to versions that are off for everyone else. */}
+        <ThemeProvider>
           <NoticeProvider>
+            <WinterSnowfall />
+            <ChristmasMusic />
             <AppRoutes />
             <SnowLayer />
             <FloatingThemeToggle />
             <BadgeCelebration />
           </NoticeProvider>
-        </AuthProvider>
-      </ThemeProvider>
+        </ThemeProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

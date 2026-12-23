@@ -1,51 +1,140 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { THEME_STORAGE_KEY, WINTER_SEASON_ON, isFestiveSeason } from '../lib/theme';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { apiRequest } from '../lib/api';
+import { useAuth } from './AuthContext';
+import {
+  APPLIED_STORAGE_KEY,
+  CONFIG_STORAGE_KEY,
+  FALLBACK_CONFIG,
+  LEGACY_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  VERSIONS,
+  VERSION_IDS,
+  isFestiveSeason,
+  resolveVersion,
+  versionById,
+} from '../lib/theme';
 
-const ThemeContext = createContext({ winter: false, festive: false, toggleWinter: () => {} });
+// Site versions (lib/theme.js). Which ones a visitor may pick comes from the
+// server; admins may pick any. Must sit inside AuthProvider.
+const ThemeContext = createContext({
+  version: 'default',
+  versions: [],
+  setVersion: () => {},
+  christmas: false,
+  festive: false,
+  snowfall: false,
+});
 
-function initialWinter() {
+const read = (key) => {
   try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'winter') return true;
-    if (saved === 'default') return false;
+    return localStorage.getItem(key);
   } catch {
-    // Storage blocked (private mode): fall back to the season setting.
+    return null; // Storage blocked (private mode).
   }
-  return WINTER_SEASON_ON;
+};
+const write = (key, value) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not saved; the choice still applies until the page is closed.
+  }
+};
+
+function cleanConfig(raw) {
+  const active = VERSION_IDS.filter((id) => raw?.active?.includes(id));
+  if (!active.length) return FALLBACK_CONFIG;
+  return { active, defaultVersion: active.includes(raw.defaultVersion) ? raw.defaultVersion : active[0] };
+}
+
+function initialConfig() {
+  try {
+    return cleanConfig(JSON.parse(read(CONFIG_STORAGE_KEY)));
+  } catch {
+    return FALLBACK_CONFIG;
+  }
+}
+
+function initialPick() {
+  const saved = read(THEME_STORAGE_KEY);
+  if (saved) return saved;
+  // The old on/off switch: 'winter' was today's Christmas version.
+  const legacy = read(LEGACY_STORAGE_KEY);
+  if (legacy === 'winter') return 'christmas';
+  if (legacy === 'default') return 'default';
+  return null; // No choice yet: the first-visit default applies.
 }
 
 export function ThemeProvider({ children }) {
-  const [winter, setWinter] = useState(initialWinter);
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const [config, setConfig] = useState(initialConfig);
+  const [picked, setPicked] = useState(initialPick);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (winter) root.dataset.theme = 'winter';
-    else delete root.dataset.theme;
-  }, [winter]);
-
-  const toggleWinter = useCallback(() => {
-    setWinter((on) => {
-      const next = !on;
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, next ? 'winter' : 'default');
-      } catch {
-        // Not saved; the choice still applies until the page is closed.
-      }
-      return next;
-    });
+  // Takes a config from the server (or the admin controller, right after it saves).
+  const applyConfig = useCallback((raw) => {
+    const next = cleanConfig(raw);
+    setConfig(next);
+    write(CONFIG_STORAGE_KEY, JSON.stringify(next));
   }, []);
 
-  // Christmas decorations: Winter on, and inside the festive dates.
-  const festive = winter && isFestiveSeason();
+  // Load the live list on start, and again when the tab comes back into view,
+  // so a version an admin turns off disappears without a reload.
+  useEffect(() => {
+    let cancelled = false;
+    const load = () => apiRequest('/site/themes')
+      .then((data) => { if (!cancelled) applyConfig(data); })
+      .catch(() => {}); // Offline or server down: keep the last known list.
+    load();
+    const onVisible = () => { if (document.visibilityState === 'visible') load(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [applyConfig]);
+
+  const available = isAdmin ? VERSION_IDS : config.active;
+  const version = resolveVersion(picked, available, config.defaultVersion);
+  const christmas = version === 'christmas';
+  // Christmas decorations: the Christmas version, inside the festive dates.
+  const festive = christmas && isFestiveSeason();
 
   useEffect(() => {
     const root = document.documentElement;
+    const { dataTheme } = versionById(version);
+    if (dataTheme) root.dataset.theme = dataTheme;
+    else delete root.dataset.theme;
     if (festive) root.dataset.festive = 'true';
     else delete root.dataset.festive;
-  }, [festive]);
+    write(APPLIED_STORAGE_KEY, version);
+  }, [version, festive]);
 
-  return <ThemeContext.Provider value={{ winter, festive, toggleWinter }}>{children}</ThemeContext.Provider>;
+  const setVersion = useCallback((id) => {
+    if (!VERSION_IDS.includes(id)) return;
+    setPicked(id);
+    write(THEME_STORAGE_KEY, id);
+  }, []);
+
+  // What the navbar switch lists: every version this visitor may pick, with
+  // `live: false` on the ones only admins can see.
+  const versions = useMemo(
+    () => VERSIONS.filter((v) => available.includes(v.id)).map((v) => ({ ...v, live: config.active.includes(v.id) })),
+    [available, config.active],
+  );
+
+  const value = useMemo(() => ({
+    version,
+    versions,
+    setVersion,
+    config,
+    applyConfig,
+    christmas,
+    festive,
+    snowfall: version === 'winter',
+  }), [version, versions, setVersion, config, applyConfig, christmas, festive]);
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export const useTheme = () => useContext(ThemeContext);

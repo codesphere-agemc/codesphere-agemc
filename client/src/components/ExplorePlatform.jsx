@@ -120,7 +120,7 @@ function OrbitStage({ active, onPick }) {
   const activeRef = useRef(active);
   const pickRef = useRef(onPick);
   const [failed, setFailed] = useState(false);
-  const { winter } = useTheme();
+  const { christmas: winter } = useTheme(); // the Christmas version's aurora look
 
   useEffect(() => {
     pickRef.current = onPick;

@@ -415,19 +415,6 @@
   .santa-flight { width: 190px; top: 64px; }
 }
 
-/* Santa hat on the logo. */
-.navbar-brand { position: relative; }
-
-.santa-hat {
-  position: absolute;
-  top: -11px;
-  left: -6px;
-  z-index: 1;
-  transform: rotate(-22deg);
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
-  pointer-events: none;
-}
-
 /* Fairy lights hanging under the navbar. */
 .fairy-lights {
   position: absolute;
@@ -637,56 +624,9 @@
   60% { transform: rotate(10deg); }
 }
 
-/* ---------- CodeSphere logo: frosted ---------- */
+/* ---------- CodeSphere logo: icy glow ---------- */
 [data-theme="winter"] .navbar-logo-img {
   filter: drop-shadow(0 0 6px rgba(127, 231, 245, .45));
-}
-
-.logo-frost {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  /* Outlines the snow so it also reads on the light navbar. */
-  filter: drop-shadow(0 0 .6px rgba(30, 80, 120, .55)) drop-shadow(0 1px 1px rgba(30, 80, 120, .25));
-}
-
-.logo-frost-sheen,
-.logo-frost-snow {
-  position: absolute;
-  inset: 0;
-}
-
-/* An icy tint on the letters with a light streak passing over them. */
-.logo-frost-sheen {
-  background:
-    linear-gradient(105deg, transparent 40%, rgba(235, 252, 255, .95) 50%, transparent 60%) 120% 0 / 260% 100% no-repeat,
-    linear-gradient(180deg, rgba(200, 244, 255, .55), rgba(200, 244, 255, 0) 60%);
-  -webkit-mask: var(--logo-src) left center / contain no-repeat;
-  mask: var(--logo-src) left center / contain no-repeat;
-  animation: logo-sheen 6s ease-in-out 1s infinite;
-}
-
-/* Snow lying on top of every letter: the logo shifted up, minus the logo. */
-.logo-frost-snow {
-  background: linear-gradient(180deg, #ffffff 55%, #d7eefa);
-  -webkit-mask-image: var(--logo-src), var(--logo-src);
-  mask-image: var(--logo-src), var(--logo-src);
-  -webkit-mask-size: contain, contain;
-  mask-size: contain, contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 0 calc(50% - 2.5px), 0 50%;
-  mask-position: 0 calc(50% - 2.5px), 0 50%;
-  /* Not on the small "coding community" line under the name. */
-  clip-path: inset(0 0 37% 0);
-  -webkit-mask-composite: source-out;
-  mask-composite: subtract;
-}
-
-@keyframes logo-sheen {
-  0%, 55% { background-position: 120% 0, 0 0; }
-  85%, 100% { background-position: -20% 0, 0 0; }
 }
 
 /* ============================================================
@@ -857,8 +797,7 @@
 @media (prefers-reduced-motion: reduce) {
   [data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section, .auth-page)::before,
   [data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section, .auth-page)::after,
-  [data-theme="winter"] :is(.navbar-login-button, .mobile-menu-join).btn-gold,
-  .logo-frost-sheen {
+  [data-theme="winter"] :is(.navbar-login-button, .mobile-menu-join).btn-gold {
     animation: none;
   }
 }

@@ -1,0 +1,417 @@
+/* ============================================================
+   Winter version: the snowy village along the bottom of the screen
+   (components/WinterSnowLand.jsx).
+   - data-daypart (dawn, day, dusk, night) follows the visitor's clock.
+   - --wind (about -2.5 to 2.5) is set by WinterSnowfall's wind and
+     leans the pines, the chimney smoke and the snowman's scarf.
+   ============================================================ */
+
+.winter-snow-land {
+  --wind: 0;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9998;
+  height: 64px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Sky glow, by time of day ---------- */
+.wsl-sky {
+  position: absolute;
+  inset: 0;
+  transition: background 3s ease, opacity 3s ease;
+  background: linear-gradient(to top, rgba(255, 255, 255, .6) 0%, rgba(186, 230, 253, .28) 45%, transparent 100%);
+  animation: wsl-breathe 7s ease-in-out infinite alternate;
+}
+
+[data-daypart='dawn'] .wsl-sky {
+  background: linear-gradient(to top, rgba(255, 244, 236, .7) 0%, rgba(253, 186, 186, .3) 45%, rgba(196, 181, 253, .12) 75%, transparent 100%);
+}
+
+[data-daypart='dusk'] .wsl-sky {
+  background: linear-gradient(to top, rgba(255, 237, 213, .65) 0%, rgba(251, 146, 60, .22) 40%, rgba(139, 92, 246, .14) 72%, transparent 100%);
+}
+
+[data-daypart='night'] .wsl-sky {
+  background: linear-gradient(to top, rgba(30, 58, 95, .55) 0%, rgba(15, 41, 66, .32) 50%, transparent 100%);
+}
+
+@keyframes wsl-breathe {
+  from { opacity: .7; }
+  to { opacity: 1; }
+}
+
+/* ---------- Aurora ribbon at dusk and night ---------- */
+.wsl-aurora {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 6px;
+  height: 30px;
+  opacity: 0;
+  filter: blur(7px);
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(45, 212, 191, .7) 14%,
+      rgba(129, 140, 248, .6) 30%,
+      rgba(52, 211, 153, .7) 48%,
+      rgba(192, 132, 252, .55) 64%,
+      rgba(45, 212, 191, .7) 82%,
+      transparent 100%);
+  background-size: 200% 100%;
+  transition: opacity 4s ease;
+  animation: wsl-aurora-flow 18s linear infinite, wsl-aurora-wave 9s ease-in-out infinite alternate;
+}
+
+[data-daypart='dusk'] .wsl-aurora { opacity: .35; }
+[data-daypart='night'] .wsl-aurora { opacity: .9; }
+
+@keyframes wsl-aurora-flow {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes wsl-aurora-wave {
+  from { transform: skewY(-1.2deg) scaleY(.8); }
+  to { transform: skewY(1.2deg) scaleY(1.15); }
+}
+
+/* ---------- Ground layers ---------- */
+.wsl-ridge {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 100%;
+  height: 34px;
+}
+
+.wsl-ridge path {
+  fill: rgba(148, 197, 233, .38);
+  transition: fill 3s ease;
+}
+
+[data-daypart='dusk'] .wsl-ridge path { fill: rgba(124, 116, 180, .32); }
+[data-daypart='night'] .wsl-ridge path { fill: rgba(39, 62, 97, .5); }
+
+.wsl-wave {
+  position: absolute;
+  left: -5%;
+  bottom: 0;
+  width: 110%;
+}
+
+.wsl-wave-far { height: 40px; animation: wsl-drift 13s ease-in-out infinite alternate-reverse; }
+.wsl-wave-far path { fill: rgba(148, 197, 233, .45); }
+.wsl-wave-back { height: 34px; animation: wsl-drift 9s ease-in-out infinite alternate; }
+.wsl-wave-back path { fill: rgba(203, 231, 252, .7); }
+
+.wsl-wave-front {
+  z-index: 3;
+  height: 22px;
+  filter: drop-shadow(0 -3px 8px rgba(186, 230, 253, .6));
+  animation: wsl-drift-front 6s ease-in-out infinite alternate;
+}
+
+@keyframes wsl-drift {
+  from { transform: translateX(-2%) translateY(3px); }
+  to { transform: translateX(2%) translateY(0); }
+}
+
+@keyframes wsl-drift-front {
+  from { transform: translateX(1.5%) translateY(1px); }
+  to { transform: translateX(-1.5%) translateY(0); }
+}
+
+/* ---------- Pines: sway, and lean with the wind ---------- */
+.wsl-pine {
+  position: absolute;
+  z-index: 2;
+  bottom: 6px;
+  transform-origin: bottom center;
+  rotate: calc(var(--wind) * 2.6deg);
+  transition: rotate 1.8s cubic-bezier(.3, .7, .3, 1);
+  filter: drop-shadow(0 4px 8px rgba(7, 25, 43, .22));
+  animation: wsl-sway 5.5s ease-in-out infinite alternate;
+}
+
+.wsl-pine:nth-of-type(2n) { animation-duration: 4.6s; animation-delay: -1.3s; }
+
+@keyframes wsl-sway {
+  from { transform: rotate(-1.4deg); }
+  to { transform: rotate(1.4deg); }
+}
+
+.wsl-pine-left-1 { left: 2.5%; width: 30px; height: 44px; }
+.wsl-pine-left-2 { left: 5.2%; width: 23px; height: 34px; }
+.wsl-pine-mid-1 { left: 31%; width: 26px; height: 38px; bottom: 9px; }
+.wsl-pine-mid-2 { left: 63%; width: 30px; height: 44px; bottom: 9px; }
+.wsl-pine-right-1 { right: 3%; width: 30px; height: 44px; }
+
+/* ---------- Cabins: windows light up from dusk, smoke follows the wind ---------- */
+.wsl-cabin {
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  width: 54px;
+  height: 44px;
+  filter: drop-shadow(0 5px 10px rgba(7, 25, 43, .28));
+}
+
+.wsl-cabin-left { left: 10.5%; }
+.wsl-cabin-right { left: 74%; width: 50px; height: 40px; }
+
+.wsl-window {
+  fill: #A5C4E0;
+  transition: fill 2s ease, filter 2s ease;
+}
+
+[data-daypart='dawn'] .wsl-window,
+[data-daypart='dusk'] .wsl-window,
+[data-daypart='night'] .wsl-window {
+  fill: #FBBF24;
+  filter: drop-shadow(0 0 3px rgba(251, 191, 36, .9));
+}
+
+[data-daypart='night'] .wsl-window { animation: wsl-fire 2.7s steps(1, end) infinite; }
+
+@keyframes wsl-fire {
+  0%, 100% { fill: #FBBF24; }
+  23% { fill: #F59E0B; }
+  41% { fill: #FCD34D; }
+  67% { fill: #F97316; }
+  82% { fill: #FBBF24; }
+}
+
+.wsl-wreath { fill: none; stroke: #16A34A; stroke-width: 1.6; }
+
+.wsl-smoke {
+  translate: calc(var(--wind) * 7px) 0;
+  transition: translate 1.8s ease-out;
+}
+
+.wsl-puff {
+  fill: rgba(255, 255, 255, .7);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wsl-puff 3.6s ease-out infinite;
+}
+
+.wsl-puff-2 { animation-delay: 1.2s; }
+.wsl-puff-3 { animation-delay: 2.4s; }
+
+[data-daypart='night'] .wsl-puff { fill: rgba(203, 213, 225, .55); }
+
+@keyframes wsl-puff {
+  0% { transform: translateY(4px) scale(.6); opacity: 0; }
+  20% { opacity: .75; }
+  100% { transform: translateY(-14px) scale(1.6); opacity: 0; }
+}
+
+/* ---------- Lamps: off by day, glowing and breathing after dark ---------- */
+.wsl-lamp {
+  position: absolute;
+  z-index: 2;
+  bottom: 9px;
+  width: 24px;
+  height: 50px;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgba(7, 25, 43, .22));
+}
+
+.wsl-lamp-1 { left: 21%; }
+.wsl-lamp-2 { left: 36%; }
+.wsl-lamp-3 { left: 47%; }
+.wsl-lamp-4 { left: 57%; }
+.wsl-lamp-5 { left: 69%; }
+.wsl-lamp-6 { right: 12.5%; }
+
+.wsl-lamp-bulb { fill: #E2E8F0; transition: fill 2s ease; }
+.wsl-lamp-halo { fill: rgba(251, 191, 36, .35); opacity: 0; transition: opacity 2.5s ease; transform-box: fill-box; transform-origin: center; }
+
+[data-daypart='dawn'] .wsl-lamp-halo { opacity: .35; }
+[data-daypart='dusk'] .wsl-lamp-halo,
+[data-daypart='night'] .wsl-lamp-halo { opacity: 1; animation: wsl-halo 3.4s ease-in-out infinite alternate; }
+
+[data-daypart='dawn'] .wsl-lamp-bulb,
+[data-daypart='dusk'] .wsl-lamp-bulb,
+[data-daypart='night'] .wsl-lamp-bulb { fill: #FDE68A; }
+
+[data-daypart='night'] .wsl-lamp { filter: drop-shadow(0 0 10px rgba(251, 191, 36, .55)); }
+[data-daypart='night'] .wsl-lamp-3 .wsl-lamp-bulb { animation: wsl-flicker 6s linear infinite; }
+
+@keyframes wsl-halo {
+  from { transform: scale(.85); }
+  to { transform: scale(1.12); }
+}
+
+@keyframes wsl-flicker {
+  0%, 62%, 66%, 70%, 100% { fill: #FDE68A; }
+  64%, 68% { fill: #94A3B8; }
+}
+
+/* ---------- Fence ---------- */
+.wsl-fence {
+  position: absolute;
+  z-index: 2;
+  left: 40.5%;
+  bottom: 9px;
+  width: 70px;
+  height: 23px;
+  filter: drop-shadow(0 2px 4px rgba(7, 25, 43, .2));
+}
+
+/* ---------- Snowman: waves, blinks, scarf in the wind ---------- */
+.wsl-snowman {
+  position: absolute;
+  z-index: 2;
+  right: 6.5%;
+  bottom: 5px;
+  width: 34px;
+  height: 40px;
+  filter: drop-shadow(0 4px 8px rgba(7, 25, 43, .18));
+  animation: wsl-bob 4s ease-in-out infinite;
+}
+
+@keyframes wsl-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-2px) rotate(1deg); }
+}
+
+.wsl-snowman-arm {
+  transform-origin: 22px 49px;
+  animation: wsl-wave-arm 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes wsl-wave-arm {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(16deg); }
+}
+
+.wsl-snowman-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wsl-blink 5.5s infinite;
+}
+
+@keyframes wsl-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(.1); }
+}
+
+.wsl-scarf-tail {
+  transform-box: fill-box;
+  transform-origin: top center;
+  rotate: calc(var(--wind) * 18deg);
+  transition: rotate 1.2s ease-out;
+}
+
+/* ---------- Sledder ---------- */
+.wsl-sled-track {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 4px;
+  width: 100%;
+  height: 30px;
+}
+
+.wsl-sled {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 29px;
+  overflow: visible;
+  transform: translateX(-80px);
+  animation: wsl-sled-ride 34s linear 5s infinite;
+}
+
+@keyframes wsl-sled-ride {
+  0% { transform: translateX(-80px) translateY(0) rotate(2deg); }
+  6% { transform: translateX(22vw) translateY(-3px) rotate(-1deg); }
+  12% { transform: translateX(48vw) translateY(1px) rotate(2deg); }
+  18% { transform: translateX(74vw) translateY(-2px) rotate(-1deg); }
+  25%, 100% { transform: translateX(calc(100vw + 80px)) translateY(0) rotate(1deg); }
+}
+
+.wsl-spray circle {
+  fill: #FFFFFF;
+  transform-box: fill-box;
+  animation: wsl-spray .5s ease-out infinite;
+}
+
+.wsl-spray circle:nth-child(2) { animation-delay: .17s; }
+.wsl-spray circle:nth-child(3) { animation-delay: .33s; }
+
+@keyframes wsl-spray {
+  from { transform: translate(0, 0); opacity: .95; }
+  to { transform: translate(-8px, -6px); opacity: 0; }
+}
+
+.wsl-sled-scarf {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: wsl-flutter .35s ease-in-out infinite alternate;
+}
+
+@keyframes wsl-flutter {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(10deg); }
+}
+
+/* ---------- Fairy lights ---------- */
+.wsl-lights {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  bottom: 18px;
+  width: 100%;
+  height: 34px;
+  overflow: visible;
+}
+
+.wsl-lights path {
+  fill: none;
+  stroke: #0F2942;
+  stroke-width: 2.6;
+  stroke-opacity: .9;
+}
+
+.wsl-bulb { animation: wsl-twinkle 2.2s ease-in-out infinite; }
+.wsl-bulb-1 { fill: #EF4444; filter: drop-shadow(0 0 6px #EF4444); }
+.wsl-bulb-2 { fill: #22C55E; filter: drop-shadow(0 0 6px #22C55E); }
+.wsl-bulb-3 { fill: #FBBF24; filter: drop-shadow(0 0 6px #F59E0B); }
+
+[data-daypart='day'] .wsl-bulb { animation-name: wsl-twinkle-day; }
+
+@keyframes wsl-twinkle {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@keyframes wsl-twinkle-day {
+  0%, 100% { opacity: .4; }
+  50% { opacity: .75; }
+}
+
+/* ---------- Small screens: fewer props ---------- */
+@media (max-width: 767px) {
+  .wsl-lamp-2,
+  .wsl-lamp-4,
+  .wsl-pine-mid-1,
+  .wsl-fence { display: none; }
+  .wsl-cabin-left { left: 12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow-land *,
+  .winter-snow-land *::before,
+  .winter-snow-land *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wsl-sled-track { display: none; }
+}

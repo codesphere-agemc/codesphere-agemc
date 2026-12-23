@@ -1161,23 +1161,121 @@
   box-shadow: 0 0 0 3px rgba(43, 230, 200, .14), 0 6px 18px rgba(14, 165, 183, .28);
 }
 
-.theme-toggle.has-label {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-start;
-  width: 100%;
-  height: 44px;
-  margin-bottom: 10px;
-  padding: 0 14px;
-  border-radius: 12px;
-  font-size: .9rem;
-  font-weight: 600;
+/* Winter (snowfall) version: icy blue instead of the aurora teal. */
+:root[data-theme='snowfall'] .theme-toggle.is-on {
+  border-color: rgba(2, 132, 199, .4);
+  background: linear-gradient(135deg, #E6F4FE, #CBE7FC);
+  color: #0369A1;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, .12), 0 6px 18px rgba(2, 132, 199, .2);
 }
-
-.theme-toggle.has-label:hover { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle:hover { transform: none; }
+}
+
+/* Version menu under the switch. */
+.theme-switch { position: relative; }
+
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1060;
+  min-width: 230px;
+  padding: 6px;
+  border: 1px solid rgba(16, 36, 58, .12);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(9, 24, 39, .18);
+  animation: theme-menu-in .16s ease-out;
+}
+
+@keyframes theme-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.theme-menu-head {
+  padding: 8px 10px 6px;
+  color: #536579;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.theme-menu-item,
+.theme-version-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #10243A;
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.theme-menu-item { min-height: 40px; padding: 0 10px; }
+.theme-menu-item .bi:first-child { width: 18px; font-size: 1rem; text-align: center; }
+.theme-menu-item:hover,
+.theme-menu-item:focus-visible { background: #EAF5FC; outline: none; }
+.theme-menu-item.is-current { color: var(--gold-deep); }
+.theme-menu-label { flex: 1; }
+.theme-menu-check { font-size: 1.1rem; }
+
+.theme-menu-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 36, 58, .08);
+  color: #536579;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+
+/* Phone menu: the versions as a list. */
+.theme-version-list {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.theme-version-option {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(16, 36, 58, .12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .85);
+}
+
+.theme-version-option span:not(.theme-menu-tag) { flex: 1; }
+.theme-version-option:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.theme-version-option.is-current {
+  border-color: var(--gold);
+  color: var(--gold-deep);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 14%, transparent);
+}
+
+/* Christmas version (aurora night): dark menu. */
+:root[data-theme='winter'] .theme-menu {
+  border-color: rgba(43, 230, 200, .25);
+  background: #0F2238;
+}
+:root[data-theme='winter'] .theme-menu-head { color: #9FB4C8; }
+:root[data-theme='winter'] .theme-menu-item { color: #E8F1F8; }
+:root[data-theme='winter'] .theme-menu-item:hover,
+:root[data-theme='winter'] .theme-menu-item:focus-visible { background: rgba(43, 230, 200, .12); }
+:root[data-theme='winter'] .theme-menu-item.is-current { color: #2BE6C8; }
+:root[data-theme='winter'] .theme-menu-tag { background: rgba(255, 255, 255, .12); color: #C9D6E2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-menu { animation: none; }
 }
 
 /* The switch on pages without the navbar (sign in, register, reset password). */

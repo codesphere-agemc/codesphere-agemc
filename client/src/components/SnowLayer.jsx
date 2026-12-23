@@ -27,7 +27,7 @@ function usePastHero(active) {
 // Snowfall over every page, except where it would get in the way (see
 // lib/theme.js).
 export default function SnowLayer() {
-  const { winter } = useTheme();
+  const { christmas: winter } = useTheme(); // the Christmas version's aurora look
   const { pathname } = useLocation();
   const home = pathname === '/';
   const pastHero = usePastHero(winter && home);

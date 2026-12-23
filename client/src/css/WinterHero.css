@@ -1,0 +1,480 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap');
+
+/* ============================================================
+   Winter hero: "lamplight at dusk".
+   The hero moves into the same evening as the snow land at the
+   bottom of the screen: dusk over the campus video, frost-blue
+   type with snow settled on every upward edge, and lamplight
+   amber as the one accent (actions, live dot, focus).
+   Only active when <html data-theme="snowfall">.
+   ============================================================ */
+
+:root[data-theme='snowfall'] .hx {
+  --wh-ink: #0C1A2E;
+  --wh-dusk: #1D3557;
+  --wh-snow: #F3F7FC;
+  --wh-frost: #A9C3E3;
+  --wh-ice: #7FA3D6;
+  --wh-lamp: #F6BE4F;
+  --wh-line: rgba(169, 195, 227, 0.18);
+  --wh-glass: rgba(12, 26, 46, 0.6);
+  --wh-display: 'Unbounded', 'DM Sans', system-ui, sans-serif;
+
+  color: var(--wh-snow);
+}
+
+/* Dusk scrim over the fixed video, fading out at the bottom so the
+   lighter sections below take over without a seam. */
+:root[data-theme='snowfall'] .hx::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(12, 26, 46, 0.55) 0%, rgba(12, 26, 46, 0.1) 60%, rgba(12, 26, 46, 0) 100%),
+    linear-gradient(180deg, rgba(12, 26, 46, 0.7) 0%, rgba(22, 42, 74, 0.58) 72%, rgba(22, 42, 74, 0) 100%);
+}
+
+/* ---------- Club line (was an all-caps pill) ---------- */
+:root[data-theme='snowfall'] .hx .hero-eyebrow {
+  margin-bottom: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--wh-frost);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+:root[data-theme='snowfall'] .hx .hero-eyebrow .verify {
+  color: var(--wh-lamp);
+}
+
+/* ---------- Headline: snow on every upward edge ----------
+   A white copy of the text, shifted up and painted behind the glyphs,
+   shows only along their top surfaces: cap tops, ascenders, the top of
+   each lowercase bowl, even inside counters. */
+:root[data-theme='snowfall'] .hx .hx-title {
+  max-width: 13ch;
+  color: var(--wh-ice);
+  font-family: var(--wh-display);
+  font-size: clamp(2.3rem, 6.2vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-shadow: 0 -0.045em 0 var(--wh-snow);
+  overflow-wrap: normal;
+  animation: wh-snow-settles 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+
+/* The highlighted word (the member's name, or "Build." for guests) is lit
+   by the lamplight: amber with a warm glow, snow still on its top edges. */
+:root[data-theme='snowfall'] .hx .hero-title-highlight {
+  display: inline;
+  padding: 0;
+  background: none;
+  color: var(--wh-lamp);
+  -webkit-text-fill-color: currentColor;
+  white-space: nowrap;
+  text-shadow:
+    0 -0.045em 0 var(--wh-snow),
+    0 0 0.35em rgba(246, 190, 79, 0.45),
+    0 0 1.1em rgba(246, 190, 79, 0.25);
+  animation: wh-lamp-on 1.4s ease-out 0.9s both;
+}
+
+@keyframes wh-lamp-on {
+  from {
+    color: var(--wh-ice);
+    text-shadow: 0 -0.045em 0 var(--wh-snow), 0 0 0 rgba(246, 190, 79, 0), 0 0 0 rgba(246, 190, 79, 0);
+  }
+  to {
+    color: var(--wh-lamp);
+    text-shadow:
+      0 -0.045em 0 var(--wh-snow),
+      0 0 0.35em rgba(246, 190, 79, 0.45),
+      0 0 1.1em rgba(246, 190, 79, 0.25);
+  }
+}
+
+@keyframes wh-snow-settles {
+  from { text-shadow: 0 -0.6em 0 rgba(243, 247, 252, 0); }
+  to { text-shadow: 0 -0.045em 0 var(--wh-snow); }
+}
+
+:root[data-theme='snowfall'] .hx .hx-sub {
+  max-width: 40rem;
+  margin-top: 20px;
+  color: var(--wh-snow);
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  font-weight: 500;
+}
+
+/* ---------- Signed-in progress chips ---------- */
+:root[data-theme='snowfall'] .hx .hx-progress-item {
+  border-color: var(--wh-line);
+  background: var(--wh-glass);
+  color: var(--wh-frost);
+}
+
+:root[data-theme='snowfall'] .hx .hx-progress-item strong {
+  color: var(--wh-snow);
+}
+
+:root[data-theme='snowfall'] .hx a.hx-progress-item:hover {
+  border-color: var(--wh-lamp);
+  color: var(--wh-snow);
+}
+
+/* ---------- Solve / Build / Learn ---------- */
+:root[data-theme='snowfall'] .hx .hx-cards {
+  margin-top: 28px;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card {
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--wh-line);
+  border-radius: 14px;
+  background: var(--wh-glass);
+  box-shadow: none;
+  text-shadow: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: none;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card:hover,
+:root[data-theme='snowfall'] .hx .hx-card:focus-within {
+  transform: none;
+  border-color: var(--wh-line);
+  background: var(--wh-glass);
+  box-shadow: none;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card h2 {
+  gap: 10px;
+  color: var(--wh-snow);
+  font-family: var(--wh-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card h2 i {
+  color: var(--wh-lamp);
+  font-size: 0.95rem;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card p {
+  color: var(--wh-snow);
+  font-weight: 500;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card-stat {
+  color: var(--wh-frost);
+  font-weight: 500;
+}
+
+/* One clear action per path: lamplight outline that fills on hover. */
+:root[data-theme='snowfall'] .hx .hx-card-cta {
+  margin-top: auto;
+  padding: 0 14px;
+  border: 1px solid var(--wh-lamp);
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--wh-lamp) !important;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card-cta:hover,
+:root[data-theme='snowfall'] .hx .hx-card-cta:focus-visible {
+  transform: none;
+  background: var(--wh-lamp);
+  box-shadow: none;
+  color: var(--wh-ink) !important;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card-links a {
+  color: var(--wh-frost);
+  text-decoration: underline;
+  text-decoration-color: rgba(169, 195, 227, 0.4);
+  text-underline-offset: 3px;
+}
+
+:root[data-theme='snowfall'] .hx .hx-card-links a:hover {
+  color: var(--wh-snow);
+  text-decoration-color: currentColor;
+}
+
+/* Tablet and up: the three paths become one frosted shelf with
+   dividers instead of three separate cards. */
+@media (min-width: 768px) {
+  :root[data-theme='snowfall'] .hx .hx-cards {
+    gap: 0;
+    border: 1px solid var(--wh-line);
+    border-radius: 14px;
+    background: var(--wh-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  :root[data-theme='snowfall'] .hx .hx-card {
+    padding: 20px 22px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  :root[data-theme='snowfall'] .hx .hx-card:hover,
+  :root[data-theme='snowfall'] .hx .hx-card:focus-within {
+    background: transparent;
+  }
+
+  :root[data-theme='snowfall'] .hx .hx-card + .hx-card {
+    border-left: 1px solid var(--wh-line);
+  }
+}
+
+:root[data-theme='snowfall'] .hx .hx-whatsapp {
+  margin-top: 18px;
+  border-color: var(--wh-line);
+  background: var(--wh-glass);
+  color: var(--wh-snow);
+}
+
+:root[data-theme='snowfall'] .hx .hx-whatsapp:hover {
+  transform: none;
+  border-color: #3BC97A;
+  box-shadow: none;
+  color: var(--wh-snow);
+}
+
+/* ---------- Side panels: Today + This week ---------- */
+:root[data-theme='snowfall'] .hx .hx-panel {
+  padding: 18px 18px 14px;
+  border: 1px solid var(--wh-line);
+  border-radius: 14px;
+  background: var(--wh-glass);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--wh-snow);
+}
+
+:root[data-theme='snowfall'] .hx .hx-panel-head {
+  margin-bottom: 6px;
+}
+
+:root[data-theme='snowfall'] .hx .hx-panel-head h2 {
+  gap: 10px;
+  color: var(--wh-snow);
+  font-family: var(--wh-display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-shadow: none;
+  text-transform: none;
+}
+
+:root[data-theme='snowfall'] .hx .hx-panel-head h2 i {
+  color: var(--wh-lamp);
+}
+
+:root[data-theme='snowfall'] .hx .hx-panel-note {
+  color: var(--wh-frost);
+}
+
+/* A lit window rather than a status-green dot. */
+:root[data-theme='snowfall'] .hx .hx-live {
+  background: var(--wh-lamp);
+  box-shadow: 0 0 10px rgba(246, 190, 79, 0.8);
+  animation: none;
+}
+
+/* Rows separated by hairlines instead of boxes inside the box. */
+:root[data-theme='snowfall'] .hx .hx-today-list,
+:root[data-theme='snowfall'] .hx .hx-board-list {
+  gap: 0;
+}
+
+:root[data-theme='snowfall'] .hx .hx-today-list li + li,
+:root[data-theme='snowfall'] .hx .hx-board-list li + li {
+  border-top: 1px solid var(--wh-line);
+}
+
+:root[data-theme='snowfall'] .hx .hx-today-item {
+  margin-inline: -8px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wh-snow);
+}
+
+:root[data-theme='snowfall'] .hx .hx-today-item:hover {
+  background: rgba(169, 195, 227, 0.08);
+}
+
+:root[data-theme='snowfall'] .hx .hx-today-icon {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(169, 195, 227, 0.12);
+  transition: none;
+}
+
+:root[data-theme='snowfall'] .hx .hx-today-item:hover .hx-today-icon {
+  transform: none;
+}
+
+:root[data-theme='snowfall'] .hx .hx-today-text small {
+  color: var(--wh-frost);
+}
+
+:root[data-theme='snowfall'] .hx .hx-today-go {
+  padding: 4px 0 4px 8px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--wh-lamp);
+  font-size: 0.82rem;
+}
+
+:root[data-theme='snowfall'] .hx .hx-today-item:hover .hx-today-go {
+  transform: none;
+  box-shadow: none;
+  color: var(--wh-snow);
+}
+
+:root[data-theme='snowfall'] .hx .hx-panel-foot {
+  justify-content: flex-start;
+  margin-top: 6px;
+  border-top: 1px solid var(--wh-line);
+  padding-top: 8px;
+  color: var(--wh-lamp);
+}
+
+:root[data-theme='snowfall'] .hx .hx-panel-foot:hover {
+  color: var(--wh-snow);
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-list li {
+  padding: 8px 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-list li:hover {
+  transform: none;
+  background: transparent;
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-list li.is-me {
+  outline: 0;
+  box-shadow: inset 3px 0 0 var(--wh-lamp);
+  padding-left: 10px;
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-avatar {
+  background: var(--wh-dusk);
+  color: var(--wh-snow);
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-xp {
+  color: var(--wh-lamp);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-empty,
+:root[data-theme='snowfall'] .hx .hx-board-me {
+  color: var(--wh-frost);
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-tabs {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--wh-line);
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-tabs a {
+  justify-content: flex-start;
+  min-height: 40px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--wh-lamp);
+}
+
+:root[data-theme='snowfall'] .hx .hx-board-tabs a:hover {
+  transform: none;
+  background: none;
+  box-shadow: none;
+  color: var(--wh-snow);
+}
+
+:root[data-theme='snowfall'] .hx .hx-skeleton {
+  background: linear-gradient(90deg, rgba(169, 195, 227, 0.06) 25%, rgba(169, 195, 227, 0.14) 50%, rgba(169, 195, 227, 0.06) 75%);
+  background-size: 200% 100%;
+}
+
+/* No looping shine sweeps: the snowfall is motion enough. */
+:root[data-theme='snowfall'] .hx .hx-card-cta::after,
+:root[data-theme='snowfall'] .hx .hx-today-go::after,
+:root[data-theme='snowfall'] .hx .hx-whatsapp::after,
+:root[data-theme='snowfall'] .hx .hx-board-tabs a::after {
+  display: none;
+}
+
+/* Keyboard focus in lamplight. */
+:root[data-theme='snowfall'] .hx a:focus-visible {
+  outline: 2px solid var(--wh-lamp);
+  outline-offset: 3px;
+}
+
+/* Navbar over the dusk hero: light links, lamplight for the current page.
+   Extra specificity beats the theme-wide !important blue in WinterTheme.css. */
+:root[data-theme='snowfall'] body .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link:hover,
+:root[data-theme='snowfall'] body .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link.active {
+  color: var(--wh-lamp, #F6BE4F) !important;
+}
+
+:root[data-theme='snowfall'] body .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link.active::after,
+:root[data-theme='snowfall'] body .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link:hover::after {
+  background: #F6BE4F !important;
+}
+
+:root[data-theme='snowfall'] body .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link {
+  color: #F3F7FC;
+}
+
+/* Over the dusk hero, Sign in is the one solid lamplit button. */
+:root[data-theme='snowfall'] body .codesphere-navbar.navbar-on-dark .navbar-login-button {
+  border-color: #F6BE4F !important;
+  background: #F6BE4F !important;
+  box-shadow: none !important;
+  color: #0C1A2E !important;
+}
+
+:root[data-theme='snowfall'] body .codesphere-navbar.navbar-on-dark .navbar-login-button:hover {
+  background: #FFD27A !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='snowfall'] .hx .hx-title,
+  :root[data-theme='snowfall'] .hx .hero-title-highlight {
+    animation: none;
+  }
+
+  :root[data-theme='snowfall'] .hx .hx-skeleton {
+    animation: none;
+  }
+}

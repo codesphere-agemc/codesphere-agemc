@@ -1,7 +1,7 @@
 // Christmas decorations drawn in SVG (original artwork): Santa's sleigh for
-// the hero sky, a Santa hat for the logo, fairy lights for the navbar and a
-// greeting with a Christmas cake, gifts and a tree for the footer.
-// Shown only in the festive season of the Winter theme (ThemeContext).
+// the hero sky, fairy lights for the navbar and a greeting with a Christmas
+// cake, gifts and a tree for the footer.
+// Shown only in the festive season of the Christmas version (ThemeContext).
 import { useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { snowAllowed } from '../lib/theme';
@@ -54,19 +54,6 @@ export function SantaSleigh() {
         </svg>
       </div>
     </div>
-  );
-}
-
-// A Santa hat that sits on the CodeSphere logo.
-export function SantaHat() {
-  const { festive } = useTheme();
-  if (!festive) return null;
-  return (
-    <svg className="santa-hat" viewBox="0 0 64 52" width="34" height="28" aria-hidden="true" focusable="false">
-      <path d="M8 40 C10 18 26 4 44 8 C54 10 58 20 56 30 C50 22 44 20 38 22 C34 28 32 34 32 40 Z" fill="#D94848" />
-      <path d="M6 38 C18 34 34 36 46 42 C48 46 46 50 42 50 C30 46 18 45 6 47 C2 46 2 40 6 38 Z" fill="#FFFFFF" />
-      <circle cx="57" cy="32" r="6" fill="#FFFFFF" />
-    </svg>
   );
 }
 
@@ -125,20 +112,5 @@ export function FestiveGreeting() {
         <span>Wishing you bug-free builds and a happy {year}. Keep learning, keep shipping.</span>
       </div>
     </div>
-  );
-}
-
-// Frost on the CodeSphere logo (whole Winter theme, not only Christmas):
-// snow lying along the top edge of every letter, plus an icy shimmer. Both
-// layers are masked with the logo image itself, so they follow its shape.
-export function LogoFrost({ src }) {
-  const { winter } = useTheme();
-  if (!winter) return null;
-  const style = { '--logo-src': `url(${src})` };
-  return (
-    <span className="logo-frost" style={style} aria-hidden="true">
-      <span className="logo-frost-sheen" />
-      <span className="logo-frost-snow" />
-    </span>
   );
 }
