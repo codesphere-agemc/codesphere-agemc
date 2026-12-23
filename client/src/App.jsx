@@ -11,6 +11,7 @@ import {
 
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NoticeProvider } from './context/NoticeContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 import VideoBackground from './components/VideoBackground';
 import BadgeCelebration from './components/BadgeCelebration';
@@ -353,12 +354,14 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
 
-      <AuthProvider>
-        <NoticeProvider>
-          <AppRoutes />
-          <BadgeCelebration />
-        </NoticeProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <NoticeProvider>
+            <AppRoutes />
+            <BadgeCelebration />
+          </NoticeProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }
