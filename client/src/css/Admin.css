@@ -222,7 +222,7 @@
   background: linear-gradient(
     180deg,
     #f47755,
-    #d94324
+    var(--gold-deep, #D94324)
   );
 
   border-radius: 0 4px 4px 0;
@@ -774,7 +774,7 @@
 
   transform: translateY(-1px);
 
-  box-shadow: 0 5px 13px rgba(217, 67, 36, 0.2);
+  box-shadow: 0 5px 13px color-mix(in srgb, var(--gold-deep, #D94324) calc(0.2 * 100%), transparent);
 }
 
 /* =========================================================
@@ -824,7 +824,7 @@
   color: var(--admin-primary);
   background: #ffffff;
 
-  box-shadow: 0 2px 8px rgba(217, 67, 36, 0.09);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold-deep, #D94324) calc(0.09 * 100%), transparent);
 }
 
 .admin-event-tab i {
@@ -2444,7 +2444,7 @@
 
 .admin-tool:hover {
   transform: translateY(-2px);
-  border-color: #F05A36;
+  border-color: var(--gold, #F05A36);
   color: #10243A;
 }
 
@@ -2456,7 +2456,7 @@
   height: 42px;
   border-radius: 12px;
   background: #FFF1EC;
-  color: #F05A36;
+  color: var(--gold, #F05A36);
   font-size: 1.2rem;
 }
 

@@ -2,7 +2,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import logo from '../assets/logo.png';
+import winterLogo from '../assets/CodeSphere Winter Logo.png';
 import NotificationBell from './NotificationBell';
 import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
@@ -132,6 +134,8 @@ const Navbar = () => {
   const menuToggleRef = useRef(null);
 
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const activeLogo = theme === 'winter' ? winterLogo : logo;
 
   const isAuthenticated = Boolean(user);
   const isAdmin = user?.role?.toLowerCase() === 'admin';
@@ -422,7 +426,7 @@ const Navbar = () => {
             }}
           >
             <img
-              src={logo}
+              src={activeLogo}
               alt="CodeSphere Logo"
               className="navbar-logo-img"
             />
@@ -466,6 +470,18 @@ const Navbar = () => {
 
           <div className="desktop-navigation d-none d-lg-flex">
             <ul className="navbar-nav align-items-center">
+              <li className="nav-item me-2">
+                <button
+                  type="button"
+                  className="theme-toggle-btn"
+                  onClick={toggleTheme}
+                  title={theme === 'winter' ? 'Switch to Original Theme' : 'Switch to Winter Snowfall Theme'}
+                  aria-label={theme === 'winter' ? 'Switch to Original Theme' : 'Switch to Winter Snowfall Theme'}
+                >
+                  <i className={`bi ${theme === 'winter' ? 'bi-snow' : 'bi-sun'}`} aria-hidden="true" />
+                  <span>{theme === 'winter' ? 'Winter' : 'Default'}</span>
+                </button>
+              </li>
               {isAuthenticated && (
                 <li className="nav-item">
                   <NotificationBell />
@@ -508,7 +524,7 @@ const Navbar = () => {
               });
             }}
           >
-            <img src={logo} alt="CodeSphere Logo" />
+            <img src={activeLogo} alt="CodeSphere Logo" />
           </Link>
 
           <button

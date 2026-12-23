@@ -4,7 +4,7 @@
 
 .ig-section {
   --ig-navy: #10243A;
-  --ig-orange: #F05A36;
+  --ig-orange: var(--gold, #F05A36);
   --ig-muted: #617287;
   --ig-line: rgba(16, 36, 58, .12);
   padding: 70px 0 30px;
@@ -39,8 +39,8 @@
   transition: border-color .2s ease, transform .2s ease, background .2s ease;
 }
 
-.ig-step-list button:hover { transform: translateX(3px); border-color: rgba(240, 90, 54, .4); }
-.ig-step-list button.active { border-color: var(--ig-orange); background: #FFF6F2; box-shadow: 0 8px 20px rgba(240, 90, 54, .12); }
+.ig-step-list button:hover { transform: translateX(3px); border-color: color-mix(in srgb, var(--gold, #F05A36) calc(.4 * 100%), transparent); }
+.ig-step-list button.active { border-color: var(--ig-orange); background: #FFF6F2; box-shadow: 0 8px 20px color-mix(in srgb, var(--gold, #F05A36) calc(.12 * 100%), transparent); }
 
 .ig-step-num {
   display: grid;
@@ -64,7 +64,7 @@
   overflow: hidden;
   border: 1px solid var(--ig-line);
   border-radius: 22px;
-  background: radial-gradient(circle at 100% 0%, rgba(240, 90, 54, .1), transparent 45%), #fff;
+  background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--gold, #F05A36) calc(.1 * 100%), transparent), transparent 45%), #fff;
   box-shadow: 0 16px 40px rgba(16, 36, 58, .07);
   animation: ig-in .35s ease;
 }
@@ -76,8 +76,8 @@
   height: 54px;
   margin-bottom: 12px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #F05A36, #FF8568);
-  box-shadow: 0 10px 22px rgba(240, 90, 54, .3);
+  background: linear-gradient(135deg, var(--gold, #F05A36), var(--gold-light, #FF8568));
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--gold, #F05A36) calc(.3 * 100%), transparent);
   color: #fff;
   font-size: 1.5rem;
 }
@@ -87,7 +87,7 @@
 .ig-step-panel > p { max-width: 640px; color: #33475B; font-size: 1.02rem; }
 
 .ig-example { margin-top: 16px; padding: 14px 16px; border-left: 4px solid var(--ig-orange); border-radius: 12px; background: #0E1B2B; color: #E2E8F0; }
-.ig-example > span { display: inline-flex; gap: 6px; color: #FF8568; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.ig-example > span { display: inline-flex; gap: 6px; color: var(--gold-light, #FF8568); font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .ig-example p { margin: 6px 0 0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9rem; white-space: pre-wrap; }
 
 .ig-step-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; }
@@ -107,7 +107,7 @@
 }
 
 .ig-step-nav button:disabled { opacity: .4; }
-.ig-step-nav .primary, .ig-btn.primary { border-color: transparent; background: var(--ig-orange); color: #fff; box-shadow: 0 8px 18px rgba(240, 90, 54, .25); }
+.ig-step-nav .primary, .ig-btn.primary { border-color: transparent; background: var(--ig-orange); color: #fff; box-shadow: 0 8px 18px color-mix(in srgb, var(--gold, #F05A36) calc(.25 * 100%), transparent); }
 .ig-step-nav .primary:hover, .ig-btn.primary:hover { color: #fff; filter: brightness(1.06); transform: translateY(-1px); }
 .ig-btn:hover { color: var(--ig-navy); }
 
@@ -171,7 +171,7 @@
 .ig-comment-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px !important; color: #59636E !important; font-size: .82rem; }
 .ig-comment-head strong { color: #1F2328; }
 .ig-role { padding: 0 8px; border: 1px solid #D0D7DE; border-radius: 999px; font-size: .72rem; }
-.ig-role.maint { border-color: #F05A36; color: #F05A36; }
+.ig-role.maint { border-color: var(--gold, #F05A36); color: var(--gold, #F05A36); }
 .ig-event { display: flex; align-items: center; gap: 6px; margin-top: 8px !important; padding-top: 8px; border-top: 1px dashed #D0D7DE; color: #59636E !important; font-size: .82rem; }
 .ig-event.closed { color: #8250DF !important; font-weight: 600; }
 
@@ -224,7 +224,7 @@
 /* Auto-advancing walkthrough */
 .ig-step-panel { min-width: 0; padding-top: calc(clamp(20px, 3vw, 32px) + 4px); }
 .ig-progress { position: absolute; top: 0; right: 0; left: 0; height: 4px; background: #EDF2F7; }
-.ig-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #F05A36, #F2B01E); }
+.ig-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--gold, #F05A36), #F2B01E); }
 .ig-progress span.running { animation: ig-progress linear forwards; }
 @keyframes ig-progress { from { width: 0; } to { width: 100%; } }
 

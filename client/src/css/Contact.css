@@ -49,7 +49,7 @@
 .contact-form-label {
   display: inline-block;
   margin-bottom: 14px;
-  color: #f05a36;
+  color: var(--gold, #F05A36);
   font-size: .7rem;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -89,10 +89,10 @@
   height: 44px;
   flex: 0 0 44px;
   place-items: center;
-  border: 1px solid rgba(240, 90, 54, .15);
+  border: 1px solid color-mix(in srgb, var(--gold, #F05A36) calc(.15 * 100%), transparent);
   border-radius: 13px;
   background: #fff4f0;
-  color: #f05a36;
+  color: var(--gold, #F05A36);
   font-size: 1.1rem;
 }
 
@@ -124,12 +124,12 @@
 }
 
 .contact-info-link:hover {
-  color: #f05a36;
+  color: var(--gold, #F05A36);
   text-decoration: underline;
 }
 
 .contact-info-link:focus-visible {
-  outline: 2px solid #f05a36;
+  outline: 2px solid var(--gold, #F05A36);
   outline-offset: 4px;
   border-radius: 3px;
 }
@@ -151,7 +151,7 @@
 }
 
 .contact-info-footer i {
-  color: #f05a36;
+  color: var(--gold, #F05A36);
 }
 
 .contact-form-heading {
@@ -210,8 +210,8 @@
 
 .contact-field input:focus,
 .contact-field textarea:focus {
-  border-color: #f05a36;
-  box-shadow: 0 0 0 3px rgba(240, 90, 54, .1);
+  border-color: var(--gold, #F05A36);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold, #F05A36) calc(.1 * 100%), transparent);
 }
 
 .contact-field textarea {

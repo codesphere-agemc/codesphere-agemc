@@ -300,7 +300,7 @@
   left: 0;
   width: 3px;
   border-radius: 0 4px 4px 0;
-  background: linear-gradient(180deg, #f47755, #d94324);
+  background: linear-gradient(180deg, #f47755, var(--gold-deep, #D94324));
   content: "";
 }
 

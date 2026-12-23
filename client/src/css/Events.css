@@ -8,8 +8,8 @@
 .events-page {
   --event-bg: #f1f7fc;
   --event-card: #ffffff;
-  --event-accent: #f05a36;
-  --event-accent-dark: #d94324;
+  --event-accent: var(--gold, var(--gold, #F05A36));
+  --event-accent-dark: var(--gold-deep, var(--gold-deep, #D94324));
   --event-text: #153653;
   --event-muted: #526b81;
   --event-border: #e1eaf2;
@@ -68,7 +68,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #f05a36;
+  color: var(--gold, var(--gold, #F05A36));
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -79,7 +79,7 @@
   width: 28px;
   height: 2px;
   border-radius: 2px;
-  background: #f05a36;
+  background: var(--gold, var(--gold, #F05A36));
 }
 
 .events-title,
@@ -264,7 +264,7 @@
   background:
     radial-gradient(
       ellipse at 50% 40%,
-      rgba(240, 90, 54, 0.1),
+      color-mix(in srgb, var(--gold, var(--gold, #F05A36)) calc(0.1 * 100%), transparent),
       transparent 65%
     ),
     linear-gradient(135deg, #edf4fa, #ffffff);
@@ -303,7 +303,7 @@
   margin-bottom: 10px;
   padding: 5px 9px;
   overflow: hidden;
-  border: 1px solid rgba(240, 90, 54, 0.18);
+  border: 1px solid color-mix(in srgb, var(--gold, var(--gold, #F05A36)) calc(0.18 * 100%), transparent);
   border-radius: 6px;
   background: #fff3ee;
   color: #b9361d;
@@ -424,7 +424,7 @@
   font-size: 0.88rem;
   font-weight: 800;
   text-decoration: none;
-  box-shadow: 0 6px 16px rgba(240, 90, 54, 0.16);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--gold, var(--gold, #F05A36)) calc(0.16 * 100%), transparent);
   transition:
     transform 0.2s ease,
     background-color 0.2s ease,
@@ -436,7 +436,7 @@
   border-color: var(--event-accent-dark);
   background: var(--event-accent-dark);
   color: #ffffff;
-  box-shadow: 0 9px 22px rgba(217, 67, 36, 0.2);
+  box-shadow: 0 9px 22px color-mix(in srgb, var(--gold-deep, var(--gold-deep, #D94324)) calc(0.2 * 100%), transparent);
 }
 
 .events-view-all-link:focus-visible {
@@ -586,7 +586,7 @@
 
 .events-category-select:focus {
   border-color: var(--event-accent);
-  box-shadow: 0 0 0 3px rgba(240, 90, 54, 0.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold, var(--gold, #F05A36)) calc(0.12 * 100%), transparent);
 }
 
 .events-category-arrow {

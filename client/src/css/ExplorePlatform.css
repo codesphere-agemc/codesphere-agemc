@@ -58,7 +58,7 @@
   left: 10%;
   width: 45%;
   height: 60%;
-  background: #f05a36;
+  background: var(--gold, #F05A36);
   opacity: 0.35;
   animation-duration: 22s;
 }
@@ -115,7 +115,7 @@
 }
 
 .explore-head h2 span {
-  background: linear-gradient(90deg, #ff8568, #ffb36b 35%, var(--accent) 100%);
+  background: linear-gradient(90deg, var(--gold-light, #FF8568), #ffb36b 35%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -206,8 +206,8 @@
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  background: radial-gradient(circle, #ff8568, #f05a36 45%, transparent 70%);
-  box-shadow: 0 0 60px #f05a36;
+  background: radial-gradient(circle, var(--gold-light, #FF8568), var(--gold, #F05A36) 45%, transparent 70%);
+  box-shadow: 0 0 60px var(--gold, #F05A36);
   transform: translate(-50%, -50%);
 }
 
@@ -327,7 +327,7 @@
 
 .explore-quest:hover::before,
 .explore-quest:focus-visible::before {
-  background: conic-gradient(from var(--explore-spin), var(--accent), #ff8568, transparent 40%, var(--accent));
+  background: conic-gradient(from var(--explore-spin), var(--accent), var(--gold-light, #FF8568), transparent 40%, var(--accent));
   animation: explore-spin 2.4s linear infinite;
 }
 
@@ -385,7 +385,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #f05a36, var(--accent));
+  background: linear-gradient(90deg, var(--gold, #F05A36), var(--accent));
   box-shadow: 0 0 12px var(--accent);
   transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -420,7 +420,7 @@
   height: 42px;
   place-items: center;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(240, 90, 54, 0.3), rgba(124, 92, 255, 0.3));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold, #F05A36) calc(0.3 * 100%), transparent), rgba(124, 92, 255, 0.3));
   color: #ffd2c4;
   font-size: 18px;
 }
