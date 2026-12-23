@@ -40,6 +40,28 @@ Start a new Claude Code session, or run `/reload`, to load them.
 | ux-researcher-designer | Personas, journey maps and usability test plans | alirezarezvani/claude-skills | MIT |
 | design-qa | Final checks on a rendered screen before shipping | alirezarezvani/claude-skills | MIT |
 
+## Animation and 3D
+
+| Skill | Use it for | Source | License |
+|---|---|---|---|
+| gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-utils | GSAP tweens, timelines, scroll-driven animation, plugins and helpers | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) (official) | MIT |
+| gsap-react, gsap-frameworks | GSAP in React (`useGSAP`, cleanup), Vue, Nuxt and Svelte | greensock/gsap-skills | MIT |
+| gsap-performance | Keeping GSAP animation smooth | greensock/gsap-skills | MIT |
+| threejs-fundamentals, threejs-geometry, threejs-materials, threejs-textures, threejs-lighting | Three.js scenes, meshes, materials and lights | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT |
+| threejs-animation, threejs-shaders, threejs-postprocessing | Skeletal and morph animation, GLSL shaders, effects | CloudAI-X/threejs-skills | MIT |
+| threejs-loaders, threejs-exporters, threejs-asset-pipeline | Loading and exporting models, preparing assets | CloudAI-X/threejs-skills | MIT |
+| threejs-interaction, threejs-labels, threejs-audio, threejs-physics, threejs-webxr | Picking and controls, HTML labels, positional audio, physics, VR/AR | CloudAI-X/threejs-skills | MIT |
+| threejs-performance | Frame rate and avoiding WebGL memory leaks | CloudAI-X/threejs-skills | MIT |
+| threejs-react-three-fiber | Three.js through React Three Fiber | CloudAI-X/threejs-skills | MIT |
+| threejs-webgl, react-three-fiber, babylonjs-engine, playcanvas-engine, aframe-webxr | 3D engines and WebXR | [freshtechbro/claudedesignskills](https://github.com/freshtechbro/claudedesignskills) | MIT |
+| motion-framer, react-spring-physics, animejs, lottie-animations, rive-interactive | UI motion libraries: Motion (Framer Motion), React Spring, Anime.js, Lottie, Rive | freshtechbro/claudedesignskills | MIT |
+| locomotive-scroll, scroll-reveal-libraries, barba-js | Smooth scrolling, scroll reveals, page transitions | freshtechbro/claudedesignskills | MIT |
+| lightweight-3d-effects, pixijs-2d, spline-interactive | Light 3D effects (Zdog, Vanta), 2D WebGL, Spline scenes | freshtechbro/claudedesignskills | MIT |
+| blender-web-pipeline, substance-3d-texturing | Getting Blender and Substance assets onto the web | freshtechbro/claudedesignskills | MIT |
+| animated-component-libraries, modern-web-design, web3d-integration-patterns | Animated component kits, design trends, mixing DOM and WebGL | freshtechbro/claudedesignskills | MIT |
+
+freshtechbro also has its own `gsap-scrolltrigger` and `skill-creator`. They're left out here because the official GSAP skill and Anthropic's built-in skill-creator already cover them, and the duplicate names would clash.
+
 Each folder keeps its original license file. Copied in December 2026; check the source repos for newer versions.
 
 ## Before you use them
