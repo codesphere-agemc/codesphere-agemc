@@ -127,3 +127,18 @@ export function FestiveGreeting() {
     </div>
   );
 }
+
+// Frost on the CodeSphere logo (whole Winter theme, not only Christmas):
+// snow lying along the top edge of every letter, plus an icy shimmer. Both
+// layers are masked with the logo image itself, so they follow its shape.
+export function LogoFrost({ src }) {
+  const { winter } = useTheme();
+  if (!winter) return null;
+  const style = { '--logo-src': `url(${src})` };
+  return (
+    <span className="logo-frost" style={style} aria-hidden="true">
+      <span className="logo-frost-sheen" />
+      <span className="logo-frost-snow" />
+    </span>
+  );
+}

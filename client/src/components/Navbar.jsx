@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo.png';
 import NotificationBell from './NotificationBell';
 import ThemeToggle from './ThemeToggle';
-import { FairyLights, SantaHat } from './Festive';
+import { FairyLights, LogoFrost, SantaHat } from './Festive';
 import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
 
@@ -428,6 +428,7 @@ const Navbar = () => {
               alt="CodeSphere Logo"
               className="navbar-logo-img"
             />
+            <LogoFrost src={logo} />
             <SantaHat />
           </Link>
 

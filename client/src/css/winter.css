@@ -531,3 +531,338 @@
 [data-theme="winter"] .os-floating-symbol { background: linear-gradient(145deg, #fff, #DDF0F6); }
 [data-theme="winter"] .apt-lb-me a { color: var(--gold); }
 [data-theme="winter"] .profile-photo-modal-preview { background: #E8F4F9; color: var(--gold); }
+:root[data-theme="winter"] {
+  --w-snowcap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath fill='%23a9d4ea' d='M0 9 C8 3 20 2 30 7 C40 2 52 1 60 7 C70 3 82 2 90 8 C100 3 112 3 120 9 L120 11 C117 11 116 16 114 16 C112 16 112 12 109 11 L86 11 C83 12 84 17.5 81 17.5 C78 17.5 79 12 76 11 L42 11 C39 12 40 14.5 38 14.5 C36 14.5 36 12 33 11 L0 11 Z'/%3E%3Cpath fill='%23ffffff' d='M0 8 C8 2 20 1 30 6 C40 1 52 0 60 6 C70 2 82 1 90 7 C100 2 112 2 120 8 L120 10 C117 10 116 15 114 15 C112 15 112 11 109 10 L86 10 C83 11 84 16.5 81 16.5 C78 16.5 79 11 76 10 L42 10 C39 11 40 13.5 38 13.5 C36 13.5 36 11 33 10 L0 10 Z'/%3E%3C/svg%3E");
+  --w-icicles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath fill='%23dff4fd' d='M0 0 H60 V2 H0Z'/%3E%3Cpath fill='%23cfeefb' d='M4 1 L7 13 L10 1Z M18 1 L20 8 L22 1Z M30 1 L33.5 15 L37 1Z M47 1 L49 9 L51 1Z'/%3E%3Cpath fill='%23ffffff' opacity='.85' d='M6 1 L7 9 L8 1Z M32 1 L33.5 11 L34.5 1Z'/%3E%3C/svg%3E");
+  --w-drift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='%23e3f2fc' d='M0 34 C180 8 300 58 480 34 C660 12 780 56 960 32 C1140 10 1260 48 1440 26 L1440 80 L0 80Z'/%3E%3Cpath fill='%23ffffff' d='M0 54 C200 30 320 70 520 50 C720 32 840 70 1040 48 C1220 30 1330 60 1440 46 L1440 80 L0 80Z'/%3E%3C/svg%3E");
+  --w-hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%23a9cfe6' d='M0 120 C240 70 420 140 640 104 C860 66 1060 132 1440 84 L1440 240 L0 240Z'/%3E%3Cg transform='translate(90 78) scale(0.9)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%2324556b' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23e9f6fd' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(130 92) scale(0.7)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%2324556b' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23e9f6fd' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(390 70) scale(1)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%2324556b' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23e9f6fd' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(430 86) scale(0.75)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%2324556b' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23e9f6fd' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(1010 62) scale(1)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%2324556b' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23e9f6fd' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(1060 78) scale(0.8)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%2324556b' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23e9f6fd' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(1300 70) scale(0.95)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%2324556b' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23e9f6fd' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(1340 88) scale(0.7)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%2324556b' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23e9f6fd' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cpath fill='%23dceffa' d='M0 170 C260 120 520 196 760 160 C1000 124 1200 186 1440 146 L1440 240 L0 240Z'/%3E%3Cg transform='translate(200 120) scale(1.3)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%23123a4a' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23ffffff' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(255 140) scale(1)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%23123a4a' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23ffffff' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(700 138) scale(1.2)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%23123a4a' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23ffffff' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(1180 118) scale(1.35)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%23123a4a' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23ffffff' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cg transform='translate(1235 138) scale(1.05)'%3E%3Crect x='-3' y='52' width='6' height='10' fill='%233b2a20'/%3E%3Cpath fill='%23123a4a' d='M0 0 L-14 22 H-7 L-20 40 H-10 L-24 56 H24 L10 40 H20 L7 22 H14Z'/%3E%3Cpath fill='%23ffffff' d='M0 0 L-7 11 Q0 8 7 11Z M-7 22 L-12 30 Q0 26 12 30 L7 22 Q0 25 -7 22Z M-10 40 L-16 48 Q0 44 16 48 L10 40 Q0 43 -10 40Z'/%3E%3C/g%3E%3Cpath fill='%23ffffff' d='M0 206 C300 180 560 226 820 200 C1080 176 1260 214 1440 196 L1440 240 L0 240Z'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   Snow and frost everywhere (Winter theme)
+   ============================================================ */
+
+/* ---------- Pages: a little more colour in the frost ---------- */
+:root[data-theme="winter"] {
+  --w-page-bg:
+    radial-gradient(1100px 520px at 88% -8%, rgba(124, 140, 248, .18), transparent 60%),
+    radial-gradient(900px 480px at -8% 8%, rgba(43, 230, 200, .16), transparent 60%),
+    radial-gradient(900px 600px at 100% 100%, rgba(240, 160, 210, .12), transparent 60%),
+    linear-gradient(180deg, #EEF7FD 0%, #E2EEFA 100%);
+}
+
+/* ---------- Snow caps on cards and boxes ---------- */
+[data-theme="winter"] :is(.published-event-card, .hx-card, .hx-panel, .apt-cat, .apt-stat, .team-member-slide) {
+  position: relative;
+}
+
+[data-theme="winter"] :is(.card, .apt-panel, .apt-qcard, .forum-card, .hk-card, .mat-card, .news-card,
+  .pe-card, .ph-card, .ph-guided, .rc-card, .rec-card, .ru-card, .profile-section-card,
+  .dashboard-stat-card, .published-event-card, .about-feature-card, .team-member-slide, .hx-card, .hx-panel,
+  .admin-stat-card, .apt-cat, .apt-stat, .auth-card)::before {
+  content: "";
+  position: absolute;
+  inset: -3px 8px auto;
+  z-index: 3;
+  height: 16px;
+  background: var(--w-snowcap) repeat-x 0 0 / 120px 18px;
+  filter: drop-shadow(0 0 .5px rgba(20, 70, 110, .45)) drop-shadow(0 1.5px 2px rgba(20, 60, 100, .3));
+  pointer-events: none;
+}
+
+/* ---------- Frozen buttons: snow on top, frost inside ---------- */
+[data-theme="winter"] .auth-submit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-theme="winter"] :is(.btn-gold, .btn-primary, .hero-btn-primary, .auth-submit,
+    [class*="btn-primary"], [class*="-btn"].primary,
+    a[class$="-cta"], button[class$="-cta"], a[class*="-cta "], button[class*="-cta "]):not(:disabled):not(.disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .5),
+    inset 0 -10px 16px -12px rgba(191, 247, 238, .85),
+    0 6px 16px rgba(8, 80, 110, .22);
+}
+
+[data-theme="winter"] :is(.btn-gold, .btn-primary, .hero-btn-primary, .auth-submit,
+    [class*="btn-primary"], [class*="-btn"].primary,
+    a[class$="-cta"], button[class$="-cta"], a[class*="-cta "], button[class*="-cta "]):not(:disabled):not(.disabled)::before {
+  content: "";
+  position: absolute;
+  inset: 0 5% auto;
+  z-index: 2;
+  height: 8px;
+  background: var(--w-snowcap) repeat-x 0 -1px / 54px 8px;
+  filter: drop-shadow(0 1px 1px rgba(10, 40, 70, .25));
+  pointer-events: none;
+}
+
+[data-theme="winter"] :is(.btn-gold, .btn-primary, .hero-btn-primary, .auth-submit,
+    [class*="btn-primary"], [class*="-btn"].primary,
+    a[class$="-cta"], button[class$="-cta"], a[class*="-cta "], button[class*="-cta "]):not(:disabled):not(.disabled):is(:hover, :focus-visible) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    inset 0 -12px 18px -12px rgba(191, 247, 238, 1),
+    0 10px 26px rgba(14, 165, 183, .32),
+    0 0 0 3px rgba(43, 230, 200, .2),
+    0 0 22px rgba(124, 140, 248, .3);
+}
+
+/* ---------- Navbar "Sign In": a moving aurora ---------- */
+[data-theme="winter"] :is(.navbar-login-button, .mobile-menu-join).btn-gold {
+  border-color: rgba(191, 247, 238, .55);
+  background: linear-gradient(115deg, #065E69 0%, #0A7F8F 22%, #3B5BDB 48%, #6D4FD8 66%, #0A7F8F 84%, #065E69 100%) 0 50% / 320% 100%;
+  animation: w-aurora-shift 9s ease-in-out infinite alternate;
+}
+
+[data-theme="winter"] :is(.navbar-login-button, .mobile-menu-join).btn-gold:is(:hover, :focus-visible) {
+  animation-duration: 2.4s;
+}
+
+[data-theme="winter"] :is(.navbar-login-button, .mobile-menu-join).btn-gold:hover .bi {
+  display: inline-block;
+  animation: w-wiggle .6s ease-in-out;
+}
+
+@keyframes w-aurora-shift {
+  from { background-position: 0 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes w-wiggle {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-14deg); }
+  60% { transform: rotate(10deg); }
+}
+
+/* ---------- CodeSphere logo: frosted ---------- */
+[data-theme="winter"] .navbar-logo-img {
+  filter: drop-shadow(0 0 6px rgba(127, 231, 245, .45));
+}
+
+.logo-frost {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Outlines the snow so it also reads on the light navbar. */
+  filter: drop-shadow(0 0 .6px rgba(30, 80, 120, .55)) drop-shadow(0 1px 1px rgba(30, 80, 120, .25));
+}
+
+.logo-frost-sheen,
+.logo-frost-snow {
+  position: absolute;
+  inset: 0;
+}
+
+/* An icy tint on the letters with a light streak passing over them. */
+.logo-frost-sheen {
+  background:
+    linear-gradient(105deg, transparent 40%, rgba(235, 252, 255, .95) 50%, transparent 60%) 120% 0 / 260% 100% no-repeat,
+    linear-gradient(180deg, rgba(200, 244, 255, .55), rgba(200, 244, 255, 0) 60%);
+  -webkit-mask: var(--logo-src) left center / contain no-repeat;
+  mask: var(--logo-src) left center / contain no-repeat;
+  animation: logo-sheen 6s ease-in-out 1s infinite;
+}
+
+/* Snow lying on top of every letter: the logo shifted up, minus the logo. */
+.logo-frost-snow {
+  background: linear-gradient(180deg, #ffffff 55%, #d7eefa);
+  -webkit-mask-image: var(--logo-src), var(--logo-src);
+  mask-image: var(--logo-src), var(--logo-src);
+  -webkit-mask-size: contain, contain;
+  mask-size: contain, contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 calc(50% - 2.5px), 0 50%;
+  mask-position: 0 calc(50% - 2.5px), 0 50%;
+  /* Not on the small "coding community" line under the name. */
+  clip-path: inset(0 0 37% 0);
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+}
+
+@keyframes logo-sheen {
+  0%, 55% { background-position: 120% 0, 0 0; }
+  85%, 100% { background-position: -20% 0, 0 0; }
+}
+
+/* ============================================================
+   Home page below the hero: a colourful winter day
+   ============================================================ */
+[data-theme="winter"] .hero-section.hx::after {
+  background: linear-gradient(180deg, transparent, rgba(215, 236, 251, .0) 40%, rgba(215, 236, 251, .95));
+}
+
+[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Room for the snowdrift along the bottom. */
+[data-theme="winter"] .ru { padding-bottom: 64px; }
+[data-theme="winter"] .team-section { padding-bottom: 76px; }
+
+/* Ice-blue morning sky. */
+[data-theme="winter"] .ru {
+  background:
+    var(--w-drift) bottom / 100% 56px no-repeat,
+    linear-gradient(180deg, #D7ECFB 0%, #E2EAFF 100%);
+}
+
+[data-theme="winter"] .explore { background: linear-gradient(180deg, #E2EAFF, #E6E5FF); }
+
+/* Violet twilight. */
+[data-theme="winter"] .events-section {
+  background:
+    var(--w-drift) bottom / 100% 56px no-repeat,
+    linear-gradient(180deg, #E6E5FF 0%, #EADFFD 100%);
+}
+
+/* Mint aurora. */
+[data-theme="winter"] .about-section {
+  background:
+    var(--w-drift) bottom / 100% 56px no-repeat,
+    linear-gradient(180deg, #DDF3F7 0%, #D6F4EC 100%);
+}
+
+/* Rose dawn. */
+[data-theme="winter"] .team-section {
+  background:
+    var(--w-drift) bottom / 100% 56px no-repeat,
+    linear-gradient(180deg, #F1E6F8 0%, #DFE9FF 100%);
+}
+
+/* Drifting aurora glows behind each section's content. */
+[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::before,
+[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: -1;
+  width: 460px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .55;
+  pointer-events: none;
+  will-change: transform;
+  animation: w-glow-drift 18s ease-in-out infinite alternate;
+}
+
+[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::before { top: -60px; right: -80px; left: auto; bottom: auto; }
+[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::after { bottom: 10px; left: -120px; right: auto; top: auto; animation-delay: -9s; }
+
+[data-theme="winter"] .ru::before { background: #5FE3D0; }
+[data-theme="winter"] .ru::after { background: #9AA8FF; }
+[data-theme="winter"] .events-section::before { background: #B79CFF; }
+[data-theme="winter"] .events-section::after { background: #7FD8F5; }
+[data-theme="winter"] .about-section::before { background: #63E6C4; }
+[data-theme="winter"] .about-section::after { background: #8FC4FF; }
+[data-theme="winter"] .team-section::before { background: #F6A8D2; }
+[data-theme="winter"] .team-section::after { background: #A6B4FF; }
+
+@keyframes w-glow-drift {
+  from { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(70px, 30px) scale(1.15); }
+  to { transform: translate(-30px, 50px) scale(.95); }
+}
+
+/* ============================================================
+   Sign-in, register and reset-password: a snowy night
+   ============================================================ */
+[data-theme="winter"] .auth-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    var(--w-hills) center bottom / 100% clamp(150px, 26vh, 260px) no-repeat,
+    radial-gradient(2px 2px at 12% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 32% 8%, #fff, transparent),
+    radial-gradient(2px 2px at 58% 14%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 76% 6%, #fff, transparent),
+    radial-gradient(2px 2px at 90% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 44% 30%, #fff, transparent),
+    linear-gradient(180deg, #070B18 0%, #0F2238 50%, #1B4A6E 100%);
+}
+
+/* Aurora curtains moving slowly across the sky. */
+[data-theme="winter"] .auth-page::before,
+[data-theme="winter"] .auth-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -10%;
+  width: 70%;
+  height: 55%;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .55;
+  pointer-events: none;
+  will-change: transform;
+}
+
+[data-theme="winter"] .auth-page::before {
+  left: -10%;
+  background: radial-gradient(closest-side, #2BE6C8, rgba(26, 167, 200, .5) 55%, transparent);
+  animation: w-curtain 16s ease-in-out infinite alternate;
+}
+
+[data-theme="winter"] .auth-page::after {
+  right: -15%;
+  background: radial-gradient(closest-side, #7C8CF8, rgba(190, 120, 240, .45) 55%, transparent);
+  animation: w-curtain 20s ease-in-out -6s infinite alternate-reverse;
+}
+
+@keyframes w-curtain {
+  from { transform: translate(0, 0) rotate(-6deg) scaleX(1); }
+  to { transform: translate(18%, 6%) rotate(6deg) scaleX(1.2); }
+}
+
+[data-theme="winter"] .auth-card {
+  position: relative;
+  overflow: visible;
+  border-color: rgba(191, 247, 238, .55);
+  background: rgba(255, 255, 255, .93);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(191, 247, 238, .25), 0 0 50px rgba(43, 230, 200, .18);
+}
+
+/* A deeper snow cap on the sign-in box, and icicles under it. */
+[data-theme="winter"] .auth-card::before {
+  inset: -9px 14px auto;
+  height: 22px;
+  background-size: 150px 22px;
+}
+
+[data-theme="winter"] .auth-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 26px -14px;
+  height: 16px;
+  background: var(--w-icicles) repeat-x 0 0 / 60px 16px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+  pointer-events: none;
+}
+
+[data-theme="winter"] .auth-brand {
+  text-shadow: 0 0 12px rgba(127, 231, 245, .55);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section, .auth-page)::before,
+  [data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section, .auth-page)::after,
+  [data-theme="winter"] :is(.navbar-login-button, .mobile-menu-join).btn-gold,
+  .logo-frost-sheen {
+    animation: none;
+  }
+}
+
+/* Home page snow fades in once the hero scrolls away. */
+.winter-snow-layer { transition: opacity .6s ease; }
+.winter-snow-layer.is-hidden { opacity: 0; }
