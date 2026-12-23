@@ -57,7 +57,7 @@
 .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link:hover,
 .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link:focus-visible,
 .codesphere-navbar.navbar-on-dark .desktop-navigation .nav-link.active {
-  color: #FF8A65;
+  color: var(--warm-ff8a65);
 }
 
 .codesphere-navbar.navbar-on-dark .navbar-logo-img {
@@ -93,7 +93,7 @@
 .desktop-navigation .nav-link:hover,
 .desktop-navigation .nav-link:focus-visible,
 .desktop-navigation .nav-link.active {
-  color: #D94324;
+  color: var(--gold-deep);
 }
 
 .desktop-navigation .nav-link::after {
@@ -103,7 +103,7 @@
   left: 0;
   height: 2px;
   border-radius: 2px;
-  background: #F05A36;
+  background: var(--gold);
   content: "";
   transform: scaleX(0);
   transform-origin: left;
@@ -253,7 +253,7 @@
   width: 40px;
   height: 40px;
   background: #FDF1E8;
-  color: #D94324;
+  color: var(--gold-deep);
 }
 
 .profile-dropdown-user-info,
@@ -318,11 +318,11 @@
 
 .profile-dropdown-link:hover {
   background: #F4F7FA;
-  color: #D94324;
+  color: var(--gold-deep);
 }
 
 .profile-dropdown-link:hover > i:first-child {
-  color: #D94324;
+  color: var(--gold-deep);
 }
 
 .profile-link-arrow {
@@ -458,7 +458,7 @@
 }
 
 .mobile-menu-close:focus-visible {
-  outline: 2px solid #D94324;
+  outline: 2px solid var(--gold-deep);
   outline-offset: 4px;
 }
 
@@ -510,19 +510,19 @@
 
 .mobile-menu-links a:hover,
 .mobile-menu-links a.active {
-  color: #D94324;
+  color: var(--gold-deep);
   background: #FFF4F0;
   border-color: #FBE5DE;
 }
 
 .mobile-menu-links a.active .mobile-menu-number {
   background: #FFE5DC;
-  color: #D94324;
+  color: var(--gold-deep);
   font-weight: 800;
 }
 
 .mobile-menu-links a.active > i {
-  color: #D94324;
+  color: var(--gold-deep);
 }
 
 .mobile-menu-number {
@@ -607,7 +607,7 @@
 }
 
 .mobile-account-link:hover {
-  color: #D94324;
+  color: var(--gold-deep);
 }
 
 .mobile-logout-link {
@@ -701,7 +701,7 @@
 
 .navbar-dropdown-item:hover {
   background: #FFF1ED;
-  color: #E34D30;
+  color: var(--warm-e34d30);
 }
 
 .navbar-dropdown-logout {
@@ -889,8 +889,8 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: #FFF1EC;
-  color: #F05A36;
+  background: var(--warm-fff1ec);
+  color: var(--gold);
   font-size: 1rem;
 }
 
@@ -955,7 +955,7 @@
   padding: 0 5px;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: #F05A36;
+  background: var(--gold);
   color: #fff;
   font-size: .66rem;
   font-weight: 800;
@@ -995,7 +995,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #F05A36;
+  color: var(--gold);
   font-size: .8rem;
   font-weight: 700;
 }
@@ -1034,7 +1034,7 @@
 }
 
 .notif-item.is-unread {
-  background: #FFF6F2;
+  background: var(--warm-fff6f2);
 }
 
 .notif-item.is-unread:hover {
@@ -1091,7 +1091,7 @@
 
 .notif-list a > i {
   flex-shrink: 0;
-  color: #F05A36;
+  color: var(--gold);
   font-size: 1.05rem;
 }
 
@@ -1134,3 +1134,58 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-group-menu { animation: none; }
 }
+
+/* Winter theme switch (components/ThemeToggle.jsx), styled like the bell. */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(16, 36, 58, .12);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  color: #10243A;
+  font-size: 1.1rem;
+  transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.theme-toggle:hover { transform: rotate(30deg); }
+.theme-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.theme-toggle.is-compact { width: 38px; height: 38px; }
+
+.theme-toggle.is-on {
+  border-color: rgba(43, 230, 200, .55);
+  background: linear-gradient(135deg, #0F2238, #123A5B);
+  color: #2BE6C8;
+  box-shadow: 0 0 0 3px rgba(43, 230, 200, .14), 0 6px 18px rgba(14, 165, 183, .28);
+}
+
+.theme-toggle.has-label {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+  width: 100%;
+  height: 44px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.theme-toggle.has-label:hover { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle:hover { transform: none; }
+}
+
+/* The switch on pages without the navbar (sign in, register, reset password). */
+.theme-toggle-floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1040;
+}
+
+.theme-toggle-floating .theme-toggle { box-shadow: 0 6px 18px rgba(9, 24, 39, .12); }

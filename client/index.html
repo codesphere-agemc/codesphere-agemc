@@ -65,6 +65,18 @@
       }
     </script>
     <script>
+      // Apply the Winter theme before the page paints, so it never flashes
+      // the other theme. Mirrors src/lib/theme.js (storage key, season default).
+      (function () {
+        var seasonOn = true;
+        var saved = null;
+        try { saved = localStorage.getItem('codesphere_theme'); } catch (e) { /* storage blocked */ }
+        if (saved === 'winter' || (saved !== 'default' && seasonOn)) {
+          document.documentElement.setAttribute('data-theme', 'winter');
+        }
+      })();
+    </script>
+    <script>
       if (typeof globalThis.Iterator === 'undefined') {
         globalThis.Iterator = function () {};
         globalThis.Iterator.prototype = Object.getPrototypeOf(

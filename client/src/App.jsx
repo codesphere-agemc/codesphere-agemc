@@ -11,9 +11,12 @@ import {
 
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NoticeProvider } from './context/NoticeContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 
 import VideoBackground from './components/VideoBackground';
 import BadgeCelebration from './components/BadgeCelebration';
+import SnowLayer from './components/SnowLayer';
+import { FloatingThemeToggle } from './components/ThemeToggle';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ExplorePlatform from './components/ExplorePlatform';
@@ -86,9 +89,11 @@ import { useSeo } from './lib/seo';
 
 function HomePage() {
   useSeo({ path: '/' });
+  // In the Winter theme the hero's 3D night sky replaces the campus video.
+  const { winter } = useTheme();
   return (
     <>
-      <VideoBackground />
+      {!winter && <VideoBackground />}
       <Navbar />
 
       <main>
@@ -353,12 +358,16 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
 
-      <AuthProvider>
-        <NoticeProvider>
-          <AppRoutes />
-          <BadgeCelebration />
-        </NoticeProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <NoticeProvider>
+            <AppRoutes />
+            <SnowLayer />
+            <FloatingThemeToggle />
+            <BadgeCelebration />
+          </NoticeProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

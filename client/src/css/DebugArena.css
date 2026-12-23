@@ -389,7 +389,7 @@
 
 .debug-arena-day.done .dot {
   border: 2px solid var(--gold);
-  background: #FFF1EC;
+  background: var(--warm-fff1ec);
 }
 
 .debug-arena-day.frozen .dot {

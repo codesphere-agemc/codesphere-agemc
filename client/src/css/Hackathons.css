@@ -20,7 +20,7 @@
   overflow: hidden;
   padding: 130px 0 70px;
   background:
-    radial-gradient(circle at 12% 20%, rgba(240, 90, 54, .35), transparent 35%),
+    radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 35%),
     radial-gradient(circle at 85% 30%, rgba(55, 112, 255, .35), transparent 40%),
     radial-gradient(circle at 60% 110%, rgba(109, 40, 217, .35), transparent 40%),
     #0B1A2B;
@@ -118,7 +118,7 @@
   align-items: flex-start;
   height: 140px;
   padding: 14px;
-  background: linear-gradient(135deg, #F05A36, #6D28D9 60%, #3770FF);
+  background: linear-gradient(135deg, var(--gold), #6D28D9 60%, #3770FF);
   background-position: center;
   background-size: cover;
 }
@@ -319,7 +319,7 @@
   padding: 120px 0 40px;
   background:
     linear-gradient(180deg, rgba(11, 26, 43, .55), rgba(11, 26, 43, .92)),
-    var(--banner, radial-gradient(circle at 15% 20%, rgba(240, 90, 54, .45), transparent 40%)),
+    var(--banner, radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--gold) 45%, transparent), transparent 40%)),
     radial-gradient(circle at 85% 40%, rgba(55, 112, 255, .4), transparent 45%),
     #0B1A2B;
   background-position: center;
@@ -349,8 +349,8 @@
 .hk-rich-details p, .hk-rich-details ul, .hk-rich-details ol { margin: 0 0 10px; }
 .hk-rich-details ul, .hk-rich-details ol { padding-left: 22px; }
 .hk-rich-details h1, .hk-rich-details h2, .hk-rich-details h3, .hk-rich-details h4 { color: #142D45; line-height: 1.3; margin: 16px 0 8px; }
-.hk-rich-details a { color: #E34D30; text-decoration: underline; }
-.hk-rich-details blockquote { border-left: 4px solid #F07868; padding: 8px 12px; margin: 10px 0; background: #FFF0ED; border-radius: 0 8px 8px 0; }
+.hk-rich-details a { color: var(--warm-e34d30); text-decoration: underline; }
+.hk-rich-details blockquote { border-left: 4px solid #F07868; padding: 8px 12px; margin: 10px 0; background: var(--warm-fff0ed); border-radius: 0 8px 8px 0; }
 .hk-rich-details pre { margin: 10px 0; padding: 10px 12px; overflow-x: auto; border-radius: 8px; }
 .hk-rich-details table { width: 100%; border-collapse: collapse; margin: 10px 0; }
 .hk-rich-details th, .hk-rich-details td { border: 1px solid #EEE3DF; padding: 7px 9px; text-align: left; }
@@ -388,7 +388,7 @@
 .hk-members li > span:nth-child(2) { flex: 1; color: var(--navy); font-weight: 600; }
 .hk-members em { color: var(--hk-muted); font-size: .82rem; font-style: normal; font-weight: 500; }
 
-.hk-avatar { display: grid; flex-shrink: 0; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #F05A36, #6D28D9); color: #fff; font-size: .78rem; font-weight: 800; overflow: hidden; }
+.hk-avatar { display: grid; flex-shrink: 0; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), #6D28D9); color: #fff; font-size: .78rem; font-weight: 800; overflow: hidden; }
 .hk-avatar img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 
 .hk-icon-btn { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--hk-line); border-radius: 8px; background: #fff; color: #B91C1C; }
@@ -547,7 +547,7 @@ html[data-nav-hidden="true"] .hk-toolbar.is-stuck {
 .hk-sub-step { min-width: 0; margin: 0; padding: 16px 18px 18px; border: 1px solid var(--hk-line, #E3EAF2); border-radius: 16px; background: #fff; }
 .hk-sub-step legend { float: left; display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 12px; padding: 0; color: var(--navy, #10243A); font-size: 1rem; font-weight: 800; }
 .hk-sub-step legend + * { clear: both; }
-.hk-sub-step legend span { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 8px; background: var(--gold, #F05A36); color: #fff; font-size: .8rem; }
+.hk-sub-step legend span { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 8px; background: var(--gold); color: #fff; font-size: .8rem; }
 .hk-sub-step legend small { color: var(--hk-muted, #5B7083); font-weight: 600; }
 .hk-sub-step > p { margin: 0 0 10px; }
 .hk-form-grid label small { display: block; margin-top: 3px; color: var(--hk-muted, #5B7083); font-size: .74rem; font-weight: 500; text-align: right; }
@@ -558,8 +558,8 @@ html[data-nav-hidden="true"] .hk-toolbar.is-stuck {
   padding: 22px 16px; border: 2px dashed #CBD5E1; border-radius: 14px; background: #F8FAFC;
   color: var(--navy, #10243A); text-align: center; cursor: pointer; transition: border-color .2s, background .2s;
 }
-.hk-drop:hover:not(:disabled), .hk-drop.is-drag { border-color: var(--gold, #F05A36); background: #FFF6F2; }
-.hk-drop i { color: var(--gold, #F05A36); font-size: 1.7rem; }
+.hk-drop:hover:not(:disabled), .hk-drop.is-drag { border-color: var(--gold); background: var(--warm-fff6f2); }
+.hk-drop i { color: var(--gold); font-size: 1.7rem; }
 .hk-drop strong { font-size: .95rem; }
 .hk-drop span { color: var(--hk-muted, #5B7083); font-size: .8rem; }
 .hk-drop:disabled { cursor: progress; opacity: .7; }
@@ -592,16 +592,16 @@ html[data-nav-hidden="true"] .hk-toolbar.is-stuck {
   aspect-ratio: 16 / 10; border: 2px dashed #CBD5E1; border-radius: 10px; background: #F8FAFC;
   color: var(--hk-muted, #5B7083); font-size: .8rem; font-weight: 700; cursor: pointer;
 }
-.hk-shot-add i { color: var(--gold, #F05A36); font-size: 1.3rem; }
-.hk-shot-add:hover:not(:disabled) { border-color: var(--gold, #F05A36); }
+.hk-shot-add i { color: var(--gold); font-size: 1.3rem; }
+.hk-shot-add:hover:not(:disabled) { border-color: var(--gold); }
 
 .hk-sub-check {
   position: sticky; top: 90px; padding: 18px; border: 1px solid var(--hk-line, #E3EAF2); border-radius: 16px;
-  background: linear-gradient(180deg, #fff, #FFF8F5);
+  background: linear-gradient(180deg, #fff, var(--warm-fff8f5));
 }
 .hk-sub-check h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 800; }
 .hk-sub-progress { height: 7px; margin-bottom: 12px; overflow: hidden; border-radius: 999px; background: #EEF2F6; }
-.hk-sub-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold, #F05A36), #16A34A); transition: width .4s ease; }
+.hk-sub-progress span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold), #16A34A); transition: width .4s ease; }
 .hk-sub-check ul { display: grid; gap: 7px; margin: 0 0 14px; padding: 0; list-style: none; font-size: .9rem; }
 .hk-sub-check li { color: var(--hk-muted, #5B7083); }
 .hk-sub-check li i { margin-right: 6px; }

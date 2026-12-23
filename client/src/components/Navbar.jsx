@@ -4,6 +4,8 @@ import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo.png';
 import NotificationBell from './NotificationBell';
+import ThemeToggle from './ThemeToggle';
+import { FairyLights, LogoFrost, SantaHat } from './Festive';
 import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
 
@@ -426,13 +428,14 @@ const Navbar = () => {
               alt="CodeSphere Logo"
               className="navbar-logo-img"
             />
+            <LogoFrost src={logo} />
+            <SantaHat />
           </Link>
 
-          {isAuthenticated && (
-            <div className="d-lg-none ms-auto me-2">
-              <NotificationBell compact />
-            </div>
-          )}
+          <div className="d-lg-none ms-auto me-2 d-flex align-items-center gap-2">
+            <ThemeToggle compact />
+            {isAuthenticated && <NotificationBell compact />}
+          </div>
 
           <button
             ref={menuToggleRef}
@@ -465,7 +468,10 @@ const Navbar = () => {
           </div>
 
           <div className="desktop-navigation d-none d-lg-flex">
-            <ul className="navbar-nav align-items-center">
+            <ul className="navbar-nav align-items-center gap-2">
+              <li className="nav-item">
+                <ThemeToggle />
+              </li>
               {isAuthenticated && (
                 <li className="nav-item">
                   <NotificationBell />
@@ -477,6 +483,7 @@ const Navbar = () => {
             </ul>
           </div>
         </div>
+        <FairyLights />
       </nav>
 
       <div
@@ -549,6 +556,8 @@ const Navbar = () => {
 
         <div className="mobile-menu-footer">
           <p>Learn. Build. Grow.</p>
+
+          <ThemeToggle withLabel />
 
           {renderAuthMenu(true)}
 

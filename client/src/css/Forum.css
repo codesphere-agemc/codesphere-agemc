@@ -237,7 +237,7 @@
 }
 
 .forum-card:hover {
-  border-color: rgba(240, 90, 54, .4);
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
   transform: translateY(-2px);
 }
 
@@ -308,7 +308,7 @@
 .forum-pill.locked { background: #FDE7E3; color: #C0391B; }
 .forum-pill.type-question { background: #E6F1FB; color: #1F65A0; }
 .forum-pill.type-opportunity { background: #F1E9FF; color: #5B3BA6; }
-.forum-pill.type-showcase { background: #FFF1EC; color: #C2410C; }
+.forum-pill.type-showcase { background: var(--warm-fff1ec); color: #C2410C; }
 .forum-pill.type-announcement { background: var(--navy); color: #fff; }
 
 .forum-tags {
@@ -575,7 +575,7 @@
 }
 
 .forum-actions > button:hover { background: var(--bg-soft); color: var(--navy); }
-.forum-actions > button.is-on { border-color: var(--gold-border); background: #FFF6F2; color: var(--gold); }
+.forum-actions > button.is-on { border-color: var(--gold-border); background: var(--warm-fff6f2); color: var(--gold); }
 .forum-actions > button.forum-mod { color: #B91C1C; }
 
 .forum-reactions {
@@ -599,7 +599,7 @@
 
 .forum-reactions button.active {
   border-color: var(--gold);
-  background: #FFF6F2;
+  background: var(--warm-fff6f2);
 }
 
 .forum-reactions button:disabled { opacity: .7; cursor: default; }
@@ -710,7 +710,7 @@
 .forum-form select:focus,
 .forum-reason:focus {
   border-color: var(--gold);
-  outline: 3px solid rgba(240, 90, 54, .15);
+  outline: 3px solid color-mix(in srgb, var(--gold) 15%, transparent);
 }
 
 .forum-composer-actions {
@@ -1168,7 +1168,7 @@
 .rich-text h4 { margin: 14px 0 6px; font-size: 1rem; font-weight: 800; color: var(--navy); }
 .rich-text p { margin: 0 0 10px; }
 .rich-text ul, .rich-text ol { margin: 0 0 10px; padding-left: 22px; }
-.rich-text blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid var(--gold); color: #475569; background: #FFF8F5; border-radius: 0 8px 8px 0; }
+.rich-text blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid var(--gold); color: #475569; background: var(--warm-fff8f5); border-radius: 0 8px 8px 0; }
 .rich-text pre { margin: 10px 0; padding: 12px 14px; overflow-x: auto; border-radius: 10px; background: #0E1B2B; color: #E2E8F0; font-size: .88rem; white-space: pre; }
 .rich-text pre code { background: none; color: inherit; padding: 0; }
 .rich-text table { width: 100%; margin: 10px 0; border-collapse: collapse; display: block; overflow-x: auto; }

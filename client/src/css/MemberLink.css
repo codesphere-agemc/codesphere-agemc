@@ -19,7 +19,7 @@ a.member-profile-link:hover,
 a.member-profile-link:focus {
   text-decoration: none !important;
   outline: none;
-  color: var(--gold, #F05A36) !important;
+  color: var(--gold) !important;
 }
 
 .member-profile-link:active,

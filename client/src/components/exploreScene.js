@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 
 // Soft round glow texture (radial gradient), shared by every sprite.
-function glowTexture() {
+// Also used by the Winter scene (winterScene.js).
+export function glowTexture() {
   const size = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -36,9 +37,13 @@ const glowSprite = (texture, color, scale, opacity = 1) => {
 
 /**
  * @param {HTMLCanvasElement} canvas
- * @param {{ colors: string[], labels: HTMLElement[], active: number, onPick: (i: number) => void, still: boolean }} options
+ * @param {{ colors: string[], labels: HTMLElement[], active: number, onPick: (i: number) => void, still: boolean, winter?: boolean }} options
  */
-export function createExploreScene(canvas, { colors, labels, active, onPick, still }) {
+export function createExploreScene(canvas, { colors, labels, active, onPick, still, winter = false }) {
+  // Core and background colours; the level planets keep their own colours.
+  const tone = winter
+    ? { light: 0x5fd4e0, emissive: 0x1aa7c8, shell: 0x7fe7f5, glow: 0x2be6c8, stream: 0xbff7ee, stars: [0xffffff, 0xbff7ee, 0x9fd3ff, 0xc7cdfc] }
+    : { light: 0xff8a5c, emissive: 0xf05a36, shell: 0xff8568, glow: 0xff6a3d, stream: 0xffb199, stars: [0xffffff, 0xffc2ad, 0x9fd3ff, 0xd2c4ff] };
   const small = window.innerWidth < 640;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -54,19 +59,19 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
   scene.add(world);
 
   scene.add(new THREE.AmbientLight(0x8fb4ff, 0.6));
-  const coreLight = new THREE.PointLight(0xff8a5c, 30, 20, 1.6);
+  const coreLight = new THREE.PointLight(tone.light, 30, 20, 1.6);
   world.add(coreLight);
 
-  // Core: dark sphere, orange wireframe shell, inner glow.
+  // Core: dark sphere, wireframe shell (orange, or ice in Winter), inner glow.
   const core = new THREE.Group();
   world.add(core);
   core.add(new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.95, 4),
-    new THREE.MeshStandardMaterial({ color: 0x14253a, emissive: 0xf05a36, emissiveIntensity: 0.25, roughness: 0.4, metalness: 0.3 })
+    new THREE.MeshStandardMaterial({ color: 0x14253a, emissive: tone.emissive, emissiveIntensity: 0.25, roughness: 0.4, metalness: 0.3 })
   ));
   const shell = new THREE.LineSegments(
     new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.25, 1)),
-    new THREE.LineBasicMaterial({ color: 0xff8568, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending })
+    new THREE.LineBasicMaterial({ color: tone.shell, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending })
   );
   core.add(shell);
   const shell2 = new THREE.LineSegments(
@@ -74,7 +79,7 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
     new THREE.LineBasicMaterial({ color: 0x4fb3ff, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending })
   );
   core.add(shell2);
-  core.add(glowSprite(texture, 0xff6a3d, 5.5, 0.55));
+  core.add(glowSprite(texture, tone.glow, 5.5, 0.55));
 
   // Data-stream particles circling the core.
   const streamCount = small ? 160 : 320;
@@ -86,7 +91,7 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
   const streamGeo = new THREE.BufferGeometry();
   streamGeo.setAttribute('position', new THREE.BufferAttribute(streamPos, 3));
   const stream = new THREE.Points(streamGeo, new THREE.PointsMaterial({
-    size: 0.05, color: 0xffb199, transparent: true, opacity: 0.8, map: texture, depthWrite: false, blending: THREE.AdditiveBlending,
+    size: 0.05, color: tone.stream, transparent: true, opacity: 0.8, map: texture, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   world.add(stream);
 
@@ -128,7 +133,7 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
   const starCount = small ? 450 : 1100;
   const starPos = new Float32Array(starCount * 3);
   const starCol = new Float32Array(starCount * 3);
-  const palette = [new THREE.Color(0xffffff), new THREE.Color(0xffc2ad), new THREE.Color(0x9fd3ff), new THREE.Color(0xd2c4ff)];
+  const palette = tone.stars.map((hex) => new THREE.Color(hex));
   for (let i = 0; i < starCount; i += 1) {
     const r = 14 + Math.random() * 22;
     const theta = Math.random() * Math.PI * 2;
