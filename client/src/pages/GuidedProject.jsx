@@ -3,10 +3,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ProjectCard from '../components/ProjectCard';
+import ShareButton from '../components/ShareButton';
+import { ProjectThinking, ProjectAi, ProjectTeam } from '../components/ProjectGuide';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
 import { categoryOf } from '../lib/projects';
+import { useSeo } from '../lib/seo';
 import '../css/Projects.css';
 
 export default function GuidedProject() {
@@ -30,6 +33,12 @@ export default function GuidedProject() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useSeo({
+    title: data ? `${data.guided.title}: guided project` : 'Guided project',
+    description: data?.guided.summary,
+    path: `/projects/guided/${slug}`,
+  });
 
   const call = async (path, body, after) => {
     setBusy(true);
@@ -84,21 +93,27 @@ export default function GuidedProject() {
               <span className="ph-chip on-dark"><i className={`bi ${cat.icon}`} aria-hidden="true" /> {cat.label}</span>
               <span className="ph-chip on-dark">{g.level}</span>
               <span className="ph-chip on-dark"><i className="bi bi-clock" aria-hidden="true" /> ~{g.estHours} hours</span>
+              {g.suggestedYear && <span className="ph-chip on-dark"><i className="bi bi-people" aria-hidden="true" /> Suggested for {g.suggestedYear}</span>}
             </div>
             <h1>{g.title}</h1>
             <p>{g.summary}</p>
-            {progress ? (
+            {progress && (
               <div className="gp-progress">
                 <span className="ph-progress large"><span style={{ width: `${pct}%` }} /></span>
                 <strong>{done.size}/{total} tasks · {pct}%</strong>
               </div>
-            ) : (
-              <div className="pd-hero-actions">
-                {user
-                  ? <button type="button" className="btn btn-gold" disabled={busy} onClick={() => call('start')}><i className="bi bi-play-fill" aria-hidden="true" /> Start this project</button>
-                  : <Link to="/login" className="btn btn-gold">Sign in to start</Link>}
-              </div>
             )}
+            <div className="pd-hero-actions">
+              {!progress && (user
+                ? <button type="button" className="btn btn-gold" disabled={busy} onClick={() => call('start')}><i className="bi bi-play-fill" aria-hidden="true" /> Start this project</button>
+                : <Link to="/login" state={{ from: `/projects/guided/${g.slug}` }} className="btn btn-gold">Sign in to start</Link>)}
+              <ShareButton
+                className="on-dark"
+                title={`${g.title} · CodeSphere guided project`}
+                text={g.summary}
+                path={`/projects/guided/${g.slug}`}
+              />
+            </div>
           </div>
         </header>
 
@@ -109,7 +124,9 @@ export default function GuidedProject() {
               <p className="pd-text">{g.problem}</p>
             </section>
 
-            <section className="pd-block">
+            {g.guide && <ProjectThinking guide={g.guide} />}
+
+            <section className="pd-block" id="roadmap">
               <h2><i className="bi bi-signpost-2" aria-hidden="true" /> Roadmap</h2>
               <ol className="gp-milestones">
                 {g.milestones.map((m, mi) => {
@@ -142,6 +159,9 @@ export default function GuidedProject() {
               </ol>
             </section>
 
+            {g.guide && <ProjectAi guide={g.guide} />}
+            {g.guide && <ProjectTeam guide={g.guide} />}
+
             {data.showcase.length > 0 && (
               <section className="pd-block">
                 <h2>Built by students</h2>
@@ -152,12 +172,28 @@ export default function GuidedProject() {
 
           <aside className="pd-side">
             <section className="pd-block">
+              {g.guide && (
+                <nav className="gp-toc" aria-label="On this page">
+                  <h2>On this page</h2>
+                  <a href="#thinking">How to think about it</a>
+                  <a href="#approaches">Ways to build it</a>
+                  <a href="#roadmap">Roadmap</a>
+                  <a href="#ai">Use AI at every step</a>
+                  <a href="#team">Team and pitfalls</a>
+                </nav>
+              )}
               <h2>Before you start</h2>
               <ul className="pd-list">{g.prerequisites.map((x) => <li key={x}>{x}</li>)}</ul>
               <h3>You&apos;ll use</h3>
               <div className="ph-chips">{g.stack.map((s) => <span key={s} className="ph-chip">{s}</span>)}</div>
               <h3>You&apos;ll learn</h3>
               <ul className="pd-list">{g.outcomes.map((x) => <li key={x}>{x}</li>)}</ul>
+              {g.guide && (
+                <>
+                  <h3>What to submit</h3>
+                  <ul className="pd-list">{g.submissionCriteria.map((x) => <li key={x}>{x}</li>)}</ul>
+                </>
+              )}
               <p className="ph-muted">Need a refresher? <Link to="/materials">Study Guide</Link></p>
             </section>
 

@@ -248,7 +248,8 @@ function AppRoutes() {
       
       <Route path="/projects" element={<ProtectedRoute anyRole><ProjectHub /></ProtectedRoute>} />
       <Route path="/projects/new" element={<ProtectedRoute anyRole><ProjectEditor /></ProtectedRoute>} />
-      <Route path="/projects/guided/:slug" element={<ProtectedRoute anyRole><GuidedProject /></ProtectedRoute>} />
+      {/* Guided projects: open to read and share; starting one needs sign-in. */}
+      <Route path="/projects/guided/:slug" element={<GuidedProject />} />
       <Route path="/projects/challenges/:slug" element={<ProtectedRoute anyRole><BuildChallenge /></ProtectedRoute>} />
       <Route path="/projects/:id/edit" element={<ProtectedRoute anyRole><ProjectEditor /></ProtectedRoute>} />
       <Route path="/projects/:slug" element={<ProtectedRoute anyRole><ProjectDetail /></ProtectedRoute>} />
