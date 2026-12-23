@@ -35,7 +35,7 @@
 
 .action-notice-toast.is-error {
   --notice-accent: #d64535;
-  --notice-icon-bg: var(--warm-fff0ed);
+  --notice-icon-bg: #fff0ed;
   --notice-icon-color: #b33425;
 }
 

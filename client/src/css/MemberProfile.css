@@ -842,7 +842,7 @@
   height: 44px;
   place-items: center;
   border-radius: 50%;
-  background: var(--warm-fff0eb);
+  background: #fff0eb;
   color: var(--mp-coral);
   font-size: 23px;
   font-weight: 800;
