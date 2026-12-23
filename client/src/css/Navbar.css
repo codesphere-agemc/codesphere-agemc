@@ -1179,3 +1179,13 @@
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle:hover { transform: none; }
 }
+
+/* The switch on pages without the navbar (sign in, register, reset password). */
+.theme-toggle-floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1040;
+}
+
+.theme-toggle-floating .theme-toggle { box-shadow: 0 6px 18px rgba(9, 24, 39, .12); }

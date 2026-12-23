@@ -16,6 +16,7 @@ import { ThemeProvider, useTheme } from './context/ThemeContext';
 import VideoBackground from './components/VideoBackground';
 import BadgeCelebration from './components/BadgeCelebration';
 import SnowLayer from './components/SnowLayer';
+import { FloatingThemeToggle } from './components/ThemeToggle';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ExplorePlatform from './components/ExplorePlatform';
@@ -362,6 +363,7 @@ export default function App() {
           <NoticeProvider>
             <AppRoutes />
             <SnowLayer />
+            <FloatingThemeToggle />
             <BadgeCelebration />
           </NoticeProvider>
         </AuthProvider>
