@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
+import WinterHero from './WinterHero';
 import '../css/Hero.css';
 import '../css/HeroHub.css';
 
@@ -201,6 +203,7 @@ function MiniLeaderboard({ board, loading }) {
 
 const Hero = () => {
   const { user } = useAuth();
+  const { winter } = useTheme();
   const [stats, setStats] = useState(null);
   const [daily, setDaily] = useState(null);
   const [nextEvent, setNextEvent] = useState(null);
@@ -232,6 +235,7 @@ const Hero = () => {
 
   return (
     <section className="hero-section hx" id="home">
+      {winter && <WinterHero />}
       <div className="container hx-grid">
         <div className="hx-main">
           <div className="hero-eyebrow">
