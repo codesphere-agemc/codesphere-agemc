@@ -435,8 +435,8 @@ const Navbar = () => {
             />
           </Link>
 
+          {/* Phones and tablets: the site-version switch lives in the slide-out menu, not here. */}
           <div className="d-lg-none ms-auto me-2 d-flex align-items-center gap-2">
-            <ThemeToggle compact />
             {isAuthenticated && <NotificationBell compact />}
           </div>
 
@@ -531,6 +531,11 @@ const Navbar = () => {
           </button>
         </div>
 
+        {/* Site versions, right under the logo. */}
+        <div className="mobile-menu-versions">
+          <ThemeToggle withLabel />
+        </div>
+
         <p className="mobile-menu-caption">EXPLORE CODESPHERE</p>
 
         <ul className="mobile-menu-links">
@@ -559,8 +564,6 @@ const Navbar = () => {
 
         <div className="mobile-menu-footer">
           <p>Learn. Build. Grow.</p>
-
-          <ThemeToggle withLabel />
 
           {renderAuthMenu(true)}
 

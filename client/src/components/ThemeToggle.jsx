@@ -33,10 +33,12 @@ function VersionList({ versions, version, setVersion }) {
           aria-checked={v.id === version}
           className={`theme-version-option ${v.id === version ? 'is-current' : ''}`}
           onClick={() => setVersion(v.id)}
+          // Icon only: the name stays as the accessible label and tooltip.
+          aria-label={v.live ? v.label : `${v.label} (admins only)`}
+          title={v.live ? v.label : `${v.label}: turned off for everyone else`}
         >
           <i className={`bi ${v.icon}`} aria-hidden="true" />
-          <span>{v.label}</span>
-          {!v.live && <AdminOnlyTag />}
+          {!v.live && <i className="bi bi-lock-fill theme-version-lock" aria-hidden="true" />}
         </button>
       ))}
     </div>
