@@ -26,7 +26,11 @@ const batch13PracticeBank = require('./batch13_practice_bank.json');
 const batch14_500 = require('./batch14_500.json');
 const batch15GatePyqs = require('./batch15_gate_pyqs.json');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7, ...batch7Extracted, ...batch8, ...batch8Standard, ...batch9Standard, ...batch10GateVerbal, ...batch11Di250, ...batch12Mixed, ...batch13PracticeBank, ...batch14_500, ...batch15GatePyqs];
+// Retired questions (duplicates and the like) are left out; see retired.js.
+const retired = require('./retired');
+
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7, ...batch7Extracted, ...batch8, ...batch8Standard, ...batch9Standard, ...batch10GateVerbal, ...batch11Di250, ...batch12Mixed, ...batch13PracticeBank, ...batch14_500, ...batch15GatePyqs]
+  .filter((q) => !retired[q.code]);
 
 function seededShuffle(items, seedText) {
   let seed = 0;
@@ -52,4 +56,4 @@ function prepared() {
   });
 }
 
-module.exports = { raw: ALL, prepared };
+module.exports = { raw: ALL, prepared, retired };

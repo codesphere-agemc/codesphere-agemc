@@ -552,6 +552,39 @@
 .gp-milestones ul { margin: 0; padding: 0; list-style: none; }
 .gp-milestones ul label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
 .gp-milestones ul input { margin-top: 4px; }
+/* Card share button: the card lets its menu overflow, and rises above its neighbours while open. */
+.ph-guided.has-share { overflow: visible; }
+.ph-guided.has-share:has(.share-menu) { z-index: 5; }
+.ph-guided-foot { flex-wrap: wrap; }
+.ph-guided-count { flex: 1 0 100%; }
+.ph-guided-share { z-index: 2; flex: none; }
+.ph-guided-share .share-btn { padding: 5px 10px; font-size: .8rem; }
+.ph-guided-share .share-menu, .pd-hero .share-menu { top: auto; bottom: calc(100% + 6px); }
+.ph-community { margin-bottom: 28px; }
+
+/* In-depth guide */
+.pd-main > .pd-block { scroll-margin-top: 96px; }
+.gp-toc { display: grid; gap: 2px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--p-line); }
+.gp-toc a { padding: 5px 0; color: #33475B; font-weight: 600; text-decoration: none; }
+.gp-toc a:hover { color: var(--navy); text-decoration: underline; }
+.gp-facts { display: grid; gap: 12px; margin: 0 0 18px; }
+.gp-facts dt, .gp-approach dt { color: var(--navy); font-size: .88rem; font-weight: 800; }
+.gp-facts dd, .gp-approach dd { margin: 0; color: #33475B; }
+.gp-steps { display: grid; gap: 14px; margin: 0; padding-left: 22px; color: #33475B; }
+.gp-steps li::marker { color: var(--navy); font-weight: 800; }
+.gp-steps strong { display: block; color: var(--navy); }
+.gp-approaches { display: grid; gap: 12px; }
+.gp-approach { padding: 14px 16px; border: 1px solid var(--p-line); border-radius: 14px; }
+.gp-approach h3, .gp-ai h3 { margin-top: 0; }
+.gp-approach p { margin: 0 0 8px; color: #33475B; }
+.gp-approach dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: .92rem; }
+.gp-ai { padding: 16px 0; border-top: 1px solid var(--p-line); color: #33475B; }
+.gp-ai p { margin: 0 0 8px; }
+.gp-prompt { margin: 0 0 10px; border: 1px solid var(--p-line); border-radius: 12px; background: #F7FAFD; }
+.gp-prompt figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 0 14px; color: var(--p-muted); font-size: .84rem; font-weight: 700; }
+.gp-prompt blockquote { margin: 0; padding: 6px 14px 12px; color: #10243A; font-size: .94rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gp-prompt .ph-btn { padding: 4px 10px; font-size: .8rem; }
+
 .gp-resources { margin: 8px 0 0; color: var(--p-muted); font-size: .85rem; }
 
 /* Admin */

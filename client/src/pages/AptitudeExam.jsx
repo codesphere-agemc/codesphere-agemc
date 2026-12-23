@@ -216,6 +216,7 @@ export default function AptitudeExam() {
           <div className="apt-qmeta">
             <strong id="apt-qnum">Question {current + 1} <span>of {items.length}</span></strong>
             <span className="apt-chip">{q.topicName}</span>
+            {q.source && <span className="apt-chip apt-chip-source" title="Previous-year question"><i className="bi bi-journal-bookmark" aria-hidden="true" /> {q.source}</span>}
             <span className="apt-chip">+{exam.marksPerQuestion}{exam.negativeMarks ? ` / −${exam.negativeMarks}` : ''}</span>
             <ShareButton
               className="apt-qshare"

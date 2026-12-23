@@ -1,4 +1,5 @@
 // Loads the guided projects into the Project Hub:
+//   data/guidedProjectsCommunity.js "Solve a problem around you" team projects (shown first)
 //   data/guidedProjects.js        the original starter projects (order 1-6)
 //   data/guidedProjectsAiEra.json the AI-era catalogue (its order 1-100 is shifted to follow the starters)
 // data/guidedProjectsAiEraDrafts.json holds catalogue entries still being rewritten; it is NOT
@@ -7,6 +8,7 @@
 //
 // Usage (from server/):
 //   node scripts/seedGuidedProjects.js           validate, then write
+//   node scripts/seedGuidedProjects.js --only=community   just the "Solve a problem around you" projects
 //   node scripts/seedGuidedProjects.js --check   validate only, no database needed
 //   node scripts/seedGuidedProjects.js --force   also update projects whose task list changed
 //                                                even though students have started them
@@ -19,16 +21,19 @@ const mongoose = require('mongoose');
 const { GuidedProject, GuidedProgress } = require('../models/Project');
 const { readGuided } = require('../utils/guidedValidate');
 const starters = require('../data/guidedProjects');
+const community = require('../data/guidedProjectsCommunity');
 const aiEra = require('../data/guidedProjectsAiEra.json');
 
 const CHECK_ONLY = process.argv.includes('--check');
 const FORCE = process.argv.includes('--force');
+const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice('--only='.length);
 const AI_ERA_ORDER_OFFSET = starters.length;
 
 const taskShape = (milestones) => JSON.stringify((milestones || []).map((m) => m.tasks));
 
 function prepare() {
-  const source = [
+  const source = ONLY === 'community' ? community : [
+    ...community,
     ...starters,
     ...aiEra.map((p) => ({ ...p, order: Number(p.order) + AI_ERA_ORDER_OFFSET })),
   ];
@@ -50,6 +55,11 @@ function prepare() {
 }
 
 (async () => {
+  if (ONLY !== undefined && ONLY !== 'community') {
+    console.error(`✖ Unknown group "${ONLY}". Use --only=community.`);
+    process.exitCode = 1;
+    return;
+  }
   const { items, errors } = prepare();
   if (errors.length) {
     console.error(`✖ ${errors.length} problem(s), nothing was written:\n  ${errors.join('\n  ')}`);

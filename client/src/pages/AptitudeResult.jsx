@@ -132,6 +132,7 @@ export default function AptitudeResult() {
                       <div className="apt-qmeta">
                         <strong>Q{it.n}</strong>
                         <span className="apt-chip">{it.topicName}</span>
+                        {it.source && <span className="apt-chip apt-chip-source" title="Previous-year question"><i className="bi bi-journal-bookmark" aria-hidden="true" /> {it.source}</span>}
                         {it.difficulty && <span className={`apt-chip diff-${DIFFICULTY[it.difficulty]?.tone}`}>{DIFFICULTY[it.difficulty]?.label}</span>}
                         <span className={`apt-marks is-${kindOf(it)}`}>{it.marks > 0 ? `+${it.marks}` : it.marks}</span>
                       </div>

@@ -8,6 +8,7 @@ import { CATEGORIES, LEVELS, categoryOf } from '../lib/projects';
 import { timeAgo } from '../lib/time';
 import ProjectCard from '../components/ProjectCard';
 import GithubConnect from '../components/GithubConnect';
+import ShareButton from '../components/ShareButton';
 import ChallengeCard from '../components/ChallengeCard';
 import { CHALLENGE_TYPES, CHALLENGE_DIFFICULTIES, MY_STATUS } from '../lib/buildChallenges';
 import '../css/Projects.css';
@@ -18,17 +19,24 @@ function GuidedCard({ g }) {
   const cat = categoryOf(g.category);
   const pct = g.progress ? Math.round((g.progress.done / Math.max(1, g.progress.total)) * 100) : 0;
   return (
-    <article className="ph-guided">
+    <article className="ph-guided has-share">
       <div className="ph-chips">
         <span className="ph-chip"><i className={`bi ${cat.icon}`} aria-hidden="true" /> {cat.label}</span>
         <span className={`ph-chip level-${g.level.toLowerCase()}`}>{g.level}</span>
         <span className="ph-chip"><i className="bi bi-clock" aria-hidden="true" /> ~{g.estHours} h</span>
+        {g.suggestedYear && <span className="ph-chip"><i className="bi bi-people" aria-hidden="true" /> {g.suggestedYear}</span>}
       </div>
       <h3><Link to={`/projects/guided/${g.slug}`} className="ph-stretch">{g.title}</Link></h3>
       <p className="ph-summary">{g.summary}</p>
       <p className="ph-stack">{g.stack.join(' · ')}</p>
       <div className="ph-guided-foot">
-        <span>{g.milestoneCount} milestones · {g.taskCount} tasks</span>
+        <span className="ph-guided-count">{g.milestoneCount} milestones · {g.taskCount} tasks</span>
+        <ShareButton
+          className="ph-guided-share"
+          title={`${g.title} · CodeSphere guided project`}
+          text={g.summary}
+          path={`/projects/guided/${g.slug}`}
+        />
         {g.progress
           ? <span className="ph-progress"><span style={{ width: `${pct}%` }} /><em>{g.progress.completedAt ? 'Completed' : `${pct}%`}</em></span>
           : <span className="ph-start">Start <i className="bi bi-arrow-right" aria-hidden="true" /></span>}
@@ -106,6 +114,9 @@ export default function ProjectHub() {
       cancelled = true;
     };
   }, [tab, category, level, q, ctype, difficulty, mystatus, user]);
+
+  const community = guided?.filter((g) => g.series === 'community') || [];
+  const otherGuided = guided?.filter((g) => g.series !== 'community') || [];
 
   const tabs = [
     { id: 'showcase', label: 'Showcase', icon: 'bi-grid-3x3-gap' },
@@ -212,11 +223,19 @@ export default function ProjectHub() {
                 : (
                   <>
                     <p className="ph-muted">{guided.length} guided project{guided.length === 1 ? '' : 's'}</p>
-                    <div className="ph-grid">{guided.slice(0, guidedShown).map((g) => <GuidedCard key={g.id} g={g} />)}</div>
-                    {guided.length > guidedShown && (
+                    {community.length > 0 && (
+                      <section className="ph-community" aria-labelledby="ph-community-title">
+                        <h2 id="ph-community-title" className="ph-h2"><i className="bi bi-geo-alt" aria-hidden="true" /> Solve a problem around you</h2>
+                        <p className="ph-muted">Team projects based on real local problems. Each one explains how to think about it, different ways to build it, and how to use AI at every step.</p>
+                        <div className="ph-grid">{community.map((g) => <GuidedCard key={g.id} g={g} />)}</div>
+                      </section>
+                    )}
+                    {community.length > 0 && otherGuided.length > 0 && <h2 className="ph-h2">More guided projects</h2>}
+                    <div className="ph-grid">{otherGuided.slice(0, guidedShown).map((g) => <GuidedCard key={g.id} g={g} />)}</div>
+                    {otherGuided.length > guidedShown && (
                       <div className="ph-more">
                         <button type="button" className="ph-btn" onClick={() => setGuidedShown((n) => n + GUIDED_PAGE)}>
-                          Show more ({guided.length - guidedShown} left)
+                          Show more ({otherGuided.length - guidedShown} left)
                         </button>
                       </div>
                     )}

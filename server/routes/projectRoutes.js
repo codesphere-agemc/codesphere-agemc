@@ -375,6 +375,8 @@ const guidedCard = (g, progress) => {
     category: g.category,
     estHours: g.estHours,
     stack: g.stack,
+    series: g.series || '',
+    suggestedYear: g.suggestedYear || '',
     milestoneCount: g.milestones.length,
     taskCount: total,
     progress: progress ? { done: progress.done.length, total, completedAt: progress.completedAt, project: progress.project ? String(progress.project) : null } : null,
@@ -404,7 +406,7 @@ router.get('/guided/:slug', optionalAuth, async (req, res) => {
   const progress = req.user ? await GuidedProgress.findOne({ user: req.user._id, guided: g._id }).lean() : null;
   const showcase = await Project.find({ guided: g._id, status: 'published', visibility: 'public' }).populate('owner', 'name username profileImage').sort({ publishedAt: -1 }).limit(6);
   res.json({
-    guided: { ...guidedCard(g, progress), prerequisites: g.prerequisites, outcomes: g.outcomes, problem: g.problem, milestones: g.milestones, starterRepo: g.starterRepo, submissionCriteria: g.submissionCriteria },
+    guided: { ...guidedCard(g, progress), prerequisites: g.prerequisites, outcomes: g.outcomes, problem: g.problem, milestones: g.milestones, starterRepo: g.starterRepo, submissionCriteria: g.submissionCriteria, guide: g.guide || null },
     progress: progress ? { done: progress.done, repoUrl: progress.repoUrl, demoUrl: progress.demoUrl, completedAt: progress.completedAt, project: progress.project ? String(progress.project) : null } : null,
     showcase: showcase.map(card),
   });
