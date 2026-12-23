@@ -69,11 +69,11 @@ a.badge-leaderboard-row:hover {
 
 .badge-leaderboard-row.is-current-user {
   border-color: #f0cbbf;
-  background: linear-gradient(100deg, #fff2ec, #fffaf8);
+  background: linear-gradient(100deg, #fff2ec, var(--warm-fffaf8));
 }
 
 .badge-leaderboard-row:focus-visible {
-  outline: 3px solid rgba(227, 77, 48, .35);
+  outline: 3px solid color-mix(in srgb, var(--warm-e34d30) 35%, transparent);
   outline-offset: 2px;
 }
 
@@ -184,7 +184,7 @@ a.badge-leaderboard-row:hover {
   padding: 6px 10px;
   border: 1px solid #f1cabc;
   border-radius: 7px;
-  background: #fff8f5;
+  background: var(--warm-fff8f5);
   color: #c83c23;
   font: inherit;
   font-weight: 700;
