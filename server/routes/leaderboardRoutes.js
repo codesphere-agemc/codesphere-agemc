@@ -5,6 +5,9 @@ const ChallengeProgress = require('../models/ChallengeProgress');
 const UserBadge = require('../models/UserBadge');
 const { badgesById, levelFor } = require('../utils/badges');
 const { reverseSummary, forumSummary, aptitudeSummary, projectSummary } = require('../utils/activity');
+const { openSourceXp, openSourceBoard, OS_REPO, XP_PER_MERGED_PR } = require('../utils/openSource');
+const { REWARDS, currentSeason, seasonRange, finishedSeasonIds } = require('../utils/seasons');
+const SeasonResult = require('../models/SeasonResult');
 const { optionalAuth } = require('../middleware/authMiddleware');
 const { BUGS } = require('../data/debugBugs');
 const {
@@ -75,7 +78,10 @@ router.get('/', optionalAuth, async (req, res) => {
       ChallengeProgress.find().select('user solved').lean(),
       UserBadge.find().select('user badgeId').lean(),
     ]);
-    const [reverseByUser, forumByUser, aptitudeByUser, projectsByUser] = await Promise.all([reverseSummary(), forumSummary(), aptitudeSummary(), projectSummary()]);
+    const [reverseByUser, forumByUser, aptitudeByUser, projectsByUser, githubByUser] = await Promise.all([
+      reverseSummary(), forumSummary(), aptitudeSummary(), projectSummary(),
+      openSourceXp().catch(() => new Map()),
+    ]);
 
     // Earned badge ids per student (only badges that still exist).
     const badgesByUser = new Map();
@@ -112,7 +118,10 @@ router.get('/', optionalAuth, async (req, res) => {
           year: user.yearOfStudy,
           college: user.collegeName,
           memberSince: user.createdAt,
-          xp: debugXp + challengeXp + (reverseByUser.get(id)?.xp || 0) + (aptitudeByUser.get(id)?.xp || 0) + (projectsByUser.get(id)?.xp || 0),
+          xp: debugXp + challengeXp + (reverseByUser.get(id)?.xp || 0) + (aptitudeByUser.get(id)?.xp || 0) + (projectsByUser.get(id)?.xp || 0)
+            + (githubByUser.get(id)?.xp || 0),
+          githubXp: githubByUser.get(id)?.xp || 0,
+          mergedPRs: githubByUser.get(id)?.mergedPRs || 0,
           projectXp: projectsByUser.get(id)?.xp || 0,
           aptitudeXp: aptitudeByUser.get(id)?.xp || 0,
           reverseXp: reverseByUser.get(id)?.xp || 0,
@@ -182,51 +191,52 @@ router.get('/', optionalAuth, async (req, res) => {
 });
 
 
-// GET /api/leaderboard/weekly: XP earned in the last 7 days across every
-// section (debug arena, challenges, reverse coding, aptitude, build
-// challenges and guided projects). Cached for 2 minutes.
-const WEEK_MS = 7 * 86400000;
-const WEEKLY_CACHE_MS = 2 * 60 * 1000;
-let weeklyCache = null;
-
-async function weeklyScores(since) {
+// XP earned between `since` and `until` (exclusive; null = up to now) across
+// every section: debug arena, challenges, reverse coding, aptitude (with goal
+// and streak bonuses), build challenges, guided projects and merged GitHub
+// pull requests. Returns { scores, github }: Maps of userId -> XP.
+async function periodScores(since, until = null) {
   const { ReverseAttempt } = require('../models/Reverse');
   const { AptitudeAttempt, AptitudeTestAttempt, AptitudeDailyAttempt, AptitudeProgress } = require('../models/Aptitude');
   const { DAILY_GOALS, STREAK_BONUS } = require('./aptitudeRoutes');
   const goalXp = new Map(DAILY_GOALS.map((g) => [g.key, g.xp]));
   // Goal keys look like 2026-11-30:answered5, so the day is in the key.
-  const sinceDay = since.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const dayOf = (date) => date.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const sinceDay = dayOf(since);
+  const untilDay = until ? dayOf(until) : null;
   const { BuildSubmission } = require('../models/BuildChallenge');
   const { Project } = require('../models/Project');
   const GUIDED_XP = { Beginner: 50, Intermediate: 100, Advanced: 150 };
-  const recent = { $gte: since };
+  const window = until ? { $gte: since, $lt: until } : { $gte: since };
+  const inWindow = (date) => date >= since && (!until || date < until);
   const none = () => [];
 
-  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, builds, guided, aptGoals] = await Promise.all([
-    DebugProgress.find({ 'completed.completedAt': recent }).select('user completed').lean().catch(none),
-    ChallengeProgress.find({ 'solved.solvedAt': recent }).select('user solved').lean().catch(none),
-    // Reverse XP is the best score per challenge, so count only the gain this week.
+  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, builds, guided, aptGoals, github] = await Promise.all([
+    DebugProgress.find({ 'completed.completedAt': window }).select('user completed').lean().catch(none),
+    ChallengeProgress.find({ 'solved.solvedAt': window }).select('user solved').lean().catch(none),
+    // Reverse XP is the best score per challenge, so count only the gain in the window.
     ReverseAttempt.aggregate([
-      { $match: { kind: 'submit' } },
+      { $match: { kind: 'submit', createdAt: until ? { $lt: until } : { $exists: true } } },
       { $group: {
         _id: { user: '$user', challenge: '$challenge' },
         before: { $max: { $cond: [{ $lt: ['$createdAt', since] }, '$score', 0] } },
-        week: { $max: { $cond: [{ $gte: ['$createdAt', since] }, '$score', 0] } },
+        during: { $max: { $cond: [{ $gte: ['$createdAt', since] }, '$score', 0] } },
       } },
-      { $project: { gain: { $max: [0, { $subtract: ['$week', '$before'] }] } } },
+      { $project: { gain: { $max: [0, { $subtract: ['$during', '$before'] }] } } },
       { $group: { _id: '$_id.user', xp: { $sum: '$gain' } } },
     ]).catch(none),
-    AptitudeAttempt.aggregate([{ $match: { createdAt: recent } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
-    AptitudeTestAttempt.aggregate([{ $match: { submittedAt: recent } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
-    AptitudeDailyAttempt.aggregate([{ $match: { submittedAt: recent } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
-    BuildSubmission.aggregate([{ $match: { status: 'passed', reviewedAt: recent } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
+    AptitudeAttempt.aggregate([{ $match: { createdAt: window } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
+    AptitudeTestAttempt.aggregate([{ $match: { submittedAt: window } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
+    AptitudeDailyAttempt.aggregate([{ $match: { submittedAt: window } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
+    BuildSubmission.aggregate([{ $match: { status: 'passed', reviewedAt: window } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
     Project.aggregate([
-      { $match: { status: 'published', guided: { $ne: null }, publishedAt: recent } },
+      { $match: { status: 'published', guided: { $ne: null }, publishedAt: window } },
       { $lookup: { from: 'guidedprojects', localField: 'guided', foreignField: '_id', as: 'g', pipeline: [{ $project: { level: 1 } }] } },
       { $unwind: '$g' },
       { $group: { _id: { owner: '$owner', guided: '$guided' }, level: { $first: '$g.level' } } },
     ]).catch(none),
     AptitudeProgress.find({ 'goalsClaimed.0': { $exists: true } }).select('user goalsClaimed').lean().catch(none),
+    openSourceXp({ since, until }).catch(() => new Map()),
   ]);
 
   const scores = new Map();
@@ -235,38 +245,69 @@ async function weeklyScores(since) {
     const key = String(id);
     scores.set(key, (scores.get(key) || 0) + xp);
   };
-  debugDocs.forEach((d) => add(d.user, debugXpTotal({ completed: d.completed.filter((e) => e.completedAt >= since) }, levelOf)));
-  challengeDocs.forEach((d) => add(d.user, challengeXpTotal({ solved: d.solved.filter((e) => e.solvedAt >= since) })));
+  debugDocs.forEach((d) => add(d.user, debugXpTotal({ completed: d.completed.filter((e) => inWindow(e.completedAt)) }, levelOf)));
+  challengeDocs.forEach((d) => add(d.user, challengeXpTotal({ solved: d.solved.filter((e) => inWindow(e.solvedAt)) })));
   [...reverse, ...practice, ...tests, ...dailies, ...builds].forEach((r) => add(r._id, r.xp));
   guided.forEach((r) => add(r._id.owner, GUIDED_XP[r.level] || 0));
-  // Aptitude daily-goal and streak bonuses claimed this week.
+  // Aptitude daily-goal and streak bonuses claimed in the window.
   aptGoals.forEach((p) => p.goalsClaimed.forEach((key) => {
     const [day, goal] = String(key).split(':');
-    if (!goal || day < sinceDay) return;
+    if (!goal || day < sinceDay || (untilDay && day >= untilDay)) return;
     add(p.user, goal.startsWith('streak') ? STREAK_BONUS.xp : goalXp.get(goal) || 0);
   }));
-  return scores;
+  const githubXp = new Map();
+  github.forEach((entry, id) => {
+    add(id, entry.xp);
+    githubXp.set(id, entry.xp);
+  });
+  return { scores, github: githubXp };
 }
+
+// Ranked rows for a window: members with XP, most first; ties share a rank.
+async function rankedPeriod(since, until = null) {
+  const [users, { scores, github }] = await Promise.all([
+    User.find({ role: 'user' }).select('name username profileImage yearOfStudy').lean(),
+    periodScores(since, until),
+  ]);
+  const rows = users
+    .map((u) => {
+      const id = String(u._id);
+      return {
+        id,
+        name: u.name,
+        username: u.username || '',
+        avatar: u.profileImage?.url || '',
+        year: u.yearOfStudy || '',
+        xp: scores.get(id) || 0,
+        githubXp: github.get(id) || 0,
+      };
+    })
+    .filter((r) => r.xp > 0)
+    .sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
+  assignRanks(rows, 'xp');
+  rows.forEach((r) => { r.rank = r.ranks.xp; delete r.ranks; });
+  return rows;
+}
+
+const publicRowFor = (req) => {
+  const isGuest = !req.user;
+  const myId = req.user ? String(req.user._id) : null;
+  return (r) => ({ ...r, id: undefined, name: displayName(r.name, isGuest), initials: initials(r.name), isMe: r.id === myId });
+};
+
+// GET /api/leaderboard/weekly: XP earned in the last 7 days. Cached for 2 minutes.
+const WEEK_MS = 7 * 86400000;
+const WEEKLY_CACHE_MS = 2 * 60 * 1000;
+let weeklyCache = null;
 
 router.get('/weekly', optionalAuth, async (req, res) => {
   try {
     if (!weeklyCache || Date.now() - weeklyCache.at > WEEKLY_CACHE_MS) {
       const since = new Date(Date.now() - WEEK_MS);
-      const [users, scores] = await Promise.all([
-        User.find({ role: 'user' }).select('name username profileImage').lean(),
-        weeklyScores(since),
-      ]);
-      const rows = users
-        .map((u) => ({ id: String(u._id), name: u.name, username: u.username || '', avatar: u.profileImage?.url || '', xp: scores.get(String(u._id)) || 0 }))
-        .filter((r) => r.xp > 0)
-        .sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name));
-      assignRanks(rows, 'xp');
-      rows.forEach((r) => { r.rank = r.ranks.xp; delete r.ranks; });
-      weeklyCache = { at: Date.now(), since, rows };
+      weeklyCache = { at: Date.now(), since, rows: await rankedPeriod(since) };
     }
-    const isGuest = !req.user;
+    const pub = publicRowFor(req);
     const myId = req.user ? String(req.user._id) : null;
-    const pub = (r) => ({ ...r, id: undefined, name: displayName(r.name, isGuest), initials: initials(r.name), isMe: r.id === myId });
     const { rows, since } = weeklyCache;
     const me = myId ? rows.find((r) => r.id === myId) : null;
     return res.json({ period: 'week', since, total: rows.length, rows: rows.slice(0, 20).map(pub), me: me ? pub(me) : null });
@@ -276,106 +317,112 @@ router.get('/weekly', optionalAuth, async (req, res) => {
   }
 });
 
-// GET /api/leaderboard/opensource: pull requests to the CodeSphere repo,
-// counted per GitHub author and ranked. Merged PRs score 10 points each.
-// Authors are matched to CodeSphere profiles by their connected GitHub
-// account or the GitHub URL on their profile. Cached for 10 minutes.
-const OS_REPO = process.env.OPEN_SOURCE_REPO || 'codesphere-agemc/codesphere-agemc';
-const OS_CACHE_MS = 10 * 60 * 1000;
-const OS_MAX_PAGES = 10;
-const POINTS_PER_MERGED_PR = 10;
-let osCache = null;
-
-// Reads every page of a GitHub list endpoint (up to OS_MAX_PAGES).
-async function fetchAllPages(path) {
-  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'CodeSphere-Leaderboard', 'X-GitHub-Api-Version': '2022-11-28' };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const items = [];
-  for (let page = 1; page <= OS_MAX_PAGES; page += 1) {
-    const response = await fetch(
-      `https://api.github.com/repos/${OS_REPO}/${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`,
-      { headers, signal: AbortSignal.timeout(10000) },
-    );
-    if (response.status === 204) break; // empty repo
-    if (!response.ok) throw new Error(`GitHub responded ${response.status}`);
-    const batch = await response.json();
-    items.push(...batch);
-    if (batch.length < 100) break;
+// Half-year race. A finished season's top 3 (ties included) are saved once in
+// SeasonResult so later changes can't move them, and get the season badge.
+async function freezeSeason(id) {
+  const range = seasonRange(id);
+  const rows = await rankedPeriod(range.start, range.end);
+  const winners = rows.filter((r) => r.rank <= 3).map((r) => ({
+    user: r.id, name: r.name, username: r.username, rank: r.rank, xp: r.xp, githubXp: r.githubXp,
+  }));
+  try {
+    await SeasonResult.create({ season: id, start: range.start, end: range.end, winners });
+  } catch (error) {
+    if (error.code === 11000) return; // another request froze it first
+    throw error;
   }
-  return items;
-}
-
-const fetchRepoPulls = () => fetchAllPages('pulls?state=all');
-// Commits per author on the default branch.
-const fetchRepoContributors = () => fetchAllPages('contributors');
-
-// "https://github.com/Asha-R/" -> "asha-r"
-function githubHandle(value) {
-  const match = String(value || '').trim().match(/^(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9-]+)/i)
-    || String(value || '').trim().match(/^@?([A-Za-z0-9-]+)$/);
-  return match ? match[1].toLowerCase() : '';
-}
-
-async function openSourceBoard() {
-  const [pulls, contributors, users] = await Promise.all([
-    fetchRepoPulls(),
-    fetchRepoContributors().catch(() => []),
-    User.find({ role: 'user' }).select('name username profileImage github githubConnection').lean(),
-  ]);
-
-  const userByLogin = new Map();
-  users.forEach((u) => {
-    const handles = [u.githubConnection?.login?.toLowerCase(), githubHandle(u.github)].filter(Boolean);
-    handles.forEach((h) => { if (!userByLogin.has(h)) userByLogin.set(h, u); });
-  });
-
-  const byAuthor = new Map();
-  const blank = (login) => ({ github: login, mergedPRs: 0, openPRs: 0, totalPRs: 0, commits: 0, lastMergedAt: null });
-  pulls.forEach((pr) => {
-    const login = pr.user?.login;
-    if (!login || pr.user.type === 'Bot') return;
-    const entry = byAuthor.get(login) || blank(login);
-    entry.totalPRs += 1;
-    if (pr.merged_at) {
-      entry.mergedPRs += 1;
-      if (!entry.lastMergedAt || pr.merged_at > entry.lastMergedAt) entry.lastMergedAt = pr.merged_at;
-    } else if (pr.state === 'open') {
-      entry.openPRs += 1;
+  const badgeFor = new Map(REWARDS.places.map((p) => [p.rank, p.badgeId]));
+  for (const winner of winners) {
+    const badgeId = badgeFor.get(winner.rank);
+    const note = `${range.label}: #${winner.rank} with ${winner.xp} XP`;
+    const existing = await UserBadge.findOne({ user: winner.user, badgeId });
+    if (existing) {
+      existing.note = `${existing.note ? `${existing.note}; ` : ''}${note}`.slice(-200);
+      await existing.save();
+    } else {
+      await UserBadge.create({ user: winner.user, badgeId, note }).catch((e) => { if (e.code !== 11000) throw e; });
     }
-    byAuthor.set(login, entry);
-  });
-  contributors.forEach((c) => {
-    if (!c.login || c.type === 'Bot') return;
-    const entry = byAuthor.get(c.login) || blank(c.login);
-    entry.commits = c.contributions || 0;
-    byAuthor.set(c.login, entry);
-  });
-
-  const rows = [...byAuthor.values()]
-    .map((entry) => {
-      const user = userByLogin.get(entry.github.toLowerCase());
-      return {
-        ...entry,
-        id: user ? String(user._id) : null,
-        name: user?.name || entry.github,
-        username: user?.username || '',
-        avatar: user?.profileImage?.url || '',
-        onCodeSphere: Boolean(user),
-        points: entry.mergedPRs * POINTS_PER_MERGED_PR,
-      };
-    })
-    .filter((row) => row.totalPRs > 0 || row.commits > 0)
-    .sort((a, b) => b.points - a.points || b.commits - a.commits || b.totalPRs - a.totalPRs || a.github.localeCompare(b.github));
-  assignRanks(rows, 'points');
-  rows.forEach((r) => { r.rank = r.ranks.points; delete r.ranks; });
-  return rows;
+  }
 }
 
+async function pastWinners(now) {
+  const finished = finishedSeasonIds(now);
+  if (!finished.length) return [];
+  const saved = new Set((await SeasonResult.find({ season: { $in: finished } }).select('season').lean()).map((s) => s.season));
+  for (const id of finished) {
+    if (!saved.has(id)) await freezeSeason(id);
+  }
+  const results = await SeasonResult.find({ season: { $in: finished } })
+    .populate('winners.user', 'name username profileImage')
+    .sort({ season: -1 })
+    .lean();
+  return results;
+}
+
+const SEASON_CACHE_MS = 2 * 60 * 1000;
+let seasonCache = null;
+
+// GET /api/leaderboard/season: the current half-year race (or the next one,
+// before the first starts), the rewards, and past winners.
+router.get('/season', optionalAuth, async (req, res) => {
+  try {
+    const now = new Date();
+    const season = currentSeason(now);
+    if (!seasonCache || seasonCache.id !== season.id || seasonCache.status !== season.status
+      || Date.now() - seasonCache.at > SEASON_CACHE_MS) {
+      const [rows, past] = await Promise.all([
+        season.status === 'live' ? rankedPeriod(season.start, season.end) : [],
+        pastWinners(now),
+      ]);
+      seasonCache = { at: Date.now(), id: season.id, status: season.status, rows, past };
+    }
+    const isGuest = !req.user;
+    const pub = publicRowFor(req);
+    const myId = req.user ? String(req.user._id) : null;
+    const { rows, past } = seasonCache;
+    const me = myId ? rows.find((r) => r.id === myId) : null;
+    return res.json({
+      season,
+      rewards: REWARDS,
+      xpPerMergedPR: XP_PER_MERGED_PR,
+      total: rows.length,
+      rows: rows.slice(0, MAX_ROWS).map(pub),
+      me: me ? pub(me) : null,
+      signedIn: !isGuest,
+      pastWinners: past.map((result) => ({
+        season: result.season,
+        label: seasonRange(result.season).label,
+        winners: result.winners.map((w) => {
+          const name = w.user?.name || w.name;
+          return {
+            rank: w.rank,
+            xp: w.xp,
+            name: displayName(name, isGuest),
+            initials: initials(name),
+            username: w.user?.username || w.username || '',
+            avatar: w.user?.profileImage?.url || '',
+            isMe: Boolean(myId && w.user && String(w.user._id) === myId),
+          };
+        }),
+      })),
+    });
+  } catch (error) {
+    console.error('Season leaderboard error:', error);
+    return res.status(500).json({ message: 'Could not load the half-year race.' });
+  }
+});
+
+// GET /api/leaderboard/opensource: pull requests to the CodeSphere repo,
+// counted per GitHub author and ranked by XP (60 per merged PR). Authors are
+// matched to CodeSphere profiles by their connected GitHub account or the
+// GitHub URL on their profile. GitHub data is cached for 10 minutes.
 router.get('/opensource', optionalAuth, async (req, res) => {
   try {
-    if (!osCache || Date.now() - osCache.at > OS_CACHE_MS) {
-      osCache = { at: Date.now(), rows: await openSourceBoard() };
-    }
+    const board = await openSourceBoard();
+    const ranked = board.rows.map((r) => ({ ...r }));
+    assignRanks(ranked, 'xp');
+    ranked.forEach((r) => { r.rank = r.ranks.xp; delete r.ranks; });
+
     const isGuest = !req.user;
     const myId = req.user ? String(req.user._id) : null;
     const pub = (r) => ({
@@ -385,28 +432,29 @@ router.get('/opensource', optionalAuth, async (req, res) => {
       initials: initials(r.name),
       isMe: Boolean(myId && r.id === myId),
     });
-    const { rows, at } = osCache;
-    const me = myId ? rows.find((r) => r.id === myId) : null;
+    const me = myId ? ranked.find((r) => r.id === myId) : null;
     return res.json({
       repo: OS_REPO,
-      updatedAt: new Date(at),
-      pointsPerMergedPR: POINTS_PER_MERGED_PR,
+      updatedAt: new Date(board.at),
+      stale: board.stale,
+      xpPerMergedPR: XP_PER_MERGED_PR,
       totals: {
-        contributors: rows.length,
-        mergedPRs: rows.reduce((s, r) => s + r.mergedPRs, 0),
-        totalPRs: rows.reduce((s, r) => s + r.totalPRs, 0),
-        commits: rows.reduce((s, r) => s + r.commits, 0),
-        points: rows.reduce((s, r) => s + r.points, 0),
+        contributors: ranked.length,
+        mergedPRs: ranked.reduce((s, r) => s + r.mergedPRs, 0),
+        totalPRs: ranked.reduce((s, r) => s + r.totalPRs, 0),
+        commits: ranked.reduce((s, r) => s + r.commits, 0),
+        xp: ranked.reduce((s, r) => s + r.xp, 0),
       },
-      rows: rows.slice(0, MAX_ROWS).map(pub),
+      rows: ranked.slice(0, MAX_ROWS).map(pub),
       me: me ? pub(me) : null,
     });
   } catch (error) {
     console.error('Open source leaderboard error:', error);
-    // Serve stale data if GitHub is unavailable.
-    if (osCache) return res.json({ repo: OS_REPO, updatedAt: new Date(osCache.at), stale: true, rows: osCache.rows.slice(0, MAX_ROWS).map((r) => ({ ...r, id: undefined })) });
     return res.status(502).json({ message: 'Could not load GitHub contributions right now.' });
   }
 });
+
+// For tests: rank any window and freeze a season without waiting for the calendar.
+router.testHooks = { rankedPeriod, freezeSeason };
 
 module.exports = router;
