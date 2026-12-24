@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import ProjectCard from '../components/ProjectCard';
 import ShareButton from '../components/ShareButton';
 import { ProjectThinking, ProjectAi, ProjectTeam } from '../components/ProjectGuide';
+import GuidedBuilders, { GuidedActivity } from '../components/GuidedBuilders';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
@@ -43,7 +44,7 @@ export default function GuidedProject() {
   const call = async (path, body, after) => {
     setBusy(true);
     try {
-      const r = await apiRequest(`/projects/guided/${slug}/${path}`, { method: path === 'progress' ? 'PUT' : 'POST', body: body ? JSON.stringify(body) : undefined });
+      const r = await apiRequest(`/projects/guided/${slug}/${path}`, { method: ['progress', 'visibility'].includes(path) ? 'PUT' : 'POST', body: body ? JSON.stringify(body) : undefined });
       if (after) after(r);
       else load();
     } catch (e) {
@@ -61,7 +62,12 @@ export default function GuidedProject() {
   const toggle = (key, done) => {
     // Optimistic tick.
     setData((d) => ({ ...d, progress: { ...d.progress, done: done ? [...d.progress.done, key] : d.progress.done.filter((k) => k !== key) } }));
-    call('progress', { task: key, done }, (r) => setData((d) => ({ ...d, progress: { ...d.progress, ...r } })));
+    const wasFinished = Boolean(data.progress.completedAt);
+    call('progress', { task: key, done }, (r) => {
+      // completedAt is left out of the reply when the project isn't finished.
+      setData((d) => ({ ...d, progress: { ...d.progress, completedAt: null, ...r } }));
+      if (Boolean(r.completedAt) !== wasFinished) load(); // the counts changed
+    });
   };
 
   if (error) {
@@ -103,6 +109,7 @@ export default function GuidedProject() {
                 <strong>{done.size}/{total} tasks · {pct}%</strong>
               </div>
             )}
+            <GuidedActivity activity={g.activity} />
             <div className="pd-hero-actions">
               {!progress && (user
                 ? <button type="button" className="btn btn-gold" disabled={busy} onClick={() => call('start')}><i className="bi bi-play-fill" aria-hidden="true" /> Start this project</button>
@@ -162,6 +169,15 @@ export default function GuidedProject() {
             {g.guide && <ProjectAi guide={g.guide} />}
             {g.guide && <ProjectTeam guide={g.guide} />}
 
+            <GuidedBuilders
+              slug={g.slug}
+              activity={g.activity}
+              progress={progress}
+              signedIn={Boolean(user)}
+              busy={busy}
+              onHide={(hidden) => call('visibility', { hidden })}
+            />
+
             {data.showcase.length > 0 && (
               <section className="pd-block">
                 <h2>Built by students</h2>
@@ -180,6 +196,7 @@ export default function GuidedProject() {
                   <a href="#roadmap">Roadmap</a>
                   <a href="#ai">Use AI at every step</a>
                   <a href="#team">Team and pitfalls</a>
+                  <a href="#builders">Who&apos;s building this</a>
                 </nav>
               )}
               <h2>Before you start</h2>

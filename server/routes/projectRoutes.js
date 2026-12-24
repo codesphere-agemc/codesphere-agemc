@@ -12,6 +12,7 @@ const { handleImageUpload, storeImage, deleteImages } = require('../utils/forumM
 const { fetchRepoPreview, ImportError } = require('../utils/githubImport');
 const { track } = require('../utils/projectEvents');
 const { adminIds } = require('../utils/accounts');
+const { activityFor, activitySummary, listBuilders } = require('../utils/guidedActivity');
 
 const router = express.Router();
 
@@ -364,7 +365,7 @@ router.post('/admin/:id/review', protect, async (req, res) => {
 // Guided projects
 // =====================================================================
 
-const guidedCard = (g, progress) => {
+const guidedCard = (g, progress, activity) => {
   const total = g.milestones.reduce((n, m) => n + m.tasks.length, 0);
   return {
     id: String(g._id),
@@ -379,6 +380,7 @@ const guidedCard = (g, progress) => {
     suggestedYear: g.suggestedYear || '',
     milestoneCount: g.milestones.length,
     taskCount: total,
+    activity: activity || null,
     progress: progress ? { done: progress.done.length, total, completedAt: progress.completedAt, project: progress.project ? String(progress.project) : null } : null,
   };
 };
@@ -395,9 +397,14 @@ router.get('/guided', optionalAuth, async (req, res) => {
     filter.$or = [{ title: rx }, { summary: rx }, { tags: rx }, { stack: rx }];
   }
   const items = await GuidedProject.find(filter).sort({ order: 1, createdAt: 1 }).lean();
-  const progress = req.user ? await GuidedProgress.find({ user: req.user._id, guided: { $in: items.map((g) => g._id) } }).lean() : [];
+  const ids = items.map((g) => g._id);
+  const [progress, activity, summary] = await Promise.all([
+    req.user ? GuidedProgress.find({ user: req.user._id, guided: { $in: ids } }).lean() : [],
+    activityFor(ids, req.user),
+    activitySummary(),
+  ]);
   const byId = new Map(progress.map((p) => [String(p.guided), p]));
-  res.json({ items: items.map((g) => guidedCard(g, byId.get(String(g._id)))) });
+  res.json({ items: items.map((g) => guidedCard(g, byId.get(String(g._id)), activity.get(String(g._id)))), summary });
 });
 
 router.get('/guided/:slug', optionalAuth, async (req, res) => {
@@ -405,11 +412,31 @@ router.get('/guided/:slug', optionalAuth, async (req, res) => {
   if (!g) return res.status(404).json({ message: 'Guided project not found.' });
   const progress = req.user ? await GuidedProgress.findOne({ user: req.user._id, guided: g._id }).lean() : null;
   const showcase = await Project.find({ guided: g._id, status: 'published', visibility: 'public' }).populate('owner', 'name username profileImage').sort({ publishedAt: -1 }).limit(6);
+  const activity = (await activityFor([g._id], req.user)).get(String(g._id));
   res.json({
-    guided: { ...guidedCard(g, progress), prerequisites: g.prerequisites, outcomes: g.outcomes, problem: g.problem, milestones: g.milestones, starterRepo: g.starterRepo, submissionCriteria: g.submissionCriteria, guide: g.guide || null },
-    progress: progress ? { done: progress.done, repoUrl: progress.repoUrl, demoUrl: progress.demoUrl, completedAt: progress.completedAt, project: progress.project ? String(progress.project) : null } : null,
+    guided: { ...guidedCard(g, progress, activity), prerequisites: g.prerequisites, outcomes: g.outcomes, problem: g.problem, milestones: g.milestones, starterRepo: g.starterRepo, submissionCriteria: g.submissionCriteria, guide: g.guide || null },
+    progress: progress ? { done: progress.done, repoUrl: progress.repoUrl, demoUrl: progress.demoUrl, completedAt: progress.completedAt, hidden: Boolean(progress.hidden), project: progress.project ? String(progress.project) : null } : null,
     showcase: showcase.map(card),
   });
+});
+
+// GET /api/projects/guided/:slug/builders?status=working|finished&page (members only)
+router.get('/guided/:slug/builders', protect, async (req, res) => {
+  const g = await GuidedProject.findOne({ slug: String(req.params.slug), status: 'published' }).select('milestones').lean();
+  if (!g) return res.status(404).json({ message: 'Guided project not found.' });
+  const page = Math.max(1, Math.min(200, Math.floor(Number(req.query.page)) || 1));
+  res.json(await listBuilders(g, { finished: req.query.status === 'finished', page, viewer: req.user }));
+});
+
+// PUT /api/projects/guided/:slug/visibility { hidden }: hide or show my name in the builders list
+router.put('/guided/:slug/visibility', protect, writeLimiter, async (req, res) => {
+  if (typeof req.body?.hidden !== 'boolean') return res.status(400).json({ message: 'Choose whether to hide or show your name.' });
+  const g = await GuidedProject.findOne({ slug: String(req.params.slug), status: 'published' }).select('_id').lean();
+  if (!g) return res.status(404).json({ message: 'Guided project not found.' });
+  // timestamps: false, because changing this setting is not progress on the project.
+  const saved = await GuidedProgress.updateOne({ user: req.user._id, guided: g._id }, { $set: { hidden: req.body.hidden } }, { timestamps: false });
+  if (!saved.matchedCount) return res.status(400).json({ message: 'Start the project first.' });
+  res.json({ hidden: req.body.hidden });
 });
 
 router.post('/guided/:slug/start', protect, async (req, res) => {
@@ -499,9 +526,11 @@ router.get('/mine', protect, async (req, res) => {
     Project.find({ owner: req.user._id }).populate('owner', 'name username profileImage').sort({ updatedAt: -1 }),
     GuidedProgress.find({ user: req.user._id }).populate('guided').sort({ updatedAt: -1 }),
   ]);
+  const started = progress.filter((p) => p.guided);
+  const activity = await activityFor(started.map((p) => p.guided._id), req.user);
   res.json({
     projects: projects.map((p) => ({ ...card(p), reviewNote: p.reviewNote })),
-    guided: progress.filter((p) => p.guided).map((p) => guidedCard(p.guided, p)),
+    guided: started.map((p) => guidedCard(p.guided, p, activity.get(String(p.guided._id)))),
   });
 });
 
@@ -668,7 +697,7 @@ router.delete('/:id', protect, async (req, res) => {
   if (!project) return;
   await deleteImages([project.cover, ...(project.screenshots || [])].filter((m) => m?.fileId));
   await ProjectUpdate.deleteMany({ project: project._id });
-  await GuidedProgress.updateMany({ project: project._id }, { $unset: { project: 1 } });
+  await GuidedProgress.updateMany({ project: project._id }, { $unset: { project: 1 } }, { timestamps: false });
   await project.deleteOne();
   res.json({ message: 'Removed from CodeSphere. Your GitHub repository is untouched.' });
 });

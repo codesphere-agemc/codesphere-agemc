@@ -198,8 +198,10 @@ const progressSchema = new Schema({
   demoUrl: { type: String, default: '' },
   project: { type: ObjectId, ref: 'Project' }, // showcase entry once submitted
   completedAt: Date,
+  hidden: { type: Boolean, default: false }, // counted, but not named in "Who's building this"
 }, { timestamps: true });
 progressSchema.index({ user: 1, guided: 1 }, { unique: true });
+progressSchema.index({ guided: 1, updatedAt: -1 });
 
 module.exports = {
   Project: mongoose.model('Project', projectSchema),

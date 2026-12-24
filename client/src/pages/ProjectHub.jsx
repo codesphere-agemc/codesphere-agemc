@@ -9,6 +9,7 @@ import { timeAgo } from '../lib/time';
 import ProjectCard from '../components/ProjectCard';
 import GithubConnect from '../components/GithubConnect';
 import ShareButton from '../components/ShareButton';
+import { GuidedActivity } from '../components/GuidedBuilders';
 import ChallengeCard from '../components/ChallengeCard';
 import { CHALLENGE_TYPES, CHALLENGE_DIFFICULTIES, MY_STATUS } from '../lib/buildChallenges';
 import '../css/Projects.css';
@@ -29,6 +30,7 @@ function GuidedCard({ g }) {
       <h3><Link to={`/projects/guided/${g.slug}`} className="ph-stretch">{g.title}</Link></h3>
       <p className="ph-summary">{g.summary}</p>
       <p className="ph-stack">{g.stack.join(' · ')}</p>
+      <GuidedActivity activity={g.activity} />
       <div className="ph-guided-foot">
         <span className="ph-guided-count">{g.milestoneCount} milestones · {g.taskCount} tasks</span>
         <ShareButton
@@ -55,10 +57,12 @@ export default function ProjectHub() {
   const ctype = params.get('type') || '';
   const difficulty = params.get('difficulty') || '';
   const mystatus = params.get('status') || '';
+  const mostActive = params.get('sort') === 'active';
   const [search, setSearch] = useState(q);
   const [showcase, setShowcase] = useState(null);
   const [featured, setFeatured] = useState([]);
   const [guided, setGuided] = useState(null);
+  const [guidedSummary, setGuidedSummary] = useState(null);
   const [guidedShown, setGuidedShown] = useState(GUIDED_PAGE);
   const [mine, setMine] = useState(null);
   const [challenges, setChallenges] = useState(null);
@@ -98,6 +102,7 @@ export default function ProjectHub() {
       apiRequest(`/projects/guided?${query}`).then((r) => {
         if (cancelled) return;
         setGuided(r.items);
+        setGuidedSummary(r.summary);
         setGuidedShown(GUIDED_PAGE);
       }).catch((e) => !cancelled && setError(e.message));
     } else if (tab === 'challenges') {
@@ -115,8 +120,11 @@ export default function ProjectHub() {
     };
   }, [tab, category, level, q, ctype, difficulty, mystatus, user]);
 
-  const community = guided?.filter((g) => g.series === 'community') || [];
-  const otherGuided = guided?.filter((g) => g.series !== 'community') || [];
+  // Sorted by activity, the list is one ranking; otherwise community projects get their own section.
+  const community = mostActive ? [] : guided?.filter((g) => g.series === 'community') || [];
+  const otherGuided = mostActive
+    ? [...(guided || [])].sort((a, b) => b.activity.working - a.activity.working || b.activity.finished - a.activity.finished)
+    : guided?.filter((g) => g.series !== 'community') || [];
 
   const tabs = [
     { id: 'showcase', label: 'Showcase', icon: 'bi-grid-3x3-gap' },
@@ -198,6 +206,12 @@ export default function ProjectHub() {
                       <option value="">All levels</option>
                       {LEVELS.map((l) => <option key={l}>{l}</option>)}
                     </select>
+                    {tab === 'guided' && (
+                      <select value={mostActive ? 'active' : ''} onChange={(e) => update({ sort: e.target.value })} aria-label="Sort guided projects">
+                        <option value="">Recommended</option>
+                        <option value="active">Most active</option>
+                      </select>
+                    )}
                   </>
                 )}
               </div>
@@ -222,6 +236,15 @@ export default function ProjectHub() {
               : guided.length === 0 ? <div className="ph-empty"><p>No guided projects match.</p></div>
                 : (
                   <>
+                    {guidedSummary?.people > 0 && (
+                      <p className="gb-summary">
+                        <span className="gb-dot" aria-hidden="true" />
+                        <span>
+                          <strong>{guidedSummary.people} {guidedSummary.people === 1 ? 'person is' : 'people are'} building right now</strong>
+                          {' '}across {guidedSummary.projects} guided project{guidedSummary.projects === 1 ? '' : 's'}. Pick one and join in.
+                        </span>
+                      </p>
+                    )}
                     <p className="ph-muted">{guided.length} guided project{guided.length === 1 ? '' : 's'}</p>
                     {community.length > 0 && (
                       <section className="ph-community" aria-labelledby="ph-community-title">
