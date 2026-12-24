@@ -187,9 +187,9 @@ const Navbar = () => {
   const navRef = useRef(null);
   const [onDark, setOnDark] = useState(false);
   useEffect(() => {
-    let frame = 0;
+    let timer = 0;
     const check = () => {
-      frame = 0;
+      timer = 0;
       const nav = navRef.current;
       if (!nav) return;
       const y = Math.round(nav.getBoundingClientRect().height / 2);
@@ -199,14 +199,15 @@ const Navbar = () => {
       setOnDark(votes.length > 0 && votes.filter(Boolean).length * 2 > votes.length);
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(check);
+      // Looking up what is under the header is slow: a few times a second is enough.
+      if (!timer) timer = setTimeout(check, 120);
     };
-    schedule();
+    check();
     const late = setTimeout(schedule, 400); // after page content renders
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
-      cancelAnimationFrame(frame);
+      clearTimeout(timer);
       clearTimeout(late);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);

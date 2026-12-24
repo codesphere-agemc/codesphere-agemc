@@ -89,9 +89,11 @@ import UserDashboard from './pages/UserDashboard';
 import { AdminToolLayout } from './components/AdminNav';
 import { rememberPage } from './lib/returnTo';
 import { useSeo } from './lib/seo';
+import { usePauseOffscreen } from './lib/offscreen';
 
 function HomePage() {
   useSeo({ path: '/' });
+  usePauseOffscreen();
   // In the Christmas version the hero's 3D night sky replaces the campus video.
   const { christmas } = useTheme();
   return (

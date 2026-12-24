@@ -18,7 +18,8 @@ const PILE_BASE = 3; // Drift sits this far above the bottom edge, px.
 
 function createSnow(canvas, { landRef, landVisible, still }) {
   const ctx = canvas.getContext('2d');
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Soft flakes don't need full resolution, and a full-screen canvas is costly.
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
   let width = 0;
   let height = 0;
   let pile = new Float32Array(0);
@@ -32,6 +33,7 @@ function createSnow(canvas, { landRef, landVisible, still }) {
   let lastScroll = window.scrollY;
   let lastWindPush = 0;
   const spray = [];
+  let pileFill = null;
 
   const resize = () => {
     width = window.innerWidth;
@@ -39,6 +41,10 @@ function createSnow(canvas, { landRef, landVisible, still }) {
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pileTop = height - PILE_BASE;
+    pileFill = ctx.createLinearGradient(0, pileTop - PILE_MAX, 0, height);
+    pileFill.addColorStop(0, '#FFFFFF');
+    pileFill.addColorStop(1, '#DCEEFC');
     // Keep the drift's shape when the width changes.
     const old = pile;
     pile = new Float32Array(Math.ceil(width / COL) + 1);
@@ -114,49 +120,73 @@ function createSnow(canvas, { landRef, landVisible, still }) {
     }
   };
 
+  // Each flake size is drawn once, glow included, and then only copied.
+  // Drawing the glow (shadowBlur) live for every flake made scrolling lag.
+  const sprites = new Map();
+  const spriteFor = (f) => {
+    const r = Math.round(f.r * 2) / 2;
+    const key = `${f.crystal ? 'crystal' : 'dot'}-${r}`;
+    if (sprites.has(key)) return sprites.get(key);
+    const len = r * 1.5;
+    const half = Math.ceil((f.crystal ? len : r) + 8);
+    const image = document.createElement('canvas');
+    image.width = Math.ceil(half * 2 * dpr);
+    image.height = image.width;
+    const c = image.getContext('2d');
+    c.scale(dpr, dpr);
+    c.translate(half, half);
+    c.shadowColor = 'rgba(186, 230, 253, 0.85)';
+    c.shadowBlur = 6;
+    c.beginPath();
+    if (f.crystal) {
+      c.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      c.lineWidth = 1.1;
+      for (let a = 0; a < 3; a += 1) {
+        c.rotate(Math.PI / 3);
+        c.moveTo(-len, 0);
+        c.lineTo(len, 0);
+        // small barbs near each tip
+        for (const side of [-1, 1]) {
+          for (const up of [-1, 1]) {
+            c.moveTo(side * len * 0.55, 0);
+            c.lineTo(side * len * 0.8, up * len * 0.22);
+          }
+        }
+      }
+      c.stroke();
+    } else {
+      c.fillStyle = '#FFFFFF';
+      c.arc(0, 0, r, 0, Math.PI * 2);
+      c.fill();
+    }
+    const sprite = { image, half, size: image.width / dpr };
+    sprites.set(key, sprite);
+    return sprite;
+  };
+
   const drawFlake = (f) => {
+    const { image, half, size } = spriteFor(f);
     ctx.globalAlpha = f.opacity;
     if (!f.crystal) {
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.drawImage(image, f.x - half, f.y - half, size, size);
       return;
     }
-    const len = f.r * 1.5;
     ctx.save();
     ctx.translate(f.x, f.y);
     ctx.rotate(f.spin);
-    ctx.beginPath();
-    for (let a = 0; a < 3; a += 1) {
-      ctx.rotate(Math.PI / 3);
-      ctx.moveTo(-len, 0);
-      ctx.lineTo(len, 0);
-      // small barbs near each tip
-      ctx.moveTo(len * 0.55, 0);
-      ctx.lineTo(len * 0.8, len * 0.22);
-      ctx.moveTo(len * 0.55, 0);
-      ctx.lineTo(len * 0.8, -len * 0.22);
-      ctx.moveTo(-len * 0.55, 0);
-      ctx.lineTo(-len * 0.8, len * 0.22);
-      ctx.moveTo(-len * 0.55, 0);
-      ctx.lineTo(-len * 0.8, -len * 0.22);
-    }
-    ctx.stroke();
+    ctx.drawImage(image, -half, -half, size, size);
     ctx.restore();
   };
 
   const drawPile = () => {
     const top = height - PILE_BASE;
-    const grad = ctx.createLinearGradient(0, top - PILE_MAX, 0, height);
-    grad.addColorStop(0, '#FFFFFF');
-    grad.addColorStop(1, '#DCEEFC');
     ctx.globalAlpha = 1;
     ctx.beginPath();
     ctx.moveTo(0, height);
     for (let i = 0; i < pile.length; i += 1) ctx.lineTo(i * COL, top - pile[i]);
     ctx.lineTo(width, height);
     ctx.closePath();
-    ctx.fillStyle = grad;
+    ctx.fillStyle = pileFill;
     ctx.fill();
     // A faint blue edge so the drift reads against the white bank.
     ctx.beginPath();
@@ -171,8 +201,6 @@ function createSnow(canvas, { landRef, landVisible, still }) {
     // Glints: now and then a point on the drift catches the light.
     const t = performance.now() / 700;
     ctx.fillStyle = '#FFFFFF';
-    ctx.shadowColor = 'rgba(186, 230, 253, 0.95)';
-    ctx.shadowBlur = 8;
     for (let i = 7; i < pile.length; i += 29) {
       const a = still ? 0.5 : Math.max(0, Math.sin(t + i * 1.7)) ** 12;
       if (a < 0.05) continue;
@@ -193,25 +221,15 @@ function createSnow(canvas, { landRef, landVisible, still }) {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
   };
 
   const draw = () => {
     ctx.clearRect(0, 0, width, height);
     const showPile = landVisible.current;
-    if (showPile) {
-      ctx.shadowBlur = 0;
-      drawPile();
-    }
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
-    ctx.lineWidth = 1.1;
-    ctx.shadowColor = 'rgba(186, 230, 253, 0.85)';
-    ctx.shadowBlur = 6;
+    if (showPile) drawPile();
     for (const f of flakes) drawFlake(f);
 
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#FFFFFF';
     for (const p of spray) {
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.beginPath();
@@ -267,7 +285,6 @@ function createSnow(canvas, { landRef, landVisible, still }) {
     }
 
     if (showPile && frame % 2 === 0) updatePile();
-    draw();
   };
 
   // Moving the pointer stirs the air; low over the drift, it sweeps snow up.
@@ -311,9 +328,21 @@ function createSnow(canvas, { landRef, landVisible, still }) {
   };
 
   let rafId = 0;
+  // The snow moves in fixed 60-per-second steps, so it falls at the same speed
+  // on 120 Hz screens and when frames are dropped.
+  const STEP = 1000 / 60;
+  let lastTime = 0;
+  let owed = 0;
   const loop = (now) => {
-    step(now);
     rafId = requestAnimationFrame(loop);
+    owed = Math.min(owed + (lastTime ? now - lastTime : STEP), STEP * 4);
+    lastTime = now;
+    if (owed < STEP - 1) return;
+    while (owed >= STEP - 1) {
+      step(now);
+      owed -= STEP;
+    }
+    draw();
   };
 
   const onResize = () => {

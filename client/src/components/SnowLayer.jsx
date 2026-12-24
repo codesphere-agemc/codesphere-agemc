@@ -5,7 +5,7 @@ import { snowAllowed } from '../lib/theme';
 import { useWinterScene } from './WinterHero';
 
 function SnowCanvas({ hidden }) {
-  const { canvasRef, fallback } = useWinterScene('snow');
+  const { canvasRef, fallback } = useWinterScene('snow', hidden);
   if (fallback) return null; // No still image for sparse snow: just leave it out.
   return <canvas ref={canvasRef} className={`winter-snow-layer${hidden ? ' is-hidden' : ''}`} aria-hidden="true" />;
 }

@@ -270,14 +270,16 @@ function createCrystal(geometry, texture, { sparkles = true } = {}) {
 
 /**
  * @param {HTMLCanvasElement} canvas
- * @param {{ mode: 'hero' | 'snow', still: boolean, phone: boolean, festive?: boolean }} options
+ * @param {{ mode: 'hero' | 'snow', still: boolean, phone: boolean, festive?: boolean, paused?: boolean }} options
  */
-export function createWinterScene(canvas, { mode, still, phone, festive = false }) {
+export function createWinterScene(canvas, { mode, still, phone, festive = false, paused = false }) {
   const hero = mode === 'hero';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: hero && !phone, alpha: true, powerPreference: 'low-power' });
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+  // Page snow is soft dots over the whole screen: normal resolution is enough.
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, hero ? 1.25 : 1);
   renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0x000000, 0);
+  renderer.debug.checkShaderErrors = import.meta.env.DEV; // reading the logs stalls the page
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
@@ -401,6 +403,8 @@ export function createWinterScene(canvas, { mode, still, phone, festive = false 
   let frame = 0;
   let running = false;
   let onScreen = true;
+  let hidden = paused;
+  let ready = false;
 
   function update(dt) {
     elapsed += dt;
@@ -427,14 +431,20 @@ export function createWinterScene(canvas, { mode, still, phone, festive = false 
     renderer.render(scene, camera);
   }
 
-  function loop() {
+  // The page snow drifts slowly, so half the frames are enough; the time saved
+  // goes to smooth scrolling.
+  const minGap = hero ? 0 : 30;
+  let lastDraw = 0;
+  function loop(now = performance.now()) {
     frame = requestAnimationFrame(loop);
+    if (now - lastDraw < minGap) return;
+    lastDraw = now;
     update(Math.min(clock.getDelta(), 0.05));
     render();
   }
 
   const start = () => {
-    if (running || still || !onScreen || document.hidden) return;
+    if (running || still || hidden || !ready || !onScreen || document.hidden) return;
     running = true;
     clock.getDelta();
     loop();
@@ -457,12 +467,23 @@ export function createWinterScene(canvas, { mode, still, phone, festive = false 
     // Reduced motion: one settled frame with the snow mid-fall.
     update(12);
     render();
-  } else {
-    start();
   }
+  // Prepare the shaders in the background, so the first frame doesn't freeze the page.
+  let disposed = false;
+  const begin = () => {
+    if (disposed) return;
+    ready = true;
+    start();
+  };
+  if (!still) renderer.compileAsync(scene, camera).then(begin, begin);
 
   return {
+    setPaused(value) {
+      hidden = value;
+      if (hidden) stop(); else start();
+    },
     dispose() {
+      disposed = true;
       stop();
       visibility.disconnect();
       resizeObserver.disconnect();

@@ -473,3 +473,10 @@ p {
 .auth-card .password-input-wrap {
   margin-bottom: 16px;
 }
+
+/* Sections scrolled out of view rest (lib/offscreen.js). */
+:is([data-offscreen], [data-offscreen] *),
+:is([data-offscreen], [data-offscreen] *)::before,
+:is([data-offscreen], [data-offscreen] *)::after {
+  animation-play-state: paused !important;
+}

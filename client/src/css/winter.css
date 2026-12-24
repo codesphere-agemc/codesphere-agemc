@@ -18,7 +18,7 @@
   --w-snow: #EAF6FF;
   --w-snow-muted: #9FB4C8;
   --w-frost-line: #CFE4F2;
-  --w-glass: rgba(255, 255, 255, .78);
+  --w-glass: rgba(250, 253, 255, .9);
   --w-page-bg:
     radial-gradient(1200px 520px at 85% -10%, rgba(124, 140, 248, .10), transparent 60%),
     radial-gradient(900px 480px at -10% 10%, rgba(43, 230, 200, .10), transparent 60%),
@@ -149,8 +149,9 @@
   position: relative;
   border-color: var(--w-frost-line);
   background-color: var(--w-glass);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
+  /* No backdrop-filter: the snow moves behind every card, so each one would
+     be blurred again on every frame. */
+  isolation: isolate;
 }
 
 /* A thin frost line along the top edge of each card. */
@@ -276,12 +277,10 @@
 
 [data-theme="winter"] .hx-card {
   border-color: rgba(207, 228, 242, .16);
-  background: rgba(15, 34, 56, .55);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(13, 30, 50, .9);
 }
 
-[data-theme="winter"] .hx-card:hover { border-color: rgba(43, 230, 200, .45); background: rgba(18, 58, 91, .6); }
+[data-theme="winter"] .hx-card:hover { border-color: rgba(43, 230, 200, .45); background: rgba(18, 52, 82, .85); }
 [data-theme="winter"] .hx-card h2,
 [data-theme="winter"] .hx-panel-head h2,
 [data-theme="winter"] .hx-panel-foot,
@@ -289,8 +288,7 @@
 
 [data-theme="winter"] .hx-panel {
   border-color: rgba(207, 228, 242, .16);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(13, 30, 50, .88);
 }
 
 [data-theme="winter"] :is(.hx-card-cta, .hx-today-go) { background: var(--w-button); }
@@ -316,8 +314,8 @@
   border-color: rgba(207, 228, 242, .16);
 }
 
-[data-theme="winter"] .explore-aurora span:nth-child(2) { background: var(--w-mint); }
-[data-theme="winter"] .explore-aurora span:nth-child(3) { background: var(--w-violet); }
+[data-theme="winter"] .explore-aurora span:nth-child(2) { --glow: var(--w-mint); }
+[data-theme="winter"] .explore-aurora span:nth-child(3) { --glow: var(--w-violet); }
 [data-theme="winter"] .explore-eyebrow { color: #BFF7EE; }
 [data-theme="winter"] .explore-eyebrow i { color: var(--w-mint); }
 [data-theme="winter"] .explore-head h2 span { background: linear-gradient(90deg, var(--w-mint), #7FE7F5 40%, var(--w-violet) 100%); background-clip: text; -webkit-background-clip: text; }
@@ -393,7 +391,6 @@
   pointer-events: none;
   transform: translateX(-340px);
   animation: santa-fly 36s linear 4s infinite;
-  filter: drop-shadow(0 0 10px rgba(191, 247, 238, .45));
 }
 
 .santa-bob { animation: santa-bob 2.4s ease-in-out infinite; }
@@ -449,7 +446,7 @@
 
 @keyframes fairy-twinkle {
   0%, 100% { opacity: 1; }
-  50% { opacity: .35; box-shadow: 0 0 2px 0 var(--bulb, #F2C14E); }
+  50% { opacity: .3; }
 }
 
 @media (max-width: 767px) {
@@ -683,27 +680,26 @@
   display: block;
   position: absolute;
   z-index: -1;
-  width: 460px;
-  height: 340px;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: .55;
+  /* A soft gradient, not blur(): much cheaper to move. */
+  width: 640px;
+  height: 520px;
+  opacity: .5;
   pointer-events: none;
   will-change: transform;
   animation: w-glow-drift 18s ease-in-out infinite alternate;
 }
 
-[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::before { top: -60px; right: -80px; left: auto; bottom: auto; }
-[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::after { bottom: 10px; left: -120px; right: auto; top: auto; animation-delay: -9s; }
+[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::before { top: -150px; right: -170px; left: auto; bottom: auto; }
+[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::after { bottom: -80px; left: -210px; right: auto; top: auto; animation-delay: -9s; }
 
-[data-theme="winter"] .ru::before { background: #5FE3D0; }
-[data-theme="winter"] .ru::after { background: #9AA8FF; }
-[data-theme="winter"] .events-section::before { background: #B79CFF; }
-[data-theme="winter"] .events-section::after { background: #7FD8F5; }
-[data-theme="winter"] .about-section::before { background: #63E6C4; }
-[data-theme="winter"] .about-section::after { background: #8FC4FF; }
-[data-theme="winter"] .team-section::before { background: #F6A8D2; }
-[data-theme="winter"] .team-section::after { background: #A6B4FF; }
+[data-theme="winter"] .ru::before { background: radial-gradient(closest-side, #5FE3D0, #5FE3D099 40%, #5FE3D033 72%, transparent); }
+[data-theme="winter"] .ru::after { background: radial-gradient(closest-side, #9AA8FF, #9AA8FF99 40%, #9AA8FF33 72%, transparent); }
+[data-theme="winter"] .events-section::before { background: radial-gradient(closest-side, #B79CFF, #B79CFF99 40%, #B79CFF33 72%, transparent); }
+[data-theme="winter"] .events-section::after { background: radial-gradient(closest-side, #7FD8F5, #7FD8F599 40%, #7FD8F533 72%, transparent); }
+[data-theme="winter"] .about-section::before { background: radial-gradient(closest-side, #63E6C4, #63E6C499 40%, #63E6C433 72%, transparent); }
+[data-theme="winter"] .about-section::after { background: radial-gradient(closest-side, #8FC4FF, #8FC4FF99 40%, #8FC4FF33 72%, transparent); }
+[data-theme="winter"] .team-section::before { background: radial-gradient(closest-side, #F6A8D2, #F6A8D299 40%, #F6A8D233 72%, transparent); }
+[data-theme="winter"] .team-section::after { background: radial-gradient(closest-side, #A6B4FF, #A6B4FF99 40%, #A6B4FF33 72%, transparent); }
 
 @keyframes w-glow-drift {
   from { transform: translate(0, 0) scale(1); }
