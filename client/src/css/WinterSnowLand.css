@@ -157,7 +157,6 @@
   bottom: 8px;
   width: 54px;
   height: 44px;
-  filter: drop-shadow(0 5px 10px rgba(7, 25, 43, .28));
 }
 
 .wsl-cabin-left { left: 10.5%; }
@@ -165,14 +164,15 @@
 
 .wsl-window {
   fill: #A5C4E0;
-  transition: fill 2s ease, filter 2s ease;
+  transition: fill 2s ease;
 }
 
 [data-daypart='dawn'] .wsl-window,
 [data-daypart='dusk'] .wsl-window,
 [data-daypart='night'] .wsl-window {
   fill: #FBBF24;
-  filter: drop-shadow(0 0 3px rgba(251, 191, 36, .9));
+  stroke: rgba(251, 191, 36, .4);
+  stroke-width: 2.5;
 }
 
 [data-daypart='night'] .wsl-window { animation: wsl-fire 2.7s steps(1, end) infinite; }
@@ -239,7 +239,7 @@
 [data-daypart='dusk'] .wsl-lamp-bulb,
 [data-daypart='night'] .wsl-lamp-bulb { fill: #FDE68A; }
 
-[data-daypart='night'] .wsl-lamp { filter: drop-shadow(0 0 10px rgba(251, 191, 36, .55)); }
+[data-daypart='night'] .wsl-lamp { filter: none; }
 [data-daypart='night'] .wsl-lamp-3 .wsl-lamp-bulb { animation: wsl-flicker 6s linear infinite; }
 
 @keyframes wsl-halo {
@@ -271,7 +271,6 @@
   bottom: 5px;
   width: 34px;
   height: 40px;
-  filter: drop-shadow(0 4px 8px rgba(7, 25, 43, .18));
   animation: wsl-bob 4s ease-in-out infinite;
 }
 
@@ -380,10 +379,12 @@
   stroke-opacity: .9;
 }
 
-.wsl-bulb { animation: wsl-twinkle 2.2s ease-in-out infinite; }
-.wsl-bulb-1 { fill: #EF4444; filter: drop-shadow(0 0 6px #EF4444); }
-.wsl-bulb-2 { fill: #22C55E; filter: drop-shadow(0 0 6px #22C55E); }
-.wsl-bulb-3 { fill: #FBBF24; filter: drop-shadow(0 0 6px #F59E0B); }
+/* The glow is a see-through outline: drop-shadow filters on moving SVG parts
+   are redrawn every frame. */
+.wsl-bulb { stroke-width: 6; stroke-opacity: .35; animation: wsl-twinkle 2.2s ease-in-out infinite; }
+.wsl-bulb-1 { fill: #EF4444; stroke: #EF4444; }
+.wsl-bulb-2 { fill: #22C55E; stroke: #22C55E; }
+.wsl-bulb-3 { fill: #FBBF24; stroke: #F59E0B; }
 
 [data-daypart='day'] .wsl-bulb { animation-name: wsl-twinkle-day; }
 

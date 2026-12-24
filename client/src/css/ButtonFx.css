@@ -64,9 +64,10 @@
 /* Pressing a button pushes it back down. */
 :is(.btn, [class*="-btn"], [class$="-cta"]):not(:disabled):active { transform: translateY(0) scale(.98); }
 
+/* Moves with transform, not left: left re-lays out the page every frame. */
 @keyframes fx-shine {
-  0%, 60% { left: -60%; }
-  100% { left: 130%; }
+  0%, 60% { transform: translateX(0) skewX(-20deg); }
+  100% { transform: translateX(422%) skewX(-20deg); }
 }
 
 @media (hover: none) {

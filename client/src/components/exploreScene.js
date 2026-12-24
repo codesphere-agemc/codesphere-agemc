@@ -46,8 +46,9 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
     : { light: 0xff8a5c, emissive: 0xf05a36, shell: 0xff8568, glow: 0xff6a3d, stream: 0xffb199, stars: [0xffffff, 0xffc2ad, 0x9fd3ff, 0xd2c4ff] };
   const small = window.innerWidth < 640;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setClearColor(0x000000, 0);
+  renderer.debug.checkShaderErrors = import.meta.env.DEV; // reading the logs stalls the page
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -216,6 +217,8 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
   const clock = new THREE.Clock();
   let frame = 0;
   let running = false;
+  let onScreen = false;
+  let ready = false;
 
   function update(dt, t) {
     pointer.lerp(target, 0.05);
@@ -264,7 +267,7 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
   }
 
   const start = () => {
-    if (running || still) return;
+    if (running || still || !ready || !onScreen) return;
     running = true;
     clock.getDelta();
     loop();
@@ -275,10 +278,22 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
   };
 
   // Only animate while the section is on screen.
-  const visibility = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+  const visibility = new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    if (onScreen) start(); else stop();
+  });
   visibility.observe(canvas);
 
   resize();
+  // Prepare the shaders in the background, so scrolling to the section doesn't
+  // freeze while they compile.
+  let disposed = false;
+  const begin = () => {
+    if (disposed) return;
+    ready = true;
+    start();
+  };
+  if (!still) renderer.compileAsync(scene, camera).then(begin, begin);
   // Reduced motion: one settled frame, redrawn on changes.
   if (still) {
     for (let i = 0; i < 30; i += 1) update(0, 0);
@@ -294,6 +309,7 @@ export function createExploreScene(canvas, { colors, labels, active, onPick, sti
       }
     },
     dispose() {
+      disposed = true;
       stop();
       visibility.disconnect();
       resizeObserver.disconnect();

@@ -139,7 +139,15 @@ export default function RecentUpdates() {
         el.scrollLeft = pos;
       }
     };
-    if (!reduced) frame = requestAnimationFrame(tick);
+    // Only glide while the strip is on screen.
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (!entry.isIntersecting) return;
+      last = 0;
+      pos = el.scrollLeft;
+      frame = requestAnimationFrame(tick);
+    });
+    if (!reduced) visibility.observe(el);
 
     // Manual scrolling (finger, trackpad, wheel, drag) keeps looping too.
     const onScroll = () => {
@@ -147,6 +155,7 @@ export default function RecentUpdates() {
     };
     el.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      visibility.disconnect();
       cancelAnimationFrame(frame);
       el.removeEventListener('scroll', onScroll);
     };
