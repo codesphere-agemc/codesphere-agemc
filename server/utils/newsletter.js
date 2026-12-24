@@ -120,7 +120,7 @@ function dailyEmail(brief, items, user) {
 
 /**
  * Email today's brief to daily subscribers. Never throws.
- * Brevo's free plan allows 300 emails/day: capped by DAILY_EMAIL_LIMIT (default 250).
+ * If this is turned back on, send through sendBulk() in mailer.js.
  */
 async function sendDailyBriefEmail(brief, items) {
   // Automated Digests & Periodic Newsletters are stopped.

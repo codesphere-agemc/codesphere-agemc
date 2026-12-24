@@ -182,10 +182,11 @@ const userSchema = new mongoose.Schema(
       default: [],
     },
     // Extra staff permissions an admin can grant to a student:
-    // moderator (forum), news-editor (Tech News), challenge-editor (Reverse Coding).
+    // moderator (forum), news-editor (Tech News), challenge-editor (Reverse Coding),
+    // and admin: the full admin dashboard (see isAdmin in middleware/authMiddleware.js).
     staffRoles: {
       type: [String],
-      enum: ['moderator', 'news-editor', 'challenge-editor', 'hackathon-organizer', 'project-reviewer', 'aptitude-editor'],
+      enum: ['moderator', 'news-editor', 'challenge-editor', 'hackathon-organizer', 'project-reviewer', 'aptitude-editor', 'admin'],
       default: [],
     },
     // GitHub OAuth identity for Project Hub verification; separate from the profile URL.

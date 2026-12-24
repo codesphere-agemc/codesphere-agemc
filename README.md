@@ -545,7 +545,7 @@ If you accidentally commit a secret (API key, password, database URL), tell a ma
 ## Contact
 
 - **Email:** codesphere@agemc.ac.in
-- **Address:** Alipurduar Government Engineering and Management College, West Bengal, 736202
+- **Address:** Alipurduar Government Engineering and Management College, West Bengal, 736206
 - **Issues:** https://github.com/Toumik-Haque/CodeSphere/issues
 
 ---

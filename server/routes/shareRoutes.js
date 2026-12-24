@@ -12,9 +12,9 @@ const StudyGuide = require('../models/StudyGuide');
 const router = express.Router();
 
 const SITE_NAME = 'CodeSphere';
-const DEFAULT_TITLE = 'CodeSphere - AGEMC';
+const DEFAULT_TITLE = 'CodeSphere | AGEMC Coding Club, Alipurduar';
 const DEFAULT_DESCRIPTION =
-  'CodeSphere is the AGEMC student developer community for events, hackathons, projects, study materials, and more.';
+  'CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice.';
 const DEFAULT_IMAGE = '/email-logo.png';
 
 const clientUrl = () =>

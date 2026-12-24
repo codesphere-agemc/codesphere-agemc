@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import '../css/ShareAndPush.css';
+import { isAdminUser } from '../lib/roles';
 
 // Admin-only "Email everyone" button for an event, hackathon, recruitment,
 // study guide, project or reverse-coding puzzle. Opens a confirm dialog with
@@ -28,7 +29,7 @@ export default function PushEmailButton({ kind, id, title, className = '', label
     };
   }, [open, busy]);
 
-  if (user?.role !== 'admin' || kind !== 'event') return null;
+  if (!isAdminUser(user) || kind !== 'event') return null;
 
   const send = async (e) => {
     e.preventDefault();

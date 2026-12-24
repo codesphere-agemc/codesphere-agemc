@@ -6,6 +6,7 @@ const SITE = 'https://codesphereagemc.vercel.app';
 
 const STATIC = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
+  { path: '/coding-club', changefreq: 'monthly', priority: '0.9' },
   { path: '/aptitude', changefreq: 'weekly', priority: '0.9' },
   { path: '/aptitude/tests', changefreq: 'weekly', priority: '0.8' },
   { path: '/aptitude/daily', changefreq: 'daily', priority: '0.7' },

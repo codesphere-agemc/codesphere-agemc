@@ -4,7 +4,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const User = require('../models/User');
 const { Project, ProjectUpdate, GuidedProject, GuidedProgress, PROJECT_CATEGORIES, PROJECT_LEVELS } = require('../models/Project');
-const { protect, optionalAuth, hasStaffRole } = require('../middleware/authMiddleware');
+const { protect, optionalAuth, hasStaffRole, isAdmin } = require('../middleware/authMiddleware');
 const { createLimiter } = require('../utils/rateLimit');
 const { notify } = require('../utils/notify');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
@@ -31,7 +31,7 @@ const safeUrl = (v) => {
 const list = (v, maxItems, maxLen) => (Array.isArray(v) ? v : String(v || '').split(','))
   .map((x) => clean(x, maxLen)).filter(Boolean).slice(0, maxItems);
 const initials = (name = '') => name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
-const isReviewer = (user) => Boolean(user) && (user.role === 'admin' || hasStaffRole(user, 'project-reviewer'));
+const isReviewer = (user) => Boolean(user) && hasStaffRole(user, 'project-reviewer');
 const isOwner = (project, user) => Boolean(user) && String(project.owner?._id || project.owner) === String(user._id);
 const memberOf = (project, user) => (user ? (project.members || []).find((m) => String(m.user?._id || m.user) === String(user._id)) : null);
 // Owner or an accepted team member.
@@ -247,7 +247,8 @@ const reviewersOf = async () => {
     adminIds(),
     User.find({ staffRoles: 'project-reviewer' }).select('_id').lean(),
   ]);
-  return [...admins, ...staff.map((u) => u._id)];
+  // One alert each, even for a staff admin who is also a reviewer.
+  return [...new Map([...admins, ...staff.map((u) => u._id)].map((id) => [String(id), id])).values()];
 };
 
 // =====================================================================
@@ -348,7 +349,7 @@ router.post('/admin/:id/review', protect, async (req, res) => {
   if (title) {
     await notify(project.owner, { type: 'project', title, body: note, link: `/projects/${project.slug}` });
   }
-  if (req.user.role === 'admin' && decision === 'approve' && !wasPublished) {
+  if (isAdmin(req.user) && decision === 'approve' && !wasPublished) {
     await broadcastUpdate({
       title: `New community project: ${project.title}`,
       imageUrl: project.screenshots?.[0]?.url,

@@ -9,6 +9,7 @@ import { useNotice } from '../context/NoticeContext';
 import RichTextEditor from './RichTextEditor';
 import BroadcastOptions from './BroadcastOptions';
 import '../css/Updates.css';
+import { isAdminUser } from '../lib/roles';
 
 const TYPE_ICONS = {
   announcement: 'bi-megaphone',
@@ -58,7 +59,7 @@ export default function NotificationBell({ compact = false }) {
   const [publishing, setPublishing] = useState(false);
   const ref = useRef(null);
   const sentToRef = useRef(null);
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminUser(user);
 
   const closePublisher = useCallback(() => {
     setPublisherOpen(false);

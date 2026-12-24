@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const { DailyActivity } = require('../models/Insight');
 const { Project: ShowcaseProject, ProjectUpdate, GuidedProgress } = require('../models/Project');
 const { protect, adminOnly, STAFF_ROLES } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
@@ -263,24 +264,46 @@ router.get('/admin/all', protect, adminOnly, async (req, res) => {
 });
 
 // PUT /api/users/admin/:id/staff-roles { staffRoles: [] }: admins grant or
-// revoke staff roles (moderator, news-editor, challenge-editor).
+// revoke staff roles. Staff admins (students with the Admin role) may change
+// every role except Admin itself; nobody may change their own roles.
+const ROLE_NAMES = {
+  moderator: 'moderator',
+  'news-editor': 'news editor',
+  'challenge-editor': 'challenge editor',
+  'hackathon-organizer': 'hackathon organizer',
+  'project-reviewer': 'project reviewer',
+  'aptitude-editor': 'aptitude editor',
+  admin: 'admin',
+};
+
 router.put('/admin/:id/staff-roles', protect, adminOnly, async (req, res) => {
   try {
     const roles = [...new Set(Array.isArray(req.body.staffRoles) ? req.body.staffRoles : [])]
       .filter((r) => STAFF_ROLES.includes(r));
+    if (String(req.params.id) === String(req.user._id)) {
+      return res.status(403).json({ message: 'You can\'t change your own staff roles.' });
+    }
     const user = await User.findOne({ _id: req.params.id, role: 'user' });
     if (!user) return res.status(404).json({ message: 'Student not found.' });
+
+    const hadAdmin = user.staffRoles.includes('admin');
+    if (req.user.role !== 'admin' && hadAdmin !== roles.includes('admin')) {
+      return res.status(403).json({ message: 'Only an admin account can give or remove the Admin role.' });
+    }
 
     const added = roles.filter((r) => !user.staffRoles.includes(r));
     user.staffRoles = roles;
     await user.save();
 
     if (added.length) {
+      const names = added.map((r) => ROLE_NAMES[r] || r).join(' & ');
       await notify(user._id, {
         type: 'system',
-        title: `You're now a CodeSphere ${added.join(' & ')}. Thank you for helping!`,
-        body: 'Your staff tools are in the menu under your name.',
-        link: '/',
+        title: `You're now a CodeSphere ${names}. Thank you for helping!`,
+        body: added.includes('admin')
+          ? 'Open the Admin Dashboard from the menu under your name.'
+          : 'Your staff tools are in the menu under your name.',
+        link: added.includes('admin') ? '/admin' : '/',
       });
     }
     return res.json({ staffRoles: user.staffRoles });
@@ -1003,6 +1026,7 @@ const deleteSelfAccount = async (req, res) => {
         ReverseAttempt.deleteMany({ user: userId }),
         ReverseBookmark.deleteMany({ user: userId }),
         GuidedProgress.deleteMany({ user: userId }),
+        DailyActivity.deleteMany({ user: userId }),
         ForumBookmark.deleteMany({ user: userId }),
         ForumFollow.deleteMany({ user: userId }),
         ForumReaction.deleteMany({ user: userId }),

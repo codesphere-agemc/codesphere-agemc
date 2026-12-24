@@ -2,7 +2,7 @@ const express = require('express');
 const crypto = require('crypto');
 const mongoose = require('mongoose');
 const { Hackathon, HackathonTeam, HackathonSubmission, ExternalHackathon, HackathonSync } = require('../models/Hackathon');
-const { protect, optionalAuth, requireStaff, hasStaffRole } = require('../middleware/authMiddleware');
+const { protect, optionalAuth, requireStaff, hasStaffRole, isAdmin } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
 const { createLimiter } = require('../utils/rateLimit');
@@ -354,7 +354,7 @@ router.post('/admin/:id/results', manageById, async (req, res) => {
         link: `/hackathons/${h.slug}`,
       });
     }
-    if (req.user.role === 'admin') {
+    if (isAdmin(req.user)) {
       await broadcastUpdate({
         title: `Hackathon results are live: ${h.title}`,
         imageUrl: h.bannerUrl,

@@ -7,7 +7,7 @@ const multer = require('multer');
 const mongoose = require('mongoose');
 const { Recruitment, RecruitmentApplication } = require('../models/Recruitment');
 const User = require('../models/User');
-const { protect, optionalAuth } = require('../middleware/authMiddleware');
+const { protect, optionalAuth, isAdmin } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
 const { createLimiter } = require('../utils/rateLimit');
@@ -36,7 +36,6 @@ const plainText = (html = '') => String(html)
   .replace(/&amp;/g, '&')
   .replace(/\s+/g, ' ')
   .trim();
-const isAdmin = (user) => user?.role === 'admin';
 const clean = (value, max) => String(value ?? '').replace(/\r\n?/g, '\n').trim().slice(0, max);
 const httpsUrl = (value) => {
   const url = clean(value, 500);

@@ -1,6 +1,6 @@
-const FALLBACK_TITLE = 'CodeSphere - AGEMC';
+const FALLBACK_TITLE = 'CodeSphere | AGEMC Coding Club, Alipurduar';
 const FALLBACK_DESCRIPTION =
-  'CodeSphere is the AGEMC student developer community for events, hackathons, projects, study materials, and more.';
+  'CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice.';
 
 const escapeHtml = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (character) => ({

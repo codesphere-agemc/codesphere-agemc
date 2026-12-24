@@ -10,7 +10,7 @@ const mongoose = require('mongoose');
 const Event = require('../models/Event');
 const User = require('../models/User');
 const { Hackathon, HackathonTeam, HackathonSubmission } = require('../models/Hackathon');
-const { protect, hasStaffRole } = require('../middleware/authMiddleware');
+const { protect, hasStaffRole, isAdmin } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
 const { createLimiter } = require('../utils/rateLimit');
@@ -144,7 +144,7 @@ const modelFor = (kind) => (kind === 'event' ? Event : Hackathon);
 const bannerOf = (doc, kind) => (kind === 'event' ? doc.bannerImage?.url : doc.bannerUrl);
 
 // Who may review this kind of submission.
-const canReview = (user, kind) => user.role === 'admin' || (kind === 'hackathon' && hasStaffRole(user, 'hackathon-organizer'));
+const canReview = (user, kind) => isAdmin(user) || (kind === 'hackathon' && hasStaffRole(user, 'hackathon-organizer'));
 
 async function reviewers(kind) {
   const [admins, staff] = await Promise.all([
@@ -153,7 +153,8 @@ async function reviewers(kind) {
       ? User.find({ staffRoles: 'hackathon-organizer' }).select('_id').lean()
       : [],
   ]);
-  return [...admins, ...staff.map((u) => u._id)];
+  // One alert each, even for a staff admin who is also an organizer.
+  return [...new Map([...admins, ...staff.map((u) => u._id)].map((id) => [String(id), id])).values()];
 }
 
 function view(doc, kind) {
@@ -271,7 +272,7 @@ router.post('/admin/:kind/:id/review', protect, async (req, res) => {
     body: decision === 'approve' ? (note || 'Thanks for hosting with CodeSphere.') : note,
     link: decision === 'approve' ? path : '/host',
   });
-  if (decision === 'approve' && req.user.role === 'admin') {
+  if (decision === 'approve' && isAdmin(req.user)) {
     await broadcastUpdate({
       title: `New community ${kind}: ${doc.title}`,
       imageUrl: doc.bannerImage?.url || doc.bannerUrl,

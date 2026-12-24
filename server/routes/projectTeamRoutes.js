@@ -5,7 +5,7 @@
 const express = require('express');
 const User = require('../models/User');
 const { Project, ProjectUpdate, ProjectComment, ProjectEvent, GuidedProject, GuidedProgress } = require('../models/Project');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, isAdmin } = require('../middleware/authMiddleware');
 const { createLimiter } = require('../utils/rateLimit');
 const { notify } = require('../utils/notify');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
@@ -108,7 +108,7 @@ router.post('/admin/guided', protect, async (req, res) => {
   if (error) return res.status(400).json({ message: error });
   try {
     const g = await GuidedProject.create(data);
-    if (req.user.role === 'admin') {
+    if (isAdmin(req.user)) {
       await broadcastUpdate({
         title: `New guided project: ${g.title}`,
         body: g.summary,
@@ -133,7 +133,7 @@ router.put('/admin/guided/:id', protect, async (req, res) => {
     const wasPublished = existing.status === 'published';
     Object.assign(existing, data);
     const g = await existing.save();
-    if (req.user.role === 'admin' && !wasPublished && g.status === 'published') {
+    if (isAdmin(req.user) && !wasPublished && g.status === 'published') {
       await broadcastUpdate({
         title: `New guided project: ${g.title}`,
         body: g.summary,
@@ -419,7 +419,8 @@ router.post('/:id/updates/:updateId/comments/:commentId/report', protect, async 
     await comment.save();
     await ProjectUpdate.updateOne({ _id: update._id }, { $inc: { commentCount: -1 } });
     const staff = await User.find({ staffRoles: 'project-reviewer' }).select('_id').lean();
-    const reviewers = [...(await adminIds()), ...staff.map((u) => u._id)];
+    const ids = new Map([...(await adminIds()), ...staff.map((u) => u._id)].map((id) => [String(id), id]));
+    const reviewers = [...ids.values()];
     await notify(reviewers, { type: 'project', title: `A comment was hidden after ${REPORTS_TO_HIDE} reports`, body: `On "${project.title}": ${comment.body.slice(0, 120)}`, link: `/projects/${project.slug}` });
   }
   res.json({ message: 'Thanks, the team will take a look.' });

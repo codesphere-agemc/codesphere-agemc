@@ -26,8 +26,14 @@ async function protect(req, res, next) {
   }
 }
 
+// A real admin account, or a student given the Admin staff role (who can do
+// everything an admin can, except give or remove the Admin role itself).
+function isAdmin(user) {
+  return user?.role === 'admin' || Boolean(user?.staffRoles?.includes('admin'));
+}
+
 function adminOnly(req, res, next) {
-  if (req.user?.role !== 'admin') {
+  if (!isAdmin(req.user)) {
     return res.status(403).json({
       message: 'Administrator access required.',
     });
@@ -51,11 +57,11 @@ async function optionalAuth(req, res, next) {
   return next();
 }
 
-const STAFF_ROLES = ['moderator', 'news-editor', 'challenge-editor', 'hackathon-organizer', 'project-reviewer', 'aptitude-editor'];
+const STAFF_ROLES = ['moderator', 'news-editor', 'challenge-editor', 'hackathon-organizer', 'project-reviewer', 'aptitude-editor', 'admin'];
 
-// True for admins, or for users holding the given staff role.
+// True for admins (including staff admins), or for users holding the given staff role.
 function hasStaffRole(user, role) {
-  return user?.role === 'admin' || Boolean(user?.staffRoles?.includes(role));
+  return isAdmin(user) || Boolean(user?.staffRoles?.includes(role));
 }
 
 // Route guard: admins, or users with the given staff role. Use after protect.
@@ -68,4 +74,4 @@ function requireStaff(role) {
   };
 }
 
-module.exports = { protect, adminOnly, optionalAuth, requireStaff, hasStaffRole, STAFF_ROLES };
+module.exports = { protect, adminOnly, optionalAuth, requireStaff, hasStaffRole, isAdmin, STAFF_ROLES };

@@ -71,6 +71,7 @@ export function arrange(carol) {
 }
 
 const LOOKAHEAD = 0.25; // seconds of notes scheduled ahead of the clock
+const HIDDEN_LOOKAHEAD = 2; // the same while the browser tab is in the background
 const GAP_BEATS = 0; // the last bar is a held note, so the loop runs straight on
 
 export class CarolPlayer {
@@ -136,8 +137,15 @@ export class CarolPlayer {
 
   tick() {
     const { ctx } = this;
-    const horizon = ctx.currentTime + LOOKAHEAD;
+    // Browsers may run timers less often in a background tab, so schedule
+    // further ahead there to keep the music going without gaps.
+    const horizon = ctx.currentTime + (document.hidden ? HIDDEN_LOOKAHEAD : LOOKAHEAD);
     const { events, length } = this.arrangement;
+    // If the timer was held up, skip notes whose time has passed instead of
+    // playing them all at once, and carry on in time.
+    while (this.cursor < events.length && this.timeOf(events[this.cursor].beat) < ctx.currentTime - 0.05) {
+      this.cursor += 1;
+    }
     while (this.cursor < events.length && this.timeOf(events[this.cursor].beat) < horizon) {
       this.play(events[this.cursor], this.timeOf(events[this.cursor].beat));
       this.cursor += 1;

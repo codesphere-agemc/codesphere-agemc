@@ -3,7 +3,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const { BuildChallenge, BuildSubmission, CHALLENGE_TYPES, CHALLENGE_DIFFICULTIES, PASS_RATIO } = require('../models/BuildChallenge');
-const { protect, optionalAuth, hasStaffRole } = require('../middleware/authMiddleware');
+const { protect, optionalAuth, hasStaffRole, isAdmin } = require('../middleware/authMiddleware');
 const { createLimiter } = require('../utils/rateLimit');
 const { notify } = require('../utils/notify');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
@@ -24,7 +24,7 @@ const httpsUrl = (v) => {
 };
 const lines = (v, maxItems, maxLen) => (Array.isArray(v) ? v : String(v || '').split('\n'))
   .map((x) => clean(x, maxLen)).filter(Boolean).slice(0, maxItems);
-const isReviewer = (user) => Boolean(user) && (user.role === 'admin' || hasStaffRole(user, 'project-reviewer'));
+const isReviewer = (user) => Boolean(user) && hasStaffRole(user, 'project-reviewer');
 const maxScoreOf = (c) => c.rubric.reduce((s, r) => s + r.points, 0);
 
 // The student's state on a challenge, from their latest attempt.
@@ -204,7 +204,7 @@ async function saveChallenge(req, res, existing) {
     // createdBy also marks a starter challenge as edited, so the seed script leaves it alone.
     ? await BuildChallenge.findByIdAndUpdate(existing._id, { $set: { ...value, createdBy: existing.createdBy || req.user._id } }, { returnDocument: 'after', runValidators: true })
     : await BuildChallenge.create({ ...value, createdBy: req.user._id });
-  if (req.user.role === 'admin' && saved.status === 'published' && !wasPublished && req.body?.announce) {
+  if (isAdmin(req.user) && saved.status === 'published' && !wasPublished && req.body?.announce) {
     await broadcastUpdate({
       title: `New build challenge: ${saved.title}`,
       body: saved.summary,

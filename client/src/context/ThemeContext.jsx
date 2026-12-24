@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from './AuthContext';
+import { isAdminUser } from '../lib/roles';
 import {
   APPLIED_STORAGE_KEY,
   CONFIG_STORAGE_KEY,
@@ -67,7 +68,7 @@ function initialPick() {
 
 export function ThemeProvider({ children }) {
   const { user } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminUser(user);
   const [config, setConfig] = useState(initialConfig);
   const [picked, setPicked] = useState(initialPick);
 

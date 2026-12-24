@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import '../css/About.css';
 
 const features = [
@@ -38,9 +39,9 @@ const About = () => (
         </h2>
 
         <p className="about-description">
-          A coding community at Alipurduar Govt Engineering &amp;
-          Management College, where curious minds learn, collaborate,
-          and create.
+          The <Link to="/coding-club">student coding club</Link> at Alipurduar
+          Government Engineering and Management College (AGEMC), where
+          curious minds learn, collaborate, and create.
         </p>
 
         <a href="#team" className="about-link">

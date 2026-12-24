@@ -40,6 +40,7 @@ import EventsPage from './pages/EventsPage';
 import EventDetails from './pages/EventDetails';
 import Team from './pages/Team';
 import Contact from './pages/Contact';
+import CodingClub from './pages/CodingClub';
 import OpenSource from './pages/OpenSource';
 import Playground from './pages/Playground';
 import Leaderboard from './pages/Leaderboard';
@@ -82,6 +83,8 @@ import RecruitmentDetail from './pages/RecruitmentDetail';
 import RecruitmentEditor from './pages/RecruitmentEditor';
 import AdminRecruitments from './pages/AdminRecruitments';
 import AdminSiteVersions from './pages/AdminSiteVersions';
+import AdminAnalytics from './pages/AdminAnalytics';
+import VisitTracker from './components/VisitTracker';
 import Results from './pages/Results';
 import ResultDetail from './pages/ResultDetail';
 import AdminResults from './pages/AdminResults';
@@ -92,6 +95,7 @@ import { AdminToolLayout } from './components/AdminNav';
 import { rememberPage } from './lib/returnTo';
 import { useSeo } from './lib/seo';
 import { usePauseOffscreen } from './lib/offscreen';
+import { isAdminUser } from './lib/roles';
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -135,11 +139,11 @@ function ProtectedRoute({ children, adminOnly = false, anyRole = false, staff = 
   }
 
   if (staff) {
-    const allowed = user.role === 'admin' || user.staffRoles?.includes(staff);
+    const allowed = isAdminUser(user) || user.staffRoles?.includes(staff);
     return allowed ? children : <Navigate to="/" replace />;
   }
 
-  if (adminOnly && user.role !== 'admin') {
+  if (adminOnly && !isAdminUser(user)) {
     return <Navigate to="/user" replace />;
   }
 
@@ -224,6 +228,7 @@ function AppRoutes() {
       <Route path="/events" element={<ProtectedRoute anyRole><EventsPage /></ProtectedRoute>} />
       <Route path="/team" element={<ProtectedRoute anyRole><Team /></ProtectedRoute>} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/coding-club" element={<CodingClub />} />
 
       <Route path="/open-source" element={<ProtectedRoute anyRole><OpenSource /></ProtectedRoute>} />
 
@@ -274,6 +279,7 @@ function AppRoutes() {
       <Route path="/recruitments/:id/edit" element={<ProtectedRoute anyRole><RecruitmentEditor /></ProtectedRoute>} />
       <Route path="/recruitments/:slug" element={<RecruitmentDetail />} />
       <Route path="/admin/recruitments" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminRecruitments /></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/admin/analytics" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminAnalytics /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/site-versions" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminSiteVersions /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
@@ -375,6 +381,7 @@ export default function App() {
           <NoticeProvider>
             <WinterSnowfall />
             <ChristmasMusic />
+            <VisitTracker />
             <AppRoutes />
             <SnowLayer />
             <FloatingThemeToggle />

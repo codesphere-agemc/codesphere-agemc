@@ -10,6 +10,7 @@ import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import Navbar from '../components/Navbar';
+import AdminInsightCards from '../components/AdminInsightCards';
 import { AdminSidebar, AdminMobileNav } from '../components/AdminNav';
 import { WORKSPACE } from '../lib/adminNav';
 import '../css/Admin.css';
@@ -22,6 +23,7 @@ import BroadcastOptions from '../components/BroadcastOptions';
 import MemberLink from '../components/MemberLink';
 import PushEmailButton from '../components/PushEmailButton';
 import ProfileAvatar from '../components/ProfileAvatar';
+import { isStaffAdmin } from '../lib/roles';
 
 const initialForm = {
   title: '',
@@ -1251,7 +1253,14 @@ export default function Admin() {
                       CODESPHERE ADMIN
                     </p>
 
-                    <h2>Welcome back, {user?.name?.split(' ')[0] || 'Admin'}!</h2>
+                    <h2>
+                      Welcome back, {user?.name?.split(' ')[0] || 'Admin'}!
+                      {isStaffAdmin(user) && (
+                        <span className="admin-staff-tag" title="A student with the Admin staff role">
+                          <i className="bi bi-person-badge" aria-hidden="true" /> Staff admin
+                        </span>
+                      )}
+                    </h2>
 
                     <p>
                       Manage your events, members and community activity
@@ -1259,6 +1268,9 @@ export default function Admin() {
                     </p>
                   </div>
                 </div>
+
+                {/* RIGHT NOW */}
+                <AdminInsightCards />
 
                 {/* OVERVIEW */}
                 <div className="admin-dashboard-heading">

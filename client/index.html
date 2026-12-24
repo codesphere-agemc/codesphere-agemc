@@ -2,42 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon1.png" />
+    <link rel="icon" type="image/png" href="/favicon1.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="CodeSphere is the AGEMC student developer community for events, hackathons, projects, study materials, and more."
+      content="CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CodeSphere" />
-    <meta property="og:title" content="CodeSphere - AGEMC" />
+    <meta property="og:title" content="CodeSphere | AGEMC Coding Club, Alipurduar" />
     <meta
       property="og:description"
-      content="CodeSphere is the AGEMC student developer community for events, hackathons, projects, study materials, and more."
+      content="CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice."
     />
     <meta property="og:url" content="https://codesphereagemc.vercel.app/" />
     <meta property="og:image" content="https://codesphereagemc.vercel.app/email-logo.png" />
-    <meta property="og:image:alt" content="CodeSphere - AGEMC" />
+    <meta property="og:image:alt" content="CodeSphere | AGEMC Coding Club, Alipurduar" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CodeSphere - AGEMC" />
+    <meta name="twitter:title" content="CodeSphere | AGEMC Coding Club, Alipurduar" />
     <meta
       name="twitter:description"
-      content="CodeSphere is the AGEMC student developer community for events, hackathons, projects, study materials, and more."
+      content="CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice."
     />
     <meta name="twitter:image" content="https://codesphereagemc.vercel.app/email-logo.png" />
-    <title>CodeSphere - AGEMC Student Developer Community</title>
-    <link rel="canonical" href="https://codesphereagemc.vercel.app/" />
+    <title>CodeSphere | AGEMC Coding Club, Alipurduar</title>
+    <!-- No canonical link here: this file is served for every route, so lib/seo.js adds the right one per page. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "Organization",
+            "@id": "https://codesphereagemc.vercel.app/#club",
             "name": "CodeSphere",
-            "alternateName": "CodeSphere AGEMC",
+            "alternateName": ["CodeSphere AGEMC", "CodeSphere AGMC", "AGEMC Coding Club"],
+            "email": "codesphere@agemc.ac.in",
             "url": "https://codesphereagemc.vercel.app/",
             "logo": "https://codesphereagemc.vercel.app/email-logo.png",
-            "description": "The AGEMC student developer community for events, hackathons, projects, aptitude practice and study materials.",
+            "description": "CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice.",
             "sameAs": [
               "https://www.linkedin.com/company/codesphereagemc/",
               "https://www.instagram.com/codesphereagemc/",
@@ -48,18 +50,23 @@
               "@type": "PostalAddress",
               "addressLocality": "Alipurduar",
               "addressRegion": "West Bengal",
-              "postalCode": "736202",
+              "postalCode": "736206",
               "addressCountry": "IN"
             },
             "parentOrganization": {
               "@type": "CollegeOrUniversity",
-              "name": "Alipurduar Government Engineering and Management College"
+              "name": "Alipurduar Government Engineering and Management College",
+              "alternateName": "AGEMC",
+              "url": "https://agemc.ac.in/",
+              "sameAs": "https://en.wikipedia.org/wiki/Alipurduar_Government_Engineering_and_Management_College"
             }
           },
           {
             "@type": "WebSite",
             "name": "CodeSphere",
-            "url": "https://codesphereagemc.vercel.app/"
+            "alternateName": "CodeSphere AGEMC",
+            "url": "https://codesphereagemc.vercel.app/",
+            "publisher": { "@id": "https://codesphereagemc.vercel.app/#club" }
           }
         ]
       }
@@ -101,6 +108,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>CodeSphere, the coding club at AGEMC</h1>
+      <p>CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice.</p>
+      <p><a href="/coding-club">About the club</a> <a href="/aptitude">Aptitude practice</a> <a href="/recruitments">Recruitments</a> <a href="/contact">Contact</a></p>
+      <p>This website needs JavaScript to run.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
