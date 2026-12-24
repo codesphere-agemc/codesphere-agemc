@@ -44,7 +44,7 @@ const socialLinks = [
 ];
 
 const WHATSAPP_LINK = 'https://chat.whatsapp.com/FDGLH2yMpFuDJJBx448afz';
-const CONTACT_LOCATION = 'Alipurduar Government Engineering and Management College, West Bengal, 736202';
+const CONTACT_LOCATION = 'Alipurduar Government Engineering and Management College, West Bengal, 736206';
 
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   CONTACT_LOCATION
