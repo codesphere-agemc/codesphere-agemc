@@ -9,6 +9,8 @@ if (process.env.NODE_ENV !== 'production') {
   require('dns').setServers(['8.8.8.8', '1.1.1.1']);
 }
 
+const { measureRequests, startTraffic } = require('./utils/traffic');
+
 const app = express();
 
 const imagekit = require("./config/imagekit");
@@ -26,6 +28,7 @@ app.use(cors({
   credentials: true,
 }));
 app.use(express.json());
+app.use(measureRequests);
 
 app.get('/api/health', (req, res) => {
   res.json({
@@ -115,6 +118,7 @@ app.use('/api/aptitude', aptitudeProgressRoutes);
 app.use('/api/aptitude', aptitudeDailyRoutes);
 app.use('/api/aptitude', aptitudeRoutes);
 app.use('/api/push', pushRoutes); // admin: email any item to everyone
+app.use('/api/insights', require('./routes/insightsRoutes')); // visits + admin analytics
 app.use('/api/share', shareRoutes);
 app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
@@ -129,6 +133,8 @@ async function startServer() {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB connected successfully');
 
+    // Saves visits and request counts for the admin Analytics page.
+    startTraffic();
     // Daily feed fetching + scheduled digest announcements (NEWS_SCHEDULER=off to disable).
     startNewsScheduler();
     startReverseNotifications();

@@ -9,6 +9,7 @@ export const WORKSPACE = [
 ];
 
 export const TOOLS = [
+  { to: '/admin/analytics', icon: 'bi-graph-up', label: 'Analytics', hint: 'Active members, emails left and server load' },
   { to: '/admin/hackathons', icon: 'bi-trophy', label: 'Hackathons', hint: 'Run hackathons, review submissions' },
   { to: '/admin/review', icon: 'bi-inbox', label: 'Hosted listings', hint: 'Approve student events & hackathons' },
   { to: '/admin/projects', icon: 'bi-kanban', label: 'Project Hub', hint: 'Review, publish and feature projects' },

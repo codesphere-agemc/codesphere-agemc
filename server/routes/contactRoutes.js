@@ -1,6 +1,7 @@
 
 const express = require('express');
 const { escapeHtml, renderEmail } = require('../utils/emailTemplates');
+const { sendEmail } = require('../utils/mailer');
 
 const router = express.Router();
 
@@ -128,23 +129,9 @@ router.post('/', async (req, res) => {
       ].join('\n'),
     };
 
-    const brevoResponse = await fetch(
-      'https://api.brevo.com/v3/smtp/email',
-      {
-        method: 'POST',
-        headers: {
-          accept: 'application/json',
-          'api-key': apiKey,
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify(emailPayload),
-      }
-    );
-
-    if (!brevoResponse.ok) {
-      const errorDetails = await brevoResponse.text();
-      console.error('Brevo contact email error:', errorDetails);
-
+    try {
+      await sendEmail(emailPayload, { kind: 'contact' });
+    } catch {
       return res.status(502).json({
         success: false,
         message: 'Your message could not be sent. Please try again later.',

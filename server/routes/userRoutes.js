@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const { DailyActivity } = require('../models/Insight');
 const { Project: ShowcaseProject, ProjectUpdate, GuidedProgress } = require('../models/Project');
 const { protect, adminOnly, STAFF_ROLES } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
@@ -1003,6 +1004,7 @@ const deleteSelfAccount = async (req, res) => {
         ReverseAttempt.deleteMany({ user: userId }),
         ReverseBookmark.deleteMany({ user: userId }),
         GuidedProgress.deleteMany({ user: userId }),
+        DailyActivity.deleteMany({ user: userId }),
         ForumBookmark.deleteMany({ user: userId }),
         ForumFollow.deleteMany({ user: userId }),
         ForumReaction.deleteMany({ user: userId }),

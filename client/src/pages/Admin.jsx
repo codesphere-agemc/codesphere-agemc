@@ -10,6 +10,7 @@ import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import Navbar from '../components/Navbar';
+import AdminInsightCards from '../components/AdminInsightCards';
 import { AdminSidebar, AdminMobileNav } from '../components/AdminNav';
 import { WORKSPACE } from '../lib/adminNav';
 import '../css/Admin.css';
@@ -1259,6 +1260,9 @@ export default function Admin() {
                     </p>
                   </div>
                 </div>
+
+                {/* RIGHT NOW */}
+                <AdminInsightCards />
 
                 {/* OVERVIEW */}
                 <div className="admin-dashboard-heading">

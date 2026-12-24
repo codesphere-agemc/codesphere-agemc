@@ -83,6 +83,8 @@ import RecruitmentDetail from './pages/RecruitmentDetail';
 import RecruitmentEditor from './pages/RecruitmentEditor';
 import AdminRecruitments from './pages/AdminRecruitments';
 import AdminSiteVersions from './pages/AdminSiteVersions';
+import AdminAnalytics from './pages/AdminAnalytics';
+import VisitTracker from './components/VisitTracker';
 import Results from './pages/Results';
 import ResultDetail from './pages/ResultDetail';
 import AdminResults from './pages/AdminResults';
@@ -276,6 +278,7 @@ function AppRoutes() {
       <Route path="/recruitments/:id/edit" element={<ProtectedRoute anyRole><RecruitmentEditor /></ProtectedRoute>} />
       <Route path="/recruitments/:slug" element={<RecruitmentDetail />} />
       <Route path="/admin/recruitments" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminRecruitments /></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/admin/analytics" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminAnalytics /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/site-versions" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminSiteVersions /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
@@ -377,6 +380,7 @@ export default function App() {
           <NoticeProvider>
             <WinterSnowfall />
             <ChristmasMusic />
+            <VisitTracker />
             <AppRoutes />
             <SnowLayer />
             <FloatingThemeToggle />

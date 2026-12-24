@@ -226,7 +226,9 @@ router.post('/', protect, adminOnly, handleMediaUpload, async (req, res) => {
             ? !broadcastOptions.sendNotification
               ? 'Update published. No members currently receive update emails.'
               : 'Update published and members notified in-app. No members currently receive update emails.'
-            : `Update published. Email sent to ${delivery.emails.sent} of ${delivery.emails.attempted} members.`;
+            : delivery.emails.blocked
+              ? `Update published${broadcastOptions.sendNotification ? ' and members notified in-app' : ''}. ${delivery.emails.message}`
+              : `Update published. Email sent to ${delivery.emails.sent} of ${delivery.emails.attempted} members.`;
     const targetNote = audience.mode === 'selected'
       ? ` Targeted to ${recipientUserIds.length} member${recipientUserIds.length === 1 ? '' : 's'}.`
       : '';

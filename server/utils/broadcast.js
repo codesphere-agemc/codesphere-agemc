@@ -1,6 +1,7 @@
 const User = require('../models/User');
 const { notify } = require('./notify');
 const { isEmailConfigured, unsubscribeToken } = require('./newsletter');
+const { sendEmail: sendThroughBrevo, sendBulk } = require('./mailer');
 const {
   escapeHtml,
   renderEmail,
@@ -27,6 +28,11 @@ async function sendUpdateEmails(users, { title, body, link, htmlBody = '', image
   const recipients = users.filter((user) => !user.updateEmailsOptOut && user.email && !excluded.has(String(user._id)));
   if (!recipients.length) return { sent: 0, attempted: 0, skipped: false };
 
+  // Stopped when it would use the emails kept for sign-up codes (see mailer.js).
+  return sendBulk({ kind: 'announcements', subject: title, recipients: recipients.length }, () => sendBatches(recipients, { title, body, link, htmlBody, imageUrl }));
+}
+
+async function sendBatches(recipients, { title, body, link, htmlBody, imageUrl }) {
   let sent = 0;
   for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
     const batch = recipients.slice(i, i + BATCH_SIZE);
@@ -57,34 +63,19 @@ async function sendUpdateEmails(users, { title, body, link, htmlBody = '', image
     });
 
     try {
-      const response = await fetch(process.env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: {
-          'api-key': process.env.BREVO_API_KEY,
-          'Content-Type': 'application/json',
-          accept: 'application/json',
+      await sendThroughBrevo({
+        sender: {
+          name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
+          email: process.env.BREVO_SENDER_EMAIL,
         },
-        body: JSON.stringify({
-          sender: {
-            name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
-            email: process.env.BREVO_SENDER_EMAIL,
-          },
-          subject: title.slice(0, 150),
-          replyTo: replyTo(),
-          htmlContent: versions[0].htmlContent,
-          messageVersions: versions,
-        }),
-        signal: AbortSignal.timeout(20000),
-      });
-
-      if (!response.ok) {
-        console.error('Update email batch failed:', response.status, await response.text());
-        continue;
-      }
-
+        subject: title.slice(0, 150),
+        replyTo: replyTo(),
+        htmlContent: versions[0].htmlContent,
+        messageVersions: versions,
+      }, { kind: 'announcements', recipients: batch.length });
       sent += batch.length;
-    } catch (error) {
-      console.error('Update email batch failed:', error.message);
+    } catch {
+      // Already logged; carry on with the next batch.
     }
   }
 

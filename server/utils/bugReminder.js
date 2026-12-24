@@ -10,6 +10,7 @@ const DebugProgress = require('../models/DebugProgress');
 const { isEmailConfigured, unsubscribeToken } = require('./newsletter');
 const { escapeHtml, renderEmail, siteUrl, apiUrl, preferencesUrl } = require('./emailTemplates');
 const { dateInIndia, liveStreak } = require('./progress');
+const { sendEmail, sendBulk } = require('./mailer');
 
 const BATCH_SIZE = 500;
 const ARENA_PATH = '/playground#debugging-arena';
@@ -86,32 +87,26 @@ async function sendBugReminders(today = dateInIndia()) {
     })
     .map((u) => reminderFor(u, byUser.get(String(u._id)), today));
 
-  let sent = 0;
-  for (let i = 0; i < versions.length; i += BATCH_SIZE) {
-    const batch = versions.slice(i, i + BATCH_SIZE);
-    try {
-      const response = await fetch(process.env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({
+  if (!versions.length) return { sent: 0, attempted: 0 };
+  return sendBulk({ kind: 'reminders', subject: 'Daily bug reminder', recipients: versions.length }, async () => {
+    let sent = 0;
+    for (let i = 0; i < versions.length; i += BATCH_SIZE) {
+      const batch = versions.slice(i, i + BATCH_SIZE);
+      try {
+        await sendEmail({
           sender: { name: process.env.BREVO_SENDER_NAME || 'CodeSphere', email: process.env.BREVO_SENDER_EMAIL },
           subject: batch[0].subject,
           replyTo: { email: process.env.BREVO_REPLY_TO || process.env.BREVO_SENDER_EMAIL, name: process.env.BREVO_SENDER_NAME || 'CodeSphere' },
           htmlContent: batch[0].htmlContent,
           messageVersions: batch,
-        }),
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!response.ok) {
-        console.error('Bug reminder batch failed:', response.status, await response.text());
-        continue;
+        }, { kind: 'reminders', recipients: batch.length });
+        sent += batch.length;
+      } catch {
+        // Already logged; carry on with the next batch.
       }
-      sent += batch.length;
-    } catch (error) {
-      console.error('Bug reminder batch failed:', error.message);
     }
-  }
-  return { sent, attempted: versions.length };
+    return { sent, attempted: versions.length };
+  });
 }
 
 async function tick() {

@@ -11,6 +11,7 @@ const { protect } = require('../middleware/authMiddleware');
 const { generateUniqueUsername } = require('../utils/username');
 const { findAccountByEmail } = require('../utils/accounts');
 const { renderOtpEmail } = require('../utils/emailTemplates');
+const { sendEmail } = require('../utils/mailer');
 
 const router = express.Router();
 
@@ -66,48 +67,38 @@ function isValidEmail(email) {
 // ============================================
 
 async function sendOtpEmail(email, otp) {
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'api-key': process.env.BREVO_API_KEY,
-      'Content-Type': 'application/json',
-      accept: 'application/json',
+  const payload = {
+    sender: {
+      name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
+      email: process.env.BREVO_SENDER_EMAIL,
     },
-    body: JSON.stringify({
-      sender: {
-        name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
-        email: process.env.BREVO_SENDER_EMAIL,
-      },
 
-      to: [{ email }],
+    to: [{ email }],
 
-      subject: 'Your CodeSphere email verification code',
+    subject: 'Your CodeSphere email verification code',
 
-      textContent:
-        `Your CodeSphere email verification code is ${otp}. ` +
-        `It expires in ${OTP_EXPIRY_MINUTES} minutes. ` +
-        'If you did not request this code, you can ignore this email.',
+    textContent:
+      `Your CodeSphere email verification code is ${otp}. ` +
+      `It expires in ${OTP_EXPIRY_MINUTES} minutes. ` +
+      'If you did not request this code, you can ignore this email.',
 
-      htmlContent: renderOtpEmail({
-        title: 'Verify your email address.',
-        expiryMinutes: OTP_EXPIRY_MINUTES,
-        subtitle: 'EMAIL VERIFICATION',
-        otp,
+    htmlContent: renderOtpEmail({
+      title: 'Verify your email address.',
+      expiryMinutes: OTP_EXPIRY_MINUTES,
+      subtitle: 'EMAIL VERIFICATION',
+      otp,
 
-        description:
-          'Welcome to CodeSphere! Use the one-time password below to verify your email address and complete your registration.',
+      description:
+        'Welcome to CodeSphere! Use the one-time password below to verify your email address and complete your registration.',
 
-        securityMessage:
-          'If you did not try to create a CodeSphere account, you can safely ignore this email. Never share this code with anyone.',
-      }),
+      securityMessage:
+        'If you did not try to create a CodeSphere account, you can safely ignore this email. Never share this code with anyone.',
     }),
-  });
+  };
 
-  if (!response.ok) {
-    const details = await response.text();
-
-    console.error('Brevo email error:', details);
-
+  try {
+    await sendEmail(payload, { kind: 'codes' });
+  } catch {
     throw new Error('Unable to send verification email.');
   }
 }
@@ -118,48 +109,38 @@ async function sendOtpEmail(email, otp) {
 // ============================================
 
 async function sendPasswordResetEmail(email, otp) {
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'api-key': process.env.BREVO_API_KEY,
-      'Content-Type': 'application/json',
-      accept: 'application/json',
+  const payload = {
+    sender: {
+      name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
+      email: process.env.BREVO_SENDER_EMAIL,
     },
-    body: JSON.stringify({
-      sender: {
-        name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
-        email: process.env.BREVO_SENDER_EMAIL,
-      },
 
-      to: [{ email }],
+    to: [{ email }],
 
-      subject: 'Your CodeSphere password reset code',
+    subject: 'Your CodeSphere password reset code',
 
-      textContent:
-        `Your CodeSphere password reset code is ${otp}. ` +
-        `It expires in ${OTP_EXPIRY_MINUTES} minutes. ` +
-        'If you did not request a password reset, you can ignore this email.',
+    textContent:
+      `Your CodeSphere password reset code is ${otp}. ` +
+      `It expires in ${OTP_EXPIRY_MINUTES} minutes. ` +
+      'If you did not request a password reset, you can ignore this email.',
 
-      htmlContent: renderOtpEmail({
-        title: 'Reset your password.',
-        expiryMinutes: OTP_EXPIRY_MINUTES,
-        subtitle: 'PASSWORD RESET',
-        otp,
+    htmlContent: renderOtpEmail({
+      title: 'Reset your password.',
+      expiryMinutes: OTP_EXPIRY_MINUTES,
+      subtitle: 'PASSWORD RESET',
+      otp,
 
-        description:
-          'We received a request to reset your CodeSphere account password. Enter the one-time password below to continue.',
+      description:
+        'We received a request to reset your CodeSphere account password. Enter the one-time password below to continue.',
 
-        securityMessage:
-          'If you did not request a password reset, do not share this code with anyone. You can safely ignore this email. Your existing password will remain unchanged unless you complete the reset process.',
-      }),
+      securityMessage:
+        'If you did not request a password reset, do not share this code with anyone. You can safely ignore this email. Your existing password will remain unchanged unless you complete the reset process.',
     }),
-  });
+  };
 
-  if (!response.ok) {
-    const details = await response.text();
-
-    console.error('Brevo password reset email error:', details);
-
+  try {
+    await sendEmail(payload, { kind: 'codes' });
+  } catch {
     throw new Error('Unable to send password reset email.');
   }
 }
