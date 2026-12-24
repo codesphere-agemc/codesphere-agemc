@@ -4,7 +4,9 @@ import { apiRequest } from '../lib/api';
 
 // Open-source contributors to the CodeSphere repository, ranked by the
 // server from real GitHub pull requests (GET /api/leaderboard/opensource).
-// Each row: { name, github, mergedPRs, openPRs, totalPRs, points, rank }.
+// Each row: { name, github, mergedPRs, openPRs, totalPRs, xp, rank }.
+// Every merged PR earns XP (60, double a Hard bug), which also counts in
+// total XP and the half-year race.
 
 const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
@@ -49,7 +51,7 @@ export default function OpenSourceContributors({ compact = false }) {
   );
   const podium = ranked.slice(0, 3);
   const totalPRs = data?.totals?.mergedPRs ?? ranked.reduce((sum, p) => sum + p.mergedPRs, 0);
-  const totalPoints = data?.totals?.points ?? ranked.reduce((sum, p) => sum + p.points, 0);
+  const totalXp = data?.totals?.xp ?? ranked.reduce((sum, p) => sum + (p.xp || 0), 0);
   const totalCommits = data?.totals?.commits ?? ranked.reduce((sum, p) => sum + (p.commits || 0), 0);
   const contributorCount = data?.totals?.contributors ?? ranked.length;
 
@@ -70,12 +72,12 @@ export default function OpenSourceContributors({ compact = false }) {
         <div><i className="bi bi-people" aria-hidden="true" /><strong>{contributorCount}</strong><span>contributors</span></div>
         <div><i className="bi bi-git" aria-hidden="true" /><strong>{totalPRs}</strong><span>merged PRs</span></div>
         <div><i className="bi bi-git" aria-hidden="true" /><strong>{totalCommits}</strong><span>commits</span></div>
-        <div><i className="bi bi-stars" aria-hidden="true" /><strong>{totalPoints}</strong><span>points</span></div>
+        <div><i className="bi bi-stars" aria-hidden="true" /><strong>{totalXp}</strong><span>XP earned</span></div>
       </div>
 
       {me && (
         <p className="lb-os-me">
-          You are <strong>#{me.rank}</strong> with {me.mergedPRs} merged PRs ({me.points} pts).
+          You are <strong>#{me.rank}</strong> with {me.mergedPRs} merged PRs ({me.xp} XP).
         </p>
       )}
 
@@ -111,7 +113,7 @@ export default function OpenSourceContributors({ compact = false }) {
                 <strong className="lb-podium-name">{person.name}</strong>
                 <span className="lb-podium-year">@{person.github}</span>
                 <div className="lb-podium-metric">
-                  <strong>{person.points} pts</strong>
+                  <strong>{person.xp} XP</strong>
                   <span>{person.mergedPRs} merged PRs · {person.commits || 0} commits</span>
                 </div>
                 <div className="lb-podium-block"><span>#{person.rank}</span></div>
@@ -150,7 +152,7 @@ export default function OpenSourceContributors({ compact = false }) {
                     )}
                   </span>
                   <span className="lb-metric">
-                    <strong>{person.points} pts</strong>
+                    <strong>{person.xp} XP</strong>
                     <span>{person.mergedPRs} merged PRs · {person.commits || 0} commits</span>
                   </span>
                 </a>
@@ -167,9 +169,10 @@ export default function OpenSourceContributors({ compact = false }) {
       <div className="lb-os-note">
         <i className="bi bi-shield-check" aria-hidden="true" />
         <p>
-          <strong>How points work:</strong> every merged pull request to the CodeSphere
-          repository earns {data?.pointsPerMergedPR ?? 10} points. Open PRs are shown but
-          score once merged. Connect your GitHub account (or add your GitHub URL) on your
+          <strong>How XP works:</strong> every merged pull request to the CodeSphere
+          repository earns <strong>{data?.xpPerMergedPR ?? 60} XP</strong>, double the biggest
+          reward for solving a problem. It counts in your total XP and in the half-year race.
+          Open PRs are shown but score once merged. Connect your GitHub account (or add your GitHub URL) on your
           profile so your PRs are linked to you. The board refreshes every 10 minutes.
         </p>
       </div>

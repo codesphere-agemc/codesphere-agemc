@@ -4,6 +4,8 @@
 //   auto        earned automatically from tracked activity
 //   self        auto, but based on data the student reports (shown as such)
 //   admin       given by an admin from the Admin dashboard
+//   award       given automatically for a result, such as a top-3 finish in
+//               a half-year race (routes/leaderboardRoutes.js)
 //   coming-soon shown locked until the feature exists
 //
 // For auto/self badges, `metric` names a value in the stats object built by
@@ -23,6 +25,7 @@ const BADGE_GROUPS = [
   { id: 'projects', label: 'Projects', icon: 'bi-kanban' },
   { id: 'opensource', label: 'Open source', icon: 'bi-github' },
   { id: 'community', label: 'Community', icon: 'bi-people' },
+  { id: 'race', label: 'Half-year race', icon: 'bi-trophy' },
 ];
 
 const BADGES = [
@@ -97,9 +100,9 @@ const BADGES = [
   { id: 'serial-builder', group: 'projects', emoji: '🚀', name: 'Serial Builder', tier: 'gold', type: 'auto', metric: 'buildsPassed', target: 10, how: 'Pass 10 Build Challenges.' },
   { id: 'guided-graduate', group: 'projects', emoji: '🎓', name: 'Guided Graduate', tier: 'bronze', type: 'auto', metric: 'guidedApproved', target: 1, how: 'Finish a guided project and get it approved for the Showcase.' },
 
-  // Open source (not tracked yet)
-  { id: 'first-merge', group: 'opensource', emoji: '🌟', name: 'First Merge', type: 'coming-soon', how: 'Get your first pull request merged into CodeSphere.' },
-  { id: 'maintainers-friend', group: 'opensource', emoji: '🔧', name: "Maintainer's Friend", type: 'coming-soon', how: 'Get 5 pull requests merged into CodeSphere.' },
+  // Open source (merged PRs are read from GitHub; the last two aren't tracked yet)
+  { id: 'first-merge', group: 'opensource', emoji: '🌟', name: 'First Merge', type: 'auto', metric: 'mergedPRs', target: 1, how: 'Get your first pull request merged into CodeSphere.' },
+  { id: 'maintainers-friend', group: 'opensource', emoji: '🔧', name: "Maintainer's Friend", type: 'auto', metric: 'mergedPRs', target: 5, how: 'Get 5 pull requests merged into CodeSphere.' },
   { id: 'docs-hero', group: 'opensource', emoji: '📚', name: 'Docs Hero', type: 'coming-soon', how: 'Get a documentation pull request merged.' },
   { id: 'git-master', group: 'opensource', emoji: '🐙', name: 'Git Master', type: 'coming-soon', how: 'Complete the Git & GitHub learning path.' },
 
@@ -114,6 +117,11 @@ const BADGES = [
   { id: 'collaborator', group: 'community', emoji: '🤝', name: 'Collaborator', type: 'admin', how: 'Take part in a team project. Given by an admin.' },
   { id: 'speaker', group: 'community', emoji: '🎤', name: 'Speaker', type: 'admin', how: 'Run a session or talk for the club. Given by an admin.' },
   { id: 'designer', group: 'community', emoji: '🎨', name: 'Designer', type: 'admin', how: 'Contribute UI or design work. Given by an admin.' },
+
+  // Half-year race (top 3 of Jan–Jun and Jul–Dec)
+  { id: 'season-champion', group: 'race', emoji: '🥇', name: 'Half-year Champion', tier: 'legend', type: 'award', how: 'Finish 1st in a half-year race (Jan–Jun or Jul–Dec).' },
+  { id: 'season-runner-up', group: 'race', emoji: '🥈', name: 'Half-year Runner-up', tier: 'gold', type: 'award', how: 'Finish 2nd in a half-year race.' },
+  { id: 'season-third', group: 'race', emoji: '🥉', name: 'Half-year Third Place', tier: 'silver', type: 'award', how: 'Finish 3rd in a half-year race.' },
 ];
 
 // Developer levels by total XP. Levels never go down (XP never decreases).

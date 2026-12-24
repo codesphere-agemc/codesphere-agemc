@@ -23,6 +23,8 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ExplorePlatform from './components/ExplorePlatform';
 import RecentUpdates from './components/RecentUpdates';
+import SeasonRace from './components/SeasonRace';
+import RewardsPopup from './components/RewardsPopup';
 import Events from './components/Events';
 import TeamCarousel from './components/TeamCarousel';
 import CTA from './components/CTA';
@@ -103,6 +105,7 @@ function HomePage() {
 
       <main>
         <Hero />
+        <SeasonRace />
         <RecentUpdates />
         <ExplorePlatform />
         <Events />
@@ -110,6 +113,8 @@ function HomePage() {
         <TeamCarousel />
         <CTA />
       </main>
+
+      <RewardsPopup />
 
       <Footer />
     </>
