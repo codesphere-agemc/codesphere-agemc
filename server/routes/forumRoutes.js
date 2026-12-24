@@ -11,7 +11,7 @@ const {
   ForumModeration,
   ForumUpload,
 } = require('../models/Forum');
-const { protect, optionalAuth, requireStaff, hasStaffRole } = require('../middleware/authMiddleware');
+const { protect, optionalAuth, requireStaff, hasStaffRole, isAdmin } = require('../middleware/authMiddleware');
 const { createLimiter } = require('../utils/rateLimit');
 const { notify } = require('../utils/notify');
 const { syncBadgesQuietly } = require('../utils/badges');
@@ -79,7 +79,7 @@ function publicAuthor(user) {
     username: user.username || '',
     initials: name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join(''),
     year: user.role === 'admin' ? '' : user.yearOfStudy || '',
-    isStaff: user.role === 'admin' || Boolean(user.staffRoles?.includes('moderator')),
+    isStaff: hasStaffRole(user, 'moderator'),
     avatarUrl: user.profileImage?.url || '',
   };
 }
@@ -885,7 +885,7 @@ router.post('/admin/actions', protect, requireStaff('moderator'), async (req, re
     } else if (targetType === 'user' && USER_ACTIONS.includes(action)) {
       const user = await User.findById(targetId);
       if (!user || user.role === 'admin') return res.status(404).json({ message: 'Student not found.' });
-      if (user.staffRoles?.length && req.user.role !== 'admin') {
+      if (user.staffRoles?.length && !isAdmin(req.user)) {
         return res.status(403).json({ message: 'Only admins can pause staff members.' });
       }
       if (action === 'mute') {

@@ -9,7 +9,7 @@ const Result = require('../models/Result');
 const User = require('../models/User');
 const { Hackathon, HackathonTeam, HackathonSubmission } = require('../models/Hackathon');
 const { Recruitment, RecruitmentApplication } = require('../models/Recruitment');
-const { protect, requireStaff } = require('../middleware/authMiddleware');
+const { protect, requireStaff, hasStaffRole } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
 const multer = require('multer');
 const { storeImage, deleteImages } = require('../utils/forumMedia');
@@ -455,7 +455,7 @@ router.get('/mine', protect, async (req, res) => {
 // GET /api/results/:slug
 router.get('/:slug', protect, async (req, res) => {
   const r = await Result.findOne({ slug: String(req.params.slug).toLowerCase() }).lean();
-  const staff = req.user.role === 'admin' || req.user.staffRoles?.includes('hackathon-organizer');
+  const staff = hasStaffRole(req.user, 'hackathon-organizer');
   if (!r || (r.status !== 'published' && !staff)) return res.status(404).json({ message: 'This result isn\'t available.' });
 
   const mine = mineIn(r, req.user._id);
