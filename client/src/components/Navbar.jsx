@@ -2,8 +2,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import logo from '../assets/logo.png';
+import winterLogo from '../assets/CodeSphere Winter Logo.png';
 import NotificationBell from './NotificationBell';
+import ThemeToggle from './ThemeToggle';
+import { FairyLights } from './Festive';
 import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
 
@@ -132,6 +136,9 @@ const Navbar = () => {
   const menuToggleRef = useRef(null);
 
   const { user, logout } = useAuth();
+  // Winter and Christmas use the winter logo (snow and a Santa hat are drawn in it).
+  const { snowfall, christmas } = useTheme();
+  const activeLogo = snowfall || christmas ? winterLogo : logo;
 
   const isAuthenticated = Boolean(user);
   const isAdmin = user?.role?.toLowerCase() === 'admin';
@@ -180,9 +187,9 @@ const Navbar = () => {
   const navRef = useRef(null);
   const [onDark, setOnDark] = useState(false);
   useEffect(() => {
-    let frame = 0;
+    let timer = 0;
     const check = () => {
-      frame = 0;
+      timer = 0;
       const nav = navRef.current;
       if (!nav) return;
       const y = Math.round(nav.getBoundingClientRect().height / 2);
@@ -192,14 +199,15 @@ const Navbar = () => {
       setOnDark(votes.length > 0 && votes.filter(Boolean).length * 2 > votes.length);
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(check);
+      // Looking up what is under the header is slow: a few times a second is enough.
+      if (!timer) timer = setTimeout(check, 120);
     };
-    schedule();
+    check();
     const late = setTimeout(schedule, 400); // after page content renders
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
-      cancelAnimationFrame(frame);
+      clearTimeout(timer);
       clearTimeout(late);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
@@ -422,17 +430,16 @@ const Navbar = () => {
             }}
           >
             <img
-              src={logo}
+              src={activeLogo}
               alt="CodeSphere Logo"
               className="navbar-logo-img"
             />
           </Link>
 
-          {isAuthenticated && (
-            <div className="d-lg-none ms-auto me-2">
-              <NotificationBell compact />
-            </div>
-          )}
+          {/* Phones and tablets: the site-version switch lives in the slide-out menu, not here. */}
+          <div className="d-lg-none ms-auto me-2 d-flex align-items-center gap-2">
+            {isAuthenticated && <NotificationBell compact />}
+          </div>
 
           <button
             ref={menuToggleRef}
@@ -465,7 +472,10 @@ const Navbar = () => {
           </div>
 
           <div className="desktop-navigation d-none d-lg-flex">
-            <ul className="navbar-nav align-items-center">
+            <ul className="navbar-nav align-items-center gap-2">
+              <li className="nav-item">
+                <ThemeToggle />
+              </li>
               {isAuthenticated && (
                 <li className="nav-item">
                   <NotificationBell />
@@ -477,6 +487,7 @@ const Navbar = () => {
             </ul>
           </div>
         </div>
+        <FairyLights />
       </nav>
 
       <div
@@ -508,7 +519,7 @@ const Navbar = () => {
               });
             }}
           >
-            <img src={logo} alt="CodeSphere Logo" />
+            <img src={activeLogo} alt="CodeSphere Logo" />
           </Link>
 
           <button
@@ -519,6 +530,11 @@ const Navbar = () => {
           >
             <i className="bi bi-x-lg" aria-hidden="true" />
           </button>
+        </div>
+
+        {/* Site versions, right under the logo. */}
+        <div className="mobile-menu-versions">
+          <ThemeToggle withLabel />
         </div>
 
         <p className="mobile-menu-caption">EXPLORE CODESPHERE</p>
