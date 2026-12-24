@@ -28,6 +28,10 @@
       "destination": "/api/meta?path=/$1"
     },
     {
+      "source": "/coding-club",
+      "destination": "/coding-club/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
