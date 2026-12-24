@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo.png';
 import { WORKSPACE, TOOLS } from '../lib/adminNav';
 import '../css/Admin.css';
+import { isAdminUser } from '../lib/roles';
 
 // Admin navigation shared by the dashboard (/admin) and every staff tool page
 // (/admin/forum, /admin/hackathons, …): a sidebar on desktop, and a bottom bar
@@ -147,11 +148,11 @@ export function AdminMobileNav({ active = null, onSelect }) {
   );
 }
 
-// Wraps a staff tool page so admins keep the sidebar. Students who hold a
-// staff role (not admins) see the page as before.
+// Wraps a staff tool page so admins (and staff admins) keep the sidebar.
+// Students who hold another staff role see the page as before.
 export function AdminToolLayout({ children }) {
   const { user } = useAuth();
-  if (user?.role !== 'admin') return children;
+  if (!isAdminUser(user)) return children;
   return (
     <div className="admin-tool-layout">
       <AdminSidebar />

@@ -2686,3 +2686,19 @@
   border-color: rgba(22, 134, 83, 0.35);
   background: linear-gradient(90deg, var(--admin-success-bg, #eaf8f0), #fff 45%);
 }
+
+/* Shown on the dashboard when a student uses it through the Admin staff role. */
+.admin-staff-tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: 12px;
+  padding: 3px 10px;
+  border: 1px solid var(--gold-border);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--gold) 10%, #fff);
+  color: var(--gold-deep);
+  font-size: .78rem;
+  font-weight: 700;
+  vertical-align: middle;
+}

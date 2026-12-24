@@ -1225,3 +1225,27 @@
   gap: 8px;
   justify-items: center;
 }
+
+/* Admin staff role: full dashboard access, so it stands out in the list. */
+.adm-staff-modal-item.is-admin-role {
+  border-style: dashed;
+  border-color: #FCA5A5;
+}
+
+.adm-staff-modal-item.is-admin-role.is-active {
+  border-style: solid;
+  border-color: #F87171;
+  background: #FEF2F2;
+}
+
+/* Roles this person can't change (their own, or Admin for staff admins). */
+.adm-staff-modal-item.is-locked,
+.adm-staff-modal-item.is-locked:hover {
+  cursor: not-allowed;
+  opacity: .6;
+  transform: none;
+}
+
+.adm-staff-modal-item.is-locked small {
+  color: #9F1239;
+}

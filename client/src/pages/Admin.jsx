@@ -23,6 +23,7 @@ import BroadcastOptions from '../components/BroadcastOptions';
 import MemberLink from '../components/MemberLink';
 import PushEmailButton from '../components/PushEmailButton';
 import ProfileAvatar from '../components/ProfileAvatar';
+import { isStaffAdmin } from '../lib/roles';
 
 const initialForm = {
   title: '',
@@ -1252,7 +1253,14 @@ export default function Admin() {
                       CODESPHERE ADMIN
                     </p>
 
-                    <h2>Welcome back, {user?.name?.split(' ')[0] || 'Admin'}!</h2>
+                    <h2>
+                      Welcome back, {user?.name?.split(' ')[0] || 'Admin'}!
+                      {isStaffAdmin(user) && (
+                        <span className="admin-staff-tag" title="A student with the Admin staff role">
+                          <i className="bi bi-person-badge" aria-hidden="true" /> Staff admin
+                        </span>
+                      )}
+                    </h2>
 
                     <p>
                       Manage your events, members and community activity

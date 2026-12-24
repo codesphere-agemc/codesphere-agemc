@@ -95,6 +95,7 @@ import { AdminToolLayout } from './components/AdminNav';
 import { rememberPage } from './lib/returnTo';
 import { useSeo } from './lib/seo';
 import { usePauseOffscreen } from './lib/offscreen';
+import { isAdminUser } from './lib/roles';
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -138,11 +139,11 @@ function ProtectedRoute({ children, adminOnly = false, anyRole = false, staff = 
   }
 
   if (staff) {
-    const allowed = user.role === 'admin' || user.staffRoles?.includes(staff);
+    const allowed = isAdminUser(user) || user.staffRoles?.includes(staff);
     return allowed ? children : <Navigate to="/" replace />;
   }
 
-  if (adminOnly && user.role !== 'admin') {
+  if (adminOnly && !isAdminUser(user)) {
     return <Navigate to="/user" replace />;
   }
 

@@ -10,6 +10,7 @@ import ThemeToggle from './ThemeToggle';
 import { FairyLights } from './Festive';
 import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
+import { isStaffAdmin } from '../lib/roles';
 
 // Top-level links and grouped sections (Learn / Discover / Community).
 const navItems = [
@@ -144,7 +145,12 @@ const Navbar = () => {
   const isAdmin = user?.role?.toLowerCase() === 'admin';
 
   // Staff tools for students who hold a staff role (admins use the dashboard).
-  const staffLinks = isAdmin ? [] : [
+  // A student with the Admin staff role gets the dashboard itself, which
+  // holds every tool.
+  const staffLinks = isAdmin ? [] : isStaffAdmin(user) ? [
+    { role: 'admin', path: '/admin', icon: 'bi-shield-lock', label: 'Admin Dashboard' },
+    { role: 'admin', path: '/admin/review', icon: 'bi-inbox', label: 'Review hosted listings' },
+  ] : [
     { role: 'moderator', path: '/admin/forum', icon: 'bi-shield-lock', label: 'Forum moderation' },
     { role: 'news-editor', path: '/admin/news', icon: 'bi-newspaper', label: 'Tech News editor' },
     { role: 'challenge-editor', path: '/admin/reverse-coding', icon: 'bi-arrow-repeat', label: 'Reverse Coding editor' },

@@ -13,6 +13,7 @@ import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
 import { isPast, PHASES } from '../lib/hackathons';
 import '../css/Hackathons.css';
+import { isAdminUser } from '../lib/roles';
 
 const fmt = (d) => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 const hasHtml = (text = '') => /<\/?[a-z][\s\S]*>/i.test(text);
@@ -249,7 +250,7 @@ export default function HackathonDetail() {
                       <summary className="hk-btn">Open submissions & judging</summary>
                       <HackathonJudging id={h.id} showEmails={false} onChanged={reload} />
                     </details>
-                    {user?.role === 'admin' ? (
+                    {isAdminUser(user) ? (
                       <Link to="/admin/hackathons" state={{ editingId: h.id }} className="hk-btn" style={{ marginTop: 8 }}>Edit in admin tools</Link>
                     ) : (
                       <Link to={`/host/hackathon/${h.id}/edit`} className="hk-btn" style={{ marginTop: 8 }}>Edit listing</Link>
