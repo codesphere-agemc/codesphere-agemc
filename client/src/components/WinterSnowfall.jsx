@@ -5,7 +5,7 @@ import { reducedMotion } from '../lib/theme';
 import WinterSnowLand from './WinterSnowLand';
 
 // Winter version: falling snow over every page, the snowy village along the
-// bottom on pages with a footer, and music on the home page.
+// bottom on pages with a footer, and music that plays on every page.
 //
 // The snow is live: a breeze with gusts (and the mouse) pushes it around, it
 // swirls away from the cursor, drifts up on the ground over time and slowly
@@ -382,14 +382,14 @@ export default function WinterSnowfall() {
   const audioRef = useRef(null);
   const [hasFooter, setHasFooter] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const isLanding = location.pathname === '/';
 
-  // Music on the home page. isPlaying follows the audio element's own events.
+  // Music on every page: the audio element stays mounted while the visitor
+  // moves between pages. isPlaying follows the audio element's own events.
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return undefined;
 
-    if (snowfall && isLanding) {
+    if (snowfall) {
       audio.volume = 0.85;
       const startAudio = () => {
         audio.play().catch(() => {});
@@ -408,7 +408,7 @@ export default function WinterSnowfall() {
 
     audio.pause();
     return undefined;
-  }, [snowfall, isLanding]);
+  }, [snowfall]);
 
   const toggleMusic = () => {
     const audio = audioRef.current;
@@ -460,27 +460,23 @@ export default function WinterSnowfall() {
           zIndex: 9999,
         }}
       />
-      {isLanding && (
-        <>
-          <audio
-            ref={audioRef}
-            src="/maybe%20in%20another%20life.mp3.mpeg"
-            loop
-            preload="auto"
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-          />
-          <button
-            type="button"
-            className="winter-music-btn"
-            onClick={toggleMusic}
-            aria-label={isPlaying ? 'Pause winter background music' : 'Play winter background music'}
-            title={isPlaying ? 'Pause winter music' : 'Play winter music'}
-          >
-            <i className={`bi ${isPlaying ? 'bi-music-note-beamed' : 'bi-volume-mute-fill'}`} aria-hidden="true" />
-          </button>
-        </>
-      )}
+      <audio
+        ref={audioRef}
+        src="/maybe%20in%20another%20life.mp3.mpeg"
+        loop
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
+      <button
+        type="button"
+        className="winter-music-btn"
+        onClick={toggleMusic}
+        aria-label={isPlaying ? 'Pause winter background music' : 'Play winter background music'}
+        title={isPlaying ? 'Pause winter music' : 'Play winter music'}
+      >
+        <i className={`bi ${isPlaying ? 'bi-music-note-beamed' : 'bi-volume-mute-fill'}`} aria-hidden="true" />
+      </button>
       {hasFooter && <WinterSnowLand landRef={landRef} />}
     </>
   );
