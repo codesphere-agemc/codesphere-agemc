@@ -18,7 +18,7 @@ const check = (label, ok, extra = '') => { if (!ok) fails += 1; console.log(`${o
   const mongo = await MongoMemoryServer.create();
   await mongoose.connect(mongo.getUri());
   const User = require(path.join(SERVER, 'models/User'));
-  const { GuidedProject } = require(path.join(SERVER, 'models/Project'));
+  const { GuidedProject, GuidedProgress } = require(path.join(SERVER, 'models/Project'));
   const { readGuided } = require(path.join(SERVER, 'utils/guidedValidate'));
   const community = require(path.join(SERVER, 'data/guidedProjectsCommunity'));
   const others = [...require(path.join(SERVER, 'data/guidedProjects')), ...require(path.join(SERVER, 'data/guidedProjectsAiEra.json'))];
@@ -53,7 +53,7 @@ const check = (label, ok, extra = '') => { if (!ok) fails += 1; console.log(`${o
   app.use('/api/share', require(path.join(SERVER, 'routes/shareRoutes')));
   const server = app.listen(0);
   const call = async (method, url, body, auth) => {
-    const res = await fetch(`http://localhost:${server.address().port}/api${url}`, { method, headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: `Bearer ${token}` } : {}) }, body: body && JSON.stringify(body) });
+    const res = await fetch(`http://localhost:${server.address().port}/api${url}`, { method, headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: `Bearer ${auth === true ? token : auth}` } : {}) }, body: body && JSON.stringify(body) });
     return { status: res.status, data: await res.json().catch(() => ({})) };
   };
 
@@ -77,6 +77,77 @@ const check = (label, ok, extra = '') => { if (!ok) fails += 1; console.log(`${o
   r = await call('PUT', `/projects/admin/guided/${item.id}`, without, true);
   saved = await GuidedProject.findOne({ slug: 'leaf-doctor' }).lean();
   check('an edit that does not send the guide keeps it too', r.status === 200 && saved.guide.ai.length === 5 && saved.series === 'community');
+
+  // ---------- who is building ----------
+  const plain = await GuidedProject.findOne({ slug: 'plain-one' });
+  plain.milestones = [{ title: 'One', tasks: ['a', 'b'] }, { title: 'Two', tasks: ['c', 'd'] }];
+  await plain.save();
+  const leaf = await GuidedProject.findOne({ slug: 'leaf-doctor' });
+  const draft = await GuidedProject.findOne({ slug: 'hidden-one' });
+  const daysAgo = (n) => new Date(Date.now() - n * 86400000);
+  const student = async (name) => {
+    const added = await User.collection.insertOne({ name, email: `${name.toLowerCase()}@private.test`, phone: '9999999999', username: name.toLowerCase(), role: 'user', department: 'CSE', yearOfStudy: '2nd Year' });
+    return { id: added.insertedId, token: jwt.sign({ id: String(added.insertedId) }, 'test-secret') };
+  };
+  const row = (who, g, days, extra = {}) => GuidedProgress.collection.insertOne({ user: who.id, guided: g._id, done: [], repoUrl: 'https://github.com/secret/wip', demoUrl: '', createdAt: daysAgo(days), updatedAt: daysAgo(days), ...extra });
+  const [asha, bela, chand, dev, esha] = await Promise.all(['Asha', 'Bela', 'Chand', 'Dev', 'Esha'].map(student));
+  await row(asha, plain, 1, { done: ['0:0', '0:1', '1:0'] });
+  await row(asha, leaf, 2);
+  await row(bela, plain, 29);
+  await row(chand, plain, 31); // stopped
+  await row(dev, plain, 40, { done: ['0:0', '0:1', '1:0', '1:1'], completedAt: daysAgo(40) });
+  await row(esha, draft, 1); // unpublished project
+
+  const plainCard = async (auth) => {
+    const res = await call('GET', '/projects/guided', null, auth);
+    return { ...res.data, card: res.data.items.find((i) => i.slug === 'plain-one') };
+  };
+  let hub = await plainCard();
+  check('counts: working, finished and started', hub.card.activity.working === 2 && hub.card.activity.finished === 1 && hub.card.activity.started === 4, JSON.stringify(hub.card.activity));
+  check('summary counts each student once and skips drafts', hub.summary.people === 2 && hub.summary.projects === 2, JSON.stringify(hub.summary));
+  check('guests get counts but no names', hub.card.activity.faces.length === 0 && !JSON.stringify(hub).includes('Asha'));
+  hub = await plainCard(asha.token);
+  check('members see faces, most recent first', hub.card.activity.faces.map((f) => f.name).join() === 'Asha,Bela');
+  r = await call('GET', '/projects/guided/plain-one');
+  check('guest project page has the count but no names', r.data.guided.activity.working === 2 && !JSON.stringify(r.data).includes('Asha'));
+
+  r = await call('GET', '/projects/guided/plain-one/builders');
+  check('guests cannot list builders', r.status === 401);
+  r = await call('GET', '/projects/guided/plain-one/builders', null, asha.token);
+  check('builders show progress and milestone', r.data.items.length === 2 && r.data.items[0].isMe && r.data.items[0].percent === 75 && r.data.items[0].milestone === 2 && r.data.items[1].milestone === 1);
+  check('builders never expose contact details or repo links', !/private\.test|9999999999|secret\/wip/.test(JSON.stringify(r.data)));
+  r = await call('GET', '/projects/guided/plain-one/builders?status=finished', null, asha.token);
+  check('finished builders are listed separately', r.data.items.length === 1 && r.data.items[0].name === 'Dev');
+  r = await call('GET', '/projects/guided/hidden-one/builders', null, asha.token);
+  check('draft projects have no builders list', r.status === 404);
+
+  r = await call('PUT', '/projects/guided/plain-one/visibility', { hidden: 'yes' }, bela.token);
+  check('visibility needs true or false', r.status === 400);
+  r = await call('PUT', '/projects/guided/plain-one/visibility', { hidden: true }, esha.token);
+  check('visibility needs a started project', r.status === 400);
+  const before = (await GuidedProgress.findOne({ user: bela.id }).lean()).updatedAt;
+  r = await call('PUT', '/projects/guided/plain-one/visibility', { hidden: true }, bela.token);
+  const after = (await GuidedProgress.findOne({ user: bela.id }).lean()).updatedAt;
+  check('hiding does not count as activity', r.status === 200 && Number(before) === Number(after));
+  hub = await plainCard(asha.token);
+  r = await call('GET', '/projects/guided/plain-one/builders', null, asha.token);
+  check('hidden students stay counted but unnamed', hub.card.activity.working === 2 && !JSON.stringify([hub, r.data]).includes('Bela'));
+
+  await call('POST', '/projects/guided/plain-one/start', null, esha.token);
+  hub = await plainCard(esha.token);
+  check('starting adds you straight away', hub.card.activity.working === 3 && hub.card.activity.faces[0].name === 'Esha');
+  await call('PUT', '/projects/guided/plain-one/progress', { task: '1:1', done: true }, asha.token);
+  hub = await plainCard();
+  check('finishing moves you from working to finished', hub.card.activity.working === 2 && hub.card.activity.finished === 2);
+  r = await call('GET', '/projects/mine', null, asha.token);
+  check('my projects include the counts', r.data.guided.length === 2 && r.data.guided.every((g) => g.activity.started > 0));
+
+  const crowd = await Promise.all(Array.from({ length: 13 }, (_, i) => student(`Crowd${i}`)));
+  await Promise.all(crowd.map((c) => row(c, leaf, 3)));
+  const p1 = await call('GET', '/projects/guided/leaf-doctor/builders', null, asha.token);
+  const p2 = await call('GET', '/projects/guided/leaf-doctor/builders?page=2', null, asha.token);
+  check('builders are paged without repeats', p1.data.items.length === 12 && p1.data.hasMore && p2.data.items.length === 2 && !p2.data.hasMore
+    && new Set([...p1.data.items, ...p2.data.items].map((b) => b.id)).size === 14);
 
   console.log(fails ? `\n${fails} FAILED` : '\nALL PASS');
   server.close();
