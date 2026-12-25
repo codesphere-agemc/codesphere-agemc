@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import '../css/ShareAndPush.css';
+import { isApp, siteOrigin } from '../lib/platform';
 
 // Share a page: the phone's share sheet when available, otherwise a small menu
 // with WhatsApp, LinkedIn, X, email and Copy link. With copyText, "Copy" copies
@@ -8,7 +9,7 @@ export default function ShareButton({ title, text = '', path, className = '', co
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const ref = useRef(null);
-  const url = `${window.location.origin}${path || window.location.pathname}`;
+  const url = `${siteOrigin()}${path || window.location.pathname}`;
   const message = text ? `${title}: ${text}` : title;
 
   useEffect(() => {
@@ -25,6 +26,16 @@ export default function ShareButton({ title, text = '', path, className = '', co
   }, [open]);
 
   const share = async () => {
+    // The Android app: Android's own share sheet.
+    if (isApp()) {
+      try {
+        const { Share } = await import('@capacitor/share');
+        await Share.share({ title, text: message, url, dialogTitle: label });
+        return;
+      } catch {
+        // Cancelled or unavailable: fall back to the menu below.
+      }
+    }
     // Phones: the native share sheet (WhatsApp, Instagram, Telegram…).
     if (navigator.share && window.matchMedia?.('(pointer: coarse)').matches) {
       try {

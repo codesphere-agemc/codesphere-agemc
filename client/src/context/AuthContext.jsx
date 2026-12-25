@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { AUTH_EXPIRED_EVENT, apiRequest } from '../lib/api';
 import SessionExpiredModal from '../components/SessionExpiredModal';
+import { isApp } from '../lib/platform';
 
 const AuthContext = createContext(null);
 
@@ -31,6 +32,11 @@ export function AuthProvider({ children }) {
   const [sessionNotice, setSessionNotice] = useState(null);
 
   const logout = useCallback(() => {
+    // Android app: stop push notifications to this phone for this member.
+    if (isApp()) {
+      const previous = localStorage.getItem('codesphere_token');
+      import('../mobile/push').then((m) => m.forgetDevice(previous)).catch(() => {});
+    }
     localStorage.removeItem('codesphere_token');
     localStorage.removeItem('codesphere_user');
 
