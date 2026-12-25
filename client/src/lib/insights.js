@@ -19,7 +19,7 @@ export const JOBS = {
   news: 'Collect tech news',
   hackathons: 'Collect hackathons',
   projects: 'Refresh project details from GitHub',
-  'bug-reminder': 'Daily bug reminder email',
+  'daily-practice': 'Daily practice email',
   'section-spotlight': 'Weekly spotlight email',
 };
 

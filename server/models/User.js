@@ -214,6 +214,8 @@ const userSchema = new mongoose.Schema(
     // Half-year race emails (admin announcements and the winners email): on
     // unless the member turns them off.
     raceEmailsOptOut: { type: Boolean, default: false },
+    // Daily practice email (utils/dailyPractice.js): on unless turned off.
+    practiceEmailsOptOut: { type: Boolean, default: false },
     // Notification types the student has muted (see utils/notify.js).
     mutedNotifications: {
       type: [String],

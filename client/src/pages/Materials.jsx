@@ -69,7 +69,7 @@ function GuideView({ slug }) {
       <aside className="mat-aside">
         {challenges.length > 0 && (
           <section className="mat-aside-card mat-practice">
-            <h2><i className="bi bi-arrow-repeat" aria-hidden="true" /> Practise this</h2>
+            <h2><i className="bi bi-arrow-repeat" aria-hidden="true" /> practice this</h2>
             <ul>
               {challenges.map((c) => (
                 <li key={c.slug}>
@@ -136,7 +136,7 @@ function GuideList() {
     <>
       <header className="mat-hero">
         <span className="section-eyebrow"><span className="section-eyebrow-line" /> STUDY GUIDE</span>
-        <h1>Learn it, <span className="gold-text">then practise it.</span></h1>
+        <h1>Learn it, <span className="gold-text">then practice it.</span></h1>
         <p>Short, practical guides written for CodeSphere students, each linked to challenges you can try straight away.</p>
         <form className="mat-search" role="search" onSubmit={(e) => { e.preventDefault(); update({ q: search.trim() }); }}>
           <i className="bi bi-search" aria-hidden="true" />

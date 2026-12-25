@@ -16,7 +16,7 @@ export const CLUB = {
 export const ACTIVITIES = [
   { title: 'Events and hackathons', text: 'Workshops, contests and hackathons for students.' },
   { title: 'Projects and open source', text: 'Guided projects based on real local problems, build challenges, and a public GitHub organisation where first-time contributors are welcome.' },
-  { title: 'Aptitude and placement practice', text: 'Topic-wise questions with solutions, timed mock tests and a five-question daily challenge.', to: '/aptitude', link: 'Practise aptitude' },
+  { title: 'Aptitude and placement practice', text: 'Topic-wise questions with solutions, timed mock tests and a five-question daily challenge.', to: '/aptitude', link: 'practice aptitude' },
   { title: 'Recruitments and interviews', text: 'Open roles, internships and interview drives shared with the community.', to: '/recruitments', link: 'See open roles' },
 ];
 

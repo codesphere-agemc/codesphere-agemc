@@ -255,3 +255,4 @@ router.get('/leaderboard', optionalAuth, async (req, res) => {
 });
 
 module.exports = router;
+module.exports.ensureDaily = ensureDaily;
