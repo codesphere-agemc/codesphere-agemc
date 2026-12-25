@@ -84,7 +84,7 @@ const CATEGORIES = [
 ];
 
 // Placement tracks: a mix of topics. The pattern of each company's test changes
-// over time, so these only suggest what to practise; edit freely.
+// over time, so these only suggest what to practice; edit freely.
 const PLACEMENT_TRACKS = [
   { slug: 'tcs-nqt', name: 'TCS NQT', categories: ['quantitative', 'logical', 'verbal'] },
   { slug: 'infosys', name: 'Infosys', categories: ['quantitative', 'logical', 'verbal'] },

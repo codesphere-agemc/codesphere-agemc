@@ -91,7 +91,7 @@ const BADGES = [
   { id: 'mock-warrior', group: 'aptitude', emoji: '⏱️', name: 'Mock Warrior', tier: 'bronze', type: 'auto', metric: 'aptitudeTests', target: 5, how: 'Complete 5 aptitude mock tests.' },
   { id: 'daily-solver', group: 'aptitude', emoji: '☀️', name: 'Daily Solver', tier: 'bronze', type: 'auto', metric: 'aptitudeDailies', target: 7, how: 'Finish 7 daily aptitude challenges.' },
   { id: 'perfect-day', group: 'aptitude', emoji: '💯', name: 'Perfect Day', tier: 'silver', type: 'auto', metric: 'aptitudePerfectDailies', target: 1, how: 'Get every question right in a daily aptitude challenge.' },
-  { id: 'aptitude-streak', group: 'aptitude', emoji: '🔥', name: 'Aptitude Streak', tier: 'gold', type: 'auto', metric: 'aptitudeBestStreak', target: 14, how: 'Practise aptitude 14 days in a row.' },
+  { id: 'aptitude-streak', group: 'aptitude', emoji: '🔥', name: 'Aptitude Streak', tier: 'gold', type: 'auto', metric: 'aptitudeBestStreak', target: 14, how: 'practice aptitude 14 days in a row.' },
 
   // Project Hub: Build Challenges (reviewer-passed) and approved guided projects
   { id: 'first-build', group: 'projects', emoji: '🧱', name: 'First Build', tier: 'bronze', type: 'auto', metric: 'buildsPassed', target: 1, how: 'Pass your first Build Challenge.' },
