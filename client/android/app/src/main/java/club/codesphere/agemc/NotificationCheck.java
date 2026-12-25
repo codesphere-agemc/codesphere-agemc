@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
+import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
@@ -46,6 +47,8 @@ public class NotificationCheck extends Worker {
     private static final String ONCE = "notification-check-now";
     private static final String CHANNEL = "updates";
     private static final int MAX_SHOWN = 5;
+    private static final int MAX_RETRIES = 3;
+    private static final String TAG = "NotificationCheck";
 
     public NotificationCheck(@NonNull Context context, @NonNull WorkerParameters params) {
         super(context, params);
@@ -120,17 +123,29 @@ public class NotificationCheck extends Worker {
                 WorkManager.getInstance(context).cancelUniqueWork(PERIODIC);
                 return Result.success();
             }
-            if (status != 200) return Result.success(); // the next check tries again
+            if (status == 429 || status >= 500) return retryOrWait("server answered " + status);
+            if (status != 200) {
+                Log.w(TAG, "Check failed: server answered " + status);
+                return Result.success();
+            }
             JSONArray items = new JSONObject(read(connection.getInputStream())).getJSONArray("items");
             // Signed out, or someone else signed in, while waiting for the server.
             if (!token.equals(saved.getString("token", ""))) return Result.success();
             showNew(context, saved, items);
             return Result.success();
         } catch (IOException | JSONException error) {
-            return Result.success(); // offline or a bad answer: the next check tries again
+            return retryOrWait(error.getClass().getSimpleName()); // offline or a bad answer
         } finally {
             if (connection != null) connection.disconnect();
         }
+    }
+
+    // Android tries again after about 30 seconds, then 1 and 2 minutes. After
+    // that the next regular check takes over.
+    private Result retryOrWait(String reason) {
+        boolean retry = getRunAttemptCount() < MAX_RETRIES;
+        Log.w(TAG, "Check failed: " + reason + (retry ? ", trying again soon" : ", waiting for the next check"));
+        return retry ? Result.retry() : Result.success();
     }
 
     private static String read(InputStream input) throws IOException {
