@@ -123,7 +123,28 @@ const check = (label, ok, extra = '') => { if (!ok) fails += 1; console.log(`${o
   const unsub = await fetch(base + link);
   const after = await User.findById(asha).lean();
   check('the link in the email stops only this email', unsub.status === 200 && after.practiceEmailsOptOut === true && !after.updateEmailsOptOut);
-  check('and they are left out next time', (await practice.activeMembers(today)).map((u) => u.name).join() === 'Chand');
+  check('and they are left out next time', (await practice.membersDue(today)).map((u) => u.name).join() === 'Chand');
+
+  // ---------- every day or every second day ----------
+  const quiet = [];
+  for (let i = 0; i < 16; i += 1) {
+    const _id = new mongoose.Types.ObjectId(`${'a'.repeat(23)}${i.toString(16)}`);
+    quiet.push(`Quiet${i}`);
+    await User.collection.insertOne({ _id, name: `Quiet${i}`, email: `quiet${i}@private.test`, role: 'user', createdAt: daysAgo(15) });
+  }
+  const turns = [];
+  for (let n = 0; n < 4; n += 1) turns.push((await practice.membersDue(shiftDate(today, n))).map((u) => u.name));
+  check('active in the last week: every day', turns.every((t) => t.includes('Chand')));
+  check('everyone else: every second day, half each day', quiet.every((name) => {
+    const got = turns.map((t) => t.includes(name));
+    return got[0] !== got[1] && got[0] === got[2] && got[1] === got[3];
+  }) && turns.every((t) => t.filter((name) => name.startsWith('Quiet')).length === 8));
+  check('back to every day once they return', await (async () => {
+    const away = quiet.find((name) => !turns[0].includes(name));
+    const { _id } = await User.findOne({ name: away }).lean();
+    await DebugProgress.collection.insertOne({ user: _id, streak: 1, completed: [], updatedAt: new Date() });
+    return (await practice.membersDue(today)).some((u) => u.name === away) && (await practice.membersDue(shiftDate(today, 1))).some((u) => u.name === away);
+  })());
 
   if (process.env.PREVIEW) fs.writeFileSync(process.env.PREVIEW, a.htmlContent.replace(/https:\/\/site\.test\/email-logo\.png/, 'https://codesphereagemc.vercel.app/email-logo.png'));
   server.close();

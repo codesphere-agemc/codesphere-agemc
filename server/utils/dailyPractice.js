@@ -1,6 +1,7 @@
 // The daily practice email: today's aptitude challenge, the daily bug, the
-// member's active project and one coding problem they haven't solved. Goes out
-// once a day to every member who was active, or joined, in the last 30 days.
+// member's active project and one coding problem they haven't solved. Members
+// active in the last 7 days get it every day; those last active (or who joined)
+// up to 30 days ago get it every second day, half of them each day.
 //
 // Settings: DAILY_PRACTICE_EMAIL=off disables it, =on also allows it outside the
 // live server (a local copy uses the real members, so it never sends by default).
@@ -21,6 +22,7 @@ const { sendEmail, sendBulk, emailQuota } = require('./mailer');
 
 const JOB = 'daily-practice';
 const ACTIVE_DAYS = 30;
+const EVERY_DAY_DAYS = 7;
 const BATCH_SIZE = 500;
 const LAST_HOUR = 21; // a server that wakes up later than this waits for tomorrow
 const CHECK_MS = 10 * 60 * 1000;
@@ -36,13 +38,16 @@ const enabled = () => {
   return Boolean(process.env.RENDER) || process.env.NODE_ENV === 'production';
 };
 const hourInIndia = (date) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }).format(date)) % 24;
+const indiaMidnight = (day) => new Date(`${day}T00:00:00+05:30`).getTime();
+const dayNumber = (day) => Math.floor(new Date(`${day}T00:00:00Z`).getTime() / 86400000);
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 // ---------- who gets it ----------
 
-// Members with the email on who were active or joined recently, latest first.
+// Members with the email on who were active or joined recently, latest first,
+// as { user, at }.
 async function activeMembers(today) {
-  const since = new Date(`${shiftDate(today, -ACTIVE_DAYS)}T00:00:00+05:30`);
+  const since = new Date(indiaMidnight(shiftDate(today, -ACTIVE_DAYS)));
   const latest = (Model, field) => Model.aggregate([
     { $match: { [field]: { $gte: since } } },
     { $group: { _id: '$user', at: { $max: `$${field}` } } },
@@ -57,7 +62,16 @@ async function activeMembers(today) {
   return users
     .map((user) => ({ user, at: Math.max(lastSeen.get(String(user._id)) || 0, user.createdAt ? new Date(user.createdAt).getTime() : 0) }))
     .filter((row) => row.at >= since.getTime())
-    .sort((a, b) => b.at - a.at)
+    .sort((a, b) => b.at - a.at);
+}
+
+// Members whose turn it is today. The last digit of the id puts each less active
+// member in a fixed half, and the halves take turns.
+async function membersDue(today) {
+  const everyDaySince = indiaMidnight(shiftDate(today, -EVERY_DAY_DAYS));
+  const half = dayNumber(today) % 2;
+  return (await activeMembers(today))
+    .filter(({ user, at }) => at >= everyDaySince || parseInt(String(user._id).slice(-1), 16) % 2 === half)
     .map((row) => row.user);
 }
 
@@ -86,7 +100,7 @@ async function loadPractice(users, today) {
   const projectById = new Map(projects.map((p) => [String(p._id), p]));
   return {
     today,
-    dayNumber: Math.floor(new Date(`${today}T00:00:00Z`).getTime() / 86400000),
+    dayNumber: dayNumber(today),
     aptitude,
     aptitudeDone: new Set(aptitudeDone.map((a) => String(a.user))),
     bugs: byUser(bugs),
@@ -197,7 +211,7 @@ function practiceEmail(user, data) {
  * most recently active members get theirs and the rest are counted in `skipped`.
  */
 async function sendDailyPractice(today = dateInIndia()) {
-  const members = await activeMembers(today);
+  const members = await membersDue(today);
   if (!members.length) return { sent: 0, attempted: 0, skipped: 0 };
   const { bulkLeft } = await emailQuota({ fresh: true });
   // With nothing left, sendBulk records the stop on the Analytics page.
@@ -252,4 +266,4 @@ function startDailyPractice() {
   setInterval(run, CHECK_MS).unref();
 }
 
-module.exports = { startDailyPractice, sendDailyPractice, activeMembers, loadPractice, practiceEmail, tick, enabled };
+module.exports = { startDailyPractice, sendDailyPractice, membersDue, loadPractice, practiceEmail, tick, enabled };
