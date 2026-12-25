@@ -7,7 +7,7 @@ const PREFERENCES = [
     key: 'practice',
     icon: 'bi-calendar-check',
     label: 'Daily practice',
-    description: 'Today’s aptitude challenge, bug, your active project and a coding problem. Every morning while you’re active, every second morning if you’ve been away for a week.',
+    description: 'Today’s aptitude challenge, bug, your active project and a coding problem. Every morning while you’re active, every third morning if you’ve been away for a week.',
   },
   {
     key: 'updates',

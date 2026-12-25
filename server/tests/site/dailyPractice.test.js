@@ -125,20 +125,20 @@ const check = (label, ok, extra = '') => { if (!ok) fails += 1; console.log(`${o
   check('the link in the email stops only this email', unsub.status === 200 && after.practiceEmailsOptOut === true && !after.updateEmailsOptOut);
   check('and they are left out next time', (await practice.membersDue(today)).map((u) => u.name).join() === 'Chand');
 
-  // ---------- every day or every second day ----------
+  // ---------- every day or every third day ----------
   const quiet = [];
-  for (let i = 0; i < 16; i += 1) {
+  for (let i = 0; i < 15; i += 1) {
     const _id = new mongoose.Types.ObjectId(`${'a'.repeat(23)}${i.toString(16)}`);
     quiet.push(`Quiet${i}`);
     await User.collection.insertOne({ _id, name: `Quiet${i}`, email: `quiet${i}@private.test`, role: 'user', createdAt: daysAgo(15) });
   }
   const turns = [];
-  for (let n = 0; n < 4; n += 1) turns.push((await practice.membersDue(shiftDate(today, n))).map((u) => u.name));
+  for (let n = 0; n < 6; n += 1) turns.push((await practice.membersDue(shiftDate(today, n))).map((u) => u.name));
   check('active in the last week: every day', turns.every((t) => t.includes('Chand')));
-  check('everyone else: every second day, half each day', quiet.every((name) => {
+  check('everyone else: every third day, a third each day', quiet.every((name) => {
     const got = turns.map((t) => t.includes(name));
-    return got[0] !== got[1] && got[0] === got[2] && got[1] === got[3];
-  }) && turns.every((t) => t.filter((name) => name.startsWith('Quiet')).length === 8));
+    return got.slice(0, 3).filter(Boolean).length === 1 && [0, 1, 2].every((n) => got[n] === got[n + 3]);
+  }) && turns.every((t) => t.filter((name) => name.startsWith('Quiet')).length === 5));
   check('back to every day once they return', await (async () => {
     const away = quiet.find((name) => !turns[0].includes(name));
     const { _id } = await User.findOne({ name: away }).lean();

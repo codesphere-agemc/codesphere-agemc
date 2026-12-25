@@ -1,7 +1,7 @@
 // The daily practice email: today's aptitude challenge, the daily bug, the
 // member's active project and one coding problem they haven't solved. Members
 // active in the last 7 days get it every day; those last active (or who joined)
-// up to 30 days ago get it every second day, half of them each day.
+// up to 30 days ago get it every third day, a third of them each day.
 //
 // Settings: DAILY_PRACTICE_EMAIL=off disables it, =on also allows it outside the
 // live server (a local copy uses the real members, so it never sends by default).
@@ -23,6 +23,7 @@ const { sendEmail, sendBulk, emailQuota } = require('./mailer');
 const JOB = 'daily-practice';
 const ACTIVE_DAYS = 30;
 const EVERY_DAY_DAYS = 7;
+const LESS_ACTIVE_EVERY = 3; // days between emails for everyone else
 const BATCH_SIZE = 500;
 const LAST_HOUR = 21; // a server that wakes up later than this waits for tomorrow
 const CHECK_MS = 10 * 60 * 1000;
@@ -65,13 +66,13 @@ async function activeMembers(today) {
     .sort((a, b) => b.at - a.at);
 }
 
-// Members whose turn it is today. The last digit of the id puts each less active
-// member in a fixed half, and the halves take turns.
+// Members whose turn it is today. The end of the id puts each less active member
+// in a fixed group, and the groups take turns.
 async function membersDue(today) {
   const everyDaySince = indiaMidnight(shiftDate(today, -EVERY_DAY_DAYS));
-  const half = dayNumber(today) % 2;
+  const turn = dayNumber(today) % LESS_ACTIVE_EVERY;
   return (await activeMembers(today))
-    .filter(({ user, at }) => at >= everyDaySince || parseInt(String(user._id).slice(-1), 16) % 2 === half)
+    .filter(({ user, at }) => at >= everyDaySince || parseInt(String(user._id).slice(-6), 16) % LESS_ACTIVE_EVERY === turn)
     .map((row) => row.user);
 }
 
