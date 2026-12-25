@@ -8,7 +8,12 @@ const { reverseSummary, forumSummary, aptitudeSummary, projectSummary } = requir
 const { openSourceXp, openSourceBoard, OS_REPO, XP_PER_MERGED_PR } = require('../utils/openSource');
 const { REWARDS, currentSeason, seasonRange, finishedSeasonIds } = require('../utils/seasons');
 const SeasonResult = require('../models/SeasonResult');
-const { optionalAuth } = require('../middleware/authMiddleware');
+const RaceAnnouncement = require('../models/RaceAnnouncement');
+const { optionalAuth, protect, adminOnly } = require('../middleware/authMiddleware');
+const {
+  raceAudienceCount, draftAnnouncement, previewEmail, sendRaceAnnouncement, sendWinnersEmail,
+} = require('../utils/raceEmails');
+const { isEmailConfigured } = require('../utils/newsletter');
 const { BUGS } = require('../data/debugBugs');
 const {
   dateInIndia,
@@ -343,7 +348,13 @@ async function freezeSeason(id) {
       await UserBadge.create({ user: winner.user, badgeId, note }).catch((e) => { if (e.code !== 11000) throw e; });
     }
   }
+  // Tell everyone who won. Not awaited: the board shouldn't wait for email.
+  lastWinnersEmail = sendWinnersEmail(id).catch((error) => {
+    console.error('Winners email error:', error.message);
+    return { sent: 0, attempted: 0, failed: true };
+  });
 }
+let lastWinnersEmail = Promise.resolve(null);
 
 async function pastWinners(now) {
   const finished = finishedSeasonIds(now);
@@ -412,6 +423,109 @@ router.get('/season', optionalAuth, async (req, res) => {
   }
 });
 
+// ----- Admin: "Send race update" -----
+const ANNOUNCE_COOLDOWN_MS = 10 * 60 * 1000;
+let announcing = false;
+
+async function raceTop(season) {
+  if (season.status !== 'live') return [];
+  if (seasonCache && seasonCache.id === season.id && seasonCache.status === 'live'
+    && Date.now() - seasonCache.at <= SEASON_CACHE_MS) return seasonCache.rows.slice(0, 3);
+  return (await rankedPeriod(season.start, season.end)).slice(0, 3);
+}
+
+function cleanAnnouncement(body = {}, season) {
+  const draft = draftAnnouncement(season);
+  return {
+    subject: String(body.subject ?? '').trim().slice(0, 150) || draft.subject,
+    message: String(body.message ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 2000),
+  };
+}
+
+async function lastAnnouncement() {
+  return RaceAnnouncement.findOne().sort({ createdAt: -1 }).lean();
+}
+
+const cooldownLeft = (last) => (last ? Math.max(0, ANNOUNCE_COOLDOWN_MS - (Date.now() - new Date(last.createdAt).getTime())) : 0);
+
+// GET /api/leaderboard/season/announce: what the admin card shows.
+router.get('/season/announce', protect, adminOnly, async (req, res) => {
+  try {
+    const season = currentSeason(new Date());
+    const [audience, last] = await Promise.all([raceAudienceCount(), lastAnnouncement()]);
+    return res.json({
+      season,
+      audience,
+      draft: draftAnnouncement(season),
+      emailConfigured: isEmailConfigured(),
+      cooldownMs: cooldownLeft(last),
+      lastSent: last ? {
+        at: last.createdAt, by: last.sentByName, subject: last.subject, sent: last.sent, attempted: last.attempted,
+      } : null,
+    });
+  } catch (error) {
+    console.error('Race announce info error:', error);
+    return res.status(500).json({ message: 'Could not load the race update details.' });
+  }
+});
+
+// POST /api/leaderboard/season/announce/preview { subject, message }: the email as a member sees it.
+router.post('/season/announce/preview', protect, adminOnly, async (req, res) => {
+  try {
+    const season = currentSeason(new Date());
+    const { subject, message } = cleanAnnouncement(req.body, season);
+    const html = previewEmail({ subject, message, season, top: await raceTop(season), name: req.user.name });
+    return res.json({ subject, html });
+  } catch (error) {
+    console.error('Race announce preview error:', error);
+    return res.status(500).json({ message: 'Could not build the preview.' });
+  }
+});
+
+// POST /api/leaderboard/season/announce { subject, message, sendNotification }:
+// emails every member with race emails on. Sent only when the admin presses OK.
+router.post('/season/announce', protect, adminOnly, async (req, res) => {
+  if (announcing) return res.status(429).json({ message: 'A race update is already being sent.' });
+  announcing = true;
+  try {
+    const last = await lastAnnouncement();
+    const wait = cooldownLeft(last);
+    if (wait) {
+      const minutes = Math.ceil(wait / 60000);
+      return res.status(429).json({ message: `A race update was just sent. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.` });
+    }
+    const season = currentSeason(new Date());
+    const { subject, message } = cleanAnnouncement(req.body, season);
+    const sendNotification = req.body?.sendNotification === true;
+    const emails = await sendRaceAnnouncement({ subject, message, season, top: await raceTop(season), sendNotification });
+    if (emails.skipped && !emails.attempted && !isEmailConfigured()) {
+      return res.status(503).json({ message: 'Email isn\'t set up on this server (Brevo keys are missing).' });
+    }
+    if (emails.blocked) return res.status(409).json({ message: emails.message });
+    const record = await RaceAnnouncement.create({
+      season: season.id,
+      subject,
+      message,
+      sentBy: req.user._id,
+      sentByName: req.user.name || '',
+      attempted: emails.attempted || 0,
+      sent: emails.sent || 0,
+      notified: sendNotification,
+    });
+    return res.json({
+      sent: record.sent,
+      attempted: record.attempted,
+      lastSent: { at: record.createdAt, by: record.sentByName, subject, sent: record.sent, attempted: record.attempted },
+      message: `Race update emailed to ${record.sent} of ${record.attempted} member${record.attempted === 1 ? '' : 's'}${sendNotification ? ', and everyone got an in-app notification' : ''}.`,
+    });
+  } catch (error) {
+    console.error('Race announce error:', error);
+    return res.status(500).json({ message: 'Could not send the race update.' });
+  } finally {
+    announcing = false;
+  }
+});
+
 // GET /api/leaderboard/opensource: pull requests to the CodeSphere repo,
 // counted per GitHub author and ranked by XP (60 per merged PR). Authors are
 // matched to CodeSphere profiles by their connected GitHub account or the
@@ -455,6 +569,6 @@ router.get('/opensource', optionalAuth, async (req, res) => {
 });
 
 // For tests: rank any window and freeze a season without waiting for the calendar.
-router.testHooks = { rankedPeriod, freezeSeason };
+router.testHooks = { rankedPeriod, freezeSeason, winnersEmail: () => lastWinnersEmail };
 
 module.exports = router;

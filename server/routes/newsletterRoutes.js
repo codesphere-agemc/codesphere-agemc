@@ -12,10 +12,11 @@ router.get('/me', protect, (req, res) => {
     subscribed: Boolean(req.user.newsletterOptIn),
     daily: Boolean(req.user.dailyNewsOptIn),
     updates: !req.user.updateEmailsOptOut,
+    race: !req.user.raceEmailsOptOut,
   });
 });
 
-// PUT /api/newsletter/me { subscribed, daily, updates }: opt in or out.
+// PUT /api/newsletter/me { subscribed, daily, updates, race }: opt in or out.
 router.put('/me', protect, async (req, res) => {
   try {
     // { subscribed } = weekly Tech Brief, { daily } = daily "Today in Tech",
@@ -24,12 +25,15 @@ router.put('/me', protect, async (req, res) => {
     if ('subscribed' in req.body) set.newsletterOptIn = Boolean(req.body.subscribed);
     if ('daily' in req.body) set.dailyNewsOptIn = Boolean(req.body.daily);
     if ('updates' in req.body) set.updateEmailsOptOut = !Boolean(req.body.updates);
+    // { race } = half-year race emails (also stored as an opt-out).
+    if ('race' in req.body) set.raceEmailsOptOut = !Boolean(req.body.race);
     const user = await User.findByIdAndUpdate(req.user._id, { $set: set }, { new: true })
-      .select('newsletterOptIn dailyNewsOptIn updateEmailsOptOut');
+      .select('newsletterOptIn dailyNewsOptIn updateEmailsOptOut raceEmailsOptOut');
     res.json({
       subscribed: user.newsletterOptIn,
       daily: user.dailyNewsOptIn,
       updates: !user.updateEmailsOptOut,
+      race: !user.raceEmailsOptOut,
     });
   } catch (error) {
     console.error('Newsletter pref error:', error);
@@ -52,6 +56,10 @@ router.get('/unsubscribe', async (req, res) => {
     if (req.query.list === 'daily') {
       await User.updateOne({ _id: userId }, { $set: { dailyNewsOptIn: false } });
       return res.send(page('Daily emails stopped', 'You won\'t get Today in Tech by email any more. You can turn it back on in your profile email preferences.'));
+    }
+    if (req.query.list === 'race') {
+      await User.updateOne({ _id: userId }, { $set: { raceEmailsOptOut: true } });
+      return res.send(page('Race emails stopped', 'You won\'t get half-year race emails any more. You can turn them back on in your profile email preferences.'));
     }
     if (req.query.list === 'updates') {
       await User.updateOne({ _id: userId }, { $set: { updateEmailsOptOut: true } });

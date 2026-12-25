@@ -19,6 +19,8 @@ const seasonResultSchema = new mongoose.Schema(
         githubXp: Number,
       },
     ],
+    // Set (atomically) when the winners email starts, so it goes out once.
+    winnersEmailedAt: { type: Date, default: null },
   },
   { timestamps: true },
 );
