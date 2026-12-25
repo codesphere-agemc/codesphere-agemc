@@ -70,7 +70,10 @@ jobs:
           java-version: 21
           cache: gradle
 
-      - uses: android-actions/setup-android@v3
+      # The runner already has the Android SDK (ANDROID_HOME); setup-android@v3
+      # breaks because it asks for the removed "tools" package.
+      - name: Check the Android SDK
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms"
 
       - name: Build the website and the app copy
         run: |
