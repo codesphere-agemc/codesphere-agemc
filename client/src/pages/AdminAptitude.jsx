@@ -5,6 +5,7 @@ import { apiRequest } from '../lib/api';
 import { DIFFICULTY } from '../lib/aptitude';
 import { readSpreadsheet, MAX_FILE_BYTES } from '../lib/spreadsheet';
 import '../css/Aptitude.css';
+import { saveFile } from '../lib/saveFile';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const STATUSES = ['draft', 'published', 'archived'];
@@ -22,12 +23,7 @@ const toLocalInput = (d) => (d ? new Date(new Date(d).getTime() - new Date().get
 const statusTone = { draft: 'ghost', published: 'solved', archived: 'diff-red' };
 
 function download(name, text, type = 'text/csv') {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(url);
+  saveFile(new Blob([text], { type }), name);
 }
 
 // Spreadsheet rows (first row = headers) → plain objects with tidy keys.

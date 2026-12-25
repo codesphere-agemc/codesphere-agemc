@@ -12,6 +12,7 @@ import { daysLeft, formatDateTime, formatDay, STATUS_LABEL, TYPE_LABEL } from '.
 import MemberLink from '../components/MemberLink';
 import '../css/Recruitments.css';
 import { useSeo } from '../lib/seo';
+import { saveFile } from '../lib/saveFile';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
@@ -45,12 +46,7 @@ function Applicants({ r }) {
         headers: { Authorization: `Bearer ${localStorage.getItem('codesphere_token')}` },
       });
       if (!response.ok) throw new Error('Could not download the list.');
-      const url = URL.createObjectURL(await response.blob());
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `${r.slug}-applicants.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
+      await saveFile(await response.blob(), `${r.slug}-applicants.csv`);
     } catch (e) {
       setMsg(e.message);
     }

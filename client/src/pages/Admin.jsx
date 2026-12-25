@@ -25,6 +25,7 @@ import PushEmailButton from '../components/PushEmailButton';
 import AdminRaceAnnounce from '../components/AdminRaceAnnounce';
 import ProfileAvatar from '../components/ProfileAvatar';
 import { isStaffAdmin } from '../lib/roles';
+import { saveFile } from '../lib/saveFile';
 
 const initialForm = {
   title: '',
@@ -979,17 +980,7 @@ export default function Admin() {
       const exportUsersList = Array.isArray(data.users) ? data.users : [];
       const csv = `\uFEFF${createUsersCsv(exportUsersList)}`;
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const downloadLink = document.createElement('a');
-
-      downloadLink.href = url;
-      downloadLink.download = `codesphere-registered-users-${new Date()
-        .toISOString()
-        .slice(0, 10)}.csv`;
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      downloadLink.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      await saveFile(blob, `codesphere-registered-users-${new Date().toISOString().slice(0, 10)}.csv`);
 
       showNotice({
         tone: 'success',

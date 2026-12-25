@@ -1,5 +1,5 @@
 
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import {
   BrowserRouter,
   Routes,
@@ -96,6 +96,7 @@ import { rememberPage } from './lib/returnTo';
 import { useSeo } from './lib/seo';
 import { usePauseOffscreen } from './lib/offscreen';
 import { isAdminUser } from './lib/roles';
+import { isApp } from './lib/platform';
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -370,6 +371,10 @@ function AppRoutes() {
   );
 }
 
+// The Android app's native glue (back button, links, live updates, push).
+// Never loaded on the website.
+const MobileApp = isApp() ? lazy(() => import('./mobile/MobileApp')) : null;
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -386,6 +391,11 @@ export default function App() {
             <SnowLayer />
             <FloatingThemeToggle />
             <BadgeCelebration />
+            {MobileApp && (
+              <Suspense fallback={null}>
+                <MobileApp />
+              </Suspense>
+            )}
           </NoticeProvider>
         </ThemeProvider>
       </AuthProvider>

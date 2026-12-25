@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { reducedMotion } from '../lib/theme';
 import WinterSnowLand from './WinterSnowLand';
+import { mediaUrl } from '../lib/platform';
 
 // Winter version: falling snow over every page, the snowy village along the
 // bottom on pages with a footer, and music that plays on every page.
@@ -462,7 +463,7 @@ export default function WinterSnowfall() {
       />
       <audio
         ref={audioRef}
-        src="/maybe%20in%20another%20life.mp3.mpeg"
+        src={mediaUrl('/maybe%20in%20another%20life.mp3.mpeg')}
         loop
         preload="auto"
         onPlay={() => setIsPlaying(true)}
