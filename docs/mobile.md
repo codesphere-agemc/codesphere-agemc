@@ -12,6 +12,7 @@ Android project in `client/android/` only adds what a website can't do.
 | App-only React code | `client/src/mobile/` (lazy-loaded, never on the website) |
 | Site address used by the app | `SITE_URL` in `client/src/lib/seo.js` |
 | App copy + live-update zip | `client/scripts/build-app.mjs` (runs in `npm run build`) |
+| Notifications without Firebase | `client/android/app/src/main/java/club/codesphere/agemc/NotificationCheck.java` |
 | Native helper (push readiness) | `client/android/app/src/main/java/club/codesphere/agemc/CodeSphereNativePlugin.java` |
 | Server: updates and push | `server/routes/appRoutes.js`, `server/utils/{appRelease,fcm,push}.js` |
 | Workflows | `.github/workflows/android-ci.yml`, `.github/workflows/android-release.yml` |
@@ -66,7 +67,7 @@ until `APP_COMING_SOON` in `client/src/lib/appStatus.js` is set to `false`.
 | `ANDROID_KEYSTORE_PASSWORD` | the keystore password |
 | `ANDROID_KEY_ALIAS` | `codesphere` |
 | `ANDROID_KEY_PASSWORD` | the key password |
-| `GOOGLE_SERVICES_JSON` | the Firebase `google-services.json` (as-is or base64) |
+| `GOOGLE_SERVICES_JSON` | optional: the Firebase `google-services.json` (as-is or base64) |
 | `APP_RELEASE_SECRET` | any long random string, same as on Render |
 
 Optional repository variable `VITE_API_URL` (defaults to the Render API).
@@ -76,7 +77,23 @@ Optional repository variable `VITE_API_URL` (defaults to the Render API).
 `FIREBASE_SERVICE_ACCOUNT` (service-account JSON or base64), `APP_RELEASE_SECRET`,
 optionally `APP_MIN_VERSION_CODE`. See `server/.env.example`.
 
-### Firebase (push notifications)
+### Notifications and staying signed in
+
+Phone notifications need only Android's own notification permission. The app
+asks the server for new ones about every 15 minutes, also when it is closed
+(`NotificationCheck.java`), and at once while it is open. Android decides the
+exact time: with battery saving on, or if the app is rarely opened, it can take
+much longer. On Xiaomi, Redmi and POCO phones, members should turn on
+**Autostart** for CodeSphere and set its battery saver to **No restrictions**.
+
+A sign-in in the app lasts 90 days and is renewed whenever the app is used
+(`server/utils/tokens.js`). The password is never saved by the app. Changing it
+signs out every device.
+
+### Firebase (optional: instant notifications)
+
+Only needed if notifications must arrive within seconds while the app is closed.
+
 
 1. <https://console.firebase.google.com> > Add project (Analytics not needed).
 2. Add app > Android, package name `club.codesphere.agemc`. Download
@@ -85,7 +102,7 @@ optionally `APP_MIN_VERSION_CODE`. See `server/.env.example`.
 3. Project settings > Service accounts > Generate new private key. Put the
    JSON in Render as `FIREBASE_SERVICE_ACCOUNT`. Never commit this one.
 
-APKs built without `google-services.json` work but simply skip push.
+APKs built without `google-services.json` use the background check above.
 
 ## The signing key
 

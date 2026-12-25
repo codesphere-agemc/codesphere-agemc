@@ -43,6 +43,9 @@ async function check() {
   if (navigator.connection?.saveData) return null; // Data Saver is on
   const [latest, running, info] = await Promise.all([json(LATEST_URL), currentBuild(), App.getInfo()]);
   if (!latest?.build || !latest.url || latest.build === running) return null;
+  // An APK newer than the live site keeps its own code (build names sort by time).
+  const { bundle: active } = await CapacitorUpdater.current();
+  if (active?.id === 'builtin' && running && latest.build < running) return null;
   // Never give an older APK website code that needs native parts it lacks.
   if (Number(info.build) < Number(latest.minNative || 1)) return null;
 

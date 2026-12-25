@@ -14,7 +14,8 @@
     "test:insights": "node tests/site/insights.test.js",
     "test:leaderboard": "node tests/leaderboard/season.test.js",
     "test:staff": "node tests/staff/staff.test.js",
-    "test:app": "node tests/app/app.test.js && node tests/app/fcm.test.js"
+    "test:auth": "node tests/auth/session.test.js",
+    "test:app": "node tests/app/app.test.js && node tests/app/fcm.test.js && node tests/app/webPush.test.js"
   },
   "keywords": [],
   "author": "",
@@ -30,7 +31,8 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.11.1",
     "multer": "^2.4.0",
-    "sanitize-html": "^2.18.1"
+    "sanitize-html": "^2.18.1",
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "mongodb-memory-server": "^10.1.4",

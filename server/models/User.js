@@ -36,6 +36,9 @@ const userSchema = new mongoose.Schema(
       select: false,
     },
 
+    // Sign-ins from before this time no longer work (utils/tokens.js).
+    passwordChangedAt: { type: Date },
+
     role: {
       type: String,
       enum: ['user', 'admin'],

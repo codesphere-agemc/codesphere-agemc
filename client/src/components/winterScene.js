@@ -276,7 +276,9 @@ export function createWinterScene(canvas, { mode, still, phone, festive = false,
   const hero = mode === 'hero';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: hero && !phone, alpha: true, powerPreference: 'low-power' });
   // Page snow is soft dots over the whole screen: normal resolution is enough.
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, hero ? 1.25 : 1);
+  // Phones draw the hero at normal resolution too: it is as tall as several
+  // screens there, and sharper pixels cost more than they show.
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, hero && !phone ? 1.25 : 1);
   renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0x000000, 0);
   renderer.debug.checkShaderErrors = import.meta.env.DEV; // reading the logs stalls the page
@@ -432,8 +434,10 @@ export function createWinterScene(canvas, { mode, still, phone, festive = false,
   }
 
   // The page snow drifts slowly, so half the frames are enough; the time saved
-  // goes to smooth scrolling.
-  const minGap = hero ? 0 : 30;
+  // goes to smooth scrolling. Phones also draw the hero at 30 frames a second:
+  // their screens often refresh 90-120 times a second, and drawing the whole
+  // scene that often left too little time for scrolling and taps.
+  const minGap = hero && !phone ? 0 : 30;
   let lastDraw = 0;
   function loop(now = performance.now()) {
     frame = requestAnimationFrame(loop);

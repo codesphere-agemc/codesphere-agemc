@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { AUTH_EXPIRED_EVENT, apiRequest } from '../lib/api';
 import SessionExpiredModal from '../components/SessionExpiredModal';
 import { isApp } from '../lib/platform';
+import { forgetBrowser, refreshSubscription } from '../lib/webPush';
 
 const AuthContext = createContext(null);
 
@@ -36,6 +37,8 @@ export function AuthProvider({ children }) {
     if (isApp()) {
       const previous = localStorage.getItem('codesphere_token');
       import('../mobile/push').then((m) => m.forgetDevice(previous)).catch(() => {});
+    } else {
+      forgetBrowser(localStorage.getItem('codesphere_token'));
     }
     localStorage.removeItem('codesphere_token');
     localStorage.removeItem('codesphere_user');
@@ -43,6 +46,12 @@ export function AuthProvider({ children }) {
     setToken(null);
     setUser(null);
     setSessionNotice(null);
+  }, []);
+
+  // A newer sign-in token for the same member.
+  const replaceToken = useCallback((next) => {
+    localStorage.setItem('codesphere_token', next);
+    setToken(next);
   }, []);
 
   const closeSessionNotice = useCallback(() => {
@@ -80,6 +89,7 @@ export function AuthProvider({ children }) {
     let cancelled = false;
     const merge = (data) => {
       if (cancelled || !data?.user) return;
+      if (data.token) replaceToken(data.token); // app sign-in renewed
       setUser((current) => {
         if (!current) return current;
         const next = { ...current, ...data.user };
@@ -94,6 +104,11 @@ export function AuthProvider({ children }) {
     return () => {
       cancelled = true;
     };
+  }, [token, replaceToken]);
+
+  // Notifications already allowed on this device: send them to this member.
+  useEffect(() => {
+    if (token) refreshSubscription();
   }, [token]);
 
   async function sendOtp(email) {
@@ -134,7 +149,7 @@ export function AuthProvider({ children }) {
   async function login(email, password) {
     const data = await apiRequest('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, app: isApp() }),
     });
 
     localStorage.setItem('codesphere_token', data.token);
@@ -164,6 +179,7 @@ export function AuthProvider({ children }) {
         collegeName,
         yearOfStudy,
         graduationYear,
+        app: isApp(),
       }),
     });
 
@@ -200,6 +216,7 @@ export function AuthProvider({ children }) {
         verifyResetOtp,
         resetPassword,
         updateUser,
+        replaceToken,
         logout,
       }}
     >

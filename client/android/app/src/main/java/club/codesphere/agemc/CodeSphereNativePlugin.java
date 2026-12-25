@@ -14,6 +14,8 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  * that file exists, and Firebase starts itself only when it finds that string,
  * so checking for it needs no Firebase classes here (the push plugin keeps
  * them private to itself).
+ * backgroundCheck: this APK can show notifications without Firebase
+ * (NotificationCheck).
  */
 @CapacitorPlugin(name = "CodeSphereNative")
 public class CodeSphereNativePlugin extends Plugin {
@@ -30,6 +32,31 @@ public class CodeSphereNativePlugin extends Plugin {
             pushReady = false;
         }
         result.put("pushReady", pushReady);
+        result.put("backgroundCheck", true);
         call.resolve(result);
+    }
+
+    @PluginMethod
+    public void startNotificationCheck(PluginCall call) {
+        String api = call.getString("api", "");
+        String token = call.getString("token", "");
+        if (api.isEmpty() || token.isEmpty()) {
+            call.reject("api and token are required.");
+            return;
+        }
+        NotificationCheck.start(getContext(), api, call.getString("site", ""), token, call.getString("member", ""));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void checkNotificationsNow(PluginCall call) {
+        NotificationCheck.now(getContext());
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void stopNotificationCheck(PluginCall call) {
+        NotificationCheck.stop(getContext());
+        call.resolve();
     }
 }

@@ -36,10 +36,13 @@ export default function MobileApp() {
   const [online, setOnline] = useState(true);
   const [toast, setToast] = useState('');
   const exitArmedRef = useRef(0);
-  const { user } = useAuth();
-  const signedIn = Boolean(user?._id || user?.id);
+  const navigateRef = useRef(navigate);
+  const { user, token } = useAuth();
+  const memberId = String(user?._id || user?.id || '');
 
   useEffect(() => { pathRef.current = location.pathname; }, [location.pathname]);
+  // navigate is a new function on every page; effects that must not restart use this.
+  useEffect(() => { navigateRef.current = navigate; }, [navigate]);
 
   // Start: confirm this build works, show the page, look for updates.
   useEffect(() => {
@@ -115,10 +118,10 @@ export default function MobileApp() {
     };
   }, [navigate]);
 
-  // Push notifications once signed in (asks for permission the first time).
+  // Phone notifications once signed in, and again when the sign-in is renewed (asks for permission the first time).
   useEffect(() => {
-    if (signedIn) startPush((link) => navigate(link)).catch(() => {});
-  }, [signedIn, navigate]);
+    if (memberId) startPush(memberId, (link) => navigateRef.current(link)).catch(() => {});
+  }, [memberId, token]);
 
   // Offline banner.
   useEffect(() => {
