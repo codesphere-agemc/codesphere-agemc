@@ -36,7 +36,7 @@ function useTimer(running, resetKey) {
 }
 
 export default function AptitudePractice() {
-  useSeo({ title: 'Aptitude Practice Questions', description: 'Practise aptitude questions topic by topic with hints, step-by-step solutions and shortcuts.', path: '/aptitude/practice' });
+  useSeo({ title: 'Aptitude Practice Questions', description: 'practice aptitude questions topic by topic with hints, step-by-step solutions and shortcuts.', path: '/aptitude/practice' });
   const { user } = useAuth();
   const location = useLocation();
   const [params, setParams] = useSearchParams();
@@ -54,7 +54,7 @@ export default function AptitudePractice() {
   const page = Math.max(1, Number(params.get('page')) || 1);
 
   useEffect(() => {
-    apiRequest('/aptitude/catalog').then(setCatalog).catch(() => {});
+    apiRequest('/aptitude/catalog').then(setCatalog).catch(() => { });
   }, []);
 
   // Load the filtered list (signed-in only).
@@ -182,7 +182,7 @@ export default function AptitudePractice() {
           <div className="container apt-body">
             <section className="apt-signin">
               <i className="bi bi-person-lock" aria-hidden="true" />
-              <div><strong>Sign in to practise</strong><span>Your answers, XP and streaks are saved to your CodeSphere account.</span></div>
+              <div><strong>Sign in to practice</strong><span>Your answers, XP and streaks are saved to your CodeSphere account.</span></div>
               <Link to="/login" state={{ from: location.pathname + location.search }} className="apt-btn apt-btn-primary">Sign in</Link>
             </section>
           </div>

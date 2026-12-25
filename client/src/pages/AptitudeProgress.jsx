@@ -109,7 +109,7 @@ function TopicList({ list, empty, tone }) {
             <strong>{t.name}</strong>
             <span>{t.correct}/{t.answered} correct · {t.accuracy}%</span>
           </div>
-          <Link to={`/aptitude/practice?topic=${t.slug}`} className={`apt-btn${tone === 'weak' ? ' apt-btn-primary' : ''}`}>{tone === 'weak' ? 'Practise' : 'More'}</Link>
+          <Link to={`/aptitude/practice?topic=${t.slug}`} className={`apt-btn${tone === 'weak' ? ' apt-btn-primary' : ''}`}>{tone === 'weak' ? 'practice' : 'More'}</Link>
         </li>
       ))}
     </ul>
@@ -226,7 +226,7 @@ export default function AptitudeProgress() {
                               <td>{t.correct}</td>
                               <td><span className={`apt-acc ${band(t.accuracy)}`}>{t.accuracy}%</span></td>
                               <td>{formatDuration(t.avgSeconds)}</td>
-                              <td><Link to={`/aptitude/practice?topic=${t.slug}`}>Practise</Link></td>
+                              <td><Link to={`/aptitude/practice?topic=${t.slug}`}>practice</Link></td>
                             </tr>
                           ))}
                         </tbody>

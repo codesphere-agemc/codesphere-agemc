@@ -332,7 +332,7 @@ export default function AdminAnalytics() {
                           <th scope="row">{JOBS[j.id]}</th>
                           <td>{j.on ? 'On' : 'Turned off'}</td>
                           <td>{j.lastRunAt ? timeAgo(j.lastRunAt) : 'Never'}</td>
-                          <td>{j.failed.length ? `Failed: ${j.failed.join(', ')}` : j.sent !== undefined && j.sent !== null ? `${j.sent} emails sent` : j.lastRunAt ? 'OK' : 'None'}</td>
+                          <td>{j.failed.length ? `Failed: ${j.failed.join(', ')}` : j.sent !== undefined && j.sent !== null ? `${j.sent} emails sent${j.skipped ? `, ${j.skipped} members left out by the email limit` : ''}` : j.lastRunAt ? 'OK' : 'None'}</td>
                         </tr>
                       ))}
                     </tbody>

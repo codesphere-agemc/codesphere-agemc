@@ -128,7 +128,7 @@ export default function AptitudeMistakes() {
                         {q.understood
                           ? <button type="button" className="apt-btn" onClick={() => mark(q.id, false)} disabled={busy === q.id}><i className="bi bi-arrow-counterclockwise" aria-hidden="true" /> Review again</button>
                           : <button type="button" className="apt-btn apt-btn-primary" onClick={() => mark(q.id, true)} disabled={busy === q.id}><i className="bi bi-check2" aria-hidden="true" /> Got it</button>}
-                        <Link to={`/aptitude/practice?topic=${q.topic}`} className="apt-btn">Practise {q.topicName}</Link>
+                        <Link to={`/aptitude/practice?topic=${q.topic}`} className="apt-btn">practice {q.topicName}</Link>
                       </div>
                       <div className="apt-qactions-right">
                         <button type="button" className="apt-btn" onClick={() => remove(q.id)} disabled={busy === q.id} aria-label="Remove from notebook"><i className="bi bi-trash" aria-hidden="true" /> Remove</button>
