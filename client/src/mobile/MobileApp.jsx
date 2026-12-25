@@ -6,6 +6,8 @@ import { Network } from '@capacitor/network';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { SITE_URL } from '../lib/platform';
+import { useAuth } from '../context/AuthContext';
+import { startPush } from './push';
 import { startLiveUpdates } from './liveUpdate';
 import AppUpdateCard from './AppUpdateCard';
 import './mobile.css';
@@ -34,6 +36,8 @@ export default function MobileApp() {
   const [online, setOnline] = useState(true);
   const [toast, setToast] = useState('');
   const exitArmedRef = useRef(0);
+  const { user } = useAuth();
+  const signedIn = Boolean(user?._id || user?.id);
 
   useEffect(() => { pathRef.current = location.pathname; }, [location.pathname]);
 
@@ -110,6 +114,11 @@ export default function MobileApp() {
       window.open = nativeOpen;
     };
   }, [navigate]);
+
+  // Push notifications once signed in (asks for permission the first time).
+  useEffect(() => {
+    if (signedIn) startPush((link) => navigate(link)).catch(() => {});
+  }, [signedIn, navigate]);
 
   // Offline banner.
   useEffect(() => {

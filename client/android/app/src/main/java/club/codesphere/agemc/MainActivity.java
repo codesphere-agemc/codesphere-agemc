@@ -8,6 +8,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // App-only native helpers (see CodeSphereNativePlugin).
+        registerPlugin(CodeSphereNativePlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

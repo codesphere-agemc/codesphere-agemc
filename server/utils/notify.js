@@ -1,6 +1,7 @@
 const Notification = require('../models/Notification');
 const User = require('../models/User');
 const { pushToUser } = require('./realtime');
+const { pushToUsers } = require('./push');
 
 // Notification types a student can mute (see User.mutedNotifications).
 const MUTABLE_TYPES = ['announcement', 'forum-reply', 'forum-mention', 'reverse-new', 'news-digest', 'news-daily'];
@@ -25,6 +26,8 @@ async function notify(userIds, { type, title, body = '', link = '' }) {
       await Notification.insertMany(recipients.map((user) => ({ user, type, title, body, link })));
       // Live update for anyone with the site open.
       recipients.forEach((user) => pushToUser(user, 'notification', { type, title, link }));
+      // Phones with the app. Not awaited: the action shouldn't wait for push.
+      pushToUsers(recipients, { type, title, body, link });
     }
   } catch (error) {
     console.error('Notify error:', error.message);
