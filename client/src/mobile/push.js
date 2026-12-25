@@ -1,12 +1,36 @@
-// Phone push notifications (Firebase Cloud Messaging) for signed-in members.
-// The server sends one for every in-app notification (utils/push.js).
+// Phone notifications for signed-in members. They need only Android's own
+// notification permission: the app checks the server for new notifications in
+// the background (NotificationCheck.java). If the APK was built with Firebase,
+// the server pushes them instead (utils/push.js), which is faster.
 import { App } from '@capacitor/app';
 import { PushNotifications } from '@capacitor/push-notifications';
 import { apiRequest } from '../lib/api';
-import { nativeInfo } from './native';
+import { openUserStream } from '../lib/realtime';
+import { SITE_URL } from '../lib/platform';
+import { CodeSphereNative, nativeInfo } from './native';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const TOKEN_KEY = 'codesphere_push_token';
 let listening = false;
+let closeStream = null;
+
+// Asks for the permission the first time (Android 13+ shows a dialog).
+async function allowed() {
+  let { receive } = await PushNotifications.checkPermissions();
+  if (receive === 'prompt' || receive === 'prompt-with-rationale') ({ receive } = await PushNotifications.requestPermissions());
+  return receive === 'granted';
+}
+
+async function startBackgroundCheck(member) {
+  if (!(await allowed())) return;
+  const token = localStorage.getItem('codesphere_token');
+  if (!token) return; // signed out while the dialog was open
+  await CodeSphereNative.startNotificationCheck({ api: API_URL, site: SITE_URL, token, member });
+  // While the app is open, show new notifications at once.
+  closeStream?.();
+  closeStream = openUserStream(() => CodeSphereNative.checkNotificationsNow().catch(() => {}));
+}
 
 async function sendToken(token) {
   localStorage.setItem(TOKEN_KEY, token);
@@ -17,11 +41,14 @@ async function sendToken(token) {
   }).catch(() => {});
 }
 
-// Ask once for permission (Android 13+ shows a dialog), then register.
-// onOpen(link) runs when a notification is tapped.
-export async function startPush(onOpen) {
-  const { pushReady } = await nativeInfo();
-  if (!pushReady) return;
+// member: the signed-in member's id. onOpen(link) runs when a pushed
+// notification is tapped; the background check opens a normal site link.
+export async function startPush(member, onOpen) {
+  const { pushReady, backgroundCheck } = await nativeInfo();
+  if (!pushReady) {
+    if (backgroundCheck) await startBackgroundCheck(member);
+    return;
+  }
 
   if (!listening) {
     listening = true;
@@ -33,9 +60,7 @@ export async function startPush(onOpen) {
     });
   }
 
-  let { receive } = await PushNotifications.checkPermissions();
-  if (receive === 'prompt' || receive === 'prompt-with-rationale') ({ receive } = await PushNotifications.requestPermissions());
-  if (receive !== 'granted') return;
+  if (!(await allowed())) return;
 
   await PushNotifications.createChannel({
     id: 'updates',
@@ -50,10 +75,12 @@ export async function startPush(onOpen) {
 // Signing out: stop pushes to this phone for that member. Needs the old
 // sign-in token, so it runs before it is cleared.
 export function forgetDevice(authToken) {
+  closeStream?.();
+  closeStream = null;
+  CodeSphereNative.stopNotificationCheck().catch(() => {}); // older APKs don't have it
   const token = localStorage.getItem(TOKEN_KEY);
   if (!token || !authToken) return;
-  const base = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-  fetch(`${base}/app/devices`, {
+  fetch(`${API_URL}/app/devices`, {
     method: 'DELETE',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${authToken}` },
     body: JSON.stringify({ token }),

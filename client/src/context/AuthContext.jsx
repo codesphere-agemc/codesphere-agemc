@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { AUTH_EXPIRED_EVENT, apiRequest } from '../lib/api';
 import SessionExpiredModal from '../components/SessionExpiredModal';
 import { isApp } from '../lib/platform';
+import { forgetBrowser, refreshSubscription } from '../lib/webPush';
 
 const AuthContext = createContext(null);
 
@@ -36,6 +37,8 @@ export function AuthProvider({ children }) {
     if (isApp()) {
       const previous = localStorage.getItem('codesphere_token');
       import('../mobile/push').then((m) => m.forgetDevice(previous)).catch(() => {});
+    } else {
+      forgetBrowser(localStorage.getItem('codesphere_token'));
     }
     localStorage.removeItem('codesphere_token');
     localStorage.removeItem('codesphere_user');
@@ -102,6 +105,11 @@ export function AuthProvider({ children }) {
       cancelled = true;
     };
   }, [token, replaceToken]);
+
+  // Notifications already allowed on this device: send them to this member.
+  useEffect(() => {
+    if (token) refreshSubscription();
+  }, [token]);
 
   async function sendOtp(email) {
     return apiRequest('/auth/send-otp', {

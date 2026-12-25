@@ -25,6 +25,7 @@ const SKIP = [
   /^coding-club(\/|$)/,
   /^google[0-9a-f]+\.html$/,
   /^robots\.txt$/,
+  /^push-sw\.js$/,
   /^\.well-known(\/|$)/,
 ]
 

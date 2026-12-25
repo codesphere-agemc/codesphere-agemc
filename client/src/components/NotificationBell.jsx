@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import RichTextEditor from './RichTextEditor';
 import BroadcastOptions from './BroadcastOptions';
+import DeviceNotifications from './DeviceNotifications';
 import '../css/Updates.css';
 import { isAdminUser } from '../lib/roles';
 
@@ -340,6 +341,8 @@ export default function NotificationBell({ compact = false }) {
             </button>
           )}
 
+          <DeviceNotifications settingsOpen={showPrefs} />
+
           {showPrefs && data && (
             <div className="notif-prefs">
               <p>Notify me about:</p>
@@ -349,7 +352,7 @@ export default function NotificationBell({ compact = false }) {
                   {MUTE_LABELS[type] || type}
                 </label>
               ))}
-              <small>These settings control your in-app notifications.</small>
+              <small>These settings also apply to notifications on your phone.</small>
               <small>Moderation and account messages are always shown.</small>
             </div>
           )}
