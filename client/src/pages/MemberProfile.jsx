@@ -10,6 +10,7 @@ import { photoUrlOf } from '../lib/avatar';
 import ProjectCard from '../components/ProjectCard';
 import '../css/Profile.css';
 import '../css/MemberProfile.css';
+import { siteOrigin } from '../lib/platform';
 
 const CODING_ICONS = {
   GitHub: 'bi-github',
@@ -137,7 +138,7 @@ export default function MemberProfile({
     : '';
 
   const shareProfile = async () => {
-    const profileUrl = `${window.location.origin}/user/${encodeURIComponent(username)}`;
+    const profileUrl = `${siteOrigin()}/user/${encodeURIComponent(username)}`;
 
     try {
       if (navigator.share) {

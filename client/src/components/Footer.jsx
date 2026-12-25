@@ -17,6 +17,7 @@ const navLinks = [
   { label: 'Open Source', path: '/open-source' },
   { label: 'Team', path: '/team' },
   { label: 'AGEMC Coding Club', path: '/coding-club' },
+  { label: 'Android App', path: '/app' },
   { label: 'Contact Us', path: '/contact' },
 ];
 

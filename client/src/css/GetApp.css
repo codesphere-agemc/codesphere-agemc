@@ -1,0 +1,47 @@
+.getapp-hero { padding: 120px 0 56px; background-color: #0a1628; background-image: linear-gradient(135deg, #0a1628, #16406b); color: #eaf6ff; }
+.getapp-hero-inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.getapp-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #8ff5e2; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .82rem; }
+.getapp-hero h1 { margin: 10px 0 12px; font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; color: #fff; }
+.getapp-hero p { color: #cfe3f5; font-size: 1.05rem; max-width: 560px; }
+.getapp-actions { display: grid; gap: 10px; justify-items: start; margin-top: 22px; }
+.getapp-download { font-size: 1.05rem; padding: 12px 22px; }
+.getapp-meta { color: #9fb4c8; font-size: .9rem; }
+.getapp-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 22px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .08); color: #eaf6ff !important; }
+.getapp-note i { color: #8ff5e2; margin-top: 2px; }
+.getapp-perks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.getapp-perks li { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); }
+.getapp-perks i { grid-row: span 2; font-size: 1.5rem; color: #ffc94d; align-self: center; }
+.getapp-perks b { color: #fff; }
+.getapp-perks span { color: #9fb4c8; font-size: .9rem; }
+.getapp-section { padding: 44px 12px 0; }
+.getapp-section h2 { font-size: 1.5rem; font-weight: 800; color: var(--navy, #10243a); margin-bottom: 18px; }
+.getapp-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.getapp-steps li { position: relative; padding: 18px; border: 1px solid #e3eaf2; border-radius: 16px; background: #fff; }
+.getapp-steps li > i { font-size: 1.5rem; color: var(--blue, #2875a8); display: block; margin-bottom: 8px; }
+.getapp-steps b { color: #10243a; }
+.getapp-steps p { margin: 6px 0 0; color: #536579; font-size: .92rem; }
+.getapp-step-num { position: absolute; top: 14px; right: 16px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #fff4ef; color: #d94324; font-weight: 800; font-size: .85rem; }
+.getapp-notes { white-space: pre-line; color: #34465a; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid #e3eaf2; }
+.getapp-faq { padding-bottom: 56px; }
+.getapp-faq details { padding: 14px 16px; border: 1px solid #e3eaf2; border-radius: 14px; background: #fff; margin-bottom: 10px; }
+.getapp-faq summary { font-weight: 700; color: #10243a; cursor: pointer; }
+.getapp-faq p { margin: 10px 0 0; color: #536579; }
+@media (max-width: 900px) {
+  .getapp-hero { padding-top: 100px; }
+  .getapp-hero-inner { grid-template-columns: 1fr; }
+  .getapp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) { .getapp-steps { grid-template-columns: 1fr; } }
+
+/* "Get the app" banner on Android browsers */
+.getapp-banner {
+  position: fixed; left: 10px; right: 10px; bottom: 12px; z-index: 1040;
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px;
+  background: #0a1628; color: #fff; box-shadow: 0 14px 40px rgba(9, 24, 39, .35);
+}
+.getapp-banner img { width: 38px; height: 38px; border-radius: 10px; background: #fff; }
+.getapp-banner-text { flex: 1; min-width: 0; line-height: 1.25; }
+.getapp-banner-text b { display: block; font-size: .95rem; }
+.getapp-banner-text span { color: #9fb4c8; font-size: .8rem; }
+.getapp-banner a { border-radius: 10px; padding: 8px 14px; background: linear-gradient(135deg, #ff7a52, #f05a36); color: #fff; font-weight: 800; text-decoration: none; font-size: .9rem; }
+.getapp-banner button { border: 0; background: transparent; color: #9fb4c8; font-size: 1.1rem; padding: 4px; }

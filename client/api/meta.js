@@ -48,6 +48,15 @@ function raceMeta(origin, now = new Date()) {
 
 async function loadMeta(path, origin) {
   if (path === '/leaderboard' || path.startsWith('/leaderboard/')) return raceMeta(origin);
+  if (path === '/app') {
+    return {
+      title: 'CodeSphere Android App',
+      description: 'Get CodeSphere on your phone: coding practice, aptitude, events and the half-year race, with notifications and automatic updates.',
+      image: `${origin}/email-logo.png`,
+      url: `${origin}/app`,
+      siteName: 'CodeSphere',
+    };
+  }
 
   const fallback = {
     title: FALLBACK_TITLE,

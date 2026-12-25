@@ -3,11 +3,12 @@ import '../css/VideoBackground.css';
 import campusVideo from '../assets/campusVideo.mp4';
 import winterCampusVideo from '../assets/winterCampus.mp4';
 import { useTheme } from '../context/ThemeContext';
+import { mediaUrl } from '../lib/platform';
 
 // rotate: 'left' or 'right' turns a sideways-recorded video upright (90deg).
 const VideoBackground = ({ src, rotate }) => {
   const { snowfall } = useTheme();
-  const activeSrc = src || (snowfall ? winterCampusVideo : campusVideo);
+  const activeSrc = mediaUrl(src || (snowfall ? winterCampusVideo : campusVideo));
   const videoRef = useRef(null);
 
   useEffect(() => {

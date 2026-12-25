@@ -1,0 +1,132 @@
+# CodeSphere Android app
+
+The app is the website wrapped with [Capacitor](https://capacitorjs.com). There
+is one codebase: `client/`. Almost everything is ordinary React code; the
+Android project in `client/android/` only adds what a website can't do.
+
+| What | Where |
+| --- | --- |
+| App id (never change it) | `club.codesphere.agemc` |
+| Native version (APK) | `client/app-native.json` |
+| Capacitor settings | `client/capacitor.config.json` |
+| App-only React code | `client/src/mobile/` (lazy-loaded, never on the website) |
+| Site address used by the app | `SITE_URL` in `client/src/lib/seo.js` |
+| App copy + live-update zip | `client/scripts/build-app.mjs` (runs in `npm run build`) |
+| Native helper (push readiness) | `client/android/app/src/main/java/club/codesphere/agemc/CodeSphereNativePlugin.java` |
+| Server: updates and push | `server/routes/appRoutes.js`, `server/utils/{appRelease,fcm,push}.js` |
+| Workflows | `.github/workflows/android-ci.yml`, `.github/workflows/android-release.yml` |
+
+## How updates reach phones
+
+1. **Website changes (most changes)**: every Vercel deploy publishes
+   `/app-bundle/latest.json` and a zip of the app copy. The app checks when it
+   opens (and at most every 30 minutes), downloads in the background, checks
+   the SHA-256 and switches on the next start, or when it comes back after
+   10+ minutes away. If a new build doesn't start within 10 seconds the
+   updater plugin goes back to the previous build by itself.
+2. **Native changes** (a new Capacitor plugin, permissions, icon, Capacitor or
+   Android upgrade): need a new APK. Members see **Update available** in the
+   app and get a push notification; Update opens the APK in the browser and
+   Android installs it over the old one.
+
+### When a website change needs native code
+
+If React code starts using a plugin or native feature that older APKs don't
+have, set `minNativeForWeb` in `client/app-native.json` to the new APK's
+`versionCode` **in the same PR**. Live updates are then held back from older
+APKs (they keep their current build until they install the new APK). To force
+everyone onto the new APK, set `APP_MIN_VERSION_CODE` on the server.
+
+## Releasing a new APK
+
+1. In `client/app-native.json`: `versionCode` + 1 (always; never reuse one)
+   and a new `versionName` (e.g. `1.1.0`). Merge to `main`.
+2. Tag the merge commit with the release notes as the message:
+   ```
+   git tag -a app-v1.1.0 -m "What's new: faster start, offline banner, bug fixes"
+   git push origin app-v1.1.0
+   ```
+3. `Android release` builds, signs and publishes `CodeSphere.apk` and
+   `android.json` on GitHub Releases, then calls `POST /api/app/released` so
+   every phone gets one notification. The /app page and the app's update card
+   pick it up within 10 minutes.
+
+The tag must be `app-v` + `versionName`, or the workflow stops.
+
+## One-time setup
+
+### GitHub secrets (Settings > Secrets and variables > Actions)
+
+| Secret | Value |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 codesphere-release.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | the keystore password |
+| `ANDROID_KEY_ALIAS` | `codesphere` |
+| `ANDROID_KEY_PASSWORD` | the key password |
+| `GOOGLE_SERVICES_JSON` | the Firebase `google-services.json` (as-is or base64) |
+| `APP_RELEASE_SECRET` | any long random string, same as on Render |
+
+Optional repository variable `VITE_API_URL` (defaults to the Render API).
+
+### Render environment
+
+`FIREBASE_SERVICE_ACCOUNT` (service-account JSON or base64), `APP_RELEASE_SECRET`,
+optionally `APP_MIN_VERSION_CODE`. See `server/.env.example`.
+
+### Firebase (push notifications)
+
+1. <https://console.firebase.google.com> > Add project (Analytics not needed).
+2. Add app > Android, package name `club.codesphere.agemc`. Download
+   `google-services.json` and store it as the `GOOGLE_SERVICES_JSON` secret
+   (it can also be committed to `client/android/app/`; it isn't secret).
+3. Project settings > Service accounts > Generate new private key. Put the
+   JSON in Render as `FIREBASE_SERVICE_ACCOUNT`. Never commit this one.
+
+APKs built without `google-services.json` work but simply skip push.
+
+## The signing key
+
+Every APK must be signed with the **same key forever**; with another key
+Android refuses the update. The key (`codesphere-release.jks`, alias
+`codesphere`) and its passwords are kept by the maintainers with **two
+backups** (e.g. a private cloud folder and a USB drive). Never commit it.
+Its SHA-256 fingerprint is in `client/public/.well-known/assetlinks.json`,
+which lets `codesphereagemc.vercel.app` links open in the app.
+
+## Local development
+
+Needs JDK 21 and the Android SDK (Android Studio installs both).
+
+```
+cd client
+npm run app:sync          # build the website, copy it into android/, sync plugins
+npx cap open android      # open in Android Studio, Run on a phone or emulator
+```
+
+For a signed local build, create the untracked `client/android/keystore.properties`:
+```
+ANDROID_KEYSTORE_PATH=C:/path/to/codesphere-release.jks
+ANDROID_KEYSTORE_PASSWORD=...
+ANDROID_KEY_ALIAS=codesphere
+ANDROID_KEY_PASSWORD=...
+```
+
+Inside the app, `isApp()` (`client/src/lib/platform.js`) is true. Use
+`siteOrigin()` for links people share, `mediaUrl()` for big media (videos and
+music aren't packed into the app), and `saveFile()` for downloads.
+
+## Keeping it healthy for years
+
+- **Once a year**: upgrade Capacitor and plugins together
+  (`npm i @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest` and the
+  `@capacitor/*` plugins), run `npx cap sync android`, follow the Capacitor
+  upgrade guide for `android/` changes, then release a new APK. Android
+  raises its target level every year; staying current keeps installs working.
+- **Changing the domain**: update `SITE_URL` (`client/src/lib/seo.js`), the
+  intent filter host in `client/android/app/src/main/AndroidManifest.xml`,
+  then release an APK. Keep the old domain redirecting until most phones have
+  updated (the old APK still fetches live updates from the old address).
+- **Android CI** runs the APK on an emulator for every PR that touches the
+  app and keeps screenshots as artifacts: look at them before releasing.
+- The updater plugin runs in self-hosted mode: `updateUrl`, `statsUrl` and
+  `channelUrl` are empty, so the app never talks to Capgo's servers.
