@@ -115,6 +115,33 @@ const ist = (local) => new Date(`${local}+05:30`);
   const season = await get('/leaderboard/season');
   check('season endpoint returns the race and rewards', season.season?.id && season.rewards?.places?.length === 3 && season.xpPerMergedPR === 60, JSON.stringify(season.season));
 
+  // The CodeSphere team is not ranked anywhere, but keeps its XP.
+  const CoreMember = require(path.join(SERVER, 'models/CoreMember'));
+  await CoreMember.create([
+    { name: 'Prof. Tara  Sen', role: 'Faculty Coordinator' },
+    { name: 'Someone Else', role: 'Student Member', githubLink: 'https://github.com/team-gh/' },
+    { name: 'Nobody Here', role: 'Student Member' },
+  ]);
+  const teamIds = [
+    (await mk('tara sen')).insertedId,
+    (await User.collection.insertOne({ name: 'Renamed', email: 'renamed@x.com', role: 'user', githubConnection: { login: 'Team-GH' } })).insertedId,
+    (await mk('Lead', { staffRoles: ['admin'] })).insertedId,
+  ];
+  const mod = (await mk('Mod', { staffRoles: ['moderator'] })).insertedId;
+  await DebugProgress.create([...teamIds, mod].map((user) => ({ user, completed: [fix('2027-02-01T10:00:00', 900)] })));
+  const { teamMemberIds } = require(path.join(SERVER, 'utils/teamMembers'));
+  check('team: Team page by name or GitHub, and staff admins only', [...await teamMemberIds()].sort().join() === teamIds.map(String).sort().join());
+  const raceIds = (await rankedPeriod(h1.start, h1.end)).map((r) => r.id);
+  check('the race leaves out the team, not other students', !teamIds.some((id) => raceIds.includes(String(id))) && raceIds.includes(String(mod)) && raceIds.length === 5, raceIds.length);
+  const asTeam = (await call('GET', '/leaderboard', teamIds[0])).json;
+  check('so does the main board, and it says why', asTeam.onTeam === true && asTeam.me === null && asTeam.totalPlayers === 5 && !asTeam.rows.some((r) => ['tara sen', 'Renamed', 'Lead'].includes(r.name)), asTeam.totalPlayers);
+  check('students are told nothing about it', (await call('GET', '/leaderboard', asha)).json.onTeam === false);
+  const { badgeLeaderboard } = require(path.join(SERVER, 'utils/badges'));
+  const badgeBoard = await badgeLeaderboard(teamIds[2], 50);
+  check('and the badge board', badgeBoard.currentUser === null && !badgeBoard.leaderboard.some((r) => teamIds.map(String).includes(r.id)));
+  await DebugProgress.deleteMany({ user: { $in: [...teamIds, mod] } });
+  await User.deleteMany({ _id: { $in: [...teamIds, mod] } });
+
   // Race email preference: on by default, off from the profile or the email link.
   const prefs = await call('GET', '/newsletter/me', asha);
   check('race emails are on by default', prefs.json?.race === true, JSON.stringify(prefs.json));
