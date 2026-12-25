@@ -65,6 +65,14 @@ function walk(dir) {
 }
 walk(dist)
 
+// The website prefetches big media it serves itself (the winter music). The app
+// copy leaves that media out and streams it from the site only when it plays,
+// so drop those hints: they would fail, and cost phones mobile data.
+const html = files['index.html'].toString('utf8')
+const appHtml = html.replace(/[ \t]*<link rel="(?:prefetch|preload)" href="[^"]*\.(?:mp3|mpeg|mp4|webm)"[^>]*>\r?\n?/gi, '')
+writeFileSync(join(out, 'index.html'), appHtml)
+files['index.html'] = Buffer.from(appHtml)
+
 const info = { build, minNative: native.minNativeForWeb, builtAt: new Date().toISOString() }
 const infoBytes = Buffer.from(JSON.stringify(info))
 writeFileSync(join(out, 'app-build.json'), infoBytes)
