@@ -205,12 +205,13 @@ async function serverInsights() {
 // ---------- scheduled jobs ----------
 
 async function jobInsights() {
+  const { enabled: practiceEmailOn } = require('./dailyPractice');
   const { HackathonSync } = require('../models/Hackathon');
   const { DailyNewsSync } = require('../models/DailyNews');
   const { Project } = require('../models/Project');
   const off = (...names) => names.some((n) => process.env[n] === 'off');
   const [runs, hackathons, news, project] = await Promise.all([
-    JobRun.find({ _id: { $in: ['bug-reminder', 'section-spotlight'] } }).lean(),
+    JobRun.find({ _id: { $in: ['daily-practice', 'section-spotlight'] } }).lean(),
     HackathonSync.findById('external-hackathons').lean(),
     DailyNewsSync.findById('daily-news').lean(),
     Project.findOne({ lastSyncedAt: { $ne: null } }).sort({ lastSyncedAt: -1 }).select('lastSyncedAt').lean(),
@@ -221,8 +222,8 @@ async function jobInsights() {
     { id: 'news', on: !off('NEWS_SCHEDULER', 'DAILY_NEWS'), lastRunAt: news?.lastRunAt || null, failed: failed(news) },
     { id: 'hackathons', on: !off('HACKATHON_SYNC'), lastRunAt: hackathons?.lastRunAt || null, failed: failed(hackathons) },
     { id: 'projects', on: !off('PROJECT_SYNC'), lastRunAt: project?.lastSyncedAt || null, failed: [] },
-    // startBugReminder() and startSectionSpotlight() currently do nothing.
-    { id: 'bug-reminder', on: false, lastRunAt: run('bug-reminder')?.lastRunAt || null, sent: run('bug-reminder')?.sent ?? null, failed: [] },
+    { id: 'daily-practice', on: practiceEmailOn(), lastRunAt: run('daily-practice')?.lastRunAt || null, sent: run('daily-practice')?.sent ?? null, skipped: run('daily-practice')?.skipped || 0, failed: [] },
+    // startSectionSpotlight() currently does nothing.
     { id: 'section-spotlight', on: false, lastRunAt: run('section-spotlight')?.lastRunAt || null, sent: run('section-spotlight')?.sent ?? null, failed: [] },
   ];
 }

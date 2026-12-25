@@ -13,10 +13,11 @@ router.get('/me', protect, (req, res) => {
     daily: Boolean(req.user.dailyNewsOptIn),
     updates: !req.user.updateEmailsOptOut,
     race: !req.user.raceEmailsOptOut,
+    practice: !req.user.practiceEmailsOptOut,
   });
 });
 
-// PUT /api/newsletter/me { subscribed, daily, updates, race }: opt in or out.
+// PUT /api/newsletter/me { subscribed, daily, updates, race, practice }: opt in or out.
 router.put('/me', protect, async (req, res) => {
   try {
     // { subscribed } = weekly Tech Brief, { daily } = daily "Today in Tech",
@@ -27,13 +28,16 @@ router.put('/me', protect, async (req, res) => {
     if ('updates' in req.body) set.updateEmailsOptOut = !Boolean(req.body.updates);
     // { race } = half-year race emails (also stored as an opt-out).
     if ('race' in req.body) set.raceEmailsOptOut = !Boolean(req.body.race);
+    // { practice } = the daily practice email (also stored as an opt-out).
+    if ('practice' in req.body) set.practiceEmailsOptOut = !Boolean(req.body.practice);
     const user = await User.findByIdAndUpdate(req.user._id, { $set: set }, { new: true })
-      .select('newsletterOptIn dailyNewsOptIn updateEmailsOptOut raceEmailsOptOut');
+      .select('newsletterOptIn dailyNewsOptIn updateEmailsOptOut raceEmailsOptOut practiceEmailsOptOut');
     res.json({
       subscribed: user.newsletterOptIn,
       daily: user.dailyNewsOptIn,
       updates: !user.updateEmailsOptOut,
       race: !user.raceEmailsOptOut,
+      practice: !user.practiceEmailsOptOut,
     });
   } catch (error) {
     console.error('Newsletter pref error:', error);
@@ -56,6 +60,10 @@ router.get('/unsubscribe', async (req, res) => {
     if (req.query.list === 'daily') {
       await User.updateOne({ _id: userId }, { $set: { dailyNewsOptIn: false } });
       return res.send(page('Daily emails stopped', 'You won\'t get Today in Tech by email any more. You can turn it back on in your profile email preferences.'));
+    }
+    if (req.query.list === 'practice') {
+      await User.updateOne({ _id: userId }, { $set: { practiceEmailsOptOut: true } });
+      return res.send(page('Daily practice emails stopped', 'You won\'t get the daily practice email any more. You can turn it back on in your profile email preferences.'));
     }
     if (req.query.list === 'race') {
       await User.updateOne({ _id: userId }, { $set: { raceEmailsOptOut: true } });

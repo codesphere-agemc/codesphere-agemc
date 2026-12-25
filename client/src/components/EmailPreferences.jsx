@@ -4,6 +4,12 @@ import { useNotice } from '../context/NoticeContext';
 
 const PREFERENCES = [
   {
+    key: 'practice',
+    icon: 'bi-calendar-check',
+    label: 'Daily practice',
+    description: 'Today’s aptitude challenge, bug, your active project and a coding problem, every morning.',
+  },
+  {
     key: 'updates',
     icon: 'bi-megaphone',
     label: 'Community updates',
