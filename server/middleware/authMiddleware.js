@@ -1,5 +1,5 @@
-const jwt = require('jsonwebtoken');
 const { findAccountById } = require('../utils/accounts');
+const { verifyToken, isOutdated } = require('../utils/tokens');
 
 async function protect(req, res, next) {
   try {
@@ -10,13 +10,16 @@ async function protect(req, res, next) {
       return res.status(401).json({ message: 'Authentication required.' });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = verifyToken(token);
     const user = await findAccountById(decoded.id);
 
     if (!user) {
       return res.status(401).json({ message: 'Account not found.' });
     }
 
+    if (isOutdated(decoded, user)) throw new Error('Password changed since sign-in.');
+
+    req.auth = decoded;
     req.user = user;
     next();
   } catch {
@@ -49,8 +52,9 @@ async function optionalAuth(req, res, next) {
   if (scheme !== 'Bearer' || !token) return next();
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = await findAccountById(decoded.id);
+    const decoded = verifyToken(token);
+    const user = await findAccountById(decoded.id);
+    if (user && !isOutdated(decoded, user)) req.user = user;
   } catch {
     // Invalid or expired token: continue as a guest.
   }

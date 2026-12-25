@@ -69,7 +69,7 @@ export default function Login() {
         <input
           id="login-email"
           type="email"
-          autoComplete="email"
+          autoComplete="username"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="Enter your registered email"

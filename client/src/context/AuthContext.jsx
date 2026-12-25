@@ -45,6 +45,12 @@ export function AuthProvider({ children }) {
     setSessionNotice(null);
   }, []);
 
+  // A newer sign-in token for the same member.
+  const replaceToken = useCallback((next) => {
+    localStorage.setItem('codesphere_token', next);
+    setToken(next);
+  }, []);
+
   const closeSessionNotice = useCallback(() => {
     setSessionNotice(null);
   }, []);
@@ -80,6 +86,7 @@ export function AuthProvider({ children }) {
     let cancelled = false;
     const merge = (data) => {
       if (cancelled || !data?.user) return;
+      if (data.token) replaceToken(data.token); // app sign-in renewed
       setUser((current) => {
         if (!current) return current;
         const next = { ...current, ...data.user };
@@ -94,7 +101,7 @@ export function AuthProvider({ children }) {
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [token, replaceToken]);
 
   async function sendOtp(email) {
     return apiRequest('/auth/send-otp', {
@@ -134,7 +141,7 @@ export function AuthProvider({ children }) {
   async function login(email, password) {
     const data = await apiRequest('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, app: isApp() }),
     });
 
     localStorage.setItem('codesphere_token', data.token);
@@ -164,6 +171,7 @@ export function AuthProvider({ children }) {
         collegeName,
         yearOfStudy,
         graduationYear,
+        app: isApp(),
       }),
     });
 
@@ -200,6 +208,7 @@ export function AuthProvider({ children }) {
         verifyResetOtp,
         resetPassword,
         updateUser,
+        replaceToken,
         logout,
       }}
     >
