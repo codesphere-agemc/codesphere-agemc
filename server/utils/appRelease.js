@@ -9,9 +9,9 @@ const CACHE_MS = 10 * 60 * 1000;
 let cache = null; // { at, release }
 let testRelease;
 
-const headers = () => {
+const headers = (withToken = true) => {
   const h = { Accept: 'application/vnd.github+json', 'User-Agent': 'CodeSphere-App-Updates', 'X-GitHub-Api-Version': '2022-11-28' };
-  if (process.env.GITHUB_TOKEN) h.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  if (withToken && process.env.GITHUB_TOKEN) h.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   return h;
 };
 
@@ -24,8 +24,21 @@ const plainNotes = (body = '') => String(body)
   .trim()
   .slice(0, 1500);
 
-async function fetchLatest() {
-  const response = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: headers(), signal: AbortSignal.timeout(15000) });
+async function readInfo(url) {
+  const response = await fetch(url, { headers: { 'User-Agent': 'CodeSphere-App-Updates' }, signal: AbortSignal.timeout(15000) });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`android.json ${response.status}`);
+  return response.json();
+}
+
+// The GitHub API: gives the release notes too. A rejected GITHUB_TOKEN (401)
+// is retried without it.
+async function fromApi() {
+  const url = `https://api.github.com/repos/${REPO}/releases?per_page=30`;
+  let response = await fetch(url, { headers: headers(), signal: AbortSignal.timeout(15000) });
+  if (response.status === 401 && process.env.GITHUB_TOKEN) {
+    response = await fetch(url, { headers: headers(false), signal: AbortSignal.timeout(15000) });
+  }
   if (!response.ok) throw new Error(`GitHub releases ${response.status}`);
   const releases = await response.json();
   const release = releases.find((r) => !r.draft && !r.prerelease && String(r.tag_name).startsWith(TAG_PREFIX));
@@ -34,9 +47,8 @@ async function fetchLatest() {
   const apk = asset('CodeSphere.apk');
   const meta = asset('android.json');
   if (!apk || !meta) return null;
-  const infoResponse = await fetch(meta.browser_download_url, { headers: { 'User-Agent': 'CodeSphere-App-Updates' }, signal: AbortSignal.timeout(15000) });
-  if (!infoResponse.ok) throw new Error(`android.json ${infoResponse.status}`);
-  const info = await infoResponse.json();
+  const info = await readInfo(meta.browser_download_url);
+  if (!info) return null;
   return {
     versionCode: Number(info.versionCode),
     versionName: String(info.versionName || release.tag_name.slice(TAG_PREFIX.length)),
@@ -46,6 +58,32 @@ async function fetchLatest() {
     notes: plainNotes(release.body),
     publishedAt: release.published_at,
   };
+}
+
+// Without the API (it is rate-limited, and Render shares addresses): the
+// latest release's android.json by its download link. The release workflow
+// marks each app release as the repo's latest. No release notes this way.
+async function fromDownloadLink() {
+  const info = await readInfo(`https://github.com/${REPO}/releases/latest/download/android.json`);
+  if (!info || !info.versionCode) return null;
+  return {
+    versionCode: Number(info.versionCode),
+    versionName: String(info.versionName || ''),
+    sizeBytes: Number(info.sizeBytes || 0),
+    sha256: String(info.sha256 || ''),
+    apkUrl: `https://github.com/${REPO}/releases/latest/download/CodeSphere.apk`,
+    notes: '',
+    publishedAt: info.publishedAt || null,
+  };
+}
+
+async function fetchLatest() {
+  try {
+    return await fromApi();
+  } catch (error) {
+    console.error('App release lookup via the GitHub API failed:', error.message);
+    return fromDownloadLink();
+  }
 }
 
 async function latestAndroidRelease({ fresh = false } = {}) {
