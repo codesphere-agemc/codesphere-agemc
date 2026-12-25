@@ -81,7 +81,7 @@ public class NotificationCheck extends Worker {
         WorkManager.getInstance(context).enqueueUniqueWork(
             ONCE,
             ExistingWorkPolicy.APPEND_OR_REPLACE,
-            new OneTimeWorkRequest.Builder(NotificationCheck.class).setConstraints(online()).build()
+            new OneTimeWorkRequest.Builder(NotificationCheck.class).setConstraints(online()).addTag(ONCE).build()
         );
     }
 
@@ -141,9 +141,10 @@ public class NotificationCheck extends Worker {
     }
 
     // Android tries again after about 30 seconds, then 1 and 2 minutes. After
-    // that the next regular check takes over.
+    // that the next regular check takes over. A "check now" never retries: the
+    // next "check now" would have to wait behind it.
     private Result retryOrWait(String reason) {
-        boolean retry = getRunAttemptCount() < MAX_RETRIES;
+        boolean retry = !getTags().contains(ONCE) && getRunAttemptCount() < MAX_RETRIES;
         Log.w(TAG, "Check failed: " + reason + (retry ? ", trying again soon" : ", waiting for the next check"));
         return retry ? Result.retry() : Result.success();
     }
