@@ -36,7 +36,7 @@ function useTimer(running, resetKey) {
 }
 
 export default function AptitudePractice() {
-  useSeo({ title: 'Aptitude Practice Questions', description: 'practice aptitude questions topic by topic with hints, step-by-step solutions and shortcuts.', path: '/aptitude/practice' });
+  useSeo({ title: 'Aptitude Practice Questions', description: 'Practice aptitude questions topic by topic with hints, step-by-step solutions and shortcuts.', path: '/aptitude/practice' });
   const { user } = useAuth();
   const location = useLocation();
   const [params, setParams] = useSearchParams();
