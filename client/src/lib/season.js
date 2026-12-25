@@ -36,3 +36,23 @@ export function seasonCountdown(season) {
 
 // Every race runs Jan–Jun and Jul–Dec; this is shown even if the API is down.
 export const RACE_HALVES = ['January – June', 'July – December'];
+
+// What the Share buttons send (link: /leaderboard#race).
+export const RACE_PATH = '/leaderboard#race';
+
+export function raceShareText(season) {
+  const when = season.status === 'upcoming' ? `starts ${formatDay(season.start)}` : `${seasonCountdown(season).toLowerCase()}`;
+  return {
+    title: `CodeSphere Half-Year Race (${season.label})`,
+    text: `the top 3 win a certificate, a badge & exciting prizes. It ${when}. Grab your spot!`,
+  };
+}
+
+// "Share my rank": only for members on the board with some XP.
+export function rankShareText(me, season) {
+  if (!me || !me.rank || !(me.xp > 0)) return null;
+  return {
+    title: `I'm #${me.rank} with ${Number(me.xp).toLocaleString('en-IN')} XP in the CodeSphere Half-Year Race (${season.label})`,
+    text: 'can you beat me? The top 3 win prizes.',
+  };
+}
