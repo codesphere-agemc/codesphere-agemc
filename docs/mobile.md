@@ -67,7 +67,7 @@ until `APP_COMING_SOON` in `client/src/lib/appStatus.js` is set to `false`.
 | `ANDROID_KEYSTORE_PASSWORD` | the keystore password |
 | `ANDROID_KEY_ALIAS` | `codesphere` |
 | `ANDROID_KEY_PASSWORD` | the key password |
-| `GOOGLE_SERVICES_JSON` | the Firebase `google-services.json` (as-is or base64) |
+| `GOOGLE_SERVICES_JSON` | optional: the Firebase `google-services.json` (as-is or base64) |
 | `APP_RELEASE_SECRET` | any long random string, same as on Render |
 
 Optional repository variable `VITE_API_URL` (defaults to the Render API).
