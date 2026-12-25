@@ -1,7 +1,7 @@
 
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+const { createToken, renewedToken } = require('../utils/tokens');
 const crypto = require('crypto');
 
 const User = require('../models/User');
@@ -37,14 +37,6 @@ function isValidGraduationYear(value) {
 const OTP_EXPIRY_MINUTES = 5;
 const OTP_RESEND_SECONDS = 60;
 const MAX_OTP_ATTEMPTS = 5;
-
-function createToken(user) {
-  return jwt.sign(
-    { id: user._id.toString() },
-    process.env.JWT_SECRET,
-    { expiresIn: '1d' }
-  );
-}
 
 function normalizeEmail(email) {
   return email.trim().toLowerCase();
@@ -450,7 +442,7 @@ router.post('/register', async (req, res) => {
     // Consume the verification record after successful registration.
     await EmailOtp.deleteOne({ _id: verification._id });
 
-    const token = createToken(user);
+    const token = createToken(user, { app: req.body.app === true });
 
     return res.status(201).json({
       message: 'Registration successful.',
@@ -689,6 +681,7 @@ router.post('/reset-password', async (req, res) => {
     }
 
     user.password = await bcrypt.hash(password, 12);
+    user.passwordChangedAt = new Date(); // signs out every device
     await user.save();
 
     // Consume the verified OTP so it cannot be reused.
@@ -736,7 +729,7 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    const token = createToken(user);
+    const token = createToken(user, { app: req.body.app === true });
 
     return res.json({
       message: 'Login successful.',
@@ -767,8 +760,10 @@ router.post('/login', async (req, res) => {
 // GET CURRENTLY AUTHENTICATED USER PROFILE
 // ============================================
 
+// `token` is only there when an app sign-in is due for renewal (utils/tokens.js).
 router.get('/me', protect, async (req, res) => {
   res.json({
+    token: renewedToken(req.auth, req.user),
     user: {
       id: req.user._id,
       name: req.user.name,

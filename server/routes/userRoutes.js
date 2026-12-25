@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const { DailyActivity } = require('../models/Insight');
 const { Project: ShowcaseProject, ProjectUpdate, GuidedProgress } = require('../models/Project');
+const { createToken } = require('../utils/tokens');
 const { protect, adminOnly, STAFF_ROLES } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
 const { createLimiter } = require('../utils/rateLimit');
@@ -929,6 +930,7 @@ router.put('/me/password', protect, limitPasswordChange, async (req, res) => {
     }
 
     user.password = await bcrypt.hash(newPassword, 12);
+    user.passwordChangedAt = new Date(); // signs out every other device
     await user.save();
 
     await notify(user._id, {
@@ -941,6 +943,7 @@ router.put('/me/password', protect, limitPasswordChange, async (req, res) => {
     return res.json({
       success: true,
       message: 'Password updated successfully.',
+      token: createToken(user, { app: Boolean(req.auth?.app) }), // keeps this device signed in
     });
   } catch (error) {
     console.error('Change password error:', error.message);

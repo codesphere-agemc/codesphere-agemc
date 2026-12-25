@@ -1361,7 +1361,7 @@ export default function Profile({
   view = 'profile',
 }) {
   const isMilestoneView = view === 'milestone';
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, replaceToken } = useAuth();
   const { showNotice } = useNotice();
 
   const [profile, setProfile] = useState(() => {
@@ -1947,6 +1947,8 @@ export default function Profile({
         }),
       });
 
+      // The change signed out every device; the new token keeps this one in.
+      if (response.token) replaceToken(response.token);
       setPasswordForm({ current: '', next: '', confirm: '' });
       setPasswordVisible({ current: false, next: false, confirm: false });
       showNotice({
