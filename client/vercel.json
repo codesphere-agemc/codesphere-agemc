@@ -52,7 +52,7 @@
       "destination": "/api/meta?path=/"
     },
     {
-      "source": "/((?:events|projects|hackathons|user|admin|forum|materials|reverse-coding|news|updates|leaderboard)(?:/.*)?)",
+      "source": "/((?:events|projects|hackathons|user|admin|forum|materials|reverse-coding|news|updates|leaderboard|app)(?:/.*)?)",
       "has": [
         {
           "type": "header",

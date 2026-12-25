@@ -41,6 +41,8 @@ import EventDetails from './pages/EventDetails';
 import Team from './pages/Team';
 import Contact from './pages/Contact';
 import CodingClub from './pages/CodingClub';
+import GetApp from './pages/GetApp';
+import GetAppBanner from './components/GetAppBanner';
 import OpenSource from './pages/OpenSource';
 import Playground from './pages/Playground';
 import Leaderboard from './pages/Leaderboard';
@@ -230,6 +232,7 @@ function AppRoutes() {
       <Route path="/team" element={<ProtectedRoute anyRole><Team /></ProtectedRoute>} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/coding-club" element={<CodingClub />} />
+      <Route path="/app" element={<GetApp />} />
 
       <Route path="/open-source" element={<ProtectedRoute anyRole><OpenSource /></ProtectedRoute>} />
 
@@ -391,6 +394,7 @@ export default function App() {
             <SnowLayer />
             <FloatingThemeToggle />
             <BadgeCelebration />
+            <GetAppBanner />
             {MobileApp && (
               <Suspense fallback={null}>
                 <MobileApp />

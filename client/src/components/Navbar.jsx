@@ -32,6 +32,7 @@ const navItems = [
       { label: 'Events', path: '/events', icon: 'bi-calendar-event', description: 'Workshops, talks and meetups' },
       { label: 'Tech News', path: '/news', icon: 'bi-newspaper', description: 'The weekly CodeSphere Tech Brief' },
       { label: 'Open Source', path: '/open-source', icon: 'bi-github', description: 'Contribute and find programs' },
+      { label: 'Android App', path: '/app', icon: 'bi-phone', description: 'Get CodeSphere on your phone' },
     ],
   },
   {
