@@ -26,7 +26,29 @@ const requestOrigin = (req) => {
   return `${protocol}://${host}`;
 };
 
+// Christmas look from 1 Dec to 6 Jan (India time), as on the site itself.
+function isFestive(now = new Date()) {
+  const [, month, day] = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }).split('-').map(Number);
+  return month === 12 || (month === 1 && day <= 6);
+}
+
+// /leaderboard (shared as /leaderboard#race; the #race part never reaches the
+// server): the half-year race banner instead of the logo.
+function raceMeta(origin, now = new Date()) {
+  return {
+    title: 'CodeSphere Half-Year Race: the top 3 win exciting prizes',
+    description: 'Two races every year, Jan–Jun and Jul–Dec. The top 3 win a certificate, a badge & exciting prizes, and merged GitHub PRs earn 2× XP. Grab your spot!',
+    image: `${origin}/share/${isFestive(now) ? 'race-christmas' : 'race'}.jpg`,
+    imageWidth: 1200,
+    imageHeight: 630,
+    url: `${origin}/leaderboard#race`,
+    siteName: 'CodeSphere',
+  };
+}
+
 async function loadMeta(path, origin) {
+  if (path === '/leaderboard' || path.startsWith('/leaderboard/')) return raceMeta(origin);
+
   const fallback = {
     title: FALLBACK_TITLE,
     description: FALLBACK_DESCRIPTION,
@@ -73,6 +95,9 @@ export default async function handler(req, res) {
   const image = escapeHtml(meta.image);
   const url = escapeHtml(meta.url);
   const siteName = escapeHtml(meta.siteName);
+  const imageSize = meta.imageWidth && meta.imageHeight
+    ? `\n    <meta property="og:image:width" content="${meta.imageWidth}" />\n    <meta property="og:image:height" content="${meta.imageHeight}" />`
+    : '';
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400');
@@ -89,7 +114,7 @@ export default async function handler(req, res) {
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${image}" />
+    <meta property="og:image" content="${image}" />${imageSize}
     <meta property="og:image:alt" content="${title}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />

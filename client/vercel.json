@@ -17,7 +17,7 @@
       "destination": "/api/meta?path=/"
     },
     {
-      "source": "/((?:events|projects|hackathons|user|admin|forum|materials|reverse-coding|news|updates)(?:/.*)?)",
+      "source": "/((?:events|projects|hackathons|user|admin|forum|materials|reverse-coding|news|updates|leaderboard)(?:/.*)?)",
       "has": [
         {
           "type": "header",
