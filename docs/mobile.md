@@ -53,6 +53,9 @@ everyone onto the new APK, set `APP_MIN_VERSION_CODE` on the server.
 
 The tag must be `app-v` + `versionName`, or the workflow stops.
 
+**Launch day:** /app says "Coming soon" and shows no download, even after a release,
+until `APP_COMING_SOON` in `client/src/lib/appStatus.js` is set to `false`.
+
 ## One-time setup
 
 ### GitHub secrets (Settings > Secrets and variables > Actions)
