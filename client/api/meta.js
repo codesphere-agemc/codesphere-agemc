@@ -1,3 +1,5 @@
+import { APP_COMING_SOON } from '../src/lib/appStatus.js';
+
 const FALLBACK_TITLE = 'CodeSphere | AGEMC Coding Club, Alipurduar';
 const FALLBACK_DESCRIPTION =
   'CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice.';
@@ -50,8 +52,10 @@ async function loadMeta(path, origin) {
   if (path === '/leaderboard' || path.startsWith('/leaderboard/')) return raceMeta(origin);
   if (path === '/app') {
     return {
-      title: 'CodeSphere Android App',
-      description: 'Get CodeSphere on your phone: coding practice, aptitude, events and the half-year race, with notifications and automatic updates.',
+      title: APP_COMING_SOON ? 'CodeSphere Android App: Coming Soon' : 'CodeSphere Android App',
+      description: APP_COMING_SOON
+        ? 'Coming soon to your phone: coding practice, aptitude, events and the half-year race, with notifications and automatic updates.'
+        : 'Get CodeSphere on your phone: coding practice, aptitude, events and the half-year race, with notifications and automatic updates.',
       image: `${origin}/email-logo.png`,
       url: `${origin}/app`,
       siteName: 'CodeSphere',

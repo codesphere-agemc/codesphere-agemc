@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { isApp } from '../lib/platform';
+import { APP_COMING_SOON } from '../lib/appStatus';
 import { apiRequest } from '../lib/api';
 import '../css/GetApp.css';
 
@@ -15,7 +16,7 @@ export default function GetAppBanner() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    if (isApp() || !/Android/i.test(navigator.userAgent)) return undefined;
+    if (APP_COMING_SOON || isApp() || !/Android/i.test(navigator.userAgent)) return undefined;
     const dismissed = Number(localStorage.getItem(KEY) || 0);
     if (Date.now() - dismissed < HIDE_FOR_MS) return undefined;
     let alive = true;
