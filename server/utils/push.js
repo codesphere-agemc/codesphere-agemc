@@ -1,37 +1,57 @@
-// Phone push notifications for members with the Android app (utils/fcm.js).
+// Push notifications: to browsers that allowed them on the website
+// (utils/webPush.js), and to phones with the Android app (utils/fcm.js).
 // Called from notify(), so every in-app notification also reaches the phone.
 // Never throws; dead tokens are removed.
 const DeviceToken = require('../models/DeviceToken');
+const WebPushSubscription = require('../models/WebPushSubscription');
 const { isPushConfigured, sendToToken } = require('./fcm');
+const { sendToBrowser } = require('./webPush');
 
 const CONCURRENCY = 10;
 
-async function sendAll(devices, payload) {
+async function sendAll(devices, payload, { Model = DeviceToken, send = (d) => sendToToken(d.token, payload) } = {}) {
   let sent = 0;
   const dead = [];
   for (let i = 0; i < devices.length; i += CONCURRENCY) {
     const batch = devices.slice(i, i + CONCURRENCY);
-    const results = await Promise.all(batch.map((d) => sendToToken(d.token, payload)));
+    const results = await Promise.all(batch.map(send));
     results.forEach((result, k) => {
       if (result === 'sent') sent += 1;
       else if (result === 'invalid') dead.push(batch[k]._id);
     });
   }
-  if (dead.length) await DeviceToken.deleteMany({ _id: { $in: dead } });
+  if (dead.length) await Model.deleteMany({ _id: { $in: dead } });
   return { sent, removed: dead.length, attempted: devices.length };
 }
 
-async function pushToUsers(userIds, payload) {
+const uniqueIds = (userIds) => [...new Set((Array.isArray(userIds) ? userIds : [userIds]).map(String))];
+
+async function pushToApps(ids, payload) {
   try {
     if (!isPushConfigured()) return { sent: 0, attempted: 0, skipped: true };
-    const ids = [...new Set((Array.isArray(userIds) ? userIds : [userIds]).map(String))];
-    if (!ids.length) return { sent: 0, attempted: 0 };
     const devices = await DeviceToken.find({ user: { $in: ids } }).select('_id token').lean();
     return await sendAll(devices, payload);
   } catch (error) {
     console.error('Push error:', error.message);
     return { sent: 0, attempted: 0, failed: true };
   }
+}
+
+async function pushToBrowsers(userIds, payload) {
+  try {
+    const browsers = await WebPushSubscription.find({ user: { $in: uniqueIds(userIds) } }).select('_id endpoint keys').lean();
+    return await sendAll(browsers, payload, { Model: WebPushSubscription, send: (b) => sendToBrowser(b, payload) });
+  } catch (error) {
+    console.error('Web push error:', error.message);
+    return { sent: 0, attempted: 0, failed: true };
+  }
+}
+
+async function pushToUsers(userIds, payload) {
+  const ids = uniqueIds(userIds);
+  if (!ids.length) return { sent: 0, attempted: 0 };
+  const [apps, browsers] = await Promise.all([pushToApps(ids, payload), pushToBrowsers(ids, payload)]);
+  return { sent: apps.sent + browsers.sent, attempted: apps.attempted + browsers.attempted };
 }
 
 async function pushToAllDevices(payload) {
@@ -45,4 +65,4 @@ async function pushToAllDevices(payload) {
   }
 }
 
-module.exports = { pushToUsers, pushToAllDevices };
+module.exports = { pushToUsers, pushToBrowsers, pushToAllDevices };

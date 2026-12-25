@@ -842,3 +842,17 @@
     animation-duration: 1.5s;
   }
 }
+
+/* "Notifications on this device" row in the bell panel */
+.notif-device { display: grid; gap: 6px; padding: 12px 16px; border-bottom: 1px solid #e7edf3; }
+.notif-device-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.notif-device-row > span { display: inline-flex; gap: 6px; }
+.notif-device strong { color: #10243a; font-size: .84rem; }
+.notif-device small { color: #536579; line-height: 1.5; }
+.notif-device button {
+  min-height: 36px; padding: 0 12px; border: 1px solid #d5e0ea; border-radius: 9px;
+  background: #fff; color: #10243a; font-size: .8rem; font-weight: 700; cursor: pointer;
+}
+.notif-device button:hover { border-color: #10243a; }
+.notif-device button.is-primary { border-color: #10243a; background: #10243a; color: #fff; }
+.notif-device button:disabled { opacity: .6; cursor: default; }

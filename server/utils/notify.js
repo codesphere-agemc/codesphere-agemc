@@ -26,7 +26,7 @@ async function notify(userIds, { type, title, body = '', link = '' }) {
       await Notification.insertMany(recipients.map((user) => ({ user, type, title, body, link })));
       // Live update for anyone with the site open.
       recipients.forEach((user) => pushToUser(user, 'notification', { type, title, link }));
-      // Phones with the app. Not awaited: the action shouldn't wait for push.
+      // Phones and browsers that allowed notifications. Not awaited: the action shouldn't wait for push.
       pushToUsers(recipients, { type, title, body, link });
     }
   } catch (error) {
