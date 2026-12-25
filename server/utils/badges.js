@@ -14,6 +14,7 @@ const { BADGES, BADGE_GROUPS, LEVELS, MAX_SHOWCASE } = require('../data/badges')
 const { debugXpTotal, challengeXpTotal } = require('./progress');
 const { reverseSummary, forumSummary, aptitudeSummary, projectSummary } = require('./activity');
 const { openSourceXp } = require('./openSource');
+const { teamMemberIds } = require('./teamMembers');
 
 const bugsById = new Map(BUGS.map((bug) => [bug.id, bug]));
 const badgesById = new Map(BADGES.map((badge) => [badge.id, badge]));
@@ -214,9 +215,11 @@ async function syncBadges(userId) {
 }
 
 async function badgeLeaderboard(currentUserId, limit = 10) {
-  const users = await User.find({ role: 'user' })
-    .select('name username profileImage')
-    .lean();
+  const [everyone, team] = await Promise.all([
+    User.find({ role: 'user' }).select('name username profileImage').lean(),
+    teamMemberIds(), // the CodeSphere team isn't ranked
+  ]);
+  const users = everyone.filter((user) => !team.has(String(user._id)));
   const userIds = users.map((user) => user._id);
 
   if (!userIds.length) {
