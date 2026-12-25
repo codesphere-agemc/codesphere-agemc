@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
-import { reducedMotion } from '../lib/theme';
+import { isPhone, reducedMotion } from '../lib/theme';
 import WinterSnowLand from './WinterSnowLand';
 import { mediaUrl } from '../lib/platform';
 
@@ -332,13 +332,16 @@ function createSnow(canvas, { landRef, landVisible, still }) {
   // The snow moves in fixed 60-per-second steps, so it falls at the same speed
   // on 120 Hz screens and when frames are dropped.
   const STEP = 1000 / 60;
+  // Phones draw every second step (30 a second): the flakes are small and soft,
+  // and the time saved keeps scrolling smooth.
+  const drawEvery = isPhone() ? STEP * 2 : STEP;
   let lastTime = 0;
   let owed = 0;
   const loop = (now) => {
     rafId = requestAnimationFrame(loop);
     owed = Math.min(owed + (lastTime ? now - lastTime : STEP), STEP * 4);
     lastTime = now;
-    if (owed < STEP - 1) return;
+    if (owed < drawEvery - 1) return;
     while (owed >= STEP - 1) {
       step(now);
       owed -= STEP;

@@ -801,3 +801,37 @@
 /* Home page snow fades in once the hero scrolls away. */
 .winter-snow-layer { transition: opacity .6s ease; }
 .winter-snow-layer.is-hidden { opacity: 0; }
+
+/* ---------- Phones and touch screens: no animations that repaint ---------- */
+/* These animate box-shadow, background-position or SVG shapes, which the
+   browser can't hand to the graphics chip: each one restyles and repaints the
+   page on every frame, and on phones that made scrolling and taps lag.
+   They stay in their resting look.
+   The always-on shine sweeps over buttons and the slow glows drifting behind
+   sections stop too: there is no hover on a touch screen to show the shine
+   off, the drift is too slow to see on a small screen, and together they kept
+   the page busy on every frame. The glows stay where they are; the shine waits
+   off the button's edge. Santa keeps flying.
+   Measured on a mid-range phone, December 2026. */
+@media (max-width: 767px), (pointer: coarse) {
+  /* :root wins over the original rules whichever stylesheet loads last. */
+  :root :is(.fairy-bulb, .festive-twinkle, .festive-flame, .santa-trail circle, .hx-live, .ru-live, .phase-live .event-phase-dot),
+  :root[data-theme="winter"] :is(.navbar-login-button, .mobile-menu-join).btn-gold,
+  /* Shine sweeps (ButtonFx.css, HeroHub.css). */
+  :root :is(.btn-gold, .btn-primary, .hero-btn-primary,
+      [class*="btn-primary"], [class*="-btn"].primary,
+      a[class$="-cta"], button[class$="-cta"], a[class*="-cta "], button[class*="-cta "],
+      .hx-card-cta, .hx-today-go, .hx-whatsapp, .hx-board-tabs a):not(:disabled):not(.disabled)::after,
+  /* Drifting glows (this file, ExplorePlatform.css). */
+  :root[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::before,
+  :root[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::after,
+  :root .explore-aurora span {
+    animation: none;
+  }
+
+  /* Still glows need no layer of their own; phones have little graphics memory. */
+  :root[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::before,
+  :root[data-theme="winter"] :is(.ru, .events-section, .about-section, .team-section)::after {
+    will-change: auto;
+  }
+}
