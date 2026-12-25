@@ -69,7 +69,7 @@ function GuideView({ slug }) {
       <aside className="mat-aside">
         {challenges.length > 0 && (
           <section className="mat-aside-card mat-practice">
-            <h2><i className="bi bi-arrow-repeat" aria-hidden="true" /> practice this</h2>
+            <h2><i className="bi bi-arrow-repeat" aria-hidden="true" /> Practice this</h2>
             <ul>
               {challenges.map((c) => (
                 <li key={c.slug}>

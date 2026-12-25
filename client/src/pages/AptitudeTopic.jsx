@@ -30,7 +30,7 @@ export default function AptitudeTopic() {
   const t = data?.topic;
   useSeo({
     title: t ? `${t.name} Aptitude Questions` : 'Aptitude Topic',
-    description: t ? `practice ${t.name} aptitude questions (${t.categoryName}) with hints, step-by-step solutions and shortcuts. Free placement preparation on CodeSphere.` : undefined,
+    description: t ? `Practice ${t.name} aptitude questions (${t.categoryName}) with hints, step-by-step solutions and shortcuts. Free placement preparation on CodeSphere.` : undefined,
     path: `/aptitude/topics/${slug}`,
   });
 
@@ -66,7 +66,7 @@ export default function AptitudeTopic() {
               </div>
               {t.questions > 0 ? (
                 <div className="apt-topic-cta">
-                  <Link to={`/aptitude/practice?topic=${t.slug}`} className="apt-btn apt-btn-primary"><i className="bi bi-play-fill" aria-hidden="true" /> practice {t.name}</Link>
+                  <Link to={`/aptitude/practice?topic=${t.slug}`} className="apt-btn apt-btn-primary"><i className="bi bi-play-fill" aria-hidden="true" /> Practice {t.name}</Link>
                   {Object.entries(DIFFICULTY).filter(([key]) => t.byDifficulty[key]).map(([key, d]) => (
                     <Link key={key} to={`/aptitude/practice?topic=${t.slug}&difficulty=${key}`} className="apt-btn">{d.label} only</Link>
                   ))}

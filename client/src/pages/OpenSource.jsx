@@ -175,7 +175,7 @@ const CARDS_BY_LEVEL = LEVELS.map((level) => ({
 
 const JOURNEY = [
   { title: 'Start', text: 'Do the First Contributions repo, then 2–3 "good first issue" pull requests.' },
-  { title: 'practice', text: 'Join Hacktoberfest, GSSoC or SWoC to get used to reviews and deadlines.' },
+  { title: 'Practice', text: 'Join Hacktoberfest, GSSoC or SWoC to get used to reviews and deadlines.' },
   { title: 'Commit', text: 'Pick one organisation and contribute to it regularly for 2–3 months.' },
   { title: 'Apply', text: 'Apply to GSoC, LFX or Outreachy with a proposal for that same organisation.' },
 ];

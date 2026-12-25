@@ -162,7 +162,7 @@ export default function AptitudeResult() {
 
               <div className="apt-topic-cta">
                 <Link to="/aptitude/tests" className="apt-btn apt-btn-primary">More tests</Link>
-                <Link to="/aptitude/practice" className="apt-btn">practice questions</Link>
+                <Link to="/aptitude/practice" className="apt-btn">Practice questions</Link>
               </div>
             </>
           )}
