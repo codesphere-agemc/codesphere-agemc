@@ -18,26 +18,48 @@ const replyTo = () => ({
   name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
 });
 
-async function sendUpdateEmails(users, { title, body, link, htmlBody = '', imageUrl = '', emailExcludeUserIds = [] }) {
+// Email lists members can leave on their own: the opt-out field on User, the
+// unsubscribe link's list and the footer line.
+const LISTS = {
+  updates: {
+    optOut: 'updateEmailsOptOut',
+    kind: 'announcements',
+    footerNote: 'You are receiving this because you opted in to community update emails.',
+  },
+  race: {
+    optOut: 'raceEmailsOptOut',
+    kind: 'announcements', // counted with the other update emails
+    footerNote: 'You are receiving this because half-year race emails are on in your CodeSphere email preferences.',
+  },
+};
+
+async function sendUpdateEmails(users, {
+  title, body, link, htmlBody = '', imageUrl = '', emailExcludeUserIds = [], list = 'updates', ctaLabel = '',
+}) {
   if (!isEmailConfigured()) {
     console.warn('Update email delivery skipped: Brevo is not configured.');
     return { sent: 0, attempted: 0, skipped: true };
   }
 
+  const settings = LISTS[list] || LISTS.updates;
   const excluded = new Set(emailExcludeUserIds.map(String));
-  const recipients = users.filter((user) => !user.updateEmailsOptOut && user.email && !excluded.has(String(user._id)));
+  const recipients = users.filter((user) => !user[settings.optOut] && user.email && !excluded.has(String(user._id)));
   if (!recipients.length) return { sent: 0, attempted: 0, skipped: false };
 
   // Stopped when it would use the emails kept for sign-up codes (see mailer.js).
-  return sendBulk({ kind: 'announcements', subject: title, recipients: recipients.length }, () => sendBatches(recipients, { title, body, link, htmlBody, imageUrl }));
+  return sendBulk({ kind: settings.kind, subject: title, recipients: recipients.length }, () => sendBatches(recipients, {
+    title, body, link, htmlBody, imageUrl, list: LISTS[list] ? list : 'updates', settings, ctaLabel,
+  }));
 }
 
-async function sendBatches(recipients, { title, body, link, htmlBody, imageUrl }) {
+async function sendBatches(recipients, {
+  title, body, link, htmlBody, imageUrl, list = 'updates', settings = LISTS.updates, ctaLabel = '',
+}) {
   let sent = 0;
   for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
     const batch = recipients.slice(i, i + BATCH_SIZE);
     const versions = batch.map((user) => {
-      const unsubscribe = `${apiUrl()}/newsletter/unsubscribe?u=${user._id}&t=${unsubscribeToken(user._id)}&list=updates`;
+      const unsubscribe = `${apiUrl()}/newsletter/unsubscribe?u=${user._id}&t=${unsubscribeToken(user._id)}&list=${list}`;
       // A personal greeting reads like a message, not a newsletter (helps Gmail
       // keep it in the main inbox rather than Promotions).
       const firstName = (user.name || '').split(' ')[0] || 'there';
@@ -48,9 +70,9 @@ async function sendBatches(recipients, { title, body, link, htmlBody, imageUrl }
         title,
         imageUrl,
         body: content,
-        ctaLabel: link ? 'Open on CodeSphere' : '',
+        ctaLabel: link ? (ctaLabel || 'Open on CodeSphere') : '',
         ctaUrl: link ? `${siteUrl()}${link}` : '',
-        footerNote: 'You are receiving this because you opted in to community update emails.',
+        footerNote: settings.footerNote,
         unsubscribeUrl: unsubscribe,
         preferencesUrl: preferencesUrl(),
       });
@@ -72,7 +94,7 @@ async function sendBatches(recipients, { title, body, link, htmlBody, imageUrl }
         replyTo: replyTo(),
         htmlContent: versions[0].htmlContent,
         messageVersions: versions,
-      }, { kind: 'announcements', recipients: batch.length });
+      }, { kind: settings.kind, recipients: batch.length });
       sent += batch.length;
     } catch {
       // Already logged; carry on with the next batch.
@@ -137,4 +159,4 @@ function getBroadcastOptions(body = {}) {
   };
 }
 
-module.exports = { broadcastUpdate, getBroadcastOptions };
+module.exports = { broadcastUpdate, getBroadcastOptions, sendUpdateEmails };

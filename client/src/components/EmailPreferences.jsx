@@ -10,6 +10,12 @@ const PREFERENCES = [
     description: 'Announcements, events, hackathons, projects, and study guides.',
   },
   {
+    key: 'race',
+    icon: 'bi-trophy',
+    label: 'Half-year race & rewards',
+    description: 'Race announcements, prize news and when the winners are revealed.',
+  },
+  {
     key: 'subscribed',
     icon: 'bi-newspaper',
     label: 'Weekly Tech Brief',

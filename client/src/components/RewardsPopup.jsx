@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import RaceShare from './RaceShare';
 import { formatDay, loadSeason, rewardsSeenKey, seasonCountdown } from '../lib/season';
 import '../css/SeasonRace.css';
 
@@ -91,6 +92,7 @@ export function RewardsDialog({ data, onClose }) {
           </Link>
           <button type="button" className="sr-later" onClick={onClose}>Maybe later</button>
         </div>
+        <RaceShare data={data} up />
       </div>
     </div>
   );

@@ -54,3 +54,6 @@
 .push-send:disabled, .push-cancel:disabled { opacity: .6; cursor: not-allowed; }
 .push-ok { margin: 0; padding: 9px 12px; border-radius: 10px; background: #e9f8ef; color: #16794a; font-size: .9rem; }
 .push-error { margin: 0; padding: 9px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: .9rem; }
+
+/* Menu above the button (at the bottom of a dialog) */
+.share.opens-up .share-menu { top: auto; bottom: calc(100% + 6px); }

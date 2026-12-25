@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProfileAvatar from './ProfileAvatar';
+import RaceShare from './RaceShare';
 import { RewardsDialog } from './RewardsPopup';
 import { formatDay, loadSeason, seasonCountdown } from '../lib/season';
 import '../css/SeasonRace.css';
@@ -101,6 +102,7 @@ export default function SeasonBoard() {
         </div>
         <span className={`sr-board-count ${upcoming ? 'is-soon' : 'is-live'}`}>{seasonCountdown(season)}</span>
       </div>
+      <RaceShare data={data} className="sr-board-share" />
 
       <ol className="sr-places sr-places-inline">
         {data.rewards.places.map((place) => (

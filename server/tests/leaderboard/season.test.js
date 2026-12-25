@@ -1,14 +1,18 @@
 // Half-year race and GitHub XP: season dates in India time, XP counted only
-// inside a season, 60 XP per merged pull request, and winners frozen once
-// with their badges. Usage (from server/): npm run test:leaderboard
+// inside a season, 60 XP per merged pull request, winners frozen once with
+// their badges, and race emails (preference, admin announcement, winners
+// email) with Brevo faked. Usage (from server/): npm run test:leaderboard
 const path = require('path');
 const SERVER = path.resolve(__dirname, '../..');
 process.env.JWT_SECRET = 'test-secret';
 process.env.OPEN_SOURCE_OFFLINE = '1';
+process.env.BREVO_API_KEY = 'test-key';
+process.env.BREVO_SENDER_EMAIL = 'sender@test.dev';
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const req = (m) => require(path.join(SERVER, 'node_modules', m));
 const mongoose = req('mongoose');
 const express = req('express');
+const jwt = req('jsonwebtoken');
 
 let fails = 0;
 const check = (label, ok, extra = '') => { if (!ok) fails += 1; console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${extra !== '' ? `  (${extra})` : ''}`); };
@@ -63,8 +67,16 @@ const ist = (local) => new Date(`${local}+05:30`);
     ],
   });
 
+  // Fake Brevo: record every send instead of calling the API. Must be in place
+  // before the routes load utils/broadcast.js.
+  const sentEmails = [];
+  const mailer = require(path.join(SERVER, 'utils/mailer'));
+  mailer.sendEmail = async (payload) => { sentEmails.push(payload); };
+  mailer.sendBulk = async (meta, send) => send();
+  const recipientsOf = (payload) => (payload?.messageVersions || []).map((v) => v.to[0].email).sort().join();
+
   const router = require(path.join(SERVER, 'routes/leaderboardRoutes'));
-  const { rankedPeriod, freezeSeason } = router.testHooks;
+  const { rankedPeriod, freezeSeason, winnersEmail } = router.testHooks;
 
   const rows = await rankedPeriod(h1.start, h1.end);
   const by = (id) => rows.find((r) => r.id === String(id));
@@ -76,8 +88,21 @@ const ist = (local) => new Date(`${local}+05:30`);
   const app = express();
   app.use(express.json());
   app.use('/api/leaderboard', router);
+  app.use('/api/newsletter', require(path.join(SERVER, 'routes/newsletterRoutes')));
   const server = app.listen(0);
   const get = async (url) => (await fetch(`http://localhost:${server.address().port}/api${url}`)).json();
+  const tok = (id) => jwt.sign({ id: String(id) }, 'test-secret');
+  const call = async (method, url, id, body) => {
+    const res = await fetch(`http://localhost:${server.address().port}/api${url}`, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(id ? { Authorization: `Bearer ${tok(id)}` } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const text = await res.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch { /* HTML page */ }
+    return { status: res.status, json, text };
+  };
 
   const all = await get('/leaderboard?sort=xp');
   const ashaAll = all.rows.find((r) => r.username === '' && r.githubXp);
@@ -90,8 +115,46 @@ const ist = (local) => new Date(`${local}+05:30`);
   const season = await get('/leaderboard/season');
   check('season endpoint returns the race and rewards', season.season?.id && season.rewards?.places?.length === 3 && season.xpPerMergedPR === 60, JSON.stringify(season.season));
 
+  // Race email preference: on by default, off from the profile or the email link.
+  const prefs = await call('GET', '/newsletter/me', asha);
+  check('race emails are on by default', prefs.json?.race === true, JSON.stringify(prefs.json));
+  const off = await call('PUT', '/newsletter/me', meera, { race: false });
+  check('a member can turn race emails off', off.json?.race === false && off.json?.updates === true, JSON.stringify(off.json));
+  const { unsubscribeToken } = require(path.join(SERVER, 'utils/newsletter'));
+  const unsub = await call('GET', `/newsletter/unsubscribe?u=${dev}&t=${unsubscribeToken(String(dev))}&list=race`);
+  const devAfter = await User.findById(dev).lean();
+  check('the race unsubscribe link turns off only race emails', unsub.status === 200 && devAfter.raceEmailsOptOut === true && !devAfter.updateEmailsOptOut, unsub.status);
+
+  // Admin "Send race update".
+  const boss = (await mk('Boss', { role: 'admin' })).insertedId;
+  const helper = (await mk('Helper', { staffRoles: ['admin'] })).insertedId;
+  const denied = await call('GET', '/leaderboard/season/announce', asha);
+  check('members cannot open the race update tools', denied.status === 403, denied.status);
+  const info = await call('GET', '/leaderboard/season/announce', boss);
+  // Asha, Ravi and Helper (a member with the Admin staff role) still have race emails on.
+  check('audience counts only members with race emails on', info.json?.audience === 3 && info.json?.draft?.subject && info.json?.lastSent === null, JSON.stringify(info.json && { a: info.json.audience, d: info.json.draft?.subject }));
+  const preview = await call('POST', '/leaderboard/season/announce/preview', boss, { subject: 'Race test', message: 'Hello racers' });
+  check('preview shows the email with the race card', preview.status === 200 && /Hello racers/.test(preview.json?.html) && /View the race/.test(preview.json?.html) && /certificate/.test(preview.json?.html));
+  check('preview sends nothing', sentEmails.length === 0);
+  const sent = await call('POST', '/leaderboard/season/announce', helper, { subject: 'Race test', message: 'Hello racers', sendNotification: true });
+  check('a staff admin can send the race update', sent.status === 200 && sent.json?.sent === 3, JSON.stringify(sent.json));
+  check('race update goes only to members with race emails on', recipientsOf(sentEmails[0]) === 'asha@x.com,helper@x.com,ravi@x.com', recipientsOf(sentEmails[0]));
+  check('each race email has a race unsubscribe link', (sentEmails[0]?.messageVersions || []).every((v) => /list=race/.test(v.htmlContent)));
+  const Notification = require(path.join(SERVER, 'models/Notification'));
+  check('in-app notification reaches every member', (await Notification.countDocuments({ link: '/leaderboard#race' })) === 5);
+  const again = await call('POST', '/leaderboard/season/announce', boss, { subject: 'Again' });
+  check('a second send within 10 minutes is blocked', again.status === 429 && sentEmails.length === 1, again.status);
+  const after = await call('GET', '/leaderboard/season/announce', boss);
+  check('the card shows who sent it last', after.json?.lastSent?.by === 'Helper' && after.json?.cooldownMs > 0);
+
+  sentEmails.length = 0;
   await freezeSeason('2027-H1');
   await freezeSeason('2027-H1'); // second call must change nothing
+  await winnersEmail();
+  const { sendWinnersEmail } = require(path.join(SERVER, 'utils/raceEmails'));
+  const repeat = await sendWinnersEmail('2027-H1');
+  check('winners email sent once', sentEmails.length === 1 && repeat.skipped === true, sentEmails.length);
+  check('winners email names the top 3 and skips opted-out members', /winners/.test(sentEmails[0]?.subject) && /Asha/.test(sentEmails[0]?.htmlContent) && /Meera/.test(sentEmails[0]?.htmlContent) && recipientsOf(sentEmails[0]) === 'asha@x.com,helper@x.com,ravi@x.com', recipientsOf(sentEmails[0]));
   const results = await SeasonResult.find({ season: '2027-H1' }).lean();
   check('season frozen once', results.length === 1);
   check('top 3 saved', results[0]?.winners.map((w) => `${w.rank}:${w.name}`).join() === '1:Asha,2:Meera,3:Ravi', JSON.stringify(results[0]?.winners));

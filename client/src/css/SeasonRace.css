@@ -800,3 +800,29 @@
     radial-gradient(50% 70% at 0% 100%, rgba(43, 230, 200, .2), transparent 70%),
     linear-gradient(180deg, #EAF4FC, #F4F0FF);
 }
+
+/* Share the race / my rank */
+.sr-share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sr-share .share-btn i { color: var(--blue); }
+.sr-share-rank .share-btn { border-color: #f6c768; background: #fff8e6; }
+.sr-share-rank .share-btn:hover { border-color: #d99a12; }
+.sr-dialog .sr-share { justify-content: center; margin-top: 12px; }
+.sr-board-share { margin: 0 0 16px; }
+
+/* Admin home: Send race update */
+.ara-card {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin: 0 0 22px; padding: 18px 20px; border: 1px solid #f3d9a4; border-radius: 16px;
+  background: linear-gradient(120deg, #fffaf0, #fff);
+}
+.ara-loading { min-height: 96px; }
+.ara-trophy { font-size: 2rem; line-height: 1; }
+.ara-copy { flex: 1 1 320px; min-width: 0; }
+.ara-copy h3 { margin: 0 0 6px; font-size: 1.08rem; font-weight: 800; color: var(--navy, #10243a); }
+.ara-copy p { margin: 0 0 4px; color: #34465a; font-size: .92rem; }
+.ara-copy .sr-board-count { margin-right: 4px; }
+.ara-last { color: #617287 !important; font-size: .85rem !important; }
+.ara-open { white-space: nowrap; }
+.ara-panel { width: min(640px, 100%); }
+.ara-preview { width: 100%; height: 420px; border: 1px solid #e3eaf2; border-radius: 12px; background: #edf2f8; }
+.ara-panel .push-actions { flex-wrap: wrap; }

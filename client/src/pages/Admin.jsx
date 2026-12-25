@@ -22,6 +22,7 @@ import MemberProfile from './MemberProfile';
 import BroadcastOptions from '../components/BroadcastOptions';
 import MemberLink from '../components/MemberLink';
 import PushEmailButton from '../components/PushEmailButton';
+import AdminRaceAnnounce from '../components/AdminRaceAnnounce';
 import ProfileAvatar from '../components/ProfileAvatar';
 import { isStaffAdmin } from '../lib/roles';
 
@@ -1271,6 +1272,9 @@ export default function Admin() {
 
                 {/* RIGHT NOW */}
                 <AdminInsightCards />
+
+                {/* HALF-YEAR RACE EMAIL */}
+                <AdminRaceAnnounce />
 
                 {/* OVERVIEW */}
                 <div className="admin-dashboard-heading">
