@@ -18,9 +18,13 @@ const imagekit = require("./config/imagekit");
 console.log("ImageKit client initialized:", !!imagekit);
 
 const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+// The Android app serves its pages from https://localhost (Capacitor); an iOS
+// build would use capacitor://localhost.
+const APP_ORIGINS = ['https://localhost', 'capacitor://localhost'];
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || origin === clientUrl || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+    if (!origin || origin === clientUrl || APP_ORIGINS.includes(origin)
+      || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
       return callback(null, true);
     }
     return callback(new Error('Not allowed by CORS'));
