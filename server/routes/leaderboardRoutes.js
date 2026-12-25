@@ -7,6 +7,7 @@ const { badgesById, levelFor } = require('../utils/badges');
 const { reverseSummary, forumSummary, aptitudeSummary, projectSummary } = require('../utils/activity');
 const { openSourceXp, openSourceBoard, OS_REPO, XP_PER_MERGED_PR } = require('../utils/openSource');
 const { REWARDS, currentSeason, seasonRange, finishedSeasonIds } = require('../utils/seasons');
+const { teamMemberIds } = require('../utils/teamMembers');
 const SeasonResult = require('../models/SeasonResult');
 const RaceAnnouncement = require('../models/RaceAnnouncement');
 const { optionalAuth, protect, adminOnly } = require('../middleware/authMiddleware');
@@ -75,14 +76,16 @@ router.get('/', optionalAuth, async (req, res) => {
     const isGuest = !req.user;
     const today = dateInIndia();
 
-    const [users, debugDocs, challengeDocs, badgeDocs] = await Promise.all([
+    const [allUsers, team, debugDocs, challengeDocs, badgeDocs] = await Promise.all([
       User.find({ role: 'user', ...(year ? { yearOfStudy: year } : {}) })
         .select('name username yearOfStudy collegeName createdAt badgeShowcase profileImage')
         .lean(),
+      teamMemberIds(),
       DebugProgress.find().select('user completed streak bestStreak lastCompletedDate').lean(),
       ChallengeProgress.find().select('user solved').lean(),
       UserBadge.find().select('user badgeId').lean(),
     ]);
+    const users = allUsers.filter((u) => !team.has(String(u._id)));
     const [reverseByUser, forumByUser, aptitudeByUser, projectsByUser, githubByUser] = await Promise.all([
       reverseSummary(), forumSummary(), aptitudeSummary(), projectSummary(),
       openSourceXp().catch(() => new Map()),
@@ -186,6 +189,7 @@ router.get('/', optionalAuth, async (req, res) => {
       totalPlayers: rows.length,
       rows: rows.slice(0, MAX_ROWS).map(publicRow),
       me: meRow ? publicRow(meRow) : null,
+      onTeam: Boolean(req.user && team.has(String(req.user._id))), // team members aren't ranked
       spotlight,
       signedIn: !isGuest,
     });
@@ -268,13 +272,15 @@ async function periodScores(since, until = null) {
   return { scores, github: githubXp };
 }
 
-// Ranked rows for a window: members with XP, most first; ties share a rank.
+// Ranked rows for a window: students with XP (not the team), most first; ties share a rank.
 async function rankedPeriod(since, until = null) {
-  const [users, { scores, github }] = await Promise.all([
+  const [users, team, { scores, github }] = await Promise.all([
     User.find({ role: 'user' }).select('name username profileImage yearOfStudy').lean(),
+    teamMemberIds(),
     periodScores(since, until),
   ]);
   const rows = users
+    .filter((u) => !team.has(String(u._id)))
     .map((u) => {
       const id = String(u._id);
       return {

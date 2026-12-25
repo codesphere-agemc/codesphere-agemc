@@ -9,6 +9,7 @@ const User = require('../models/User');
 const { protect, optionalAuth } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate } = require('../utils/progress');
 const { aptitudeSummary } = require('../utils/activity');
+const { teamMemberIds } = require('../utils/teamMembers');
 const { afterAnswer, liveStreak, reconcileAptitudeStreak, newBadgesFor } = require('./aptitudeRoutes');
 
 const router = express.Router();
@@ -215,7 +216,10 @@ router.post('/daily/submit', protect, async (req, res) => {
 // GET /api/aptitude/leaderboard?period=week|all
 router.get('/leaderboard', optionalAuth, async (req, res) => {
   const period = req.query.period === 'all' ? 'all' : 'week';
-  const users = await User.find({ role: 'user' }).select('name yearOfStudy profileImage').lean();
+  const [users, team] = await Promise.all([
+    User.find({ role: 'user' }).select('name yearOfStudy profileImage').lean(),
+    teamMemberIds(), // the CodeSphere team isn't ranked
+  ]);
   const scores = new Map();
   if (period === 'all') {
     (await aptitudeSummary()).forEach((v, k) => scores.set(k, { xp: v.xp, solved: v.solved }));
@@ -242,6 +246,7 @@ router.get('/leaderboard', optionalAuth, async (req, res) => {
     dailies.forEach((r) => add({ _id: r._id, xp: r.xp }));
   }
   const rows = users
+    .filter((u) => !team.has(String(u._id)))
     .map((u) => ({ id: String(u._id), name: u.name, avatar: u.profileImage?.url || '', year: u.yearOfStudy || '', ...(scores.get(String(u._id)) || { xp: 0, solved: 0 }) }))
     .filter((r) => r.xp > 0)
     .sort((a, b) => b.xp - a.xp || b.solved - a.solved || a.name.localeCompare(b.name));
@@ -251,7 +256,7 @@ router.get('/leaderboard', optionalAuth, async (req, res) => {
     r.rank = rank;
   });
   const me = req.user ? rows.find((r) => r.id === String(req.user._id)) || null : null;
-  res.json({ period, total: rows.length, rows: rows.slice(0, 50), me });
+  res.json({ period, total: rows.length, rows: rows.slice(0, 50), me, onTeam: Boolean(req.user && team.has(String(req.user._id))) });
 });
 
 module.exports = router;

@@ -847,6 +847,10 @@ const Leaderboard = () => {
                     Today&apos;s bug <i className="bi bi-arrow-right" aria-hidden="true" />
                   </Link>
                 </>
+              ) : data.onTeam ? (
+                <p>
+                  <strong>You&apos;re on the CodeSphere team.</strong> Team members aren&apos;t ranked, so the board stays for students. You still earn XP and badges.
+                </p>
               ) : (
                 <>
                   <p>
