@@ -1,0 +1,100 @@
+/* Snow on top of every box, to play with (components/SnowCaps.jsx, snowPlay.js). */
+
+/* Zero specificity: a box that already has a position keeps it. */
+:where([data-snowcap]) { position: relative; }
+
+/* !important: the Winter version positions everything inside its cards. */
+canvas.snow-cap {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: -69px; /* 1px less than OPEN.edge in SnowCaps.jsx */
+  left: -3px;
+  width: calc(100% + 6px);
+  height: 84px;
+  margin: 0;
+  pointer-events: none;
+}
+
+canvas.snow-cap.is-clipped {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+}
+
+/* The live snow replaces the painted caps of the Christmas version (winter.css). */
+[data-theme="winter"] :is(.card, .apt-panel, .apt-qcard, .forum-card, .hk-card, .mat-card, .news-card,
+  .pe-card, .ph-card, .ph-guided, .rc-card, .rec-card, .ru-card, .profile-section-card,
+  .dashboard-stat-card, .published-event-card, .about-feature-card, .team-member-slide, .hx-card, .hx-panel,
+  .admin-stat-card, .apt-cat, .apt-stat, .sr-card, .sr-banner, .sr-past)[data-snowcap]::before {
+  content: none;
+}
+
+/* Cards that used to cut off whatever sticks out (openUp in SnowCaps.jsx). */
+[data-snow-open] { overflow: visible !important; }
+[data-snow-open]::after { border-radius: inherit; }
+[data-snow-open] > :is([data-snow-top], [data-snow-bottom]):is(img, video, :has(img, video)) { overflow: hidden; }
+[data-snow-open] > [data-snow-top] { border-top-left-radius: var(--snow-corner); border-top-right-radius: var(--snow-corner); }
+[data-snow-open] > [data-snow-bottom] { border-bottom-left-radius: var(--snow-corner); border-bottom-right-radius: var(--snow-corner); }
+
+/* ---------- Snowballs and snowmen (snowPlay.js) ---------- */
+.snow-play {
+  position: absolute;
+  z-index: 900; /* under the navbar and pop-ups */
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.snow-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: grab;
+  touch-action: none; /* a finger drags it instead of scrolling */
+  user-select: none;
+  will-change: transform;
+}
+
+.snow-ball svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Small balls are hard to hit with a finger. */
+@media (pointer: coarse) {
+  .snow-ball::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
+}
+
+.snow-ball :is(.sb-arms, .sb-buttons, .sb-scarf, .sb-face, .sb-hat) { display: none; }
+.snow-ball[data-body="yes"] :is(.sb-arms, .sb-buttons) { display: inline; }
+.snow-ball:is([data-head="plain"], [data-head="full"]) .sb-face { display: inline; animation: sb-pop .35s ease-out .15s backwards; }
+.snow-ball[data-head="full"] .sb-scarf { display: inline; animation: sb-pop .35s ease-out .3s backwards; }
+:root[data-festive] .snow-ball[data-head="full"] .sb-santa,
+:root:not([data-festive]) .snow-ball[data-head="full"] .sb-beanie { display: inline; animation: sb-drop .45s ease-out .45s backwards; }
+
+/* The face turns to the cursor. */
+.sb-face { translate: var(--look-x, 0) var(--look-y, 0); }
+.sb-face path { transform: scaleX(var(--nose, 1)); }
+
+.snow-ball.is-wobbling svg { animation: sb-wobble .28s ease-in-out infinite alternate; }
+
+@keyframes sb-pop { from { opacity: 0; scale: .4; } }
+@keyframes sb-drop { from { opacity: 0; transform: translateY(-40px); } }
+@keyframes sb-wobble { from { transform: translateX(-3px) rotate(-7deg); } to { transform: translateX(3px) rotate(7deg); } }
+
+:root[data-snow-hand="open"], :root[data-snow-hand="open"] * { cursor: grab !important; }
+:root[data-snow-hand="closed"], :root[data-snow-hand="closed"] * { cursor: grabbing !important; }
+
+/* Snow thrown into the air. */
+canvas.snow-air {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}

@@ -1,7 +1,10 @@
 // The snow bank on top of a box (SnowLedge.jsx): a few flakes fall just above
-// the box, land on its edge and slowly build an uneven drift.
+// the box, land on its edge and slowly build an uneven drift. People can
+// play with it (snowPlay.js).
 
-const COL = 3; // Width of one column of snow, px.
+import { COL, columnAt as columnOf, drawBank, recover, snowFill, topAt as bankTop } from './snowBank';
+import { joinPlay } from './snowPlay';
+
 const EDGE = 16; // The box's top edge is this far above the canvas bottom, px.
 const START = 0.45; // How much of the drift is already there at first.
 const TAU = Math.PI * 2;
@@ -34,7 +37,9 @@ export function createSnowLedge(canvas, { still, manAt, onLift }) {
   let last = 0;
   let lastLift = -1;
 
-  const columnAt = (x) => Math.max(0, Math.min(snow.length - 1, Math.round(x / COL)));
+  const columnAt = (x) => columnOf(snow, x);
+  const bank = () => ({ snow, width, edge, drop: 11 });
+  const topAt = (i) => bankTop(bank(), i);
 
   const newFlake = (y) => ({
     x: Math.random() * width,
@@ -57,22 +62,8 @@ export function createSnowLedge(canvas, { still, manAt, onLift }) {
     snow = target.map((h) => h * (still ? 1 : share));
     const count = Math.round(Math.min(26, Math.max(10, width / 20)));
     flakes = Array.from({ length: count }, () => newFlake(Math.random() * edge));
-    fill = ctx.createLinearGradient(0, edge - 20, 0, edge + 12);
-    fill.addColorStop(0, '#FFFFFF');
-    fill.addColorStop(0.55, '#F1F8FE');
-    fill.addColorStop(1, '#C9E0F2');
+    fill = snowFill(ctx, edge);
   };
-
-  // 0 at the two ends, 1 in the middle: the bank rounds off over the corners.
-  const roundOff = (x) => {
-    const t = Math.min(1, Math.min(x, width - x) / 20);
-    return Math.sqrt(Math.max(0, t * (2 - t)));
-  };
-  const topAt = (i) => {
-    const k = roundOff(Math.min(width, i * COL));
-    return edge - snow[i] * k + (1 - k) * 11;
-  };
-  const bottomAt = (x) => edge + 3 + Math.sin(x / 19) * 1.3 + Math.sin(x / 43) * 1.5 + (1 - roundOff(x)) * 9;
 
   const land = (x, r) => {
     const c = columnAt(x);
@@ -94,19 +85,7 @@ export function createSnowLedge(canvas, { still, manAt, onLift }) {
     }
     ctx.globalAlpha = 1;
 
-    ctx.beginPath();
-    ctx.moveTo(0, topAt(0));
-    for (let i = 1; i < snow.length; i += 1) ctx.lineTo(Math.min(width, i * COL), topAt(i));
-    for (let x = width; x >= 0; x -= COL) ctx.lineTo(x, bottomAt(x));
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-    // A blue shade underneath, so the snow also shows on a white box.
-    ctx.beginPath();
-    for (let x = 2; x <= width - 2; x += COL) ctx.lineTo(x, bottomAt(x));
-    ctx.strokeStyle = 'rgba(84, 130, 172, .5)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
+    drawBank(ctx, bank(), fill);
 
     ctx.fillStyle = '#FFFFFF';
     for (const p of puffs) {
@@ -138,7 +117,7 @@ export function createSnowLedge(canvas, { still, manAt, onLift }) {
       }
     }
     // Slow steady growth evens out the places few flakes reach.
-    for (let i = 0; i < snow.length; i += 1) snow[i] += (target[i] - snow[i]) * dt * 0.07;
+    recover(snow, target, dt, 0.07, 0.02);
     puffs = puffs.filter((p) => p.life > 0);
     for (const p of puffs) {
       p.vy += 150 * dt;
@@ -180,6 +159,16 @@ export function createSnowLedge(canvas, { still, manAt, onLift }) {
   screenWatch.observe(canvas);
   document.addEventListener('visibilitychange', update);
 
+  const stopPlay = still ? null : joinPlay({
+    box: canvas.parentElement.parentElement, // the ledge's own box
+    canvas,
+    max: 70,
+    edge: () => edge,
+    width: () => width,
+    snow: () => snow,
+    changed() {}, // it is drawn on every frame anyway
+  });
+
   return {
     // Snow thrown up around the snowman's feet.
     puff() {
@@ -199,6 +188,7 @@ export function createSnowLedge(canvas, { still, manAt, onLift }) {
     },
     destroy() {
       stop();
+      stopPlay?.();
       sizeWatch.disconnect();
       screenWatch.disconnect();
       document.removeEventListener('visibilitychange', update);
