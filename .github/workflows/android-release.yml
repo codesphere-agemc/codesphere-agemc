@@ -121,7 +121,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")
+          # checkout replaces the annotated tag with a plain one, whose message is
+          # the commit's. Fetch the real tag; members read these notes in the app.
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          NOTES=""
+          if [ "$(git cat-file -t "$GITHUB_REF_NAME")" = "tag" ]; then
+            NOTES=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")
+          fi
           [ -z "$NOTES" ] && NOTES="Bug fixes and improvements."
           printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
           gh release create "$GITHUB_REF_NAME" \

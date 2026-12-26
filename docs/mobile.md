@@ -86,6 +86,11 @@ exact time: with battery saving on, or if the app is rarely opened, it can take
 much longer. On Xiaomi, Redmi and POCO phones, members should turn on
 **Autostart** for CodeSphere and set its battery saver to **No restrictions**.
 
+If a check fails (server asleep, no internet), it is tried again after about 30
+seconds, then 1 and 2 minutes. `CodeSphereApp.java` leaves timed checks to
+Android's job scheduler, because Android blocks the internet for apps in the
+background. Failures are in the phone's log: `adb logcat -s NotificationCheck`.
+
 A sign-in in the app lasts 90 days and is renewed whenever the app is used
 (`server/utils/tokens.js`). The password is never saved by the app. Changing it
 signs out every device.
