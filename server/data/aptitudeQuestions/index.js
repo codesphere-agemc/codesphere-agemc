@@ -25,11 +25,13 @@ const batch12Mixed = require('./batch12_mixed.json');
 const batch13PracticeBank = require('./batch13_practice_bank.json');
 const batch14_500 = require('./batch14_500.json');
 const batch15GatePyqs = require('./batch15_gate_pyqs.json');
+// The fixed 'Hard Aptitude Mock Test: Set 1' paper (see aptitudeTestSets.json).
+const batch16HardMock = require('./batch16_hard_mock.json');
 
 // Retired questions (duplicates and the like) are left out; see retired.js.
 const retired = require('./retired');
 
-const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7, ...batch7Extracted, ...batch8, ...batch8Standard, ...batch9Standard, ...batch10GateVerbal, ...batch11Di250, ...batch12Mixed, ...batch13PracticeBank, ...batch14_500, ...batch15GatePyqs]
+const ALL = [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6Verbal, ...batch6Di, ...batch7, ...batch7Extracted, ...batch8, ...batch8Standard, ...batch9Standard, ...batch10GateVerbal, ...batch11Di250, ...batch12Mixed, ...batch13PracticeBank, ...batch14_500, ...batch15GatePyqs, ...batch16HardMock]
   .filter((q) => !retired[q.code]);
 
 function seededShuffle(items, seedText) {

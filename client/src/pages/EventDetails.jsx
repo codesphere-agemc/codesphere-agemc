@@ -9,7 +9,7 @@ import { apiRequest } from '../lib/api';
 import { getCalendarUrl } from '../lib/calendar';
 import DOMPurify from 'dompurify';
 import '../css/EventDetails.css';
-import brand from '../assets/logo.png';
+import brand from '../assets/logo.webp';
 
 function formatDate(value, options = {}) {
   if (!value) return 'Date to be announced';
