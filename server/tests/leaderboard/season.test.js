@@ -139,6 +139,16 @@ const ist = (local) => new Date(`${local}+05:30`);
   const { badgeLeaderboard } = require(path.join(SERVER, 'utils/badges'));
   const badgeBoard = await badgeLeaderboard(teamIds[2], 50);
   check('and the badge board', badgeBoard.currentUser === null && !badgeBoard.leaderboard.some((r) => teamIds.map(String).includes(r.id)));
+  // Prokash Ghosh is on the Team page, but stays ranked with the same XP.
+  await CoreMember.create({ name: 'Prokash Ghosh', role: 'Student Member', githubLink: 'https://github.com/prokash-gh' });
+  const prokash = (await User.collection.insertOne({ name: 'Prokash G', email: 'prokash@x.com', role: 'user', staffRoles: ['admin'], githubConnection: { login: 'prokash-gh' } })).insertedId;
+  await DebugProgress.create({ user: prokash, completed: [fix('2027-02-01T10:00:00', 700)] });
+  check('exception: ranked in the race with the same XP', (await rankedPeriod(h1.start, h1.end)).find((r) => r.id === String(prokash))?.xp === 700);
+  const asProkash = (await call('GET', '/leaderboard', prokash)).json;
+  check('and on the main board, while the rest of the team is not', asProkash.onTeam === false && asProkash.me !== null && asProkash.totalPlayers === 6);
+  await DebugProgress.deleteMany({ user: prokash });
+  await User.deleteOne({ _id: prokash });
+
   await DebugProgress.deleteMany({ user: { $in: [...teamIds, mod] } });
   await User.deleteMany({ _id: { $in: [...teamIds, mod] } });
 
