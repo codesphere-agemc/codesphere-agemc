@@ -18,6 +18,7 @@ import ChristmasMusic from './components/ChristmasMusic';
 import VideoBackground from './components/VideoBackground';
 import BadgeCelebration from './components/BadgeCelebration';
 import SnowLayer from './components/SnowLayer';
+import SnowCaps from './components/SnowCaps';
 import { FloatingThemeToggle } from './components/ThemeToggle';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -392,6 +393,7 @@ export default function App() {
             <VisitTracker />
             <AppRoutes />
             <SnowLayer />
+            <SnowCaps />
             <FloatingThemeToggle />
             <BadgeCelebration />
             <GetAppBanner />
