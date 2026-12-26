@@ -19,7 +19,7 @@ const native = JSON.parse(readFileSync(join(root, 'app-native.json'), 'utf8'))
 // Not needed inside the app: media (streamed from the site), search-engine
 // and link-preview files, and the live-update folder itself.
 const SKIP = [
-  /\.(mp4|webm|mov|mp3|mpeg|wav|ogg)$/i,
+  /\.(mp4|webm|mov|mp3|m4a|mpeg|wav|ogg)$/i,
   /^app-bundle(\/|$)/,
   /^share(\/|$)/,
   /^coding-club(\/|$)/,
@@ -70,7 +70,7 @@ walk(dist)
 // copy leaves that media out and streams it from the site only when it plays,
 // so drop those hints: they would fail, and cost phones mobile data.
 const html = files['index.html'].toString('utf8')
-const appHtml = html.replace(/[ \t]*<link rel="(?:prefetch|preload)" href="[^"]*\.(?:mp3|mpeg|mp4|webm)"[^>]*>\r?\n?/gi, '')
+const appHtml = html.replace(/[ \t]*<link rel="(?:prefetch|preload)" href="[^"]*\.(?:mp3|m4a|mpeg|mp4|webm)"[^>]*>\r?\n?/gi, '')
 writeFileSync(join(out, 'index.html'), appHtml)
 files['index.html'] = Buffer.from(appHtml)
 

@@ -466,9 +466,9 @@ export default function WinterSnowfall() {
       />
       <audio
         ref={audioRef}
-        src={mediaUrl('/maybe%20in%20another%20life.mp3.mpeg')}
+        src={mediaUrl('/media/winter-music.m4a')}
         loop
-        preload="auto"
+        preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
