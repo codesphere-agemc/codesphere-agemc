@@ -47,6 +47,10 @@ jobs:
           # Phones only take an update whose versionCode is higher.
           if grep -q '^app-v' <<< "$TAGS"; then
             LAST=$(gh release download --pattern android.json --output - | jq -r .versionCode)
+            if ! [[ "$LAST" =~ ^[0-9]+$ ]]; then
+              echo "::error::Could not read the last released versionCode. Run this workflow again."
+              exit 1
+            fi
             if [ "$CODE" -le "$LAST" ]; then
               echo "::error::versionCode $CODE must be higher than the released $LAST (client/app-native.json)."
               exit 1
