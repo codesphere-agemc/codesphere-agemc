@@ -4,6 +4,7 @@ import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import WinterHero from './WinterHero';
+import SnowLedge from './SnowLedge';
 import { SantaSleigh } from './Festive';
 import '../css/Hero.css';
 import '../css/HeroHub.css';
@@ -101,6 +102,7 @@ function TodayPanel({ daily, nextEvent, today, loggedIn }) {
 
   return (
     <section className="hx-panel hx-today" aria-labelledby="hx-today-title">
+      <SnowLedge />
       <header className="hx-panel-head">
         <h2 id="hx-today-title"><span className="hx-live" /> Today on CodeSphere</h2>
       </header>

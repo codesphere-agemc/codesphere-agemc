@@ -1,0 +1,95 @@
+/* ============================================================
+   Snow bank and snowman on top of a box (components/SnowLedge.jsx),
+   in the Christmas and Winter versions.
+   ============================================================ */
+
+.snow-ledge {
+  position: absolute;
+  z-index: 4;
+  right: -5px;
+  bottom: calc(100% - 16px); /* 16px = EDGE in snowLedgeCanvas.js */
+  left: -5px;
+  height: 112px;
+  pointer-events: none;
+}
+
+.snow-ledge canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Behind the canvas, so its feet are buried in the drift. */
+.snow-man {
+  --lift: 3px;
+  position: absolute;
+  bottom: calc(10px + var(--lift));
+  width: 50px;
+  margin-left: -25px;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.snow-man svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: snow-man-sway 5s ease-in-out infinite alternate;
+}
+
+.snow-man-rise { transform-origin: 50% 100%; animation: snow-man-rise .8s cubic-bezier(.3, 1.5, .5, 1) .5s backwards; }
+.snow-man-hop { transform-origin: 50% 100%; animation: snow-man-hop .65s ease-out; }
+.snow-man-wave { transform-box: fill-box; transform-origin: 0 100%; animation: snow-man-wave 6s ease-in-out infinite; }
+.snow-man-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: snow-man-blink 4.7s linear infinite; }
+.snow-man-scarf { transform-box: fill-box; transform-origin: 70% 0; animation: snow-man-scarf 2.6s ease-in-out infinite alternate; }
+
+@keyframes snow-man-sway { from { transform: rotate(-2deg); } to { transform: rotate(2.5deg); } }
+@keyframes snow-man-rise { from { transform: translateY(50px) scale(.7); opacity: 0; } }
+@keyframes snow-man-scarf { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+
+@keyframes snow-man-hop {
+  0% { transform: scale(1.12, .84); }
+  40% { transform: translateY(-15px) scale(.95, 1.06); }
+  78% { transform: scale(1.08, .92); }
+  100% { transform: none; }
+}
+
+@keyframes snow-man-wave {
+  0%, 62%, 100% { transform: rotate(0); }
+  68%, 80%, 92% { transform: rotate(-32deg); }
+  74%, 86% { transform: rotate(4deg); }
+}
+
+@keyframes snow-man-blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(.1); }
+}
+
+/* ---------- The boxes that carry it ---------- */
+:root[data-theme] :is(.hx-today, .auth-card):has(> .snow-ledge) {
+  position: relative;
+  overflow: visible;
+}
+
+/* It replaces the painted snow cap (winter.css). */
+:root[data-theme] :is(.hx-today, .auth-card):has(> .snow-ledge)::before { content: none; }
+
+/* The Winter frost picture on the sign-in box no longer gets clipped by it. */
+:root[data-theme] .auth-card:has(> .snow-ledge)::after { border-radius: inherit; }
+
+/* Room for the snowman above the box. */
+:root[data-theme] .hx-today:has(> .snow-ledge) { margin-top: 52px; }
+:root[data-theme] .auth-card:has(> .snow-ledge) { margin-top: 64px; }
+
+/* Phones: only the sway and hop, which the graphics chip can do alone (see winter.css). */
+@media (max-width: 767px), (pointer: coarse) {
+  .snow-man-wave, .snow-man-eyes, .snow-man-scarf { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-man, .snow-man * { animation: none !important; }
+}
