@@ -1,23 +1,31 @@
 // Live updates: new website builds reach the app without a new APK.
 // Every website deploy publishes /app-bundle/latest.json and a zip of the app
 // copy (scripts/build-app.mjs). The app downloads a newer zip in the
-// background, checks its SHA-256, and shows "Update ready" (AppUpdateCard).
-// Without a tap it switches on the next start, or when it comes back after a
-// while in the background. If a new build doesn't
-// report itself working within 10 s (notifyAppReady), the updater plugin goes
-// back to the last good build by itself.
+// background, checks its SHA-256 and switches to it without a tap:
+//   - at once, if the app has just opened and nobody has touched it yet;
+//   - otherwise when the member leaves the app (the plugin does this).
+// Until then "Update ready" (AppUpdateCard) offers to switch now. On pages where
+// a reload could lose work (BUSY_PAGE, or text typed in a text box) nothing
+// switches until the member goes to another page.
+// If a new build doesn't report itself working within 10 s (notifyAppReady),
+// the updater plugin goes back to the last good build by itself.
 import { App } from '@capacitor/app';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { SITE_URL } from '../lib/platform';
 
 const LATEST_URL = `${SITE_URL}/app-bundle/latest.json`;
-const CHECK_EVERY_MS = 30 * 60 * 1000; // at most every 30 minutes
-const APPLY_AFTER_HIDDEN_MS = 10 * 60 * 1000; // swap only after 10 min away
+const CHECK_EVERY_MS = 10 * 60 * 1000; // at most every 10 minutes
+const HOLD_MS = 24 * 60 * 60 * 1000; // a forgotten hold ends by itself
+const AUTO_KEY = 'codesphere_app_auto_update'; // last build switched to on opening
+
+// Pages where a reload could lose work: tests, code and forms.
+const BUSY_PAGE = /^\/(aptitude\/(exam|practice|daily)|playground|reverse-coding\/|projects\/(challenges|guided)\/|admin|host\/|login|register|reset-password|contact)|\/(new|edit)$/;
+export const isBusyPage = (pathname) => BUSY_PAGE.test(pathname);
 
 let checking = null;
 let lastCheck = 0;
-let pendingId = null;
-let hiddenAt = 0;
+let held = null; // is the plugin told to wait? (null: not told yet)
+let touched = false; // has the member used the app since it opened?
 let ready = null; // { id, build } once a newer build is downloaded
 const readyListeners = new Set();
 
@@ -30,6 +38,31 @@ export function onUpdateReady(listener) {
 
 // Switch to the downloaded build now. The app reloads on the same page.
 export const applyUpdate = (id) => CapacitorUpdater.set({ id });
+
+// The plugin switches builds whenever the app goes to the background, so it is
+// told to wait while a reload could lose work.
+function hold(busy) {
+  if (busy === held) return;
+  held = busy;
+  const told = busy
+    ? CapacitorUpdater.setMultiDelay({
+      delayConditions: [{ kind: 'date', value: new Date(Date.now() + HOLD_MS).toISOString() }],
+    })
+    : CapacitorUpdater.cancelDelay();
+  told.catch(() => { held = null; });
+}
+
+// Call on every page change. Leaving a page also ends a hold for typed text.
+export const holdUpdates = (pathname) => hold(isBusyPage(pathname));
+
+// Just opened and not touched yet: switch now. Once per build, so a build that
+// fails to start (and is rolled back) can't restart the app again and again.
+async function applyIfUntouched({ id, build }) {
+  if (touched || document.hidden || isBusyPage(window.location.pathname)) return;
+  if (localStorage.getItem(AUTO_KEY) === build) return;
+  localStorage.setItem(AUTO_KEY, build);
+  await applyUpdate(id);
+}
 
 async function json(url) {
   const controller = new AbortController();
@@ -72,8 +105,8 @@ async function check() {
     });
   }
   await CapacitorUpdater.next({ id: bundle.id }); // used on the next start
-  pendingId = bundle.id;
   ready = { id: bundle.id, build: latest.build };
+  await applyIfUntouched(ready).catch(() => {}); // on failure: the card, or the next start
   readyListeners.forEach((listener) => listener(ready));
   return latest.build;
 }
@@ -94,20 +127,14 @@ export function checkForUpdate({ force = false } = {}) {
 // Call once when the app has started: confirms this build works, then keeps
 // checking for newer ones.
 export async function startLiveUpdates() {
+  const onTouch = () => { touched = true; };
+  ['pointerdown', 'keydown'].forEach((type) => window.addEventListener(type, onTouch, { capture: true, once: true }));
+  // A half-written reply or post waits too, until the member leaves that page.
+  window.addEventListener('input', ({ target }) => { if (target?.matches?.('textarea, [contenteditable]')) hold(true); }, true);
   await CapacitorUpdater.notifyAppReady().catch(() => {});
   checkForUpdate({ force: true });
-  return App.addListener('appStateChange', ({ isActive }) => {
-    if (!isActive) {
-      hiddenAt = Date.now();
-      return;
-    }
-    const away = hiddenAt ? Date.now() - hiddenAt : 0;
-    hiddenAt = 0;
-    if (pendingId && away >= APPLY_AFTER_HIDDEN_MS) {
-      // Back after a while: switch now (stays on the same page).
-      CapacitorUpdater.set({ id: pendingId }).catch(() => {});
-      return;
-    }
-    checkForUpdate();
-  });
+  // While the app stays open, and each time it comes back.
+  const timer = setInterval(() => { if (!document.hidden) checkForUpdate(); }, CHECK_EVERY_MS);
+  const handle = await App.addListener('appStateChange', ({ isActive }) => { if (isActive) checkForUpdate(); });
+  return { remove: () => { clearInterval(timer); handle.remove(); } };
 }

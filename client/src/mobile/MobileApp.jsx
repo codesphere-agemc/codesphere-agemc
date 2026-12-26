@@ -8,7 +8,7 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 import { SITE_URL } from '../lib/platform';
 import { useAuth } from '../context/AuthContext';
 import { startPush } from './push';
-import { startLiveUpdates } from './liveUpdate';
+import { holdUpdates, startLiveUpdates } from './liveUpdate';
 import AppUpdateCard from './AppUpdateCard';
 import './mobile.css';
 
@@ -40,7 +40,10 @@ export default function MobileApp() {
   const { user, token } = useAuth();
   const memberId = String(user?._id || user?.id || '');
 
-  useEffect(() => { pathRef.current = location.pathname; }, [location.pathname]);
+  useEffect(() => {
+    pathRef.current = location.pathname;
+    holdUpdates(location.pathname);
+  }, [location.pathname]);
   // navigate is a new function on every page; effects that must not restart use this.
   useEffect(() => { navigateRef.current = navigate; }, [navigate]);
 
