@@ -1,6 +1,7 @@
 {
-  "//": "The Android app's native version. Bump versionCode (+1) and versionName for every new APK. Raise minNativeForWeb when website code starts using a plugin or native feature older APKs don't have: live updates are then held back from APKs older than that versionCode (see docs/mobile.md).",
+  "//": "The Android app's native version. Bump versionCode (+1) and versionName for every new APK, and write its notes in releaseNotes (members read them): merging that to main releases the APK. Raise minNativeForWeb when website code starts using a plugin or native feature older APKs don't have: live updates are then held back from APKs older than that versionCode (see docs/mobile.md).",
   "versionCode": 3,
   "versionName": "1.0.2",
+  "releaseNotes": "Bug fixes and improvements.",
   "minNativeForWeb": 1
 }

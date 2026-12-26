@@ -3,16 +3,13 @@ import { useLocation } from 'react-router-dom';
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { apiRequest } from '../lib/api';
-import { applyUpdate, onUpdateReady } from './liveUpdate';
+import { applyUpdate, isBusyPage, onUpdateReady } from './liveUpdate';
 
 const LATER_KEY = 'codesphere_app_update_later';
 const LATER_MS = 3 * 24 * 60 * 60 * 1000; // ask again after 3 days
 
-// Pages where a reload could lose work: tests, code and forms.
-const BUSY_PAGE = /^\/(aptitude\/(exam|practice|daily)|playground|reverse-coding\/|projects\/(challenges|guided)\/|admin|host\/|login|register|reset-password|contact)|\/(new|edit)$/;
-
 // "Update ready": a newer website build is downloaded (liveUpdate.js). Update
-// switches to it at once; Later leaves it for the next start.
+// switches to it at once; Later leaves it for when the member leaves the app.
 function WebUpdateCard() {
   const { pathname } = useLocation();
   const [update, setUpdate] = useState(null);
@@ -24,7 +21,7 @@ function WebUpdateCard() {
     setUpdate(next);
   }), []);
 
-  if (!update || BUSY_PAGE.test(pathname)) return null;
+  if (!update || isBusyPage(pathname)) return null;
 
   const apply = async () => {
     setBusy(true);
