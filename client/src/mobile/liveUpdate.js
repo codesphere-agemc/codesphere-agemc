@@ -5,8 +5,8 @@
 //   - at once, if the app has just opened and nobody has touched it yet;
 //   - otherwise when the member leaves the app (the plugin does this).
 // Until then "Update ready" (AppUpdateCard) offers to switch now. On pages where
-// a reload could lose work (BUSY_PAGE, or text typed in a text box) nothing
-// switches until the member goes to another page.
+// a reload could lose work (BUSY_PAGE, or once something is typed or a file is
+// being chosen) nothing switches until the member goes to another page.
 // If a new build doesn't report itself working within 10 s (notifyAppReady),
 // the updater plugin goes back to the last good build by itself.
 import { App } from '@capacitor/app';
@@ -52,7 +52,7 @@ function hold(busy) {
   told.catch(() => { held = null; });
 }
 
-// Call on every page change. Leaving a page also ends a hold for typed text.
+// Call on every page change. Leaving a page also ends a hold for typing or a file.
 export const holdUpdates = (pathname) => hold(isBusyPage(pathname));
 
 // Just opened and not touched yet: switch now. Once per build, so a build that
@@ -129,8 +129,10 @@ export function checkForUpdate({ force = false } = {}) {
 export async function startLiveUpdates() {
   const onTouch = () => { touched = true; };
   ['pointerdown', 'keydown'].forEach((type) => window.addEventListener(type, onTouch, { capture: true, once: true }));
-  // A half-written reply or post waits too, until the member leaves that page.
-  window.addEventListener('input', ({ target }) => { if (target?.matches?.('textarea, [contenteditable]')) hold(true); }, true);
+  // Typing in any box, or choosing a file (Android's file picker puts the app in
+  // the background), waits too, until the member leaves that page.
+  window.addEventListener('input', () => hold(true), true);
+  window.addEventListener('click', ({ target }) => { if (target?.matches?.('input[type="file"]')) hold(true); }, true);
   await CapacitorUpdater.notifyAppReady().catch(() => {});
   checkForUpdate({ force: true });
   // While the app stays open, and each time it comes back.
