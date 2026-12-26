@@ -26,7 +26,7 @@ Android project in `client/android/` only adds what a website can't do.
    app has just opened and hasn't been touched, otherwise when the member leaves
    the app. Until then **Update ready** offers **Update now**. On tests, editors
    and forms (`BUSY_PAGE` in `client/src/mobile/liveUpdate.js`), or
-   with text typed in a text box, it never switches by itself;
+   after typing in any box or choosing a file, it never switches by itself;
    it waits until the member leaves that page. Phones with Data Saver on don't
    download updates. If a new build doesn't start within 10 seconds the updater
    plugin goes back to the previous build by itself.
