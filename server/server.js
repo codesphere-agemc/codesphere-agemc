@@ -86,6 +86,7 @@ const { startNewsScheduler } = require('./utils/newsIngest');
 const { startReverseNotifications } = require('./utils/reverseNotifications');
 const { startDailyNews } = require('./utils/dailyNews');
 const { startDailyPractice } = require('./utils/dailyPractice');
+const { startPracticeReminders } = require('./utils/practiceReminders');
 const { startSectionSpotlight } = require('./utils/sectionSpotlight');
 
 app.use('/api/auth', authRoutes);
@@ -151,6 +152,8 @@ async function startServer() {
     startProjectSync();
     // Daily practice email (aptitude, bug, project, coding problem), 8 AM IST, live server only (DAILY_PRACTICE_EMAIL=off, DAILY_PRACTICE_HOUR=0-23).
     startDailyPractice();
+    // App notifications: aptitude challenge at 9 AM, daily bug at 6 PM IST, live server only (DAILY_PRACTICE_NOTIFICATIONS=off).
+    startPracticeReminders();
     // Weekly section spotlight email, a different section each week (SECTION_SPOTLIGHT=off, SPOTLIGHT_DAY, SPOTLIGHT_HOUR).
     startSectionSpotlight();
 

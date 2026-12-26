@@ -219,6 +219,8 @@ const userSchema = new mongoose.Schema(
     raceEmailsOptOut: { type: Boolean, default: false },
     // Daily practice email (utils/dailyPractice.js): on unless turned off.
     practiceEmailsOptOut: { type: Boolean, default: false },
+    // Last time the Android app was used or checked for notifications (kept to about 12 hours).
+    appSeenAt: Date,
     // Notification types the student has muted (see utils/notify.js).
     mutedNotifications: {
       type: [String],

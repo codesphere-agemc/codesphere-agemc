@@ -1,5 +1,16 @@
 const { findAccountById } = require('../utils/accounts');
 const { verifyToken, isOutdated } = require('../utils/tokens');
+const User = require('../models/User');
+
+const APP_SEEN_MS = 12 * 60 * 60 * 1000;
+
+// Remember who uses the Android app (daily reminders go only to them). Not
+// awaited: the request shouldn't wait for it.
+function noteAppUse(decoded, user) {
+  if (!decoded.app || user.role !== 'user' || Date.now() - (user.appSeenAt?.getTime() || 0) < APP_SEEN_MS) return;
+  User.updateOne({ _id: user._id }, { $set: { appSeenAt: new Date() } }, { timestamps: false })
+    .catch((error) => console.error('App use error:', error.message));
+}
 
 async function protect(req, res, next) {
   try {
@@ -21,6 +32,7 @@ async function protect(req, res, next) {
 
     req.auth = decoded;
     req.user = user;
+    noteAppUse(decoded, user);
     next();
   } catch {
     return res.status(401).json({
