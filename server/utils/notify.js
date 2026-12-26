@@ -4,7 +4,7 @@ const { pushToUser } = require('./realtime');
 const { pushToUsers } = require('./push');
 
 // Notification types a student can mute (see User.mutedNotifications).
-const MUTABLE_TYPES = ['announcement', 'forum-reply', 'forum-mention', 'reverse-new', 'news-digest', 'news-daily'];
+const MUTABLE_TYPES = ['announcement', 'forum-reply', 'forum-mention', 'reverse-new', 'news-digest', 'news-daily', 'aptitude-daily', 'bug-daily'];
 
 /**
  * Create notifications for one or more users. Never throws: a failed
