@@ -1,8 +1,9 @@
 // Live updates: new website builds reach the app without a new APK.
 // Every website deploy publishes /app-bundle/latest.json and a zip of the app
 // copy (scripts/build-app.mjs). The app downloads a newer zip in the
-// background, checks its SHA-256, and switches to it on the next start, or
-// when it comes back after a while in the background. If a new build doesn't
+// background, checks its SHA-256, and shows "Update ready" (AppUpdateCard).
+// Without a tap it switches on the next start, or when it comes back after a
+// while in the background. If a new build doesn't
 // report itself working within 10 s (notifyAppReady), the updater plugin goes
 // back to the last good build by itself.
 import { App } from '@capacitor/app';
@@ -17,6 +18,18 @@ let checking = null;
 let lastCheck = 0;
 let pendingId = null;
 let hiddenAt = 0;
+let ready = null; // { id, build } once a newer build is downloaded
+const readyListeners = new Set();
+
+// Calls back with the downloaded build, now or as soon as there is one.
+export function onUpdateReady(listener) {
+  readyListeners.add(listener);
+  if (ready) listener(ready);
+  return () => { readyListeners.delete(listener); };
+}
+
+// Switch to the downloaded build now. The app reloads on the same page.
+export const applyUpdate = (id) => CapacitorUpdater.set({ id });
 
 async function json(url) {
   const controller = new AbortController();
@@ -60,6 +73,8 @@ async function check() {
   }
   await CapacitorUpdater.next({ id: bundle.id }); // used on the next start
   pendingId = bundle.id;
+  ready = { id: bundle.id, build: latest.build };
+  readyListeners.forEach((listener) => listener(ready));
   return latest.build;
 }
 
