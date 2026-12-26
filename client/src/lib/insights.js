@@ -20,6 +20,8 @@ export const JOBS = {
   hackathons: 'Collect hackathons',
   projects: 'Refresh project details from GitHub',
   'daily-practice': 'Daily practice email',
+  'aptitude-daily': 'Aptitude reminder in the app',
+  'bug-daily': 'Daily bug reminder in the app',
   'section-spotlight': 'Weekly spotlight email',
 };
 

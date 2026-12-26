@@ -95,6 +95,10 @@ A sign-in in the app lasts 90 days and is renewed whenever the app is used
 (`server/utils/tokens.js`). The password is never saved by the app. Changing it
 signs out every device.
 
+Members who used the app in the last 14 days get two daily reminders, unless they
+have already done it: the aptitude challenge at 9 AM and the daily bug at 6 PM
+(`server/utils/practiceReminders.js`). Each can be turned off in the bell's settings.
+
 ### Firebase (optional: instant notifications)
 
 Only needed if notifications must arrive within seconds while the app is closed.

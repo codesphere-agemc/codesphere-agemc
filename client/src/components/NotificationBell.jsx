@@ -22,6 +22,8 @@ const TYPE_ICONS = {
   'reverse-new': 'bi-arrow-repeat',
   'news-digest': 'bi-newspaper',
   'news-daily': 'bi-lightning-charge',
+  'aptitude-daily': 'bi-calculator',
+  'bug-daily': 'bi-bug',
   hackathon: 'bi-trophy',
   'host-review': 'bi-megaphone',
   project: 'bi-rocket-takeoff',
@@ -36,6 +38,8 @@ const MUTE_LABELS = {
   'reverse-new': 'New Reverse Coding challenges',
   'news-digest': 'New Tech Brief editions',
   'news-daily': 'Daily "Today in Tech" (8 AM)',
+  'aptitude-daily': 'Daily aptitude reminder in the app (9 AM)',
+  'bug-daily': 'Daily bug reminder in the app (6 PM)',
 };
 
 // Live updates arrive over SSE; polling is only a slow safety net.
