@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 import { WORKSPACE, TOOLS } from '../lib/adminNav';
 import '../css/Admin.css';
 import { isAdminUser } from '../lib/roles';

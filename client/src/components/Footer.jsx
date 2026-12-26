@@ -1,7 +1,7 @@
 
 
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo-dark.png';
+import logo from '../assets/logo-dark.webp';
 import '../css/Footer.css';
 import { FestiveGreeting } from './Festive';
 
