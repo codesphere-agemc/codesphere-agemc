@@ -22,8 +22,10 @@ Android project in `client/android/` only adds what a website can't do.
 1. **Website changes (most changes)**: every Vercel deploy publishes
    `/app-bundle/latest.json` and a zip of the app copy. The app checks when it
    opens (and at most every 30 minutes), downloads in the background, checks
-   the SHA-256 and switches on the next start, or when it comes back after
-   10+ minutes away. If a new build doesn't start within 10 seconds the
+   the SHA-256 and shows **Update ready**. **Update now** switches at once;
+   otherwise it switches on the next start, or when it comes back after 10+
+   minutes away. The pop-up stays hidden on tests, editors and forms
+   (`BUSY_PAGE` in `client/src/mobile/AppUpdateCard.jsx`). If a new build doesn't start within 10 seconds the
    updater plugin goes back to the previous build by itself.
 2. **Native changes** (a new Capacitor plugin, permissions, icon, Capacitor or
    Android upgrade): need a new APK. Members see **Update available** in the
