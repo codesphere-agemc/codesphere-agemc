@@ -77,7 +77,7 @@ export default function SeasonRace() {
             <p className="sr-note">
               <i className="bi bi-graph-up-arrow" aria-hidden="true" />
               Rewards go by performance: every XP you earn in the half counts. Fix bugs, solve challenges,
-              practise aptitude, build projects and contribute on GitHub.
+              practise   aptitude, build projects and contribute on GitHub.
             </p>
 
             <div className="sr-actions">
