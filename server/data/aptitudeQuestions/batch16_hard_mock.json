@@ -1,0 +1,393 @@
+[
+  {
+    "code": "HM1-01",
+    "statement": "A, B, and C can complete a piece of work in 20, 24, and 30 days respectively. All three start working together, but after 4 days A leaves. B leaves 6 days before the completion of the work. C completes the remaining work alone. In how many total days was the work completed?",
+    "category": "quantitative",
+    "topic": "time-and-work",
+    "difficulty": "hard",
+    "options": [
+      "12 days",
+      "14 days",
+      "15 days",
+      "16 days"
+    ],
+    "answer": 1,
+    "explanation": "Let total work = LCM(20, 24, 30) = 120 units.\nEfficiency: A = 6 units/day, B = 5 units/day, C = 4 units/day.\nLet total time = T days.\nA works for 4 days → 4 × 6 = 24 units.\nB works for (T - 6) days → 5(T - 6) units.\nC works for T days → 4T units.\nTotal work: 24 + 5(T - 6) + 4T = 120\n⇒ 24 + 5T - 30 + 4T = 120\n⇒ 9T - 6 = 120\n⇒ 9T = 126 ⇒ T = 14 days.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "(120+30-24)/9"
+  },
+  {
+    "code": "HM1-02",
+    "statement": "How many 5-digit numbers divisible by 4 can be formed using the digits 0, 1, 2, 3, 4, 5 without repetition?",
+    "category": "quantitative",
+    "topic": "permutation-and-combination",
+    "difficulty": "hard",
+    "options": [
+      "144",
+      "168",
+      "192",
+      "216"
+    ],
+    "answer": 0,
+    "explanation": "A number is divisible by 4 when its last two digits are. From 0 to 5 without repetition, the possible endings are 04, 12, 20, 24, 32, 40 and 52.\nEndings with 0 (04, 20, 40): the first three places are filled from the 4 remaining digits in 4 × 3 × 2 = 24 ways, giving 3 × 24 = 72.\nEndings without 0 (12, 24, 32, 52): the first digit cannot be 0, so there are 3 × 3 × 2 = 18 ways, giving 4 × 18 = 72.\nTotal = 72 + 72 = 144.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "(()=>{let c=0;for(let i=10000;i<100000;i+=4){const s=String(i);if(/^[0-5]+$/.test(s)&&new Set(s).size===5)c++;}return c;})()"
+  },
+  {
+    "code": "HM1-03",
+    "statement": "A dishonest dealer marks up his goods by 40% above cost price and gives a discount of 15%. Additionally, while selling, he uses a faulty balance that weighs 850 grams instead of 1,000 grams. What is his net profit percentage?",
+    "category": "quantitative",
+    "topic": "profit-and-loss",
+    "difficulty": "hard",
+    "options": [
+      "35%",
+      "40%",
+      "42.5%",
+      "45%"
+    ],
+    "answer": 1,
+    "explanation": "Let CP of 1,000g = Rs. 100.\nMarked Price (MP) = 100 × 1.40 = Rs. 140.\nSelling Price (SP) after 15% discount = 140 × 0.85 = Rs. 119.\nHowever, he only gives 850g for Rs. 119.\nActual CP of 850g = Rs. 85.\nNet Profit = 119 - 85 = Rs. 34.\nProfit % = (34 / 85) × 100 = (2 / 5) × 100 = 40%.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "(140*0.85-85)/85*100"
+  },
+  {
+    "code": "HM1-04",
+    "statement": "Two bags A and B contain 4 red, 5 black balls and 5 red, 4 black balls respectively. One ball is drawn at random from bag A and transferred to bag B. Then a ball is drawn from bag B and found to be red. What is the probability that the transferred ball was black?",
+    "category": "quantitative",
+    "topic": "probability",
+    "difficulty": "hard",
+    "options": [
+      "25/49",
+      "20/49",
+      "24/49",
+      "5/9"
+    ],
+    "answer": 0,
+    "explanation": "Using Bayes' Theorem:\nLet E1 = Red ball transferred (P(E1) = 4/9).\nLet E2 = Black ball transferred (P(E2) = 5/9).\nLet R = Red ball drawn from Bag B (now having 10 balls).\nP(R | E1) = 6/10.\nP(R | E2) = 5/10.\nP(E2 | R) = [P(E2) × P(R | E2)] / [P(E1) × P(R | E1) + P(E2) × P(R | E2)]\n= [(5/9) × (5/10)] / [(4/9) × (6/10) + (5/9) × (5/10)]\n= 25 / (24 + 25) = 25/49.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  },
+  {
+    "code": "HM1-05",
+    "statement": "Two trains start simultaneously from stations P and Q towards each other at speeds of 54 km/hr and 72 km/hr respectively. When they meet, it is found that one train has traveled 60 km more than the other. What is the distance between P and Q?",
+    "category": "quantitative",
+    "topic": "trains",
+    "difficulty": "hard",
+    "options": [
+      "360 km",
+      "420 km",
+      "480 km",
+      "540 km"
+    ],
+    "answer": 1,
+    "explanation": "Difference in speeds = 72 - 54 = 18 km/hr.\nSince the faster train covers 60 km more, time taken to meet = 60 / 18 = 10/3 hours.\nRelative speed (moving towards each other) = 54 + 72 = 126 km/hr.\nTotal distance = 126 × (10/3) = 42 × 10 = 420 km.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "(54+72)*60/(72-54)"
+  },
+  {
+    "code": "HM1-06",
+    "statement": "What is the remainder when (17²³ + 29²³) is divided by 23?",
+    "category": "quantitative",
+    "topic": "number-system",
+    "difficulty": "hard",
+    "options": [
+      "0",
+      "1",
+      "17",
+      "22"
+    ],
+    "answer": 0,
+    "explanation": "aⁿ + bⁿ is always divisible by (a + b) when n is odd.\nHere n = 23 is odd, so 17²³ + 29²³ is divisible by 17 + 29 = 46.\n46 = 2 × 23, so the expression is also divisible by 23 and the remainder is 0.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "Number((17n**23n+29n**23n)%23n)"
+  },
+  {
+    "code": "HM1-07",
+    "statement": "A vessel contains 80 liters of pure milk. 8 liters of milk is taken out and replaced with water. This process is repeated two more times. What is the ratio of milk to water in the final mixture?",
+    "category": "quantitative",
+    "topic": "mixtures-and-alligation",
+    "difficulty": "hard",
+    "options": [
+      "729 : 271",
+      "729 : 1000",
+      "81 : 19",
+      "6561 : 3439"
+    ],
+    "answer": 0,
+    "explanation": "Initial milk = 80 L. Fraction removed each time = 8/80 = 1/10.\nTotal operations = 1 + 2 = 3.\nFinal milk = 80 × (1 - 1/10)³ = 80 × (9/10)³ = 80 × (729/1000) = 58.32 L.\nFinal water = 80 - 58.32 = 21.68 L.\nRatio of milk to water = 58.32 : 21.68 = 5832 : 2168.\nDividing both by 8 → 729 : 271.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  },
+  {
+    "code": "HM1-08",
+    "statement": "The difference between compound interest (compounded half-yearly) and simple interest on a certain sum at 10% per annum for 1.5 years is Rs. 152.50. Find the principal sum.",
+    "category": "quantitative",
+    "topic": "compound-interest",
+    "difficulty": "hard",
+    "options": [
+      "Rs. 16,000",
+      "Rs. 20,000",
+      "Rs. 24,000",
+      "Rs. 25,000"
+    ],
+    "answer": 1,
+    "explanation": "Rate per half-year = 10% / 2 = 5%. Number of half-years (n) = 3.\nEffective CI rate for 3 periods at 5% = (1.05)³ - 1 = 1.157625 - 1 = 15.7625%.\nEffective SI rate for 1.5 years at 10% = 15%.\nDifference in percentage = 15.7625% - 15% = 0.7625%.\nGiven 0.7625% of P = 152.50\n⇒ P = (152.50 × 100) / 0.7625 = 15250 / 0.7625 = Rs. 20,000.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "152.5/(1.05**3-1-0.15)"
+  },
+  {
+    "code": "HM1-09",
+    "statement": "Pipe A can fill a tank in 12 hours and Pipe B can fill it in 15 hours. Pipe C can empty the full tank in 10 hours. Pipes A and B are opened together for 4 hours, and then Pipe C is also opened. How much more time will it take to fill the tank completely?",
+    "category": "quantitative",
+    "topic": "pipes-and-cisterns",
+    "difficulty": "hard",
+    "options": [
+      "8 hours",
+      "16 hours",
+      "18 hours",
+      "20 hours"
+    ],
+    "answer": 0,
+    "explanation": "Let the tank hold 60 units (LCM of 12, 15 and 10).\nA fills 5 units/hr, B fills 4 units/hr and C empties 6 units/hr.\nIn the first 4 hours, A and B fill 4 × 9 = 36 units, leaving 24 units.\nWith all three open, the net rate is 5 + 4 − 6 = 3 units/hr.\nMore time needed = 24 ÷ 3 = 8 hours.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "(60-4*9)/3"
+  },
+  {
+    "code": "HM1-10",
+    "statement": "If log₂(x) + log₄(x) + log₁₆(x) = 21/4, what is the value of x?",
+    "category": "quantitative",
+    "topic": "algebra",
+    "difficulty": "hard",
+    "options": [
+      "4",
+      "8",
+      "16",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "Convert every logarithm to base 2: log₄(x) = ½ log₂(x) and log₁₆(x) = ¼ log₂(x).\nSo log₂(x) × (1 + ½ + ¼) = 21/4, which gives log₂(x) × 7/4 = 21/4.\nlog₂(x) = 3, so x = 2³ = 8.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "2**((21/4)/(1+1/2+1/4))"
+  },
+  {
+    "code": "HM1-11",
+    "statement": "Eight executives P, Q, R, S, T, U, V, and W are sitting around a circular table facing the center. P sits third to the right of W. Only two people sit between P and S. T sits second to the left of Q, who is not an immediate neighbor of W. U sits opposite to R, who is an immediate neighbor of W. Who sits third to the left of V?",
+    "category": "logical",
+    "topic": "seating-arrangement",
+    "difficulty": "hard",
+    "options": [
+      "P",
+      "Q",
+      "S",
+      "U"
+    ],
+    "answer": 1,
+    "explanation": "Number the seats 1 to 8 clockwise, with W at 1. Facing the centre, left is clockwise and right is anticlockwise.\nP is third to the right of W, so P is at 6.\nR is next to W (seat 2 or 8) with U opposite. If R were at 2, U would be at 6, which is taken by P. So R is at 8 and U is at 4.\nTwo people sit between P and S, so S is at 3 (the other choice is W's seat).\nSeats 2, 5 and 7 are left for Q, T and V. Q is not next to W, so Q is not at 2. If Q were at 7, T (second to its left) would be at W's seat. So Q is at 5, T is at 7 and V is at 2.\nClockwise: W, V, S, U, Q, P, T, R. Third to the left of V is Q.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  },
+  {
+    "code": "HM1-12",
+    "statement": "Statements:\n1. Only a few routers are switches.\n2. No switch is a firewall.\n3. All firewalls are gateways.\n\nConclusions:\nI. Some routers are definitely not firewalls.\nII. All gateways being routers is a possibility.",
+    "category": "logical",
+    "topic": "syllogism",
+    "difficulty": "hard",
+    "options": [
+      "Only Conclusion I follows",
+      "Only Conclusion II follows",
+      "Both Conclusions I and II follow",
+      "Neither Conclusion I nor II follows"
+    ],
+    "answer": 2,
+    "explanation": "'Only a few routers are switches' means Some routers are switches AND Some routers are not switches.\nSince some routers are switches, and no switch is a firewall, that overlapping portion of routers can never be firewalls → Conclusion I follows.\nThere is no negative restriction preventing the entire circle of Gateways (including Firewalls) from sitting inside the non-switch portion of Routers → Conclusion II follows.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  },
+  {
+    "code": "HM1-13",
+    "statement": "If 'A @ B' means A is the father of B; 'A # B' means A is the sister of B; 'A $ B' means A is the mother of B; and 'A % B' means A is the brother of B, then how is M related to T in the expression: 'M # N @ P % Q $ T'?",
+    "category": "logical",
+    "topic": "blood-relations",
+    "difficulty": "hard",
+    "options": [
+      "Maternal Grandmother",
+      "Paternal Great-Aunt",
+      "Maternal Great-Aunt",
+      "Aunt"
+    ],
+    "answer": 2,
+    "explanation": "Decode from right to left:\nQ $ T → Q is the mother of T.\nP % Q → P is the brother of Q (so P is T's maternal uncle).\nN @ P → N is the father of P (so N is Q's father, hence T's maternal grandfather).\nM # N → M is the sister of N.\nThe sister of T's maternal grandfather is T's Maternal Great-Aunt.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  },
+  {
+    "code": "HM1-14",
+    "statement": "Find the missing term in the series: 7, 11, 27, 63, 127, ?",
+    "category": "logical",
+    "topic": "number-series",
+    "difficulty": "hard",
+    "options": [
+      "217",
+      "227",
+      "243",
+      "255"
+    ],
+    "answer": 1,
+    "explanation": "Check the differences between consecutive terms:\n11 - 7 = 4 (2²)\n27 - 11 = 16 (4²)\n63 - 27 = 36 (6²)\n127 - 63 = 64 (8²)\nThe pattern adds squares of consecutive even numbers: +2², +4², +6², +8².\nNext difference = +10² = +100.\nMissing term = 127 + 100 = 227.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "127+10**2"
+  },
+  {
+    "code": "HM1-15",
+    "statement": "Question: What is the two-digit positive integer X?\nStatement I: The sum of the digits of X is 11, and the number formed by reversing its digits is 27 more than X.\nStatement II: The product of the digits of X is 28, and the tens digit is smaller than the units digit.",
+    "category": "logical",
+    "topic": "data-sufficiency",
+    "difficulty": "hard",
+    "options": [
+      "Statement I alone is sufficient, while Statement II alone is not.",
+      "Statement II alone is sufficient, while Statement I alone is not.",
+      "Either Statement I alone or Statement II alone is sufficient.",
+      "Both Statements I and II together are necessary."
+    ],
+    "answer": 2,
+    "explanation": "Let X = 10a + b.\nFrom Statement I: a + b = 11 and (10b + a) - (10a + b) = 27 ⇒ 9(b - a) = 27 ⇒ b - a = 3.\nSolving a + b = 11 and b - a = 3 gives b = 7, a = 4 → X = 47 (Unique). Sufficient.\nFrom Statement II: a × b = 28 with a < b. Factor pairs of 28 with single digits: (4, 7) only. Since a < b, a = 4 and b = 7 → X = 47 (Unique). Sufficient.\nThus, either statement alone is sufficient.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  },
+  {
+    "code": "HM1-16",
+    "statement": "In a tech firm, the ratio of male to female employees in 2024 was 5 : 3. In 2025, the number of male employees increased by 20% and female employees increased by 40%. If the total number of employees in 2025 became 1,020, what was the number of female employees in 2024?",
+    "category": "data-interpretation",
+    "topic": "caselet-based-questions",
+    "difficulty": "hard",
+    "options": [
+      "250",
+      "300",
+      "350",
+      "400"
+    ],
+    "answer": 1,
+    "explanation": "Let males in 2024 = 5x and females in 2024 = 3x.\nIn 2025:\nMales = 5x × 1.20 = 6x.\nFemales = 3x × 1.40 = 4.2x.\nTotal in 2025 = 6x + 4.2x = 10.2x.\nGiven 10.2x = 1,020 ⇒ x = 100.\nFemales in 2024 = 3x = 3 × 100 = 300.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "3*1020/(5*1.2+3*1.4)"
+  },
+  {
+    "code": "HM1-17",
+    "statement": "A startup's total revenue across four quarters Q1, Q2, Q3, and Q4 had an average of Rs. 45 lakhs per quarter. The average revenue of Q1 and Q2 was Rs. 38 lakhs, while the average of Q2, Q3, and Q4 was Rs. 48 lakhs. What was the revenue in Q2?",
+    "category": "data-interpretation",
+    "topic": "caselet-based-questions",
+    "difficulty": "hard",
+    "options": [
+      "Rs. 36 lakhs",
+      "Rs. 40 lakhs",
+      "Rs. 42 lakhs",
+      "Rs. 44 lakhs"
+    ],
+    "answer": 1,
+    "explanation": "Total of Q1 + Q2 + Q3 + Q4 = 45 × 4 = 180 lakhs.\nTotal of Q1 + Q2 = 38 × 2 = 76 lakhs.\nTotal of Q2 + Q3 + Q4 = 48 × 3 = 144 lakhs.\nAdding the last two equations: (Q1 + Q2 + Q3 + Q4) + Q2 = 76 + 144 = 220 lakhs.\nSubstitute total of all 4 quarters: 180 + Q2 = 220 ⇒ Q2 = 40 lakhs.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ],
+    "verify": "38*2+48*3-45*4"
+  },
+  {
+    "code": "HM1-18",
+    "statement": "Passage: Cloud providers have reduced per-gigabyte storage costs by 40% over the past three years. Nevertheless, enterprise spending on cloud infrastructure has risen by 65% during the same period.\nWhich of the following, if true, best resolves the apparent paradox?",
+    "category": "verbal",
+    "topic": "reading-comprehension",
+    "difficulty": "hard",
+    "options": [
+      "Several legacy enterprises migrated their on-premise databases back to local servers last year.",
+      "The volume of unstructured AI training data generated and stored by enterprises grew more than threefold.",
+      "Competitors entered the cloud market, forcing major providers to offer introductory discounts.",
+      "Enterprise IT budgets were audited more strictly than in previous years."
+    ],
+    "answer": 1,
+    "explanation": "If unit cost drops by 40% (to 0.6x) while total spending rises by 65% (to 1.65x), total consumption volume must have increased by 1.65 / 0.6 = 2.75 times (nearly threefold). A more than threefold rise in stored data explains why total expenditure increased despite lower unit prices.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  },
+  {
+    "code": "HM1-19",
+    "statement": "Despite the committee's initial ________ regarding the feasibility of the decentralized architecture, the prototype's low-latency benchmarks quickly ________ their doubts.",
+    "category": "verbal",
+    "topic": "sentence-completion",
+    "difficulty": "hard",
+    "options": [
+      "enthusiasm ... exacerbated",
+      "skepticism ... allayed",
+      "trepidation ... corroborated",
+      "apathy ... vindicated"
+    ],
+    "answer": 1,
+    "explanation": "'Despite' signals a contrast between the committee's initial doubt ('skepticism') and the positive result of the prototype reducing or calming ('allayed') those doubts.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  },
+  {
+    "code": "HM1-20",
+    "statement": "Rearrange the following four sentences (P, Q, R, S) to form a coherent paragraph:\nP: Consequently, models trained exclusively on curated benchmarks often fail under real-world distribution shifts.\nQ: Traditional machine learning evaluation assumes that training and test data are drawn from the same underlying distribution.\nR: To bridge this gap, engineers increasingly deploy continuous adversarial testing in production.\nS: In dynamic environments, however, user behavior and input noise evolve continuously.",
+    "category": "verbal",
+    "topic": "para-jumbles",
+    "difficulty": "hard",
+    "options": [
+      "Q S P R",
+      "S Q P R",
+      "Q P S R",
+      "P Q S R"
+    ],
+    "answer": 0,
+    "explanation": "Q introduces the foundational assumption of traditional ML evaluation. S introduces the real-world contrast ('however'). P states the direct consequence ('Consequently') of S contradicting Q. R concludes with the engineering solution ('To bridge this gap'). Sequence: Q-S-P-R.",
+    "estimatedSeconds": 90,
+    "tags": [
+      "hard-mock"
+    ]
+  }
+]
