@@ -29,6 +29,7 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+animation.mp4
 
 # Aptitude source material (copyrighted PDFs and the raw 100k question dump; not for the repo)
 docs/aptitude/
