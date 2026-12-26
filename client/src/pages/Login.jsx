@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { returnPath } from '../lib/returnTo';
 import { useNotice } from '../context/NoticeContext';
 import { useSeo } from '../lib/seo';
+import SnowLedge from '../components/SnowLedge';
 
 export default function Login() {
   useSeo({ title: 'Sign In', path: '/login', noindex: true });
@@ -54,6 +55,7 @@ export default function Login() {
   return (
     <main className="auth-page">
       <form className="auth-card" onSubmit={handleSubmit}>
+        <SnowLedge />
         <Link to="/" className="auth-brand">
           Code<span>Sphere</span>
         </Link>

@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import '../css/Register.css';
 import { useSeo } from '../lib/seo';
+import SnowLedge from '../components/SnowLedge';
 
 export default function ResetPassword() {
   useSeo({ title: 'Reset Password', path: '/reset-password', noindex: true });
@@ -183,6 +184,7 @@ export default function ResetPassword() {
               : handleResetPassword
         }
       >
+        <SnowLedge />
         <Link to="/" className="auth-brand">
           Code<span>Sphere</span>
         </Link>

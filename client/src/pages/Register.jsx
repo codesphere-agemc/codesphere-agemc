@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import '../css/Register.css';
 import { useSeo } from '../lib/seo';
+import SnowLedge from '../components/SnowLedge';
 
 const DEFAULT_COLLEGE = 'ALIPURDUAR GOVERNMENT ENGINEERING AND MANAGEMENT COLLEGE';
 
@@ -208,6 +209,7 @@ export default function Register() {
               : handleRegister
         }
       >
+        <SnowLedge />
         <Link to="/" className="auth-brand">
           Code<span>Sphere</span>
         </Link>
