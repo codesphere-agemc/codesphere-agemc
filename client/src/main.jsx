@@ -10,10 +10,13 @@ import './css/winter.css'
 import './css/WinterTheme.css'
 import './css/WinterHero.css'
 import App from './App.jsx'
+import { isApp } from './lib/platform'
+import { beforeSend } from './lib/webAnalytics'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
-    <Analytics />
+    {/* Website only: Vercel's script isn't part of the Android app. */}
+    {!isApp() && <Analytics beforeSend={beforeSend} />}
   </StrictMode>,
 )
