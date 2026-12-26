@@ -358,5 +358,41 @@
    "TC-PO-033",
    "TC-OS-012"
   ]
+ },
+ {
+  "slug": "hard-aptitude-mock-set-1",
+  "title": "Hard Aptitude Mock Test: Set 1",
+  "description": "20 hard questions in 30 minutes, the same paper for everyone: 10 quantitative, 5 logical reasoning, 2 data interpretation and 3 verbal. 0.25 negative marking.",
+  "kind": "mixed",
+  "track": "general",
+  "order": 120,
+  "durationMinutes": 30,
+  "marksPerQuestion": 1,
+  "negativeMarks": 0.25,
+  "shuffleQuestions": false,
+  "shuffleOptions": false,
+  "maxAttempts": 2,
+  "questionCodes": [
+   "HM1-01",
+   "HM1-02",
+   "HM1-03",
+   "HM1-04",
+   "HM1-05",
+   "HM1-06",
+   "HM1-07",
+   "HM1-08",
+   "HM1-09",
+   "HM1-10",
+   "HM1-11",
+   "HM1-12",
+   "HM1-13",
+   "HM1-14",
+   "HM1-15",
+   "HM1-16",
+   "HM1-17",
+   "HM1-18",
+   "HM1-19",
+   "HM1-20"
+  ]
  }
 ]
