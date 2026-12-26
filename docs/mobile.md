@@ -21,12 +21,15 @@ Android project in `client/android/` only adds what a website can't do.
 
 1. **Website changes (most changes)**: every Vercel deploy publishes
    `/app-bundle/latest.json` and a zip of the app copy. The app checks when it
-   opens (and at most every 30 minutes), downloads in the background, checks
-   the SHA-256 and shows **Update ready**. **Update now** switches at once;
-   otherwise it switches on the next start, or when it comes back after 10+
-   minutes away. The pop-up stays hidden on tests, editors and forms
-   (`BUSY_PAGE` in `client/src/mobile/AppUpdateCard.jsx`). If a new build doesn't start within 10 seconds the
-   updater plugin goes back to the previous build by itself.
+   opens, when it comes back, and every 10 minutes while open. It downloads in the
+   background, checks the SHA-256 and switches **without a tap**: at once if the
+   app has just opened and hasn't been touched, otherwise when the member leaves
+   the app. Until then **Update ready** offers **Update now**. On tests, editors
+   and forms (`BUSY_PAGE` in `client/src/mobile/liveUpdate.js`), or
+   with text typed in a text box, it never switches by itself;
+   it waits until the member leaves that page. Phones with Data Saver on don't
+   download updates. If a new build doesn't start within 10 seconds the updater
+   plugin goes back to the previous build by itself.
 2. **Native changes** (a new Capacitor plugin, permissions, icon, Capacitor or
    Android upgrade): need a new APK. Members see **Update available** in the
    app and get a push notification; Update opens the APK in the browser and
@@ -42,19 +45,22 @@ everyone onto the new APK, set `APP_MIN_VERSION_CODE` on the server.
 
 ## Releasing a new APK
 
-1. In `client/app-native.json`: `versionCode` + 1 (always; never reuse one)
-   and a new `versionName` (e.g. `1.1.0`). Merge to `main`.
-2. Tag the merge commit with the release notes as the message:
-   ```
-   git tag -a app-v1.1.0 -m "What's new: faster start, offline banner, bug fixes"
-   git push origin app-v1.1.0
-   ```
-3. `Android release` builds, signs and publishes `CodeSphere.apk` and
-   `android.json` on GitHub Releases, then calls `POST /api/app/released` so
-   every phone gets one notification. The /app page and the app's update card
-   pick it up within 10 minutes.
+1. In `client/app-native.json`: `versionCode` + 1 (always; never reuse one),
+   a new `versionName` (e.g. `1.1.0`) and `releaseNotes` (members read them in
+   the app).
+2. Merge to `main`. `Android release` sees a version without a release, then
+   builds, signs and publishes `CodeSphere.apk` and `android.json` on GitHub
+   Releases with the tag `app-v1.1.0`.
+3. With the `APP_RELEASE_SECRET` secret set, it also calls
+   `POST /api/app/released` so every phone gets one notification. The /app page
+   and the app's update card pick it up within 10 minutes either way.
 
-The tag must be `app-v` + `versionName`, or the workflow stops.
+Android doesn't let an app install an APK silently: members tap **Update** and
+confirm. A change to native code without a new version in `app-native.json`
+releases nothing.
+
+Pushing an annotated `app-v*` tag by hand still works (its message becomes the
+release notes). The tag must be `app-v` + `versionName`, or the workflow stops.
 
 **Launch day:** /app says "Coming soon" and shows no download, even after a release,
 until `APP_COMING_SOON` in `client/src/lib/appStatus.js` is set to `false`.
