@@ -6,7 +6,7 @@
 // only shows up as [member].
 const OWN_PAGES = {
   user: ['overview', 'milestone', 'me', 'activities', 'results', 'discover', 'projects', 'skills', 'badges', 'settings'],
-  admin: ['forum', 'reverse-coding', 'materials', 'review', 'recruitments', 'analytics', 'site-versions', 'aptitude', 'results', 'projects', 'hackathons', 'news'],
+  admin: ['forum', 'reverse-coding', 'materials', 'review', 'recruitments', 'analytics', 'site-versions', 'aptitude', 'results', 'projects', 'hackathons', 'news', 'new-year'],
 };
 
 export function cleanPageUrl(href) {

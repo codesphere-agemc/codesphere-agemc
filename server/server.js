@@ -126,6 +126,7 @@ app.use('/api/push', pushRoutes); // admin: email any item to everyone
 app.use('/api/insights', require('./routes/insightsRoutes')); // visits + admin analytics
 app.use('/api/share', shareRoutes);
 app.use('/api/app', require('./routes/appRoutes')); // Android app: updates and push devices
+app.use('/api/launch', require('./routes/launchRoutes')); // New Year launch (/2027)
 app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
 const PORT = process.env.PORT || 5000;
