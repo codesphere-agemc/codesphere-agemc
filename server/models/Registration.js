@@ -26,6 +26,12 @@ const registrationSchema = new mongoose.Schema(
       default: Date.now,
     },
 
+    // Never registered beforehand: checked in at the door (utils/checkIn.js).
+    walkIn: {
+      type: Boolean,
+      default: false,
+    },
+
     cancelledAt: {
       type: Date,
       default: null,

@@ -11,6 +11,8 @@ import DashboardProfileSidebar from '../components/DashboardProfileSidebar';
 import ProfileBadges from '../components/ProfileBadges';
 import DashboardDiscover from '../components/DashboardDiscover';
 import MyResults from '../components/MyResults';
+import EventCertificates from '../components/EventCertificates';
+import { feedbackPath } from '../lib/eventDay';
 import ProfileAvatar from '../components/ProfileAvatar';
 import MyProjectsSection from '../components/MyProjectsSection';
 import BadgeLeaderboard from '../components/BadgeLeaderboard';
@@ -420,6 +422,11 @@ function EventRegistrationsSection() {
                               <span><i className="bi bi-calendar3" />{formatEventDate(event?.date)}</span>
                               <span><i className={`bi ${event?.mode === 'Online' ? 'bi-camera-video' : 'bi-geo-alt'}`} />{event?.venue || event?.mode || 'Location to be announced'}</span>
                             </div>
+                            {registration.feedbackOpen && (
+                              <Link to={feedbackPath(event._id)} className="dashboard-event-link">
+                                How was it? Give feedback <i className="bi bi-arrow-right" />
+                              </Link>
+                            )}
                             {event?.slug && (
                               <Link to={`/events/${event.slug}`} className="dashboard-event-link">
                                 Event details <i className="bi bi-arrow-up-right" />
@@ -536,7 +543,10 @@ export default function UserDashboard() {
             ) : pathname === '/user/me' ? (
               <ProfileSection view="profile" />
             ) : pathname === '/user/activities' ? (
-              <EventRegistrationsSection />
+              <>
+                <EventRegistrationsSection />
+                <EventCertificates wrap={(list) => <section className="evc-mine"><h2>Your event certificates</h2>{list}</section>} />
+              </>
             ) : pathname === '/user/results' ? (
               <MyResults />
             ) : user?.username &&

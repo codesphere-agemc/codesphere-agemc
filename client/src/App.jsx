@@ -103,6 +103,7 @@ import { useSeo } from './lib/seo';
 import { usePauseOffscreen } from './lib/offscreen';
 import { isAdminUser } from './lib/roles';
 import { isApp } from './lib/platform';
+import { isEventCertificate } from './lib/certificateLink';
 
 // The New Year launch: loaded only by people who open it.
 const Launch2027 = lazy(() => import('./pages/Launch2027'));
@@ -111,6 +112,19 @@ const Certificate = lazy(() => import('./pages/Certificate'));
 const Changelog2026 = lazy(() => import('./pages/Changelog2026'));
 const Capsule = lazy(() => import('./pages/Capsule'));
 const AptitudeRevise = lazy(() => import('./pages/AptitudeRevise'));
+
+// The day of an event: also loaded only when opened.
+const CheckIn = lazy(() => import('./pages/CheckIn'));
+const CheckInScreen = lazy(() => import('./pages/CheckInScreen'));
+const EventCertificate = lazy(() => import('./pages/EventCertificate'));
+const EventFeedback = lazy(() => import('./pages/EventFeedback'));
+const AdminEventAfter = lazy(() => import('./pages/AdminEventAfter'));
+
+// Event certificates have codes that start with EV-; the rest are the hunt's.
+function AnyCertificate() {
+  const { code } = useParams();
+  return isEventCertificate(code) ? <EventCertificate /> : <Certificate />;
+}
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -304,7 +318,7 @@ function AppRoutes() {
       <Route path="/2026" element={<Suspense fallback={null}><Changelog2026 /></Suspense>} />
       <Route path="/capsule" element={<Suspense fallback={null}><Capsule /></Suspense>} />
       <Route path="/hunt" element={<Suspense fallback={null}><Hunt /></Suspense>} />
-      <Route path="/certificate/:code" element={<Suspense fallback={null}><Certificate /></Suspense>} />
+      <Route path="/certificate/:code" element={<Suspense fallback={null}><AnyCertificate /></Suspense>} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
       <Route path="/admin/aptitude" element={<ProtectedRoute staff="aptitude-editor"><AdminToolLayout><AdminAptitude /></AdminToolLayout></ProtectedRoute>} />
@@ -325,6 +339,12 @@ function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+
+      {/* Checking in at the door: open to guests, who sign in after scanning. */}
+      <Route path="/check-in/:id" element={<Suspense fallback={null}><CheckIn /></Suspense>} />
+      <Route path="/feedback/:id" element={<ProtectedRoute><Suspense fallback={null}><EventFeedback /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/events/:id" element={<ProtectedRoute adminOnly><AdminToolLayout><Suspense fallback={null}><AdminEventAfter /></Suspense></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/admin/events/:id/check-in" element={<ProtectedRoute adminOnly><Suspense fallback={null}><CheckInScreen /></Suspense></ProtectedRoute>} />
 
       <Route path="/events/:slug" element={<ProtectedRoute anyRole><EventDetails /></ProtectedRoute>} />
 
@@ -399,11 +419,11 @@ function AppRoutes() {
 const MobileApp = isApp() ? lazy(() => import('./mobile/MobileApp')) : null;
 
 // Snow and music on every page, except the New Year ones, which have a night sky
-// of their own.
-const NIGHT_PAGE = /^\/(2026|2027|hunt|capsule|certificate\/.+)$/;
+// of their own, and check-in and feedback, where people are in a hurry.
+const PLAIN_PAGE = /^\/(2026|2027|hunt|capsule|certificate\/.+|check-in\/.+|feedback\/.+|admin\/events\/.+\/check-in)$/;
 function SeasonalLayers() {
   const { pathname } = useLocation();
-  if (NIGHT_PAGE.test(pathname)) return null;
+  if (PLAIN_PAGE.test(pathname)) return null;
   return (
     <>
       <WinterSnowfall />

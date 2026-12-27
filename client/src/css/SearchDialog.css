@@ -1,0 +1,30 @@
+/* Search window (components/SearchDialog.jsx). */
+.sd { width: min(680px, calc(100% - 32px)); max-width: none; max-height: none; margin: clamp(16px, 10vh, 110px) auto auto; padding: 0; border: 0; border-radius: 16px; background: #fff; color: #10243a; box-shadow: 0 30px 80px rgba(9, 24, 39, .35); overflow: hidden; }
+.sd::backdrop { background: rgba(9, 24, 39, .55); }
+.sd-panel { display: flex; flex-direction: column; max-height: min(620px, 78dvh); }
+.sd-bar { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 10px 8px 18px; border-bottom: 1px solid rgba(16, 36, 58, .14); }
+.sd-bar .bi { color: #536579; }
+.sd-bar input { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; outline: 0; background: transparent; color: inherit; font-size: 1.15rem; appearance: none; }
+.sd-bar input::placeholder { color: #5f7185; }
+.sd-bar input::-webkit-search-cancel-button { display: none; }
+.sd-bar:focus-within { box-shadow: inset 0 -2px #c83a1a; }
+.sd-bar button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: #536579; font-weight: 700; }
+.sd-bar button:hover { color: #10243a; }
+.sd-bar button:focus-visible { outline: 3px solid #2875a8; }
+
+.sd-results { overflow-y: auto; overscroll-behavior: contain; padding: 8px 8px 14px; }
+.sd-results > p { margin: 0; padding: 16px 12px; color: #536579; overflow-wrap: anywhere; }
+.sd-results h2 { margin: 12px 12px 4px; color: #536579; font-size: .85rem; font-weight: 700; }
+.sd-results ul { margin: 0; padding: 0; list-style: none; }
+.sd-results a { position: relative; display: grid; padding: 9px 40px 9px 12px; border-radius: 10px; color: #10243a; text-decoration: none; }
+.sd-results a :is(strong, span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-results a strong { font-size: 1rem; font-weight: 700; }
+.sd-results a span { color: #536579; font-size: .88rem; }
+.sd-results a .bi { position: absolute; top: 50%; right: 14px; translate: 0 -50%; color: #536579; font-size: .85rem; }
+.sd-results a:is(:hover, :focus) { background: #eaf1f7; }
+.sd-results a:focus-visible { outline: 2px solid #2875a8; outline-offset: -2px; }
+
+@media (max-width: 600px) {
+  .sd { width: 100%; height: 100dvh; margin: 0; border-radius: 0; }
+  .sd-panel { height: 100%; max-height: none; padding-top: env(safe-area-inset-top); }
+}

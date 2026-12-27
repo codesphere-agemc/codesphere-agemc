@@ -20,6 +20,13 @@ const attendanceSchema = new mongoose.Schema(
       required: true,
       default: 'absent',
     },
+    // 'qr': the member scanned the code at the door. 'admin': marked by hand.
+    via: {
+      type: String,
+      enum: ['admin', 'qr'],
+      default: 'admin',
+    },
+
     markedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
@@ -28,6 +35,12 @@ const attendanceSchema = new mongoose.Schema(
     markedAt: {
       type: Date,
       default: Date.now,
+    },
+
+    // Set once this person has been asked for feedback (utils/eventFeedback.js).
+    feedbackAsk: {
+      type: String,
+      default: null,
     },
   },
   { timestamps: true }
