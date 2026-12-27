@@ -1,0 +1,17 @@
+/* The First Commit 2027 certificate (/certificate/:code) and the 3D medal, also
+   on /hunt. Colours and buttons come from Hunt.css. */
+
+.ct-body { width: min(1040px, 100% - 32px); }
+.ct-sheet { display: grid; gap: 16px; min-width: 0; }
+.ct-sheet canvas { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.ct-body .hu-btn[aria-current] { border-color: var(--hu-gold); color: var(--hu-gold); }
+
+.md { display: grid; justify-items: center; gap: 6px; margin: 0; }
+.md canvas { display: block; width: min(400px, 100%); aspect-ratio: 5 / 6; opacity: 0; cursor: grab; touch-action: pan-y; transition: opacity .6s; }
+.md canvas:active { cursor: grabbing; }
+.md.is-ready canvas { opacity: 1; }
+.md figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; color: var(--hu-ink); font-size: 1.1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .md canvas { transition: none; }
+}

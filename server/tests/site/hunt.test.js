@@ -150,6 +150,18 @@ const CLUES = [clue(1), clue(2), clue(3), clue(4), clue(5, { body: 'First piece 
   view = await call('GET', '/hunt', null, 'm0');
   check('hunt page: place, pieces and the first ten', view.data.place > 0 && view.data.days.every((d) => d.piece) && view.data.first.length === 10 && view.data.first[0].name.startsWith('Member'), view.data);
 
+  // ---------- certificates ----------
+  const pages = await Promise.all(players.map((key) => call('GET', '/hunt', null, key)));
+  const winners = pages.map((p, i) => ({ key: players[i], ...p.data })).filter((p) => p.certificate);
+  check('certificate: exactly the first ten, each with its own code', winners.length === 10 && winners.every((w) => w.place <= 10) && new Set(winners.map((w) => w.certificate)).size === 10, winners.length);
+  const winner = winners.find((w) => w.place === 1);
+  const paper = await call('GET', `/hunt/certificate/${winner.certificate.toLowerCase()}`);
+  check('anyone can check it: full name, place and commit', paper.status === 200 && paper.data.name === `Member${winner.key.slice(1)} Das` && paper.data.place === 1 && paper.data.commit === winner.days.map((d) => d.piece).join(''), paper.data);
+  check('and nothing private', Object.keys(paper.data).sort().join() === 'code,commit,finishedAt,name,place', Object.keys(paper.data));
+  check('a made-up code finds nothing', (await call('GET', '/hunt/certificate/AAAAA-AAAAA')).status === 404 && (await call('GET', '/hunt/certificate/x')).status === 404);
+  const unranked = await call('GET', '/hunt', null, 'staff');
+  check('none for the team or for number 11 on', unranked.data.finishedAt && !unranked.data.certificate && pages.filter((p) => p.data.place > 10).every((p) => p.data.certificate === null));
+
   // ---------- XP and badges elsewhere ----------
   const me = await call('GET', '/badges/me', null, 'm0');
   check('50 XP and the badge on the profile', me.data.stats.xp === 50 && me.data.badges.some((b) => b.id === 'first-commit-2027' && b.earned), me.data.stats?.xp);
@@ -168,6 +180,8 @@ const CLUES = [clue(1), clue(2), clue(3), clue(4), clue(5, { body: 'First piece 
   check('admin sees the finishers for the medals', admin.data.finished.length === 13 && admin.data.finished.filter((f) => f.place && f.place <= 3).every((f) => f.name && f.username), admin.data.finished);
   await call('PUT', '/hunt/admin', { enabled: false }, 'admin');
   check('switched off again', (await call('GET', '/hunt', null, 'm0')).data.open === false);
+  check('certificates still work when it is off', (await call('GET', `/hunt/certificate/${winner.certificate}`)).data.place === 1);
+  check('admin gets the ten certificates to print', admin.data.finished.filter((f) => f.certificate).length === 10 && admin.data.finished.every((f) => Boolean(f.certificate) === Boolean(f.place && f.place <= 10)));
 
   Date.now = realNow;
   server.close();

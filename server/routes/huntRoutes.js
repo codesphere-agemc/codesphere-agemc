@@ -36,6 +36,9 @@ router.post('/open', protect, handle('Could not open the clue.', (req) => hunt.o
 // POST /api/hunt/answer { day, answer }
 router.post('/answer', protect, answerLimiter, handle('Could not check that answer. Try again.', (req) => hunt.answer(req.user, req.body || {}, optionsOf(req))));
 
+// GET /api/hunt/certificate/7KQ2M-9XWTR: open to anyone who has the code.
+router.get('/certificate/:code', handle('Could not load the certificate.', (req) => hunt.certificate(req.params.code)));
+
 // ---------- admin ----------
 
 router.get('/admin', protect, adminOnly, handle('Could not load the hunt.', (req) => hunt.adminView(req.user._id)));
