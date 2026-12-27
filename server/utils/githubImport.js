@@ -6,6 +6,7 @@
 // Optional GITHUB_TOKEN (server-side only) raises the rate limit from 60 to 5000/hour.
 
 const sanitizeHtml = require('sanitize-html');
+const { githubFetch } = require('./githubFetch');
 
 const OWNER = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 const REPO = /^[A-Za-z0-9._-]{1,100}$/;
@@ -51,11 +52,10 @@ function parseGithubUrl(input) {
 
 async function gh(path, { accept = 'application/vnd.github+json', text = false } = {}) {
   const headers = { Accept: accept, 'User-Agent': 'CodeSphere-Project-Hub', 'X-GitHub-Api-Version': '2022-11-28' };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   let response;
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
-      response = await fetch(`https://api.github.com${path}`, { headers, redirect: 'error', signal: AbortSignal.timeout(TIMEOUT) });
+      response = await githubFetch(`https://api.github.com${path}`, { headers, redirect: 'error', timeout: TIMEOUT });
     } catch (cause) {
       const networkError = cause?.cause || cause;
       const reason = networkError?.code || networkError?.message || cause?.message || 'fetch failed';
