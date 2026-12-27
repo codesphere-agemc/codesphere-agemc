@@ -10,7 +10,7 @@
     "check:aptitude": "node scripts/checkAptitude.js",
     "test:projects": "node tests/projects/run.js",
     "test:practice": "node tests/site/dailyPractice.test.js && node tests/app/practiceReminders.test.js",
-    "test:site": "node tests/site/themes.test.js",
+    "test:site": "node tests/site/themes.test.js && node tests/site/launch.test.js",
     "test:insights": "node tests/site/insights.test.js",
     "test:leaderboard": "node tests/leaderboard/season.test.js",
     "test:staff": "node tests/staff/staff.test.js",

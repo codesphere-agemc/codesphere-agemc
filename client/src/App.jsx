@@ -86,6 +86,8 @@ import RecruitmentDetail from './pages/RecruitmentDetail';
 import RecruitmentEditor from './pages/RecruitmentEditor';
 import AdminRecruitments from './pages/AdminRecruitments';
 import AdminSiteVersions from './pages/AdminSiteVersions';
+import AdminNewYear from './pages/AdminNewYear';
+import LaunchBanner from './components/LaunchBanner';
 import AdminAnalytics from './pages/AdminAnalytics';
 import VisitTracker from './components/VisitTracker';
 import Results from './pages/Results';
@@ -100,6 +102,9 @@ import { useSeo } from './lib/seo';
 import { usePauseOffscreen } from './lib/offscreen';
 import { isAdminUser } from './lib/roles';
 import { isApp } from './lib/platform';
+
+// The New Year launch: loaded only by people who open it.
+const Launch2027 = lazy(() => import('./pages/Launch2027'));
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -123,6 +128,7 @@ function HomePage() {
       </main>
 
       <RewardsPopup />
+      <LaunchBanner />
 
       <Footer />
     </>
@@ -286,6 +292,8 @@ function AppRoutes() {
       <Route path="/admin/recruitments" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminRecruitments /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/analytics" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminAnalytics /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/site-versions" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminSiteVersions /></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/admin/new-year" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminNewYear /></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/2027" element={<Suspense fallback={null}><Launch2027 /></Suspense>} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
       <Route path="/admin/aptitude" element={<ProtectedRoute staff="aptitude-editor"><AdminToolLayout><AdminAptitude /></AdminToolLayout></ProtectedRoute>} />
@@ -379,6 +387,21 @@ function AppRoutes() {
 // Never loaded on the website.
 const MobileApp = isApp() ? lazy(() => import('./mobile/MobileApp')) : null;
 
+// Snow and music on every page, except the New Year launch, which has its own
+// sky and sounds.
+function SeasonalLayers() {
+  const { pathname } = useLocation();
+  if (pathname === '/2027') return null;
+  return (
+    <>
+      <WinterSnowfall />
+      <ChristmasMusic />
+      <SnowLayer />
+      <SnowCaps />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -388,12 +411,9 @@ export default function App() {
         {/* Inside AuthProvider: admins may switch to versions that are off for everyone else. */}
         <ThemeProvider>
           <NoticeProvider>
-            <WinterSnowfall />
-            <ChristmasMusic />
+            <SeasonalLayers />
             <VisitTracker />
             <AppRoutes />
-            <SnowLayer />
-            <SnowCaps />
             <FloatingThemeToggle />
             <BadgeCelebration />
             <GetAppBanner />

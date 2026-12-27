@@ -18,8 +18,9 @@ const CHECK_EVERY_MS = 10 * 60 * 1000; // at most every 10 minutes
 const HOLD_MS = 24 * 60 * 60 * 1000; // a forgotten hold ends by itself
 const AUTO_KEY = 'codesphere_app_auto_update'; // last build switched to on opening
 
-// Pages where a reload could lose work: tests, code and forms.
-const BUSY_PAGE = /^\/(aptitude\/(exam|practice|daily)|playground|reverse-coding\/|projects\/(challenges|guided)\/|admin|host\/|login|register|reset-password|contact)|\/(new|edit)$/;
+// Pages where a reload could lose work: tests, code and forms. And the New Year
+// launch, so midnight isn't interrupted.
+const BUSY_PAGE = /^\/(2027|aptitude\/(exam|practice|daily)|playground|reverse-coding\/|projects\/(challenges|guided)\/|admin|host\/|login|register|reset-password|contact)|\/(new|edit)$/;
 export const isBusyPage = (pathname) => BUSY_PAGE.test(pathname);
 
 let checking = null;

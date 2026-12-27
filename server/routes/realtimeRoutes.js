@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const { protect } = require('../middleware/authMiddleware');
 const { ForumThread } = require('../models/Forum');
 const realtime = require('../utils/realtime');
+const launch = require('../utils/launch');
 
 const router = express.Router();
 
@@ -25,6 +26,17 @@ router.get('/threads/:id', async (req, res) => {
   const exists = await ForumThread.exists({ _id: req.params.id, status: 'visible' });
   if (!exists) return res.status(404).end();
   return realtime.openThreadStream(req, res, req.params.id);
+});
+
+// GET /api/realtime/launch?rehearsal=: the New Year launch's public stream
+// ('watching', 'fireworks', 'config'). Fireworks carry first names only.
+router.get('/launch', async (req, res) => {
+  // Browsers can't send a sign-in here, so while the launch is off an admin's
+  // page works without the live part.
+  const show = await launch.openShow(req.query.rehearsal).catch(() => null);
+  if (!show) return res.status(204).end(); // 204 tells EventSource to stop trying
+  if (!launch.openStream(req, res, show.room)) return res.status(503).end();
+  return undefined;
 });
 
 module.exports = router;

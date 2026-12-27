@@ -21,4 +21,5 @@ export const TOOLS = [
   { to: '/admin/results', icon: 'bi-clipboard-data', label: 'Results', hint: 'Publish scores with marking schemes' },
   { to: '/admin/recruitments', icon: 'bi-person-badge', label: 'Recruitment', hint: 'Approve and post recruitments & interviews' },
   { to: '/admin/site-versions', icon: 'bi-palette2', label: 'Site versions', hint: 'Turn Default, Christmas and Winter on or off for members' },
+  { to: '/admin/new-year', icon: 'bi-stars', label: 'New Year launch', hint: 'Countdown, midnight fireworks and rehearsal' },
 ];
