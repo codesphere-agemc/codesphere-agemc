@@ -1,15 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { Network } from '@capacitor/network';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
-import { SITE_URL } from '../lib/platform';
+import { APP_SECURITY_EVENT, SITE_URL } from '../lib/platform';
 import { useAuth } from '../context/AuthContext';
 import { startPush } from './push';
 import { holdUpdates, startLiveUpdates } from './liveUpdate';
+import { getLock, lockForSession, startLock } from './appLock';
+import { keepFingerprintFresh } from './fingerprint';
 import AppUpdateCard from './AppUpdateCard';
+import LockScreen from './LockScreen';
+import SecuritySettings from './SecuritySettings';
 import './mobile.css';
 
 const SITE_HOST = new URL(SITE_URL).host;
@@ -35,6 +39,8 @@ export default function MobileApp() {
   const pathRef = useRef(location.pathname);
   const [online, setOnline] = useState(true);
   const [toast, setToast] = useState('');
+  const [securityOpen, setSecurityOpen] = useState(false);
+  const closeSecurity = useCallback(() => setSecurityOpen(false), []);
   const exitArmedRef = useRef(0);
   const navigateRef = useRef(navigate);
   const { user, token } = useAuth();
@@ -57,10 +63,24 @@ export default function MobileApp() {
     return () => { liveUpdates?.remove(); };
   }, []);
 
+  // App lock and fingerprint sign-in.
+  useEffect(() => startLock(), []);
+  useEffect(() => { lockForSession(Boolean(token)); }, [token]);
+  useEffect(() => { keepFingerprintFresh(memberId, token).catch(() => {}); }, [memberId, token]);
+  useEffect(() => {
+    const open = () => setSecurityOpen(true);
+    window.addEventListener(APP_SECURITY_EVENT, open);
+    return () => window.removeEventListener(APP_SECURITY_EVENT, open);
+  }, []);
+
   // Android back button: close an open dialog, else go back, else exit with a
   // second press on the home page.
   useEffect(() => {
     const handle = App.addListener('backButton', ({ canGoBack }) => {
+      if (getLock().locked) { // back must not touch the pages behind the lock
+        App.minimizeApp();
+        return;
+      }
       if (document.querySelector('[role="dialog"][aria-modal="true"], [role="alertdialog"]')) {
         (document.activeElement || document).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         return;
@@ -144,6 +164,8 @@ export default function MobileApp() {
       )}
       {toast && <div className="cs-toast" role="status">{toast}</div>}
       <AppUpdateCard />
+      {securityOpen && token && <SecuritySettings onClose={closeSecurity} />}
+      <LockScreen />
     </>
   );
 }

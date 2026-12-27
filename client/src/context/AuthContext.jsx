@@ -162,6 +162,23 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
+  // Android app: sign in with a token saved behind the phone's fingerprint.
+  async function loginWithToken(savedToken) {
+    const data = await apiRequest('/auth/me', {
+      headers: { Authorization: `Bearer ${savedToken}` },
+    });
+    const next = data.token || savedToken; // renewed if it was a day old
+
+    localStorage.setItem('codesphere_token', next);
+    localStorage.setItem('codesphere_user', JSON.stringify(data.user));
+
+    setToken(next);
+    setUser(data.user);
+    setSessionNotice(null);
+
+    return data.user;
+  }
+
   async function register(
     name,
     email,
@@ -209,6 +226,7 @@ export function AuthProvider({ children }) {
         user,
         token,
         login,
+        loginWithToken,
         register,
         sendOtp,
         verifyOtp,

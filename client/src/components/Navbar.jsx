@@ -12,6 +12,7 @@ import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
 import { isStaffAdmin } from '../lib/roles';
 import { APP_COMING_SOON } from '../lib/appStatus';
+import { APP_SECURITY_EVENT, isApp } from '../lib/platform';
 
 // Top-level links and grouped sections (Learn / Discover / Community).
 const navItems = [
@@ -394,6 +395,20 @@ const Navbar = () => {
                 <span>{link.label}</span>
               </Link>
             ))}
+
+            {isApp() && (
+              <button
+                type="button"
+                className="navbar-dropdown-item"
+                onClick={() => {
+                  closeMenu();
+                  window.dispatchEvent(new Event(APP_SECURITY_EVENT));
+                }}
+              >
+                <i className="bi bi-fingerprint" aria-hidden="true" />
+                <span>App security</span>
+              </button>
+            )}
 
             <button
               type="button"

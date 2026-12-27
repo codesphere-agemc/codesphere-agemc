@@ -12,6 +12,7 @@
 import { App } from '@capacitor/app';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
 import { SITE_URL } from '../lib/platform';
+import { getLock } from './appLock';
 
 const LATEST_URL = `${SITE_URL}/app-bundle/latest.json`;
 const CHECK_EVERY_MS = 10 * 60 * 1000; // at most every 10 minutes
@@ -59,6 +60,7 @@ export const holdUpdates = (pathname) => hold(isBusyPage(pathname));
 // Just opened and not touched yet: switch now. Once per build, so a build that
 // fails to start (and is rolled back) can't restart the app again and again.
 async function applyIfUntouched({ id, build }) {
+  if (getLock().asking) return; // a reload would lose the answer to the unlock prompt
   if (touched || document.hidden || isBusyPage(window.location.pathname)) return;
   if (localStorage.getItem(AUTO_KEY) === build) return;
   localStorage.setItem(AUTO_KEY, build);
