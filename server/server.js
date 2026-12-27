@@ -130,6 +130,7 @@ app.use('/api/launch', require('./routes/launchRoutes')); // New Year launch (/2
 app.use('/api/hunt', require('./routes/huntRoutes')); // The Lost Commit treasure hunt (/hunt)
 app.use('/api/changelog', require('./routes/changelogRoutes')); // Everyone's 2026 as release notes (/2026)
 app.use('/api/capsule', require('./routes/capsuleRoutes')); // Time capsule and wish lanterns (/capsule)
+app.use('/api/snow', require('./routes/snowRoutes')); // Snow builds on the boxes of a page
 app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
 const PORT = process.env.PORT || 5000;
@@ -158,6 +159,8 @@ async function startServer() {
     startDailyPractice();
     // App notifications: aptitude challenge at 9 AM, daily bug at 6 PM IST, live server only (DAILY_PRACTICE_NOTIFICATIONS=off).
     startPracticeReminders();
+    // The Lost Commit: a notification when a clue opens, 7 PM on 1 to 5 January, live server only.
+    require('./utils/huntReminders').startHuntReminders();
     // Weekly section spotlight email, a different section each week (SECTION_SPOTLIGHT=off, SPOTLIGHT_DAY, SPOTLIGHT_HOUR).
     startSectionSpotlight();
     // Gives the time capsule letters back on 31 December 2027, live server only.

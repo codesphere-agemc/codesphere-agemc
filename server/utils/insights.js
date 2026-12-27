@@ -212,7 +212,7 @@ async function jobInsights() {
   const { Project } = require('../models/Project');
   const off = (...names) => names.some((n) => process.env[n] === 'off');
   const [runs, hackathons, news, project] = await Promise.all([
-    JobRun.find({ _id: { $in: ['daily-practice', 'section-spotlight', 'aptitude-daily', 'bug-daily'] } }).lean(),
+    JobRun.find({ _id: { $in: ['daily-practice', 'section-spotlight', 'aptitude-daily', 'bug-daily', 'hunt-clue'] } }).lean(),
     HackathonSync.findById('external-hackathons').lean(),
     DailyNewsSync.findById('daily-news').lean(),
     Project.findOne({ lastSyncedAt: { $ne: null } }).sort({ lastSyncedAt: -1 }).select('lastSyncedAt').lean(),
@@ -224,7 +224,7 @@ async function jobInsights() {
     { id: 'hackathons', on: !off('HACKATHON_SYNC'), lastRunAt: hackathons?.lastRunAt || null, failed: failed(hackathons) },
     { id: 'projects', on: !off('PROJECT_SYNC'), lastRunAt: project?.lastSyncedAt || null, failed: [] },
     { id: 'daily-practice', on: practiceEmailOn(), lastRunAt: run('daily-practice')?.lastRunAt || null, sent: run('daily-practice')?.sent ?? null, skipped: run('daily-practice')?.skipped || 0, failed: [] },
-    ...['aptitude-daily', 'bug-daily'].map((id) => ({ id, on: remindersOn(), lastRunAt: run(id)?.lastRunAt || null, sent: run(id)?.sent ?? null, failed: [] })),
+    ...['aptitude-daily', 'bug-daily', 'hunt-clue'].map((id) => ({ id, on: remindersOn(), lastRunAt: run(id)?.lastRunAt || null, sent: run(id)?.sent ?? null, failed: [] })),
     // startSectionSpotlight() currently does nothing.
     { id: 'section-spotlight', on: false, lastRunAt: run('section-spotlight')?.lastRunAt || null, sent: run('section-spotlight')?.sent ?? null, failed: [] },
   ];

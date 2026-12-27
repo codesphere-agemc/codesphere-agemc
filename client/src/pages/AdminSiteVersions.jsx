@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import AdminSnow from '../components/AdminSnow';
 import Navbar from '../components/Navbar';
 import { apiRequest } from '../lib/api';
 import { VERSIONS } from '../lib/theme';
 import { useTheme } from '../context/ThemeContext';
 import '../css/SiteVersions.css';
+import '../css/Launch2027.css';
 
 // Admin: which site versions everyone can switch to from the navbar, and which
 // one first-time visitors see. Admins can always use every version.
@@ -124,6 +126,8 @@ export default function AdminSiteVersions() {
             Members who picked a version that you turn off move to the first-visit default the next time the page
             loads or they come back to the tab. If only one version is active, the navbar switch is hidden.
           </p>
+
+          <AdminSnow />
         </div>
       </main>
     </>

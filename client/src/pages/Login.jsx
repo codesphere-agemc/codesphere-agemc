@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { returnPath } from '../lib/returnTo';
 import { useNotice } from '../context/NoticeContext';
 import { useSeo } from '../lib/seo';
 import SnowLedge from '../components/SnowLedge';
+import { isApp } from '../lib/platform';
+
+// Android app only; never loaded on the website.
+const FingerprintSignIn = isApp() ? lazy(() => import('../mobile/FingerprintSignIn')) : null;
 
 export default function Login() {
   useSeo({ title: 'Sign In', path: '/login', noindex: true });
@@ -116,6 +120,12 @@ export default function Login() {
         >
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
+
+        {FingerprintSignIn && (
+          <Suspense fallback={null}>
+            <FingerprintSignIn />
+          </Suspense>
+        )}
 
         <p className="auth-switch">
           New to CodeSphere? <Link to="/register" state={from ? { from } : undefined}>Create an account</Link>

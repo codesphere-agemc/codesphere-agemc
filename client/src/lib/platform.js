@@ -9,6 +9,9 @@ export { SITE_URL };
 // True only inside the Android app.
 export const isApp = () => Capacitor.isNativePlatform();
 
+// Opens the app's security settings (mobile/SecuritySettings.jsx).
+export const APP_SECURITY_EVENT = 'codesphere:app-security';
+
 // Where links to this site should point: the website, even from the app.
 export const siteOrigin = () => (isApp() ? SITE_URL : window.location.origin);
 

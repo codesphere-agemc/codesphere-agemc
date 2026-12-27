@@ -72,9 +72,10 @@ function calendar(firstDay, lastDay) {
 
 /**
  * Draws a card. `who`: a member's or the club's part of the changelog, with
- * `title` (the name on it) and `since` (their first day).
+ * `title` (the name on it) and `since` (their first day). `invite`: ask people
+ * to the New Year launch.
  */
-export async function drawCard(canvas, { who, isClub, firstDay, lastDay, today }, shape = 'post') {
+export async function drawCard(canvas, { who, isClub, firstDay, lastDay, today, invite }, shape = 'post') {
   await fontsReady(who.title);
   const size = SIZES[shape];
   canvas.width = CARD_WIDTH;
@@ -139,7 +140,7 @@ export async function drawCard(canvas, { who, isClub, firstDay, lastDay, today }
   y += 76;
   const address = size.height - size.top + 12;
   // A two-line name pushes the notes down: they close up, clear of the address.
-  const step = Math.min(size.line, (address - 66 - y) / Math.max(1, list.length - 1));
+  const step = Math.min(size.line, (address - (invite ? 108 : 66) - y) / Math.max(1, list.length - 1));
   list.forEach(({ n, text }) => {
     ctx.font = `800 44px ${HEAD}`;
     ctx.fillText('+', EDGE, y);
@@ -152,6 +153,7 @@ export async function drawCard(canvas, { who, isClub, firstDay, lastDay, today }
   });
 
   ctx.font = `700 30px ${SANS}`;
+  if (invite) ctx.fillText('Join the 2027 launch: 31 December, 11:30 PM', EDGE, address - 42);
   ctx.fillText(`${SITE_URL.replace('https://', '')}/2026`, EDGE, address);
 }
 

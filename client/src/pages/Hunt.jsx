@@ -4,7 +4,7 @@ import HuntClue from '../components/HuntClue';
 import Medal3D from '../components/Medal3D';
 import { useAuth } from '../context/AuthContext';
 import { getHunt, huntPreview, huntTime } from '../lib/hunt';
-import { MEDALS } from '../lib/medal';
+import { medalImage, MEDALS } from '../lib/medal';
 import { isAdminUser } from '../lib/roles';
 import { useSeo } from '../lib/seo';
 import { shareLink } from '../lib/share';
@@ -56,6 +56,18 @@ function Day({ day, signedIn, now, ended, onOpen }) {
       {day.open && day.found && signedIn && (
         <button type="button" className="hu-btn" onClick={() => onOpen(day.day)}>{day.solved ? 'Look again' : 'Solve it'}</button>
       )}
+    </li>
+  );
+}
+
+// The first ten, with their medal beside the first three.
+function Finisher({ place, name, at }) {
+  const [medal] = useState(() => (MEDALS[place] ? medalImage(96, place).toDataURL() : ''));
+  return (
+    <li>
+      <b>{place}</b>
+      {medal && <img src={medal} alt={`${MEDALS[place]} medal`} width="30" height="30" />}
+      <span>{name}</span> <time dateTime={new Date(at).toISOString()}>{huntTime(at)}</time>
     </li>
   );
 }
@@ -156,7 +168,7 @@ export default function Hunt() {
               <h2 id="hu-first">First to restore it</h2>
               {hunt.first.length ? (
                 <ol className="hu-first">
-                  {hunt.first.map((f) => <li key={f.place}><b>{f.place}</b> <span>{f.name}</span> <time dateTime={new Date(f.at).toISOString()}>{huntTime(f.at)}</time></li>)}
+                  {hunt.first.map((f) => <Finisher key={f.place} {...f} />)}
                 </ol>
               ) : <p className="hu-quiet">Nobody yet. The last clue opens {huntTime(hunt.days[4].opensAt)}.</p>}
               <p className="hu-quiet">Everyone who finishes gets {hunt.xp} XP and a badge. The first {hunt.goldPlaces} also get a gold badge and a certificate with their name on it, and the first 3 a digital medal with their commit id on the back.</p>

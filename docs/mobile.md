@@ -14,6 +14,7 @@ Android project in `client/android/` only adds what a website can't do.
 | App copy + live-update zip | `client/scripts/build-app.mjs` (runs in `npm run build`) |
 | Notifications without Firebase | `client/android/app/src/main/java/club/codesphere/agemc/NotificationCheck.java` |
 | Native helper (push readiness) | `client/android/app/src/main/java/club/codesphere/agemc/CodeSphereNativePlugin.java` |
+| App lock and fingerprint sign-in | `client/android/app/src/main/java/club/codesphere/agemc/PhoneSecurity.java`, `client/src/mobile/{appLock,fingerprint}.js` |
 | Server: updates and push | `server/routes/appRoutes.js`, `server/utils/{appRelease,fcm,push}.js` |
 | Workflows | `.github/workflows/android-ci.yml`, `.github/workflows/android-release.yml` |
 
@@ -106,6 +107,22 @@ signs out every device.
 Members who used the app in the last 14 days get two daily reminders, unless they
 have already done it: the aptitude challenge at 9 AM and the daily bug at 6 PM
 (`server/utils/practiceReminders.js`). Each can be turned off in the bell's settings.
+
+### App lock and fingerprint sign-in
+
+Both are off until a member turns them on in **My Account > App security**.
+
+- **App lock** asks for the phone's fingerprint, face, PIN, pattern or password
+  when the app opens and after a minute away. It hides the app's screen; it
+  doesn't encrypt what the app has stored.
+- **Fingerprint sign-in** lets a member who signed out back in without the
+  password. The app keeps the 90-day sign-in token encrypted with a key that
+  only a fingerprint scan can use. It stops working, and the password is needed
+  once, when the password changes, a fingerprint is added to the phone, or the
+  app hasn't been used for 90 days.
+
+APKs older than 1.1.0 say "Update the CodeSphere app" there; `nativeInfo()`
+reports `security`, so `minNativeForWeb` didn't need raising.
 
 ### Firebase (optional: instant notifications)
 

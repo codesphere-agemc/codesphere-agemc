@@ -77,6 +77,36 @@ const CLUES = [clue(1), clue(2), clue(3), clue(4), clue(5, { body: 'First piece 
   const saved = await call('PUT', '/hunt/admin', { clues: CLUES, enabled: true }, 'admin');
   check('clues saved and opened', saved.status === 200 && saved.data.enabled && saved.data.clues.length === 5, saved);
 
+  // ---------- a notification every evening ----------
+  const { tick } = require(path.join(SERVER, 'utils/huntReminders'));
+  const Notification = require(path.join(SERVER, 'models/Notification'));
+  const told = () => Notification.countDocuments({ type: 'hunt-clue' });
+  const evening = (time) => { goTo(time); return tick(new Date(Date.now())); };
+  delete process.env.RENDER;
+  delete process.env.NODE_ENV;
+  delete process.env.DAILY_PRACTICE_NOTIFICATIONS;
+  await evening('2027-01-01T19:00:01+05:30');
+  check('a local copy tells nobody', (await told()) === 0);
+  process.env.DAILY_PRACTICE_NOTIFICATIONS = 'on';
+  await User.updateOne({ _id: ids.m12 }, { $set: { mutedNotifications: ['hunt-clue'] } });
+  await evening('2026-12-31T19:00:01+05:30');
+  await evening('2027-01-01T18:59:58+05:30');
+  await evening('2027-01-01T22:00:01+05:30');
+  check('nobody is told early, or late at night', (await told()) === 0, await told());
+  await call('PUT', '/hunt/admin', { enabled: false }, 'admin');
+  await evening('2027-01-01T19:00:01+05:30');
+  check('or while the hunt is off', (await told()) === 0);
+  await call('PUT', '/hunt/admin', { enabled: true }, 'admin');
+  await Promise.all([tick(new Date(Date.now())), tick(new Date(Date.now()))]);
+  await evening('2027-01-01T20:30:00+05:30');
+  check('7 PM: everyone once, except who turned it off', (await told()) === 13 && !(await Notification.exists({ user: ids.m12 })), await told());
+  for (const day of [2, 3, 4, 5]) await evening(`2027-01-0${day}T19:00:30+05:30`); // eslint-disable-line no-await-in-loop
+  await evening('2027-01-06T19:00:30+05:30');
+  const letters = await Notification.find({ type: 'hunt-clue', user: ids.m0 }).sort({ _id: 1 }).lean();
+  check('one an evening, for five evenings', letters.length === 5 && letters.every((n) => n.link === '/hunt') && ['first', 'clue 2', 'clue 3', 'clue 4', 'last'].every((word, i) => letters[i].title.includes(word)), letters.map((n) => n.title));
+  check('they give nothing away', !/Title|Riddle|page-/.test(JSON.stringify(letters)));
+  goTo('2026-12-30T12:00:00+05:30');
+
   // ---------- before the first evening ----------
   let view = await call('GET', '/hunt', null, 'm0');
   check('nothing about closed clues is sent', view.data.open && view.data.days.every((d) => !d.open && !d.title && !d.riddle) && !/Riddle|Secret|page-/.test(JSON.stringify(view.data)), view.data);
@@ -161,6 +191,13 @@ const CLUES = [clue(1), clue(2), clue(3), clue(4), clue(5, { body: 'First piece 
   check('a made-up code finds nothing', (await call('GET', '/hunt/certificate/AAAAA-AAAAA')).status === 404 && (await call('GET', '/hunt/certificate/x')).status === 404);
   const unranked = await call('GET', '/hunt', null, 'staff');
   check('none for the team or for number 11 on', unranked.data.finishedAt && !unranked.data.certificate && pages.filter((p) => p.data.place > 10).every((p) => p.data.certificate === null));
+
+  // ---------- medals on profiles ----------
+  const medals = await Promise.all(players.map((key) => call('GET', '/badges/me', null, key)));
+  check('medal on the profile: the first three only', medals.every((m, i) => (pages[i].data.place <= 3 ? m.data.medal?.place === pages[i].data.place && m.data.medal.line === pages[i].data.days.map((d) => d.piece).join('') : m.data.medal === null)), medals.map((m) => m.data.medal));
+  const seenBy = await call('GET', `/badges/username/m-${winner.key.slice(1)}`, null, 'm12');
+  check('other members see it too', seenBy.data.medal?.place === 1, seenBy.data.medal);
+  check('none for the team', (await call('GET', '/badges/me', null, 'staff')).data.medal === null);
 
   // ---------- XP and badges elsewhere ----------
   const me = await call('GET', '/badges/me', null, 'm0');

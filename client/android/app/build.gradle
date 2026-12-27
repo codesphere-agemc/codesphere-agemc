@@ -1,6 +1,7 @@
 apply plugin: 'com.android.application'
 
 def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxBiometricVersion = rootProject.ext.androidxBiometricVersion
 def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
 def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
 def junitVersion = rootProject.ext.junitVersion
@@ -63,6 +64,8 @@ dependencies {
     implementation project(':capacitor-android')
     // Background check for new notifications (NotificationCheck.java)
     implementation "androidx.work:work-runtime:$androidxWorkVersion"
+    // App lock and fingerprint sign-in (PhoneSecurity.java)
+    implementation "androidx.biometric:biometric:$androidxBiometricVersion"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
