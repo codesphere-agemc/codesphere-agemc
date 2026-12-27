@@ -46,7 +46,7 @@ export default function AdminHunt() {
   return (
     <section aria-labelledby="ny-hunt">
       <h2 id="ny-hunt" className="ny-heading">The Lost Commit</h2>
-      <p className="sv-muted">Treasure hunt, 1 to 10 January. A clue opens at 7 PM each evening from 1 to 5 January.</p>
+      <p className="sv-muted">Treasure hunt, 1 to 10 January. A clue opens at 7 PM each evening from 1 to 5 January, and every member gets a notification.</p>
       {msg.text && <p className={`sv-msg ${msg.error ? 'is-error' : ''}`} role={msg.error ? 'alert' : 'status'}>{msg.text}</p>}
       {data && (
         <ul className="ny-list">

@@ -158,6 +158,8 @@ async function startServer() {
     startDailyPractice();
     // App notifications: aptitude challenge at 9 AM, daily bug at 6 PM IST, live server only (DAILY_PRACTICE_NOTIFICATIONS=off).
     startPracticeReminders();
+    // The Lost Commit: a notification when a clue opens, 7 PM on 1 to 5 January, live server only.
+    require('./utils/huntReminders').startHuntReminders();
     // Weekly section spotlight email, a different section each week (SECTION_SPOTLIGHT=off, SPOTLIGHT_DAY, SPOTLIGHT_HOUR).
     startSectionSpotlight();
     // Gives the time capsule letters back on 31 December 2027, live server only.

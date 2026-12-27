@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../lib/api';
+import ProfileMedal from './ProfileMedal';
 import '../css/Badges.css';
 
 const MAX_SLOTS = 12;
@@ -108,6 +109,7 @@ export default function BadgeStrip({ username }) {
           )}
         </ul>
       )}
+      <ProfileMedal medal={data.medal} />
     </div>
   );
 }

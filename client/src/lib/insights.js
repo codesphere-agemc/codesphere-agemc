@@ -22,6 +22,7 @@ export const JOBS = {
   'daily-practice': 'Daily practice email',
   'aptitude-daily': 'Aptitude reminder in the app',
   'bug-daily': 'Daily bug reminder in the app',
+  'hunt-clue': 'Lost Commit clue notification',
   'section-spotlight': 'Weekly spotlight email',
 };
 

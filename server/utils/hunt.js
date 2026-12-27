@@ -24,6 +24,7 @@ const DAY_MS = 86400000;
 const STARTS_AT = new Date('2027-01-01T19:00:00+05:30').getTime();
 const ENDS_AT = new Date('2027-01-11T00:00:00+05:30').getTime(); // open until the end of Sunday 10 January
 const GOLD_PLACES = 10;
+const MEDAL_PLACES = 3;
 const TRIES = 3; // wrong answers before a short wait
 const WAIT_MS = 30 * 1000;
 const MAX_WAIT_MS = 5 * 60 * 1000;
@@ -70,6 +71,7 @@ function number(seed, userId, name, min, max) {
 // A piece of the commit id: two characters, 10 to ff.
 const pieceValue = (hunt, userId, day) => number(hunt.seed, userId, `piece${day}`, 16, 255);
 const piece = (hunt, userId, day) => pieceValue(hunt, userId, day).toString(16);
+const commitOf = (hunt, userId) => Array.from({ length: DAYS }, (_, i) => piece(hunt, userId, i + 1)).join('');
 
 // Everything a clue's text can use: its own values, and p1..p5.
 function valuesFor(hunt, clue, userId) {
@@ -208,8 +210,16 @@ async function certificate(code) {
     name: row.user.name,
     place: row.place,
     finishedAt: row.finishedAt,
-    commit: Array.from({ length: DAYS }, (_, i) => piece(hunt, row.user._id, i + 1)).join(''),
+    commit: commitOf(hunt, row.user._id),
   };
+}
+
+/** The medal of one of the first three, for their profile: { place, line } or null. */
+async function medalOf(userId) {
+  const progress = await HuntProgress.findOne({ user: userId, place: { $gte: 1, $lte: MEDAL_PLACES } }).select('place').lean();
+  if (!progress) return null;
+  const hunt = await getHunt();
+  return { place: progress.place, line: commitOf(hunt, userId) };
 }
 
 // The hunt page: what is open, what I have, who finished first.
@@ -397,6 +407,6 @@ async function adminView(adminId) {
 
 module.exports = {
   STARTS_AT, ENDS_AT, DAYS, GOLD_PLACES, opensAt, hintAt,
-  getHunt, saveHunt, readClues, overview, hiddenHere, openClue, answer, adminView, certificate,
+  getHunt, saveHunt, readClues, overview, hiddenHere, openClue, answer, adminView, certificate, medalOf,
   answerFor, piece, valuesFor, fill,
 };

@@ -101,6 +101,23 @@
 .hu-first b { min-width: 2ch; color: var(--hu-gold); font-variant-numeric: tabular-nums; }
 .hu-first span { flex: 1; font-weight: 600; }
 .hu-first time { color: var(--hu-soft); }
+.hu-first li { align-items: center; }
+.hu-first img { width: 30px; height: 30px; margin: -4px 0; }
+
+/* The medal on a winner's profile card (ProfileMedal.jsx), outside the hunt's own pages. */
+.hu-profile-medal {
+  --hu-ink: #eef2ff;
+  --hu-gold: #ffc861;
+  --hu-line: rgba(168, 184, 240, .22);
+  margin-top: 14px;
+  padding: 10px 12px 16px;
+  border-radius: 14px;
+  background: #0e1538;
+  color: var(--hu-ink);
+  text-align: center;
+}
+.hu-profile-medal .md canvas, .hu-profile-medal .md img { width: min(220px, 100%); height: auto; }
+.hu-profile-medal > p { margin: 10px 0 0; color: #aab5d8; font-size: .88rem; }
 
 /* The medal (Medal3D.jsx) beside the words on wide screens, below them on phones. */
 .hu-intro .md, .hu-prizes .md { justify-self: center; width: min(400px, 100%); }
