@@ -184,6 +184,34 @@ async function firstFinishers(limit = GOLD_PLACES) {
   return rows.filter((r) => r.user).map((r) => ({ place: r.place, name: displayName(r.user.name), at: r.finishedAt }));
 }
 
+// ---------- certificates for the first ten ----------
+
+// Made from the secret seed, so a code can't be guessed and needs no saving.
+const CODE_LETTERS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function certificateCode(hunt, userId) {
+  const hash = crypto.createHmac('sha256', hunt.seed).update(`${userId}:certificate`).digest();
+  const letters = Array.from(hash.subarray(0, 10), (byte) => CODE_LETTERS[byte % 32]).join('');
+  return `${letters.slice(0, 5)}-${letters.slice(5)}`;
+}
+const hasCertificate = (progress) => Boolean(progress?.place && progress.place <= GOLD_PLACES);
+
+/** What a certificate says. Anyone with its code can check it, also after the hunt. */
+async function certificate(code) {
+  const wanted = String(code || '').toUpperCase();
+  if (!/^[2-9A-HJ-NP-Z]{5}-[2-9A-HJ-NP-Z]{5}$/.test(wanted)) return { status: 404, message: 'There is no certificate with that code.' };
+  const hunt = await getHunt();
+  const rows = await HuntProgress.find({ place: { $gte: 1, $lte: GOLD_PLACES } }).populate('user', 'name').lean();
+  const row = rows.find((r) => r.user && certificateCode(hunt, r.user._id) === wanted);
+  if (!row) return { status: 404, message: 'There is no certificate with that code.' };
+  return {
+    code: wanted,
+    name: row.user.name,
+    place: row.place,
+    finishedAt: row.finishedAt,
+    commit: Array.from({ length: DAYS }, (_, i) => piece(hunt, row.user._id, i + 1)).join(''),
+  };
+}
+
 // The hunt page: what is open, what I have, who finished first.
 async function overview(user, options) {
   const hunt = await getHunt();
@@ -222,6 +250,7 @@ async function overview(user, options) {
     finishedAt: progress?.finishedAt || null,
     place: progress?.place || null,
     ranked: progress?.ranked || false,
+    certificate: hasCertificate(progress) ? certificateCode(hunt, user._id) : null,
     first,
     players,
     finishers,
@@ -362,12 +391,12 @@ async function adminView(adminId) {
       solvedBy: solvedBy.get(clue.day) || 0,
       answer: answerFor(hunt, clue, adminId), // for the admin's own numbers, to try it
     })),
-    finished: finished.map((f) => ({ place: f.place, name: f.user?.name || 'Deleted member', username: f.user?.username || '', at: f.finishedAt, team: !f.ranked })),
+    finished: finished.map((f) => ({ place: f.place, name: f.user?.name || 'Deleted member', username: f.user?.username || '', at: f.finishedAt, team: !f.ranked, certificate: f.user && hasCertificate(f) ? certificateCode(hunt, f.user._id) : null })),
   };
 }
 
 module.exports = {
   STARTS_AT, ENDS_AT, DAYS, GOLD_PLACES, opensAt, hintAt,
-  getHunt, saveHunt, readClues, overview, hiddenHere, openClue, answer, adminView,
+  getHunt, saveHunt, readClues, overview, hiddenHere, openClue, answer, adminView, certificate,
   answerFor, piece, valuesFor, fill,
 };

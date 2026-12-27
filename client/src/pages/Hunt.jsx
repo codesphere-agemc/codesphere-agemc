@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import HuntClue from '../components/HuntClue';
+import Medal3D from '../components/Medal3D';
 import { useAuth } from '../context/AuthContext';
 import { getHunt, huntPreview, huntTime } from '../lib/hunt';
-import { siteOrigin } from '../lib/platform';
+import { MEDALS } from '../lib/medal';
 import { isAdminUser } from '../lib/roles';
 import { useSeo } from '../lib/seo';
+import { shareLink } from '../lib/share';
 import '../css/Hunt.css';
-
-const MEDALS = { 1: 'Gold', 2: 'Silver', 3: 'Bronze' };
 
 function until(ms) {
   const minutes = Math.max(1, Math.ceil(ms / 60000));
@@ -97,18 +97,10 @@ export default function Hunt() {
 
   const finished = Boolean(hunt?.finishedAt);
   const started = hunt && now >= hunt.startsAt;
+  const prize = Boolean(hunt) && !finished && !hunt.ended;
   const share = async () => {
-    const text = `I restored the lost commit${hunt.place ? ` as no. ${hunt.place}` : ''}. Your turn:`;
-    const url = `${siteOrigin()}/hunt`;
-    try {
-      if (navigator.share) await navigator.share({ title: 'The Lost Commit', text, url });
-      else {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        setCopied('Link copied.');
-      }
-    } catch {
-      // Closed the share sheet.
-    }
+    const done = await shareLink({ title: 'The Lost Commit', text: `I restored the lost commit${hunt.place ? ` as no. ${hunt.place}` : ''}. Your turn:`, path: '/hunt' });
+    if (done === 'copied') setCopied('Link copied.');
   };
 
   return (
@@ -121,15 +113,20 @@ export default function Hunt() {
       </header>
 
       <div className="hu-body">
-        <div className="hu-intro">
+        <div className={`hu-intro ${finished && MEDALS[hunt.place] ? 'has-medal' : ''}`}>
           <h1>The Lost Commit</h1>
           {finished ? (
             <p>{hunt.place ? <>You were <b>number {hunt.place}</b> to put it back together.</> : 'You put it back together.'} {hunt.xp} XP and the First Commit 2027 badge are yours.</p>
           ) : (
             <p>Seven seconds after midnight, the first commit of 2027 disappeared. Its id broke into five pieces, and each one is hiding on a page of this site behind a small puzzle.</p>
           )}
-          {finished && MEDALS[hunt.place] && <p className={`hu-medal is-${MEDALS[hunt.place].toLowerCase()}`}><span aria-hidden="true">{hunt.place}</span>{MEDALS[hunt.place]} medal</p>}
-          {finished && <p className="hu-actions"><button type="button" className="hu-btn is-main" onClick={share}>Share</button> <span role="status">{copied}</span></p>}
+          {finished && (
+            <p className="hu-actions">
+              {hunt.certificate && <Link className="hu-btn is-main" to={`/certificate/${hunt.certificate}`}>Your certificate</Link>}
+              <button type="button" className={`hu-btn ${hunt.certificate ? '' : 'is-main'}`} onClick={share}>Share</button> <span role="status">{copied}</span>
+            </p>
+          )}
+          {finished && MEDALS[hunt.place] && <Medal3D place={hunt.place} line={hunt.days.map((d) => d.piece).join('')} />}
           {hunt && !hunt.signedIn && !hunt.ended && (
             <p className="hu-actions"><Link className="hu-btn is-main" to="/register">Join to play</Link><Link className="hu-btn" to="/login">Sign in</Link></p>
           )}
@@ -155,14 +152,15 @@ export default function Hunt() {
               </ol>
             </section>
 
-            <section aria-labelledby="hu-first">
+            <section aria-labelledby="hu-first" className={prize ? 'hu-prizes' : ''}>
               <h2 id="hu-first">First to restore it</h2>
               {hunt.first.length ? (
                 <ol className="hu-first">
                   {hunt.first.map((f) => <li key={f.place}><b>{f.place}</b> <span>{f.name}</span> <time dateTime={new Date(f.at).toISOString()}>{huntTime(f.at)}</time></li>)}
                 </ol>
               ) : <p className="hu-quiet">Nobody yet. The last clue opens {huntTime(hunt.days[4].opensAt)}.</p>}
-              <p className="hu-quiet">Everyone who finishes gets {hunt.xp} XP and a badge. The first {hunt.goldPlaces} get a gold badge too.</p>
+              <p className="hu-quiet">Everyone who finishes gets {hunt.xp} XP and a badge. The first {hunt.goldPlaces} also get a gold badge and a certificate with their name on it, and the first 3 a digital medal with their commit id on the back.</p>
+              {prize && <Medal3D place={1} caption="For the first to finish" />}
             </section>
           </>
         )}

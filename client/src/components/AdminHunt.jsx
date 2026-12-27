@@ -93,15 +93,17 @@ export default function AdminHunt() {
               {data.finished.length ? (
                 <div className="ny-table">
                   <table>
-                    <thead><tr><th>Place</th><th>Name</th><th>Username</th><th>Time</th></tr></thead>
+                    <thead><tr><th>Place</th><th>Name</th><th>Username</th><th>Time</th><th>Certificate</th></tr></thead>
                     <tbody>
                       {data.finished.map((f) => (
-                        <tr key={`${f.username}${f.at}`}><td>{f.place || 'Team'}</td><td>{f.name}</td><td>{f.username}</td><td>{huntTime(f.at)}</td></tr>
+                        <tr key={`${f.username}${f.at}`}><td>{f.place || 'Team'}</td><td>{f.name}</td><td>{f.username}</td><td>{huntTime(f.at)}</td><td>{f.certificate && <Link to={`/certificate/${f.certificate}`}>Open</Link>}</td></tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-              ) : <p className="sv-muted">Nobody yet. Places 1 to 3 get the medals.</p>}
+              ) : <p className="sv-muted">Nobody yet. Places 1 to 3 get the medals, places 1 to 10 a certificate.</p>}
+              <div className="ny-row"><Link className="sv-btn" to="/certificate/sample">See the certificate and medals</Link></div>
+              <p className="sv-muted">Leave the hunt on after 10 January, so winners can still find their certificate from the hunt page.</p>
             </div>
           </li>
         </ul>

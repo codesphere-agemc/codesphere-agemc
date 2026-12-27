@@ -8,7 +8,7 @@ import '../css/GetApp.css';
 const KEY = 'codesphere_getapp_dismissed';
 const HIDE_FOR_MS = 30 * 24 * 60 * 60 * 1000; // 30 days after "x"
 // Not over editors, exams and the download page itself.
-const SKIP = /^\/(app|2027|hunt|playground|aptitude\/(exam|practice|daily)|reverse-coding\/|admin)/;
+const SKIP = /^\/(app|2027|hunt|certificate|playground|aptitude\/(exam|practice|daily)|reverse-coding\/|admin)/;
 
 // "Get the CodeSphere app" for Android phones in a browser, once a release exists.
 export default function GetAppBanner() {
