@@ -1135,6 +1135,35 @@
   .nav-group-menu { animation: none; }
 }
 
+/* Search button, styled like the bell. */
+.nav-search {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(16, 36, 58, .12);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  color: #10243A;
+  font-size: 1.05rem;
+}
+
+.nav-search:hover { border-color: var(--gold); }
+.nav-search:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.nav-search.is-compact { width: 38px; height: 38px; }
+
+/* Keep the bar on one line: on a phone the logo gives way to the buttons,
+   on a small laptop the links sit closer together. */
+.desktop-navigation .nav-link { white-space: nowrap; }
+
+@media (max-width: 991.98px) {
+  .codesphere-navbar > :is(.container, .container-fluid, .navbar-admin-container) { flex-wrap: nowrap; }
+  .codesphere-navbar .navbar-brand { flex: 0 1 auto; min-width: 0; margin-right: 8px; }
+  .codesphere-navbar .navbar-logo-img { flex: 0 1 auto; min-width: 0; }
+  .codesphere-navbar .codesphere-menu-toggle { flex: none; }
+}
+
 /* Winter theme switch (components/ThemeToggle.jsx), styled like the bell. */
 .theme-toggle {
   display: grid;

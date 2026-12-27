@@ -90,6 +90,7 @@ const { startPracticeReminders } = require('./utils/practiceReminders');
 const { startSectionSpotlight } = require('./utils/sectionSpotlight');
 
 app.use('/api/auth', authRoutes);
+app.use('/api/events', require('./routes/eventDayRoutes')); // check-in, certificates and feedback; before eventRoutes (it has a /:id catch-all)
 app.use('/api/events', eventRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/portfolio-projects', portfolioProjectRoutes); // profile portfolio (not the Project Hub)
@@ -126,6 +127,12 @@ app.use('/api/push', pushRoutes); // admin: email any item to everyone
 app.use('/api/insights', require('./routes/insightsRoutes')); // visits + admin analytics
 app.use('/api/share', shareRoutes);
 app.use('/api/app', require('./routes/appRoutes')); // Android app: updates and push devices
+app.use('/api/launch', require('./routes/launchRoutes')); // New Year launch (/2027)
+app.use('/api/hunt', require('./routes/huntRoutes')); // The Lost Commit treasure hunt (/hunt)
+app.use('/api/changelog', require('./routes/changelogRoutes')); // Everyone's 2026 as release notes (/2026)
+app.use('/api/capsule', require('./routes/capsuleRoutes')); // Time capsule and wish lanterns (/capsule)
+app.use('/api/snow', require('./routes/snowRoutes')); // Snow builds on the boxes of a page
+app.use('/api/search', require('./routes/searchRoutes')); // the search in the top bar
 app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
 const PORT = process.env.PORT || 5000;
@@ -154,8 +161,14 @@ async function startServer() {
     startDailyPractice();
     // App notifications: aptitude challenge at 9 AM, daily bug at 6 PM IST, live server only (DAILY_PRACTICE_NOTIFICATIONS=off).
     startPracticeReminders();
+    // The Lost Commit: a notification when a clue opens, 7 PM on 1 to 5 January, live server only.
+    require('./utils/huntReminders').startHuntReminders();
+    // Asks attendees for feedback when an event ends, live server only.
+    require('./utils/eventFeedback').startEventFeedback();
     // Weekly section spotlight email, a different section each week (SECTION_SPOTLIGHT=off, SPOTLIGHT_DAY, SPOTLIGHT_HOUR).
     startSectionSpotlight();
+    // Gives the time capsule letters back on 31 December 2027, live server only.
+    require('./utils/capsule').startCapsule();
 
     app.listen(PORT, () => {
       console.log(`CodeSphere API running on port ${PORT}`);

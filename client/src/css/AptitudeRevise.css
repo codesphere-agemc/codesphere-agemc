@@ -1,0 +1,19 @@
+/* Smart revision (pages/AptitudeRevise.jsx). Everything else is in Aptitude.css. */
+.rev { display: grid; grid-template-columns: minmax(0, 760px); justify-content: center; gap: 18px; }
+.rev h1 { margin: 6px 0 0; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; outline: none; }
+.rev-bar { display: flex; gap: 5px; margin-top: 14px; }
+.rev-bar span { flex: 1; height: 6px; border-radius: 3px; background: #d5dee7; }
+.rev-bar .is-right { background: #16a34a; }
+.rev-bar .is-wrong { background: #dc2626; }
+.rev .apt-option:focus-visible, .rev .apt-btn:focus-visible { outline: 3px solid #2875a8; outline-offset: 2px; }
+.rev .apt-statement { margin-top: 14px; }
+.rev .apt-marks { font-size: .88rem; font-weight: 600; }
+.rev-shortcut { margin-top: 10px; }
+.rev-end { display: grid; gap: 10px; }
+.rev-end h2 { margin: 0; font-size: 1.5rem; font-weight: 800; }
+.rev-end p { margin: 0; line-height: 1.6; }
+.rev-end .apt-qactions-left { margin-top: 8px; }
+
+@media (max-width: 575.98px) {
+  .rev .apt-marks { flex-basis: 100%; margin: 0; text-align: left; }
+}

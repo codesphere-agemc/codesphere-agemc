@@ -85,6 +85,12 @@ export default function Aptitude() {
                   <small>{summary.mistakes ? `${summary.mistakes} to review` : 'all clear'}</small>
                 </Link>
               )}
+              {summary?.toRevise > 0 && (
+                <Link to="/aptitude/revise" className="apt-level apt-level-link">
+                  <i className="bi bi-arrow-repeat" aria-hidden="true" /> Revise today
+                  <small>{summary.toRevise} question{summary.toRevise === 1 ? '' : 's'}</small>
+                </Link>
+              )}
             </div>
             <div className="apt-hero-count">
               <strong>{catalog ? totalQuestions : '…'}</strong>

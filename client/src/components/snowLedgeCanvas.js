@@ -163,6 +163,7 @@ export function createSnowLedge(canvas, { still, manAt, onLift }) {
     box: canvas.parentElement.parentElement, // the ledge's own box
     canvas,
     max: 70,
+    sink: 7,
     edge: () => edge,
     width: () => width,
     snow: () => snow,

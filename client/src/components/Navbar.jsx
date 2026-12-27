@@ -1,10 +1,10 @@
 
-import { useState, useEffect, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import logo from '../assets/logo.png';
-import winterLogo from '../assets/CodeSphere Winter Logo.png';
+import logo from '../assets/logo.webp';
+import winterLogo from '../assets/winter-logo.webp';
 import NotificationBell from './NotificationBell';
 import ThemeToggle from './ThemeToggle';
 import { FairyLights } from './Festive';
@@ -12,6 +12,10 @@ import ProfileAvatar from './ProfileAvatar';
 import '../css/Navbar.css';
 import { isStaffAdmin } from '../lib/roles';
 import { APP_COMING_SOON } from '../lib/appStatus';
+import { APP_SECURITY_EVENT, isApp } from '../lib/platform';
+
+// Loaded the first time someone searches.
+const SearchDialog = lazy(() => import('./SearchDialog'));
 
 // Top-level links and grouped sections (Learn / Discover / Community).
 const navItems = [
@@ -53,6 +57,16 @@ const navItems = [
 const mobileEntries = navItems.flatMap((item) => (item.children
   ? [{ heading: item.label }, ...item.children]
   : [item]));
+
+const searchPages = mobileEntries.filter((entry) => entry.path);
+
+function SearchButton({ onClick, compact = false }) {
+  return (
+    <button type="button" className={`nav-search ${compact ? 'is-compact' : ''}`} onClick={onClick} aria-label="Search" title={compact ? undefined : 'Search (Ctrl+K)'}>
+      <i className="bi bi-search" aria-hidden="true" />
+    </button>
+  );
+}
 
 // Desktop dropdown for a group of links.
 function NavGroup({ item, pathname }) {
@@ -133,6 +147,7 @@ const Navbar = () => {
   const [isHidden, setIsHidden] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const desktopDropdownRef = useRef(null);
   const mobileDropdownRef = useRef(null);
@@ -258,6 +273,20 @@ const Navbar = () => {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  // Ctrl+K (or ⌘K) searches, except in the code editor, which has its own use for it.
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    const onKey = (event) => {
+      if (event.key?.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || event.target.closest?.('.monaco-editor')) return;
+      event.preventDefault();
+      setIsMenuOpen(false);
+      setIsSearchOpen(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -395,6 +424,20 @@ const Navbar = () => {
               </Link>
             ))}
 
+            {isApp() && (
+              <button
+                type="button"
+                className="navbar-dropdown-item"
+                onClick={() => {
+                  closeMenu();
+                  window.dispatchEvent(new Event(APP_SECURITY_EVENT));
+                }}
+              >
+                <i className="bi bi-fingerprint" aria-hidden="true" />
+                <span>App security</span>
+              </button>
+            )}
+
             <button
               type="button"
               className="navbar-dropdown-item navbar-dropdown-logout"
@@ -446,6 +489,7 @@ const Navbar = () => {
 
           {/* Phones and tablets: the site-version switch lives in the slide-out menu, not here. */}
           <div className="d-lg-none ms-auto me-2 d-flex align-items-center gap-2">
+            {isAuthenticated && <SearchButton compact onClick={() => setIsSearchOpen(true)} />}
             {isAuthenticated && <NotificationBell compact />}
           </div>
 
@@ -481,6 +525,11 @@ const Navbar = () => {
 
           <div className="desktop-navigation d-none d-lg-flex">
             <ul className="navbar-nav align-items-center gap-2">
+              {isAuthenticated && (
+                <li className="nav-item">
+                  <SearchButton onClick={() => setIsSearchOpen(true)} />
+                </li>
+              )}
               <li className="nav-item">
                 <ThemeToggle />
               </li>
@@ -497,6 +546,12 @@ const Navbar = () => {
         </div>
         <FairyLights />
       </nav>
+
+      {isSearchOpen && isAuthenticated && (
+        <Suspense fallback={null}>
+          <SearchDialog pages={searchPages} onClose={() => setIsSearchOpen(false)} />
+        </Suspense>
+      )}
 
       <div
         className={`codesphere-menu-overlay ${

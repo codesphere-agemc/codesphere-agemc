@@ -13,6 +13,7 @@ import Navbar from '../components/Navbar';
 import AdminInsightCards from '../components/AdminInsightCards';
 import { AdminSidebar, AdminMobileNav } from '../components/AdminNav';
 import { WORKSPACE } from '../lib/adminNav';
+import { afterEventPath, checkInScreenPath } from '../lib/eventDay';
 import '../css/Admin.css';
 import { sortCoreMembers } from '../utils/coreMemberRoleOrder';
 import RichTextEditor from '../components/RichTextEditor';
@@ -2190,19 +2191,34 @@ export default function Admin() {
                     <h2>Manage Attendance</h2>
 
                     <p className="admin-panel-subtitle">
-                      Only people registered for the event are listed. Mark who attended.
+                      Let people check in with a QR code at the door, or mark who attended here.
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    className="admin-secondary-button"
-                    onClick={() => loadAttendance()}
-                    disabled={!selectedAttendanceEvent || attendanceLoading}
-                  >
-                    <i className="bi bi-arrow-clockwise" />
-                    Refresh
-                  </button>
+                  <div className="admin-heading-actions">
+                    {selectedAttendanceEvent && (
+                      <>
+                        <Link className="admin-secondary-button" to={checkInScreenPath(selectedAttendanceEvent)}>
+                          <i className="bi bi-qr-code" aria-hidden="true" />
+                          Check-in screen
+                        </Link>
+                        <Link className="admin-secondary-button" to={afterEventPath(selectedAttendanceEvent)}>
+                          <i className="bi bi-patch-check" aria-hidden="true" />
+                          Certificates and feedback
+                        </Link>
+                      </>
+                    )}
+
+                    <button
+                      type="button"
+                      className="admin-secondary-button"
+                      onClick={() => loadAttendance()}
+                      disabled={!selectedAttendanceEvent || attendanceLoading}
+                    >
+                      <i className="bi bi-arrow-clockwise" />
+                      Refresh
+                    </button>
+                  </div>
                 </div>
 
                 <div className="admin-members-toolbar">
@@ -2333,7 +2349,8 @@ export default function Admin() {
                                   {member.registeredAt && (
                                     <span>
                                       {member.college || member.year ? ' · ' : ''}
-                                      Registered {formatDate(member.registeredAt)}
+                                      {member.walkIn ? 'Walked in' : 'Registered'} {formatDate(member.registeredAt)}
+                                      {member.via === 'qr' && status === 'present' && ' · Checked in by QR code'}
                                     </span>
                                   )}
                                 </p>

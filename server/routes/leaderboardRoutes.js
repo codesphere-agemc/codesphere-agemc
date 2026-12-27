@@ -4,7 +4,7 @@ const DebugProgress = require('../models/DebugProgress');
 const ChallengeProgress = require('../models/ChallengeProgress');
 const UserBadge = require('../models/UserBadge');
 const { badgesById, levelFor } = require('../utils/badges');
-const { reverseSummary, forumSummary, aptitudeSummary, projectSummary } = require('../utils/activity');
+const { reverseSummary, forumSummary, aptitudeSummary, projectSummary, huntXp } = require('../utils/activity');
 const { openSourceXp, openSourceBoard, OS_REPO, XP_PER_MERGED_PR } = require('../utils/openSource');
 const { REWARDS, currentSeason, seasonRange, finishedSeasonIds } = require('../utils/seasons');
 const { teamMemberIds } = require('../utils/teamMembers');
@@ -86,9 +86,10 @@ router.get('/', optionalAuth, async (req, res) => {
       UserBadge.find().select('user badgeId').lean(),
     ]);
     const users = allUsers.filter((u) => !team.has(String(u._id)));
-    const [reverseByUser, forumByUser, aptitudeByUser, projectsByUser, githubByUser] = await Promise.all([
+    const [reverseByUser, forumByUser, aptitudeByUser, projectsByUser, githubByUser, huntByUser] = await Promise.all([
       reverseSummary(), forumSummary(), aptitudeSummary(), projectSummary(),
       openSourceXp().catch(() => new Map()),
+      huntXp(),
     ]);
 
     // Earned badge ids per student (only badges that still exist).
@@ -127,7 +128,7 @@ router.get('/', optionalAuth, async (req, res) => {
           college: user.collegeName,
           memberSince: user.createdAt,
           xp: debugXp + challengeXp + (reverseByUser.get(id)?.xp || 0) + (aptitudeByUser.get(id)?.xp || 0) + (projectsByUser.get(id)?.xp || 0)
-            + (githubByUser.get(id)?.xp || 0),
+            + (githubByUser.get(id)?.xp || 0) + (huntByUser.get(id) || 0),
           githubXp: githubByUser.get(id)?.xp || 0,
           mergedPRs: githubByUser.get(id)?.mergedPRs || 0,
           projectXp: projectsByUser.get(id)?.xp || 0,
@@ -220,7 +221,7 @@ async function periodScores(since, until = null) {
   const inWindow = (date) => date >= since && (!until || date < until);
   const none = () => [];
 
-  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, builds, guided, aptGoals, github] = await Promise.all([
+  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, builds, guided, aptGoals, github, hunt] = await Promise.all([
     DebugProgress.find({ 'completed.completedAt': window }).select('user completed').lean().catch(none),
     ChallengeProgress.find({ 'solved.solvedAt': window }).select('user solved').lean().catch(none),
     // Reverse XP is the best score per challenge, so count only the gain in the window.
@@ -246,6 +247,7 @@ async function periodScores(since, until = null) {
     ]).catch(none),
     AptitudeProgress.find({ 'goalsClaimed.0': { $exists: true } }).select('user goalsClaimed').lean().catch(none),
     openSourceXp({ since, until }).catch(() => new Map()),
+    huntXp({ since, until }).catch(() => new Map()),
   ]);
 
   const scores = new Map();
@@ -264,6 +266,7 @@ async function periodScores(since, until = null) {
     if (!goal || day < sinceDay || (untilDay && day >= untilDay)) return;
     add(p.user, goal.startsWith('streak') ? STREAK_BONUS.xp : goalXp.get(goal) || 0);
   }));
+  hunt.forEach((xp, id) => add(id, xp));
   const githubXp = new Map();
   github.forEach((entry, id) => {
     add(id, entry.xp);
@@ -578,3 +581,4 @@ router.get('/opensource', optionalAuth, async (req, res) => {
 router.testHooks = { rankedPeriod, freezeSeason, winnersEmail: () => lastWinnersEmail };
 
 module.exports = router;
+module.exports.periodScores = periodScores; // also used by utils/changelog.js

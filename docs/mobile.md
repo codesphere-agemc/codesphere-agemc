@@ -14,6 +14,7 @@ Android project in `client/android/` only adds what a website can't do.
 | App copy + live-update zip | `client/scripts/build-app.mjs` (runs in `npm run build`) |
 | Notifications without Firebase | `client/android/app/src/main/java/club/codesphere/agemc/NotificationCheck.java` |
 | Native helper (push readiness) | `client/android/app/src/main/java/club/codesphere/agemc/CodeSphereNativePlugin.java` |
+| App lock and fingerprint sign-in | `client/android/app/src/main/java/club/codesphere/agemc/PhoneSecurity.java`, `client/src/mobile/{appLock,fingerprint}.js` |
 | Server: updates and push | `server/routes/appRoutes.js`, `server/utils/{appRelease,fcm,push}.js` |
 | Workflows | `.github/workflows/android-ci.yml`, `.github/workflows/android-release.yml` |
 
@@ -21,10 +22,15 @@ Android project in `client/android/` only adds what a website can't do.
 
 1. **Website changes (most changes)**: every Vercel deploy publishes
    `/app-bundle/latest.json` and a zip of the app copy. The app checks when it
-   opens (and at most every 30 minutes), downloads in the background, checks
-   the SHA-256 and switches on the next start, or when it comes back after
-   10+ minutes away. If a new build doesn't start within 10 seconds the
-   updater plugin goes back to the previous build by itself.
+   opens, when it comes back, and every 10 minutes while open. It downloads in the
+   background, checks the SHA-256 and switches **without a tap**: at once if the
+   app has just opened and hasn't been touched, otherwise when the member leaves
+   the app. Until then **Update ready** offers **Update now**. On tests, editors
+   and forms (`BUSY_PAGE` in `client/src/mobile/liveUpdate.js`), or
+   after typing in any box or choosing a file, it never switches by itself;
+   it waits until the member leaves that page. Phones with Data Saver on don't
+   download updates. If a new build doesn't start within 10 seconds the updater
+   plugin goes back to the previous build by itself.
 2. **Native changes** (a new Capacitor plugin, permissions, icon, Capacitor or
    Android upgrade): need a new APK. Members see **Update available** in the
    app and get a push notification; Update opens the APK in the browser and
@@ -40,19 +46,22 @@ everyone onto the new APK, set `APP_MIN_VERSION_CODE` on the server.
 
 ## Releasing a new APK
 
-1. In `client/app-native.json`: `versionCode` + 1 (always; never reuse one)
-   and a new `versionName` (e.g. `1.1.0`). Merge to `main`.
-2. Tag the merge commit with the release notes as the message:
-   ```
-   git tag -a app-v1.1.0 -m "What's new: faster start, offline banner, bug fixes"
-   git push origin app-v1.1.0
-   ```
-3. `Android release` builds, signs and publishes `CodeSphere.apk` and
-   `android.json` on GitHub Releases, then calls `POST /api/app/released` so
-   every phone gets one notification. The /app page and the app's update card
-   pick it up within 10 minutes.
+1. In `client/app-native.json`: `versionCode` + 1 (always; never reuse one),
+   a new `versionName` (e.g. `1.1.0`) and `releaseNotes` (members read them in
+   the app).
+2. Merge to `main`. `Android release` sees a version without a release, then
+   builds, signs and publishes `CodeSphere.apk` and `android.json` on GitHub
+   Releases with the tag `app-v1.1.0`.
+3. With the `APP_RELEASE_SECRET` secret set, it also calls
+   `POST /api/app/released` so every phone gets one notification. The /app page
+   and the app's update card pick it up within 10 minutes either way.
 
-The tag must be `app-v` + `versionName`, or the workflow stops.
+Android doesn't let an app install an APK silently: members tap **Update** and
+confirm. A change to native code without a new version in `app-native.json`
+releases nothing.
+
+Pushing an annotated `app-v*` tag by hand still works (its message becomes the
+release notes). The tag must be `app-v` + `versionName`, or the workflow stops.
 
 **Launch day:** /app says "Coming soon" and shows no download, even after a release,
 until `APP_COMING_SOON` in `client/src/lib/appStatus.js` is set to `false`.
@@ -98,6 +107,22 @@ signs out every device.
 Members who used the app in the last 14 days get two daily reminders, unless they
 have already done it: the aptitude challenge at 9 AM and the daily bug at 6 PM
 (`server/utils/practiceReminders.js`). Each can be turned off in the bell's settings.
+
+### App lock and fingerprint sign-in
+
+Both are off until a member turns them on in **My Account > App security**.
+
+- **App lock** asks for the phone's fingerprint, face, PIN, pattern or password
+  when the app opens and after a minute away. It hides the app's screen; it
+  doesn't encrypt what the app has stored.
+- **Fingerprint sign-in** lets a member who signed out back in without the
+  password. The app keeps the 90-day sign-in token encrypted with a key that
+  only a fingerprint scan can use. It stops working, and the password is needed
+  once, when the password changes, a fingerprint is added to the phone, or the
+  app hasn't been used for 90 days.
+
+APKs older than 1.1.0 say "Update the CodeSphere app" there; `nativeInfo()`
+reports `security`, so `minNativeForWeb` didn't need raising.
 
 ### Firebase (optional: instant notifications)
 

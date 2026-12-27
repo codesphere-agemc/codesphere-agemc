@@ -14,6 +14,7 @@ const {
   syncBadges,
   publicBadge,
 } = require('../utils/badges');
+const { medalOf } = require('../utils/hunt');
 
 const router = express.Router();
 
@@ -24,7 +25,7 @@ router.get('/catalog', (req, res) => {
   res.json({
     groups: BADGE_GROUPS,
     levels: LEVELS,
-    badges: BADGES.map((badge) => ({ ...publicBadge(badge), type: badge.type })),
+    badges: BADGES.map((badge) => ({ ...publicBadge(badge), type: badge.type, limited: badge.limited })),
     maxShowcase: MAX_SHOWCASE,
   });
 });
@@ -42,7 +43,7 @@ router.get('/username/:username', protect, async (req, res) => {
       return res.status(404).json({ message: 'Member profile not found.' });
     }
 
-    const saved = await UserBadge.find({ user: member._id }).lean();
+    const [saved, medal] = await Promise.all([UserBadge.find({ user: member._id }).lean(), medalOf(member._id)]);
     const badges = saved
       .filter((b) => badgesById.has(b.badgeId))
       .map((b) => ({
@@ -56,8 +57,9 @@ router.get('/username/:username', protect, async (req, res) => {
 
     return res.json({
       badges,
-      totalCount: BADGES.filter((b) => b.type !== 'coming-soon').length,
+      totalCount: BADGES.filter((b) => b.type !== 'coming-soon' && (!b.limited || earnedIds.has(b.id))).length,
       showcase: (member.badgeShowcase || []).filter((id) => earnedIds.has(id)),
+      medal,
     });
   } catch (error) {
     console.error('Member badges error:', error);
@@ -80,7 +82,7 @@ router.get('/leaderboard', protect, async (req, res) => {
 // badges I haven't seen yet. Also catches up on any badges I qualify for.
 router.get('/me', protect, async (req, res) => {
   try {
-    const { stats, level, saved } = await syncBadges(req.user._id);
+    const [{ stats, level, saved }, medal] = await Promise.all([syncBadges(req.user._id), medalOf(req.user._id)]);
     const badges = evaluateBadges(stats, saved);
     const unseen = saved
       .filter((b) => !b.seen && badgesById.has(b.badgeId))
@@ -95,6 +97,7 @@ router.get('/me', protect, async (req, res) => {
       totalCount: badges.filter((b) => b.type !== 'coming-soon').length,
       showcase: (req.user.badgeShowcase || []).filter((id) => earnedIds.has(id)),
       unseen,
+      medal,
     });
   } catch (error) {
     console.error('Badges me error:', error);

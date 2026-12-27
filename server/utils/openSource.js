@@ -7,6 +7,7 @@
 // XP, the weekly board and the half-year race (by the date it was merged).
 
 const User = require('../models/User');
+const { githubFetch } = require('./githubFetch');
 
 const OS_REPO = process.env.OPEN_SOURCE_REPO || 'codesphere-agemc/codesphere-agemc';
 const XP_PER_MERGED_PR = 60;
@@ -21,12 +22,11 @@ let inflight = null;
 // Reads every page of a GitHub list endpoint (up to MAX_PAGES).
 async function fetchAllPages(path) {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'CodeSphere-Leaderboard', 'X-GitHub-Api-Version': '2022-11-28' };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const items = [];
   for (let page = 1; page <= MAX_PAGES; page += 1) {
-    const response = await fetch(
+    const response = await githubFetch(
       `https://api.github.com/repos/${OS_REPO}/${path}${path.includes('?') ? '&' : '?'}per_page=100&page=${page}`,
-      { headers, signal: AbortSignal.timeout(10000) },
+      { headers },
     );
     if (response.status === 204) break; // empty repo
     if (!response.ok) throw new Error(`GitHub responded ${response.status}`);
@@ -125,6 +125,21 @@ async function openSourceXp({ since = null, until = null, userIds = null } = {})
   return result;
 }
 
+/**
+ * Every merged pull request: { ready, list: [{ user, at }] }, `user` being the
+ * member's id or null. ready is false when GitHub hasn't answered yet.
+ */
+async function mergedPulls() {
+  const [{ pulls, at }, users] = await Promise.all([githubData(), loadMembers()]);
+  const byLogin = membersByLogin(users);
+  return {
+    ready: at > 0 || process.env.OPEN_SOURCE_OFFLINE === '1',
+    list: pulls
+      .filter((pr) => pr.merged_at && pr.user?.login && pr.user.type !== 'Bot')
+      .map((pr) => ({ user: String(byLogin.get(pr.user.login.toLowerCase())?._id || '') || null, at: new Date(pr.merged_at) })),
+  };
+}
+
 // Rows for the open-source board, ranked by XP (merged PRs).
 async function openSourceBoard() {
   const [{ pulls, contributors, at, stale }, users] = await Promise.all([githubData({ wait: true }), loadMembers()]);
@@ -183,6 +198,7 @@ module.exports = {
   githubData,
   githubHandle,
   openSourceXp,
+  mergedPulls,
   openSourceBoard,
   setGithubDataForTests,
 };

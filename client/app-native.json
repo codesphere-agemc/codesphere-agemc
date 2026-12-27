@@ -1,6 +1,7 @@
 {
-  "//": "The Android app's native version. Bump versionCode (+1) and versionName for every new APK. Raise minNativeForWeb when website code starts using a plugin or native feature older APKs don't have: live updates are then held back from APKs older than that versionCode (see docs/mobile.md).",
-  "versionCode": 3,
-  "versionName": "1.0.2",
+  "//": "The Android app's native version. Bump versionCode (+1) and versionName for every new APK, and write its notes in releaseNotes (members read them): merging that to main releases the APK. Raise minNativeForWeb when website code starts using a plugin or native feature older APKs don't have: live updates are then held back from APKs older than that versionCode (see docs/mobile.md).",
+  "versionCode": 4,
+  "versionName": "1.1.0",
+  "releaseNotes": "Lock the app with your fingerprint or phone PIN, and sign in with your fingerprint. Turn them on in My Account > App security.",
   "minNativeForWeb": 1
 }

@@ -1,0 +1,50 @@
+/* The 2026 changelog (/2026). The night page and its buttons come from Hunt.css. */
+
+.cl-body { width: min(1120px, 100% - 32px); }
+.cl-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
+.cl-card canvas { display: block; width: min(440px, 100%); height: auto; border-radius: 10px; background: #ff6236; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.cl-card .hu-actions { gap: 8px; }
+.cl-card .hu-actions .hu-btn { padding: 0 12px; }
+.cl-notes { min-width: 0; }
+.cl-notes .hu-intro { margin-bottom: 36px; }
+.cl-notes .hu-intro h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+
+.cl-switch { display: inline-flex; padding: 4px; border-radius: 12px; background: rgba(168, 184, 240, .14); }
+.cl-switch button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: none; color: var(--hu-ink); font-weight: 700; }
+.cl-switch button[aria-pressed='true'] { background: #ff6236; color: #0f1838; }
+
+/* One release a month, newest first, on a line like a git log. */
+.cl-release { position: relative; padding: 0 0 34px 30px; border-left: 2px solid var(--hu-line); }
+.cl-release:last-of-type { border-left-color: transparent; }
+.cl-release::before { content: ''; position: absolute; left: -8px; top: 9px; width: 14px; height: 14px; border-radius: 50%; background: #ff6236; }
+.cl-release.is-next::before { box-sizing: border-box; border: 3px solid #ff6236; background: #0d1339; }
+.cl-release h2 { margin: 0 0 10px; font-size: 1.6rem; }
+.cl-release h2 span { color: var(--hu-soft); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.cl-release a { color: var(--hu-gold); font-weight: 700; }
+.cl-release > div { display: flex; flex-wrap: wrap; gap: 16px 48px; }
+.cl-release h3 { margin: 0 0 4px; color: var(--hu-soft); font-size: 1rem; font-weight: 700; }
+.cl-release ul { margin: 0; padding: 0; list-style: none; }
+.cl-release li { padding-left: 1.4em; text-indent: -1.4em; }
+.cl-release li::before { content: '+'; display: inline-block; width: 1.4em; color: var(--hu-green); font-weight: 700; text-indent: 0; }
+.cl-release li b { font-variant-numeric: tabular-nums; }
+.is-issue li::before { content: '!'; color: var(--hu-gold); }
+.cl-names { padding-left: 32px; color: var(--hu-soft); }
+.cl-names + .cl-names { margin-top: 10px; }
+.cl-names b { color: var(--hu-ink); }
+
+@media (min-width: 940px) {
+  .cl-body { grid-template-columns: 440px minmax(0, 1fr); align-items: start; column-gap: 64px; }
+  .cl-body > p { grid-column: 1 / -1; }
+  .cl-card { position: sticky; top: 24px; }
+  /* The whole card and its buttons fit on a short screen. */
+  .cl-card canvas { width: auto; max-width: 100%; max-height: calc(100dvh - 150px); }
+}
+@media (max-width: 939px) {
+  .cl-card { justify-items: center; }
+}
+/* On a phone: Share on its own, the two saves side by side under it. */
+@media (max-width: 479px) {
+  .cl-card .hu-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .cl-card .hu-actions .hu-btn { padding: 0 6px; }
+  .cl-card .hu-actions .is-main { grid-column: 1 / -1; }
+}

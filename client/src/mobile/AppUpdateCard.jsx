@@ -1,14 +1,58 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { App } from '@capacitor/app';
 import { Browser } from '@capacitor/browser';
 import { apiRequest } from '../lib/api';
+import { applyUpdate, isBusyPage, onUpdateReady } from './liveUpdate';
 
 const LATER_KEY = 'codesphere_app_update_later';
 const LATER_MS = 3 * 24 * 60 * 60 * 1000; // ask again after 3 days
 
+// "Update ready": a newer website build is downloaded (liveUpdate.js). Update
+// switches to it at once; Later leaves it for when the member leaves the app.
+function WebUpdateCard() {
+  const { pathname } = useLocation();
+  const [update, setUpdate] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => onUpdateReady((next) => {
+    setFailed(false);
+    setUpdate(next);
+  }), []);
+
+  if (!update || isBusyPage(pathname)) return null;
+
+  const apply = async () => {
+    setBusy(true);
+    setFailed(false);
+    try {
+      await applyUpdate(update.id);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="cs-update" role="dialog" aria-labelledby="cs-web-update-title">
+      <h2 id="cs-web-update-title"><i className="bi bi-arrow-up-circle-fill" aria-hidden="true" /> Update ready</h2>
+      <p>{failed ? "The update didn't start. Close the app and open it again to finish." : 'The latest CodeSphere changes are downloaded. Updating takes a few seconds.'}</p>
+      <div className="cs-update-actions">
+        <button type="button" className="cs-update-later" disabled={busy} onClick={() => setUpdate(null)}>Later</button>
+        <button type="button" className="cs-update-go" disabled={busy} onClick={apply}>
+          <i className="bi bi-arrow-repeat" aria-hidden="true" /> {busy ? 'Updating…' : 'Update now'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // "Update available": a newer APK is out (GET /api/app/android). Update opens
 // the APK link in a browser tab; Android's installer takes over from there.
 // Below minVersionCode the update is required and can't be put off.
+// It goes before a website update, so only one card shows at a time.
 export default function AppUpdateCard() {
   const [release, setRelease] = useState(null);
   const [required, setRequired] = useState(false);
@@ -39,7 +83,7 @@ export default function AppUpdateCard() {
     };
   }, []);
 
-  if (!release) return null;
+  if (!release) return <WebUpdateCard />;
 
   const later = () => {
     localStorage.setItem(LATER_KEY, JSON.stringify({ versionCode: release.versionCode, at: Date.now() }));

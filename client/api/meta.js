@@ -50,6 +50,17 @@ function raceMeta(origin, now = new Date()) {
 
 async function loadMeta(path, origin) {
   if (path === '/leaderboard' || path.startsWith('/leaderboard/')) return raceMeta(origin);
+  if (path === '/2027') {
+    return {
+      title: 'Hello, 2027: count down with CodeSphere',
+      description: 'At midnight on 31 December we light up the sky together. Come and launch a firework with your name on it.',
+      image: `${origin}/share/2027.jpg`,
+      imageWidth: 1200,
+      imageHeight: 630,
+      url: `${origin}/2027`,
+      siteName: 'CodeSphere',
+    };
+  }
   if (path === '/app') {
     return {
       title: APP_COMING_SOON ? 'CodeSphere Android App: Coming Soon' : 'CodeSphere Android App',

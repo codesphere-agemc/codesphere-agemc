@@ -10,7 +10,7 @@ const toBase64 = (blob) => new Promise((resolve, reject) => {
 // Save a file: a normal download on the website; in the Android app (where
 // downloads don't work) the file is written to the app's cache and opened in
 // the share sheet, so it can be saved to Files, Drive, WhatsApp and so on.
-export async function saveFile(blob, filename) {
+export async function saveFile(blob, filename, text = '') {
   if (!isApp()) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -27,5 +27,5 @@ export async function saveFile(blob, filename) {
     import('@capacitor/share'),
   ]);
   const { uri } = await Filesystem.writeFile({ path: filename, data: await toBase64(blob), directory: Directory.Cache });
-  await Share.share({ title: filename, files: [uri] });
+  await Share.share({ title: filename, files: [uri], ...(text ? { text } : {}) });
 }

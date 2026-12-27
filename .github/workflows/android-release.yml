@@ -1,14 +1,17 @@
 name: Android release
 
-# Publish a new APK: bump client/app-native.json (versionCode +1, versionName),
-# merge to main, then push an annotated tag whose message is the release notes:
-#   git tag -a app-v1.1.0 -m "What's new: ..." && git push origin app-v1.1.0
+# Publish a new APK: in client/app-native.json set versionCode (+1), versionName
+# and releaseNotes, then merge to main. If that version has no release yet, this
+# builds it and creates the app-v<versionName> tag. Pushing an annotated app-v*
+# tag by hand still works (its message is then the release notes).
 # The APK is signed with the release key from secrets, attached to a GitHub
 # release, and the server is told so every phone gets an update notification.
 # Full steps: docs/mobile.md.
 on:
   push:
+    branches: [main]
     tags: ['app-v*']
+    paths: ['client/app-native.json'] # not used for tags
 
 permissions:
   contents: write
@@ -21,8 +24,44 @@ env:
   VITE_API_URL: ${{ vars.VITE_API_URL || 'https://codesphere-server-pn2l.onrender.com/api' }}
 
 jobs:
+  check:
+    name: Is there a new version to release?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME=$(jq -r .versionName client/app-native.json)
+          CODE=$(jq -r .versionCode client/app-native.json)
+          TAGS=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
+          if grep -qxF "app-v$NAME" <<< "$TAGS"; then
+            echo "app-v$NAME is already released: nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Phones only take an update whose versionCode is higher.
+          if grep -q '^app-v' <<< "$TAGS"; then
+            LAST=$(gh release download --pattern android.json --output - | jq -r .versionCode)
+            if ! [[ "$LAST" =~ ^[0-9]+$ ]]; then
+              echo "::error::Could not read the last released versionCode. Run this workflow again."
+              exit 1
+            fi
+            if [ "$CODE" -le "$LAST" ]; then
+              echo "::error::versionCode $CODE must be higher than the released $LAST (client/app-native.json)."
+              exit 1
+            fi
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+
   release:
     name: Build, sign and publish the APK
+    needs: check
+    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
@@ -33,14 +72,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check the tag matches app-native.json
+      - name: Read the version (a tag must match it)
         id: version
         run: |
-          TAG="${GITHUB_REF_NAME}"
           NAME=$(node -p "require('./app-native.json').versionName")
           CODE=$(node -p "require('./app-native.json').versionCode")
-          if [ "$TAG" != "app-v$NAME" ]; then
-            echo "::error::Tag $TAG does not match versionName $NAME in client/app-native.json (expected app-v$NAME)."
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "app-v$NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $NAME in client/app-native.json (expected app-v$NAME)."
             exit 1
           fi
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
@@ -120,17 +158,22 @@ jobs:
       - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: app-v${{ steps.version.outputs.name }}
         run: |
-          # checkout replaces the annotated tag with a plain one, whose message is
-          # the commit's. Fetch the real tag; members read these notes in the app.
-          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          # Members read these notes in the app: the tag's message, or releaseNotes.
           NOTES=""
-          if [ "$(git cat-file -t "$GITHUB_REF_NAME")" = "tag" ]; then
-            NOTES=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            # checkout replaces the annotated tag with a plain one, whose message
+            # is the commit's. Fetch the real tag.
+            git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+            if [ "$(git cat-file -t "$TAG")" = "tag" ]; then
+              NOTES=$(git tag -l --format='%(contents)' "$TAG")
+            fi
           fi
+          [ -z "$NOTES" ] && NOTES=$(jq -r '.releaseNotes // ""' app-native.json)
           [ -z "$NOTES" ] && NOTES="Bug fixes and improvements."
           printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
-          gh release create "$GITHUB_REF_NAME" \
+          gh release create "$TAG" --target "$GITHUB_SHA" \
             "$RUNNER_TEMP/out/CodeSphere.apk" "$RUNNER_TEMP/out/android.json" \
             --title "CodeSphere app ${{ steps.version.outputs.name }}" \
             --notes-file "$RUNNER_TEMP/notes.md" --latest
