@@ -1,24 +1,27 @@
 // Playing with the snow on the boxes (Christmas and Winter versions):
 // - push the snow along with the cursor and it rolls up into a snowball;
 // - grab a snowball (or a fistful of snow), carry it, drop it or throw it;
-// - two balls on top of each other get a face, three make a snowman;
-// - a fourth ball, or a hard throw, knocks it down into a heap.
+// - put balls beside, between and on top of each other to build walls, towers
+//   and pyramids (snowBuild.js); a column of two gets a face, three a snowman;
+// - too high, too big for the one below, or a hard throw: it falls into a heap.
 // - on a button only a drag plays: a plain click or tap still presses it.
 // On touch screens a sideways swipe rolls the snow, a tap makes a snowball hop
 // out, and a finger drags or throws a ball. Snow is too thin for a finger, so
 // each bank gets a taller see-through strip that feels the touches.
 //
-// A bank of snow is { box, canvas, button, max, edge(), width(), snow(), changed() }:
-// max is the deepest it can be, edge() how far the box's top edge is below the
+// A bank of snow is { box, canvas, button, max, sink, edge(), width(), snow(), changed() }:
+// max is the deepest it can be, sink how far balls sink into it, edge() how far the box's top edge is below the
 // top of the canvas, snow() its depths (snowBank.js), and changed() is called
 // after this file has moved some of them.
 import { addHeap, columnAt, takeSnow, throwSnow } from './snowBank';
+import { columnsOf, groupsOf, onGround, restingOn, restingSpot, tooMuch, touch, touching } from './snowBuild';
 
 const BIGGEST = 23; // Radius of the largest ball, px.
 const SMALLEST = 6;
 const BIGGEST_ON_BUTTON = 10;
 const DRAG = 5; // Moved this far, a press on a button is a drag, px.
-const MOST_BALLS = 36;
+const MOST_BALLS = 60;
+const QUIET = 450; // A build is looked at once nothing has moved on it for this long, ms.
 const GRAVITY = 1500; // px per second²
 const LIFT = 30; // A dragged ball floats this far above the finger, which would hide it.
 const HARD = 950; // Balls this fast burst, and knock snowmen down (px per second).
@@ -27,10 +30,11 @@ const HARD = 950; // Balls this fast burst, and knock snowmen down (px per secon
 const OFF_LIMITS = '.codesphere-navbar, .codesphere-mobile-menu, [role="dialog"], [aria-modal="true"]';
 
 const banks = new Set();
-let stacks = []; // { bank, x, balls: [bottom, ..., top], fallsAt }
+let resting = []; // balls that lie still: { bank, lx, h, on } (snowBuild.js), build, ex and ey (still rolling there)
+const builds = new Set(); // { bank, balls, head }
 let flying = [];
 let held = null; // { ball, x, y, id, lift }
-let rolling = null; // the stack (of one ball) the cursor is pushing
+let rolling = null; // the ball the cursor is pushing
 let cursor = null; // { x, y, target }
 let before = null; // the cursor at the last look
 let gathered = null; // { bank, area, way } snow pushed together, not yet a ball
@@ -38,6 +42,8 @@ let pressed = null; // the mouse went down on a button's snow: { id, x, y }
 let tapped = null; // a finger on the snow: { id, bank, x, y, at, swiping }
 let layer = null;
 let raf = 0;
+let idle = 0;
+let movedAt = 0; // when the cursor last moved
 let last = 0;
 let queued = false;
 
@@ -119,14 +125,18 @@ function newBall(r) {
   const el = document.createElement('div');
   el.className = 'snow-ball';
   el.innerHTML = BALL;
-  const ball = { el, r, x: 0, y: 0, vx: 0, vy: 0, turn: Math.random() * 360, lean: 0 };
+  const ball = { el, r, x: 0, y: 0, vx: 0, vy: 0, turn: Math.random() * 360 };
   ball.snow = el.querySelector('.sb-snow');
   el.addEventListener('pointerdown', (event) => grabBall(event, ball));
   resizeBall(ball, r);
   layer.append(el);
-  const count = stacks.reduce((sum, s) => sum + s.balls.length, 0) + flying.length;
-  const oldest = count > MOST_BALLS && stacks.find((s) => s !== rolling);
-  if (oldest) melt(oldest);
+  if (resting.length + flying.length > MOST_BALLS) {
+    const oldest = resting.find((b) => b !== rolling);
+    if (oldest) {
+      melt(groupsOf(ballsOn(oldest.bank)).find((g) => g.includes(oldest)));
+      stir(oldest.bank);
+    }
+  }
   return ball;
 }
 
@@ -142,79 +152,136 @@ function show(ball, x, y) {
   ball.at = at;
 }
 
-/* ---------- Stacks ---------- */
+/* ---------- Builds: balls that rest on the snow and on each other ---------- */
 
-function dress(stack) {
-  const n = stack.balls.length;
-  stack.balls.forEach((ball, i) => {
-    const { dataset, style } = ball.el;
-    style.zIndex = i;
-    dataset.head = n > 1 && i === n - 1 ? (n > 2 ? 'full' : 'plain') : '';
-    dataset.body = n > 1 && i === n - 2 ? 'yes' : '';
-    if (dataset.head) ball.turn = 0;
-  });
+const ballsOn = (bank) => resting.filter((b) => b.bank === bank);
+const isAlone = (ball) => !ballsOn(ball.bank).some((b) => b !== ball && touching(b, ball));
+const tallestOn = (bank) => (bank.button ? 44 : 150);
+
+// Something moved on this bank: look at its builds again once it is quiet.
+function stir(bank) {
+  bank.stirredAt = performance.now();
+  wake();
 }
 
-function placeStack(stack) {
-  const { bank } = stack;
+// A column of balls gets a face on top. columns: columnsOf(build.balls)
+function dress(build, columns) {
+  build.balls.forEach((ball) => Object.assign(ball.el.dataset, { head: '', body: '' }));
+  const tall = columns?.find((c) => c.length > 1);
+  build.head = null;
+  if (!tall || columns.some((c) => c !== tall && c.length > 1)) return;
+  const head = tall[tall.length - 1];
+  head.el.dataset.head = tall.length > 2 ? 'full' : 'plain';
+  head.turn = 0;
+  tall[tall.length - 2].el.dataset.body = 'yes';
+  build.head = head;
+}
+
+// The balls on a bank that touch each other are one build.
+function findBuilds(bank) {
+  const before = [...builds].filter((b) => b.bank === bank);
+  const taken = new Set();
+  for (const balls of groupsOf(ballsOn(bank))) {
+    const known = balls.map((b) => b.build).find((b) => b && builds.has(b) && !taken.has(b));
+    const build = known || { bank };
+    taken.add(build);
+    builds.add(build);
+    build.balls = balls;
+    balls.forEach((ball) => { ball.build = build; });
+    dress(build, columnsOf(balls));
+  }
+  before.filter((b) => !taken.has(b)).forEach((b) => builds.delete(b));
+}
+
+// Where a bank's ground is on the screen, and whether it can be seen.
+function groundOf(bank) {
   const p = placeOf(bank);
-  stack.x = Math.min(stack.x, p.width - 2);
-  const x = p.left + stack.x;
-  let y = p.edge - Math.min(depthAt(bank, stack.x) * 0.55, 14);
   // A card scrolled out of its row takes its snowballs with it.
   const row = bank.row?.getBoundingClientRect();
-  const hidden = !p.width || (row && (x < row.left || x > row.right || p.edge < row.top - 40 || p.edge > row.bottom));
-  let below = 0;
-  for (const ball of stack.balls) {
-    y -= below ? (below + ball.r) * 0.82 : ball.r * 0.94;
-    below = ball.r;
-    ball.lean *= 0.86;
-    show(ball, x + ball.lean, y);
-    ball.el.style.visibility = hidden ? 'hidden' : '';
+  p.ground = p.edge - (bank.sink ?? 4);
+  p.row = row;
+  p.hidden = !p.width || (row && (p.edge < row.top - 40 || p.edge > row.bottom));
+  return p;
+}
+
+function placeBall(ball, p) {
+  // It rolls from where it came down to where it lies.
+  ball.ex *= 0.8;
+  ball.ey *= 0.8;
+  if (Math.abs(ball.ex) + Math.abs(ball.ey) < 0.3) { ball.ex = 0; ball.ey = 0; }
+  const x = p.left + ball.lx;
+  show(ball, x + ball.ex, p.ground - ball.h + ball.ey);
+  const hidden = p.hidden || (p.row && (x < p.row.left || x > p.row.right)) || ball.lx > p.width ? 'hidden' : '';
+  if (ball.el.style.visibility !== hidden) ball.el.style.visibility = hidden;
+}
+
+// The face turns to the cursor.
+function lookAround({ x, y, el }) {
+  if (!cursor) return;
+  const dx = cursor.x - x;
+  const dy = cursor.y - y;
+  const far = Math.hypot(dx, dy) || 1;
+  const look = Math.min(1, far / 60);
+  el.style.setProperty('--look-x', `${((dx / far) * look * 11).toFixed(1)}px`);
+  el.style.setProperty('--look-y', `${((dy / far) * look * 8).toFixed(1)}px`);
+  // The carrot points to the side the cursor is on.
+  if (Math.abs(dx) > 8) el.style.setProperty('--nose', dx < 0 ? -1 : 1);
+}
+
+function takeAway(balls) {
+  resting = resting.filter((b) => !balls.includes(b));
+  if (balls.includes(rolling)) rolling = null;
+}
+
+function melt(balls) {
+  takeAway(balls);
+  balls.forEach((ball) => ball.el.remove());
+}
+
+// Everything that touches this ball falls down into one heap.
+function collapse(ball, extra = 0) {
+  const { bank, lx } = ball;
+  const balls = groupsOf(ballsOn(bank)).find((g) => g.includes(ball)) || [ball];
+  const area = balls.reduce((sum, b) => sum + areaOf(b.r), extra);
+  balls.forEach((b) => throwSnow(b.x, b.y, 0, 9));
+  addHeap(bank.snow(), lx, area * 0.85, bank.max);
+  melt(balls);
+  bank.changed();
+  stir(bank);
+}
+
+function putDown(bank, ball, spot, from = null) {
+  Object.assign(ball, spot, { bank, build: null, fallsAt: 0, ex: 0, ey: 0 });
+  if (from) Object.assign(ball, { ex: from.lx - spot.lx, ey: spot.h - from.h });
+  ball.el.style.zIndex = Math.round(ball.h);
+  resting.push(ball);
+  stir(bank);
+  // Too much: it wobbles, then comes down.
+  if (tooMuch(ball, tallestOn(bank))) {
+    ball.fallsAt = performance.now() + 550;
+    groupsOf(ballsOn(bank)).find((g) => g.includes(ball)).forEach((b) => b.el.classList.add('is-wobbling'));
   }
-  const head = stack.balls.length > 1 && stack.balls[stack.balls.length - 1];
-  if (head && cursor) {
-    const dx = cursor.x - head.x;
-    const dy = cursor.y - head.y;
-    const far = Math.hypot(dx, dy) || 1;
-    const look = Math.min(1, far / 60);
-    head.el.style.setProperty('--look-x', `${((dx / far) * look * 11).toFixed(1)}px`);
-    head.el.style.setProperty('--look-y', `${((dy / far) * look * 8).toFixed(1)}px`);
-    // The carrot points to the side the cursor is on.
-    if (Math.abs(dx) > 8) head.el.style.setProperty('--nose', dx < 0 ? -1 : 1);
-  }
 }
 
-const removeBall = (ball) => ball.el.remove();
-
-function melt(stack) {
-  stack.balls.forEach(removeBall);
-  stacks = stacks.filter((s) => s !== stack);
-  if (rolling === stack) rolling = null;
-}
-
-// Everything in the stack falls down into one heap.
-function collapse(stack, extra = 0) {
-  const area = stack.balls.reduce((sum, b) => sum + areaOf(b.r), extra);
-  stack.balls.forEach((b) => throwSnow(b.x, b.y, 0, 9));
-  addHeap(stack.bank.snow(), stack.x, area * 0.85, stack.bank.max);
-  melt(stack);
-  stack.bank.changed();
-}
-
-function putDown(bank, x, ball) {
-  const stack = { bank, x, balls: [ball], fallsAt: 0 };
-  ball.lean = 0;
-  stacks.push(stack);
-  dress(stack);
-  return stack;
+// A big ball that lands on a button loses some of its snow.
+function fitTo(bank, ball) {
+  if (ball.r > biggestOn(bank)) resizeBall(ball, biggestOn(bank));
 }
 
 function letFly(ball, vx, vy) {
   Object.assign(ball.el.dataset, { head: '', body: '' });
+  ball.el.classList.remove('is-wobbling');
   ball.el.style.visibility = '';
   Object.assign(ball, { vx, vy });
   flying.push(ball);
+}
+
+// Takes one ball out of a build. What rested on it comes down.
+function pullOut(ball) {
+  const above = restingOn(ballsOn(ball.bank), ball);
+  takeAway(above);
+  above.slice(1).forEach((b) => letFly(b, (Math.random() - 0.5) * 120, -60));
+  stir(ball.bank);
 }
 
 /* ---------- Flying ---------- */
@@ -228,28 +295,21 @@ function fly(ball, dt, places) {
   ball.turn += ball.vx * dt * 2.2;
   const speed = Math.hypot(ball.vx, ball.vy);
 
-  for (const stack of stacks) {
-    if (stack.fallsAt) continue;
-    const top = stack.balls[stack.balls.length - 1];
-    if (speed > HARD) {
-      const hit = stack.balls.find((b) => Math.hypot(x - b.x, y - b.y) < ball.r + b.r);
-      if (!hit) continue;
-      throwSnow(x, y, ball.vx * 0.2, 14);
-      collapse(stack, areaOf(ball.r));
-      removeBall(ball);
-      return true;
-    }
-    const dx = x - top.x;
-    if (ball.vy > 0 && y < top.y && Math.abs(dx) < top.r * 0.85 && Math.hypot(dx, y - top.y) < (ball.r + top.r) * 0.9) {
-      ball.lean = dx;
-      stack.balls.push(ball);
-      dress(stack);
+  const hit = resting.find((b) => !b.fallsAt && Math.hypot(x - b.x, y - b.y) < touch(b, ball));
+  if (hit && speed > HARD) {
+    throwSnow(x, y, ball.vx * 0.2, 14);
+    collapse(hit, areaOf(ball.r));
+    ball.el.remove();
+    return true;
+  }
+  if (hit && ball.vy > 0 && places.has(hit.bank)) {
+    const p = places.get(hit.bank);
+    fitTo(hit.bank, ball);
+    const from = { lx: x - p.left, h: p.ground - y };
+    const spot = restingSpot(ballsOn(hit.bank), ball.r, from.lx, from.h, p.width);
+    if (spot) {
+      putDown(hit.bank, ball, spot, from);
       throwSnow(x, y + ball.r, 0, 4);
-      // One ball too many: it wobbles, then comes down.
-      if (stack.balls.length > 3) {
-        stack.fallsAt = performance.now() + 550;
-        stack.balls.forEach((b) => b.el.classList.add('is-wobbling'));
-      }
       return true;
     }
   }
@@ -257,7 +317,7 @@ function fly(ball, dt, places) {
   for (const [bank, p] of places) {
     const local = x - p.left;
     if (ball.vy <= 0 || local < -2 || local > p.width + 2) continue;
-    const ground = p.edge - depthAt(bank, local) * 0.55;
+    const ground = p.ground;
     if (y + ball.r < ground || fromY + ball.r > ground + 14) continue;
     if (local < 5 || local > p.width - 5) { // rolls off the corner
       ball.vx = (local < 5 ? -1 : 1) * Math.max(60, Math.abs(ball.vx));
@@ -266,10 +326,14 @@ function fly(ball, dt, places) {
     if (speed > HARD) { // splat
       throwSnow(x, ground - 4, ball.vx * 0.15, 22);
       addHeap(bank.snow(), local, areaOf(ball.r) * 0.8, bank.max, 0.4);
-      removeBall(ball);
+      ball.el.remove();
     } else {
+      fitTo(bank, ball);
+      const from = { lx: local, h: p.ground - y };
+      const spot = restingSpot(ballsOn(bank), ball.r, local, onGround(ball.r), p.width);
+      if (!spot) continue;
       throwSnow(x, ground, ball.vx * 0.2, 5);
-      putDown(bank, local, ball);
+      putDown(bank, ball, spot, from);
     }
     bank.changed();
     return true;
@@ -280,7 +344,7 @@ function fly(ball, dt, places) {
   const pageEnd = y + window.scrollY + ball.r > root().scrollHeight - 2;
   if (pageEnd || y > window.innerHeight + 60 || x < ball.r || x > root().clientWidth - ball.r) {
     if (y < window.innerHeight) throwSnow(x, y, 0, 8);
-    removeBall(ball);
+    ball.el.remove();
     return true;
   }
   return false;
@@ -305,19 +369,32 @@ function step(now) {
     show(ball, x, y);
   }
   if (flying.length) {
-    const places = [...banks].map((bank) => [bank, placeOf(bank)]).filter(([, p]) => p.width);
+    const places = new Map([...banks].map((bank) => [bank, groundOf(bank)]).filter(([, p]) => p.width));
     const now2 = flying;
     flying = [];
     flying = now2.filter((ball) => !fly(ball, dt, places)).concat(flying);
   }
-  for (const stack of [...stacks]) {
-    if (stack.fallsAt && now > stack.fallsAt) collapse(stack);
-    else placeStack(stack);
+  resting.filter((b) => b.fallsAt && now > b.fallsAt).forEach((b) => { if (resting.includes(b)) collapse(b); });
+  for (const bank of banks) {
+    if (bank.stirredAt && now - bank.stirredAt > QUIET) {
+      bank.stirredAt = 0;
+      findBuilds(bank);
+    }
   }
-  raf = held || flying.length || stacks.length ? requestAnimationFrame(step) : 0;
+  const places = new Map();
+  for (const ball of resting) {
+    if (!places.has(ball.bank)) places.set(ball.bank, groundOf(ball.bank));
+    placeBall(ball, places.get(ball.bank));
+  }
+  for (const { head } of builds) if (head) lookAround(head);
+  raf = 0;
+  if (held || flying.length || now - movedAt < 600 || [...banks].some((b) => b.stirredAt)) raf = requestAnimationFrame(step);
+  // Nothing moves: only follow the boxes now and then, as when one lifts on hover.
+  else if (resting.length) idle = setTimeout(wake, 150);
 }
 
 function wake() {
+  clearTimeout(idle);
   if (raf) return;
   last = performance.now();
   raf = requestAnimationFrame(step);
@@ -359,15 +436,8 @@ function hold(ball, event) {
 function grabBall(event, ball) {
   if (event.button || held) return;
   event.stopPropagation();
-  const stack = stacks.find((s) => s.balls.includes(ball));
-  if (stack?.fallsAt) return;
-  if (stack) {
-    const at = stack.balls.indexOf(ball);
-    const above = stack.balls.splice(at).slice(1);
-    above.forEach((b) => letFly(b, (Math.random() - 0.5) * 120, -60));
-    if (stack.balls.length) dress(stack);
-    else stacks = stacks.filter((s) => s !== stack);
-  }
+  if (ball.fallsAt) return;
+  if (resting.includes(ball)) pullOut(ball);
   flying = flying.filter((b) => b !== ball);
   hold(ball, event);
 }
@@ -454,46 +524,46 @@ const onDragStart = (event) => { if (held || pressed) event.preventDefault(); };
 
 /* ---------- Rolling: the cursor pushes snow along ---------- */
 
-function roll(stack, a, b) {
-  const { bank, balls: [ball] } = stack;
+function roll(ball, a, b) {
+  const { bank } = ball;
   const p = placeOf(bank);
   const way = Math.sign(b.x - a.x);
   const local = b.x - p.left;
   const away = b.y < p.edge - ball.r * 2 - 14 || b.y > p.edge + 16;
-  const behind = (stack.x - local) * way < -ball.r; // turned round or jumped past
+  const behind = (ball.lx - local) * way < -ball.r; // turned round or jumped past
   if (away || behind) {
     rolling = null;
     return;
   }
   if (!way) return;
   let to = local + way * ball.r * 0.75;
-  if ((to - stack.x) * way <= 0) return; // hasn't caught up with it yet
-  // Another ball is in the way.
-  for (const other of stacks) {
-    if (other === stack || other.bank !== bank) continue;
-    const gap = ball.r + other.balls[0].r;
-    if ((other.x - stack.x) * way > 0 && (other.x - to) * way < gap) to = other.x - way * gap;
+  if ((to - ball.lx) * way <= 0) return; // hasn't caught up with it yet
+  // Up against another ball it stops, and the two are a build.
+  for (const other of ballsOn(bank)) {
+    if (other === ball || other.on.length) continue;
+    const gap = Math.sqrt(Math.max(0, touch(ball, other) ** 2 - (other.h - ball.h) ** 2));
+    if ((other.lx - ball.lx) * way > 0 && (other.lx - to) * way < gap) {
+      to = other.lx - way * gap;
+      rolling = null;
+    }
   }
-  if ((to - stack.x) * way <= 0) return;
+  stir(bank);
+  if ((to - ball.lx) * way <= 0) return;
 
   const full = ball.r >= biggestOn(bank) - 0.1;
   const reach = ball.r * 0.6;
-  const area = takeSnow(bank.snow(), stack.x - way * reach * 0.5, to + way * reach, full ? 0.6 : 0.9);
+  const area = takeSnow(bank.snow(), ball.lx - way * reach * 0.5, to + way * reach, full ? 0.6 : 0.9);
   if (full) addHeap(bank.snow(), to + way * (ball.r + 10), area * 0.55, Math.min(bank.max, 34), 0.6);
-  else resizeBall(ball, Math.min(biggestOn(bank), radiusOf(areaOf(ball.r) + area * 0.92)));
+  else if (rolling) resizeBall(ball, Math.min(biggestOn(bank), radiusOf(areaOf(ball.r) + area * 0.92)));
   if (area > 14) throwSnow(p.left + to - way * ball.r, p.edge - 5, -way * 40, Math.min(3, area / 40));
-  ball.turn += ((to - stack.x) / ball.r) * 57;
-  stack.x = to;
+  ball.turn += ((to - ball.lx) / ball.r) * 57;
+  ball.lx = to;
+  ball.h = onGround(ball.r);
   bank.changed();
   if (to < 3 || to > p.width - 3) { // pushed over the end
-    dropOff(stack, way);
-    rolling = null;
+    takeAway([ball]);
+    letFly(ball, way * 130, -40);
   }
-}
-
-function dropOff(stack, way) {
-  stacks = stacks.filter((s) => s !== stack);
-  stack.balls.forEach((ball) => letFly(ball, way * 130, -40));
 }
 
 function push(a, b) {
@@ -510,15 +580,16 @@ function push(a, b) {
     if (a.y < p.edge - deep - 60) continue; // just crossing it
 
     // Up against a ball: push that one on. From above, the hand grabs it.
-    const next = stacks.find((s) => s.bank === bank && s.balls.length === 1
-      && (s.x - local) * way > -4 && Math.abs(s.x - local) < s.balls[0].r + 8 && b.y > s.balls[0].y);
+    const near = ballsOn(bank).filter((ball) => Math.abs(ball.lx - local) < ball.r + 8);
+    const next = near.find((ball) => (ball.lx - local) * way > -4 && b.y > ball.y && isAlone(ball));
     if (next) {
       rolling = next;
       gathered = null;
       roll(next, a, b);
       return;
     }
-    if (stacks.some((s) => s.bank === bank && Math.abs(s.x - local) < s.balls[0].r + 4)) return;
+    // A build stays where it is.
+    if (near.length) return;
 
     if (gathered?.bank !== bank || gathered.way !== way) gathered = { bank, way, area: 0, travel: 0 };
     const from = clamp(a.x - p.left, 0, p.width);
@@ -530,8 +601,10 @@ function push(a, b) {
     // Pushed far enough in one go: it has rolled up into a ball.
     if (gathered.travel > 22 && gathered.area > areaOf(SMALLEST)) {
       const ball = newBall(Math.min(biggestOn(bank), radiusOf(gathered.area)));
-      const x = clamp(local + way * ball.r * 0.75, 4, p.width - 4);
-      rolling = putDown(bank, x, ball);
+      const lx = clamp(local + way * ball.r * 0.75, 4, p.width - 4);
+      const spot = { lx, h: onGround(ball.r), on: [] };
+      putDown(bank, ball, ballsOn(bank).some((other) => touching(other, { ...ball, ...spot })) ? restingSpot(ballsOn(bank), ball.r, lx, spot.h, p.width) || spot : spot);
+      rolling = isAlone(ball) ? ball : null;
       gathered = null;
       wake();
     }
@@ -587,6 +660,8 @@ function swipe({ pointerId, clientX: x, clientY: y, target }) {
 }
 
 function onMove(event) {
+  movedAt = performance.now();
+  if (resting.length) wake();
   if (held) {
     if (event.pointerId === held.id) Object.assign(held, { x: event.clientX, y: event.clientY });
     return;
@@ -656,13 +731,16 @@ export function joinPlay(bank) {
     strip.remove();
     if (tapped?.bank === bank) tapped = null;
     banks.delete(bank);
-    stacks.filter((s) => s.bank === bank).forEach(melt);
+    melt(ballsOn(bank));
+    builds.forEach((b) => { if (b.bank === bank) builds.delete(b); });
     if (gathered?.bank === bank) gathered = null;
     if (banks.size) return;
     EVENTS.forEach(([name, run]) => window.removeEventListener(name, run));
     cancelAnimationFrame(raf);
     raf = 0;
-    stacks = [];
+    clearTimeout(idle);
+    resting = [];
+    builds.clear();
     flying = [];
     held = null;
     rolling = null;

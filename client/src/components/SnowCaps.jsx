@@ -147,6 +147,7 @@ function createCap(box, { still }) {
     box,
     canvas,
     button,
+    sink: button ? 2 : 4,
     max: button ? edge - 0.5 : edge - 6,
     edge: () => edge,
     width: () => bank.width,
