@@ -2,6 +2,8 @@
 // height map (light = raised). From it come the picture on the certificate
 // (medalImage) and the surface of the 3D medal (components/medalScene.js).
 
+import { HEAD } from './canvasText';
+
 // From deep shadow to highlight. Places 4 to 10 have a steel seal on their
 // certificate; only the first three have a medal.
 const METALS = {
@@ -15,13 +17,7 @@ export const metalFor = (place) => MEDALS[place] || 'steel';
 
 export const FACE = 0.9; // the flat face, as a part of the whole medal; the rest is its rim
 
-const font = (weight, size) => `${weight} ${size}px Manrope, "Segoe UI", system-ui, sans-serif`;
-
-/** Loads the club's fonts before drawing, but never waits long (offline, app). */
-export function fontsReady(text = '') {
-  const load = [font(800, 40), '500 20px "DM Sans"', '700 20px "DM Sans"'].map((f) => document.fonts?.load(f, `${text}Ab1`));
-  return Promise.race([Promise.allSettled(load), new Promise((resolve) => { setTimeout(resolve, 3000); })]);
-}
+const font = (weight, size) => `${weight} ${size}px ${HEAD}`;
 
 // Text along a circle, reading outwards at the top or inwards at the bottom.
 function arcText(ctx, text, radius, bottom, spacing) {

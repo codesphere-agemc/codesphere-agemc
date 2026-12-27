@@ -1,7 +1,8 @@
 // The First Commit 2027 certificate, for the first ten to finish the Lost Commit
 // hunt. Drawn on a canvas, so the page, the image and the PDF are the same.
 import logo from '../assets/logo.webp';
-import { fontsReady, medalImage, metalFor } from './medal';
+import { fitLines, fontsReady, HEAD, MONO, SANS, wrap } from './canvasText';
+import { medalImage, metalFor } from './medal';
 import { imagePdf } from './pdf';
 import { SITE_URL } from './seo';
 
@@ -17,9 +18,6 @@ const TEXT = 1000;
 const INK = '#131c3a';
 const SOFT = '#4c5776';
 const ORANGE = '#f4511e';
-const SANS = '"DM Sans", system-ui, sans-serif';
-const HEAD = 'Manrope, "Segoe UI", system-ui, sans-serif';
-const MONO = 'ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace';
 
 const part = (at, options) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', ...options }).format(new Date(at));
 export const certificateDate = (at) => part(at, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -38,27 +36,6 @@ function loadLogo() {
     image.src = logo;
   });
   return logoImage;
-}
-
-function wrap(ctx, text, width) {
-  const lines = [''];
-  text.split(/\s+/).forEach((word) => {
-    const longer = lines.at(-1) ? `${lines.at(-1)} ${word}` : word;
-    if (lines.at(-1) && ctx.measureText(longer).width > width) lines.push(word);
-    else lines[lines.length - 1] = longer;
-  });
-  return lines;
-}
-
-// The largest size at which the name fits, on one line or, if very long, two.
-function fitName(ctx, name) {
-  for (let size = 104; size >= 40; size -= 4) {
-    ctx.font = `800 ${size}px ${HEAD}`;
-    const lines = wrap(ctx, name, TEXT);
-    const fits = lines.every((line) => ctx.measureText(line).width <= TEXT);
-    if (fits && (lines.length === 1 || (size <= 64 && lines.length === 2))) return { size, lines };
-  }
-  return { size: 40, lines: wrap(ctx, name, TEXT).slice(0, 2) };
 }
 
 function ribbon(ctx, fromX, toX, toY) {
@@ -132,7 +109,7 @@ export async function drawCertificate(canvas, cert, scale = 1) {
   ctx.font = `500 34px ${SANS}`;
   ctx.fillText('This certificate is for', LEFT, 344);
 
-  const { size, lines } = fitName(ctx, cert.name);
+  const { size, lines } = fitLines(ctx, cert.name, TEXT, { from: 104, to: 40, twoFrom: 64 });
   ctx.fillStyle = INK;
   ctx.font = `800 ${size}px ${HEAD}`;
   let y = 368 + size * 0.92;

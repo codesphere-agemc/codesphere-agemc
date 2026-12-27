@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { fontsReady, medalImage, MEDALS } from '../lib/medal';
+import { fontsReady } from '../lib/canvasText';
+import { medalImage, MEDALS } from '../lib/medal';
 import '../css/Certificate.css';
 
 const matches = (query) => window.matchMedia?.(query).matches || false;
