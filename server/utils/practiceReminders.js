@@ -11,6 +11,7 @@ const DebugProgress = require('../models/DebugProgress');
 const { AptitudeDailyAttempt, AptitudeProgress } = require('../models/Aptitude');
 const { dateInIndia, liveStreak } = require('./progress');
 const { notify } = require('./notify');
+const { countsFor } = require('./revision');
 
 const APP_DAYS = 14; // the app checks in by itself, so a longer silence means it was removed
 const LAST_HOUR = 21; // a server that wakes up later than this waits for tomorrow
@@ -37,9 +38,10 @@ async function aptitudeReminder(users, today) {
   return {
     done: new Set(done.map((a) => String(a.user))),
     progress,
-    message: (streak) => ({
+    extra: await countsFor(progress, today), // questions to revise (smart revision)
+    message: (streak, revise) => ({
       title: 'Today’s aptitude challenge is ready',
-      body: streak ? `Keep your ${streak}-day streak going. ${about}` : about,
+      body: `${streak ? `Keep your ${streak}-day streak going. ` : ''}${about}${revise ? ` Then revise ${revise} you got wrong before.` : ''}`,
       link: '/aptitude/daily',
     }),
   };
@@ -71,16 +73,16 @@ async function sendReminder({ type, load }, now = new Date()) {
   const reminder = await load(users, today);
   if (!reminder) return 0;
   const streaks = new Map(reminder.progress.map((p) => [String(p.user), liveStreak(p, today) || 0]));
-  // Members with the same streak get the same text, so they are sent together.
+  // Members with the same numbers get the same text, so they are sent together.
   const groups = new Map();
   for (const id of users.map(String)) {
     if (reminder.done.has(id)) continue;
-    const streak = streaks.get(id) || 0;
-    groups.set(streak, [...(groups.get(streak) || []), id]);
+    const key = `${streaks.get(id) || 0} ${reminder.extra?.get(id) || 0}`;
+    groups.set(key, [...(groups.get(key) || []), id]);
   }
   let sent = 0;
-  for (const [streak, ids] of groups) {
-    await notify(ids, { type, ...reminder.message(streak) });
+  for (const [key, ids] of groups) {
+    await notify(ids, { type, ...reminder.message(...key.split(' ').map(Number)) });
     sent += ids.length;
   }
   return sent;

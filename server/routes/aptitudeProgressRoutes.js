@@ -5,7 +5,8 @@ const { CATEGORIES, DIFFICULTIES, topicIndex } = require('../data/aptitudeTopics
 const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress, AptitudeTestAttempt } = require('../models/Aptitude');
 const { protect } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate } = require('../utils/progress');
-const { summaryFor } = require('./aptitudeRoutes');
+const { GAPS, EACH_DAY, countsFor, dueOn, doneOn, dueList, roomToday, saveRevision } = require('../utils/revision');
+const { summaryFor, recordAnswer, publicQuestion } = require('./aptitudeRoutes');
 
 const router = express.Router();
 const isId = (id) => mongoose.Types.ObjectId.isValid(id);
@@ -130,10 +131,13 @@ router.get('/mistakes', protect, async (req, res) => {
       difficulty: q.difficulty,
       at: m.at,
       understood: m.understood,
+      due: m.understood ? '' : dueOn(m),
+      ready: !m.understood && dueOn(m) <= dateInIndia(),
     }));
   res.json({
     open: all.filter((m) => !m.understood).length,
     understood: all.filter((m) => m.understood).length,
+    toRevise: progress ? [...(await countsFor([progress])).values()][0] : 0,
     items,
   });
 });
@@ -143,7 +147,8 @@ router.post('/mistakes/:id', protect, async (req, res) => {
   const understood = req.body?.understood !== false;
   const r = await AptitudeProgress.updateOne(
     { user: req.user._id, 'mistakes.question': req.params.id },
-    { $set: { 'mistakes.$.understood': understood } },
+    // Reviewing again starts the revision over, from today.
+    { $set: { 'mistakes.$.understood': understood, ...(understood ? {} : { 'mistakes.$.step': 0, 'mistakes.$.due': dateInIndia() }) } },
   );
   if (!r.matchedCount) return res.status(404).json({ message: 'Not in your notebook.' });
   res.json({ ok: true, understood });
@@ -153,6 +158,40 @@ router.delete('/mistakes/:id', protect, async (req, res) => {
   if (!isId(req.params.id)) return res.status(404).json({ message: 'Not in your notebook.' });
   await AptitudeProgress.updateOne({ user: req.user._id }, { $pull: { mistakes: { question: req.params.id } } });
   res.json({ ok: true });
+});
+
+// ---------- Smart revision (utils/revision.js) ----------
+// GET /api/aptitude/revise: today's questions, without their answers.
+router.get('/revise', protect, async (req, res) => {
+  const today = dateInIndia();
+  const progress = await AptitudeProgress.findOne({ user: req.user._id }).select('mistakes').lean();
+  const mistakes = progress?.mistakes || [];
+  const due = dueList(mistakes, today);
+  const qs = await AptitudeQuestion.find({ _id: { $in: due.map((m) => m.question) }, status: 'published' }).lean();
+  const byId = new Map(qs.map((q) => [String(q._id), q]));
+  const ready = due.filter((m) => byId.has(String(m.question)));
+  const next = mistakes.filter((m) => !m.understood).map(dueOn).filter((day) => day > today).sort()[0] || '';
+  res.json({
+    questions: ready.slice(0, roomToday(mistakes, today)).map((m) => ({ ...publicQuestion(byId.get(String(m.question))), step: m.step || 0 })),
+    ready: ready.length,
+    doneToday: doneOn(mistakes, today),
+    eachDay: EACH_DAY,
+    gaps: GAPS,
+    next,
+  });
+});
+
+// POST /api/aptitude/revise/:id { selected, seconds }: selected is null for "I don't know".
+router.post('/revise/:id', protect, async (req, res) => {
+  const q = isId(req.params.id) ? await AptitudeQuestion.findOne({ _id: req.params.id, status: 'published' }).lean() : null;
+  if (!q) return res.status(404).json({ message: 'Question not found.' });
+  const selected = req.body?.selected;
+  if (selected !== null && !(Number.isInteger(selected) && selected >= 0 && selected < q.options.length)) {
+    return res.status(400).json({ message: 'Choose one of the options.' });
+  }
+  const revision = await saveRevision(req.user._id, q._id, selected === q.answer);
+  if (!revision) return res.status(409).json({ message: 'This question isn’t up for revision today.' });
+  res.json({ ...(await recordAnswer(req.user._id, q, selected, req.body?.seconds)), revision });
 });
 
 module.exports = router;
