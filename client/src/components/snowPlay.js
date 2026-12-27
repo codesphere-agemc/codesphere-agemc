@@ -3,11 +3,12 @@
 // - grab a snowball (or a fistful of snow), carry it, drop it or throw it;
 // - two balls on top of each other get a face, three make a snowman;
 // - a fourth ball, or a hard throw, knocks it down into a heap.
+// - on a button only a drag plays: a plain click or tap still presses it.
 // On touch screens a sideways swipe rolls the snow, a tap makes a snowball hop
 // out, and a finger drags or throws a ball. Snow is too thin for a finger, so
 // each bank gets a taller see-through strip that feels the touches.
 //
-// A bank of snow is { box, canvas, max, edge(), width(), snow(), changed() }:
+// A bank of snow is { box, canvas, button, max, edge(), width(), snow(), changed() }:
 // max is the deepest it can be, edge() how far the box's top edge is below the
 // top of the canvas, snow() its depths (snowBank.js), and changed() is called
 // after this file has moved some of them.
@@ -15,10 +16,15 @@ import { addHeap, columnAt, takeSnow, throwSnow } from './snowBank';
 
 const BIGGEST = 23; // Radius of the largest ball, px.
 const SMALLEST = 6;
+const BIGGEST_ON_BUTTON = 10;
+const DRAG = 5; // Moved this far, a press on a button is a drag, px.
 const MOST_BALLS = 36;
 const GRAVITY = 1500; // px per second²
 const LIFT = 30; // A dragged ball floats this far above the finger, which would hide it.
 const HARD = 950; // Balls this fast burst, and knock snowmen down (px per second).
+
+// Where snow can't be touched. Not every <header>: pages use it for their top section.
+const OFF_LIMITS = '.codesphere-navbar, .codesphere-mobile-menu, [role="dialog"], [aria-modal="true"]';
 
 const banks = new Set();
 let stacks = []; // { bank, x, balls: [bottom, ..., top], fallsAt }
@@ -28,6 +34,7 @@ let rolling = null; // the stack (of one ball) the cursor is pushing
 let cursor = null; // { x, y, target }
 let before = null; // the cursor at the last look
 let gathered = null; // { bank, area, way } snow pushed together, not yet a ball
+let pressed = null; // the mouse went down on a button's snow: { id, x, y }
 let tapped = null; // a finger on the snow: { id, bank, x, y, at, swiping }
 let layer = null;
 let raf = 0;
@@ -37,6 +44,7 @@ let queued = false;
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 const radiusOf = (area) => Math.sqrt(area / Math.PI);
 const areaOf = (r) => Math.PI * r * r;
+const biggestOn = (bank) => (bank.button ? BIGGEST_ON_BUTTON : BIGGEST);
 const root = () => document.documentElement;
 
 /* ---------- Banks on the screen ---------- */
@@ -59,7 +67,7 @@ function bankAt(x, y) {
 
 // The snow must not get in the way of a link or button that isn't its own box.
 function mayGrab(target, { bank, p }, y) {
-  if (!target?.closest || target.closest('nav, header, [role="dialog"], [aria-modal="true"]')) return false;
+  if (!target?.closest || target.closest(OFF_LIMITS)) return false;
   const control = target.closest('a, button, input, textarea, select, label, [contenteditable="true"]');
   if (!control || control === bank.box || control.contains(bank.box)) return true;
   return bank.box.contains(control) && y <= p.edge + 4;
@@ -370,7 +378,7 @@ function scoop({ bank, p }, x) {
   const area = takeSnow(bank.snow(), local - 30, local + 30, 0.85);
   bank.changed();
   throwSnow(x, p.edge - 6, 0, 5);
-  return newBall(clamp(radiusOf(area) * 1.15, 12, BIGGEST));
+  return newBall(clamp(radiusOf(area) * 1.15, bank.button ? 7 : 12, biggestOn(bank)));
 }
 
 function onDown(event) {
@@ -385,12 +393,31 @@ function onDown(event) {
     tapped = { id: event.pointerId, bank: spot.bank, x, y, at: event.timeStamp, swiping: false };
     return;
   }
-  const ball = scoop(spot, event.clientX);
-  show(ball, event.clientX, event.clientY);
+  if (spot.bank.button) {
+    pressed = { id: event.pointerId, bank: spot.bank, x, y };
+    return;
+  }
+  const ball = scoop(spot, x);
+  show(ball, x, y);
   hold(ball, event);
 }
 
+// The mouse pressed a button's snow and moves: far enough and it is a grab.
+function dragOff(event) {
+  if (event.pointerId !== pressed.id) return;
+  if (!event.buttons) pressed = null; // let go outside the window
+  else if (Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > DRAG) {
+    const { bank, x } = pressed;
+    pressed = null;
+    if (!banks.has(bank)) return;
+    const ball = scoop({ bank, p: placeOf(bank) }, x);
+    show(ball, event.clientX, event.clientY);
+    hold(ball, event);
+  }
+}
+
 function onUp(event) {
+  pressed = null;
   if (held && event.pointerId === held.id) {
     const { ball } = held;
     held = null;
@@ -406,6 +433,7 @@ function onUp(event) {
   before = null;
   rolling = null;
   gathered = null;
+  if (tap.bank.button) return; // a tap presses the button
   if (tap.swiping || event.type !== 'pointerup' || event.timeStamp - tap.at > 450) return;
   if (Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 10) return;
   if (!banks.has(tap.bank)) return;
@@ -422,6 +450,7 @@ function onUp(event) {
 
 // Dragging would otherwise select text or pick up the card's link.
 const onMouseDown = (event) => { if (held) event.preventDefault(); };
+const onDragStart = (event) => { if (held || pressed) event.preventDefault(); };
 
 /* ---------- Rolling: the cursor pushes snow along ---------- */
 
@@ -447,11 +476,11 @@ function roll(stack, a, b) {
   }
   if ((to - stack.x) * way <= 0) return;
 
-  const full = ball.r >= BIGGEST - 0.1;
+  const full = ball.r >= biggestOn(bank) - 0.1;
   const reach = ball.r * 0.6;
   const area = takeSnow(bank.snow(), stack.x - way * reach * 0.5, to + way * reach, full ? 0.6 : 0.9);
   if (full) addHeap(bank.snow(), to + way * (ball.r + 10), area * 0.55, Math.min(bank.max, 34), 0.6);
-  else resizeBall(ball, radiusOf(areaOf(ball.r) + area * 0.92));
+  else resizeBall(ball, Math.min(biggestOn(bank), radiusOf(areaOf(ball.r) + area * 0.92)));
   if (area > 14) throwSnow(p.left + to - way * ball.r, p.edge - 5, -way * 40, Math.min(3, area / 40));
   ball.turn += ((to - stack.x) / ball.r) * 57;
   stack.x = to;
@@ -500,7 +529,7 @@ function push(a, b) {
     if (area > 10) throwSnow(b.x, p.edge - 6, clamp(dx * 4, -150, 150), Math.min(5, area / 22));
     // Pushed far enough in one go: it has rolled up into a ball.
     if (gathered.travel > 22 && gathered.area > areaOf(SMALLEST)) {
-      const ball = newBall(radiusOf(gathered.area));
+      const ball = newBall(Math.min(biggestOn(bank), radiusOf(gathered.area)));
       const x = clamp(local + way * ball.r * 0.75, 4, p.width - 4);
       rolling = putDown(bank, x, ball);
       gathered = null;
@@ -517,7 +546,7 @@ function look() {
   const a = before || cursor;
   const b = cursor;
   before = b;
-  if (b.target?.closest?.('[role="dialog"], [aria-modal="true"], nav, header')) {
+  if (b.target?.closest?.(OFF_LIMITS)) {
     rolling = null;
     hand('');
     return;
@@ -566,6 +595,10 @@ function onMove(event) {
     swipe(event);
     return;
   }
+  if (pressed) {
+    dragOff(event);
+    return;
+  }
   cursor = { x: event.clientX, y: event.clientY, target: event.target };
   if (queued) return;
   queued = true;
@@ -577,7 +610,7 @@ const onScroll = () => { before = null; rolling = null; };
 
 const EVENTS = [
   ['pointermove', onMove], ['pointerdown', onDown], ['pointerup', onUp], ['pointercancel', onUp],
-  ['scroll', onScroll], ['mousedown', onMouseDown],
+  ['scroll', onScroll], ['mousedown', onMouseDown], ['dragstart', onDragStart],
 ];
 
 /* ---------- The strip that feels fingers (shown on touch screens only) ---------- */
@@ -609,7 +642,7 @@ function addStrip(bank) {
 
 /** Lets people play with a bank of snow. Returns a function that stops it. */
 export function joinPlay(bank) {
-  if (!banks.size) EVENTS.forEach(([name, run]) => window.addEventListener(name, run, { passive: name !== 'mousedown' }));
+  if (!banks.size) EVENTS.forEach(([name, run]) => window.addEventListener(name, run, { passive: !['mousedown', 'dragstart'].includes(name) }));
   // The scrolling row a card sits in, if any (see placeStack).
   for (let el = bank.box.parentElement; el && el !== document.body; el = el.parentElement) {
     if (/auto|scroll|hidden|clip/.test(getComputedStyle(el).overflowX)) {
@@ -634,6 +667,7 @@ export function joinPlay(bank) {
     held = null;
     rolling = null;
     tapped = null;
+    pressed = null;
     layer?.remove();
     layer = null;
     hand('');

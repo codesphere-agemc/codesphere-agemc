@@ -11,10 +11,11 @@ import '../css/SnowCaps.css';
 // (snowPlay.js). It slowly builds up again, and nothing is drawn while nobody
 // touches it.
 
-// The boxes that get snow. The Today and sign-in boxes have SnowLedge instead.
+// Boxes that always get snow. Others that look like a card are found by
+// isCardLike. The Today and sign-in boxes have SnowLedge instead.
 const BOXES = [
   '.card', '.about-feature-card', '.admin-stat-card', '.apt-cat', '.apt-panel', '.apt-qcard', '.apt-stat',
-  '.bdg-panel', '.club-card', '.coding-stats-card', '.contact-card', '.contact-cta-panel', '.contact-form-card',
+  '.bdg-panel', '.club-card', '.coding-stats-card', '.contact-card', '.contact-info-card', '.contact-cta-panel', '.contact-form-card',
   '.dashboard-event-card', '.dashboard-stat-card', '.debug-arena-card', '.email-preferences-card', '.explore-level-card',
   '.forum-card', '.forum-rail-card', '.gc-card', '.hk-card', '.hk-club-card', '.hk-prize-card', '.host-card',
   '.hx-card', '.hx-panel', '.ig-card', '.lb-panel', '.lib-card', '.mat-aside-card', '.mat-card', '.my-project-card',
@@ -24,8 +25,14 @@ const BOXES = [
   '.student-identity-card', '.team-directory-card', '.team-member-slide', '.published-event-card', '.update-detail-card',
 ].join(',');
 
+// The filled buttons, the same ones that shine (css/ButtonFx.css).
+const BUTTONS = `:is(.btn-gold, .btn-primary, .hero-btn-primary, .auth-submit, [class*="btn-primary"], [class*="-btn"].primary,
+  a[class$="-cta"], button[class$="-cta"], a[class*="-cta "], button[class*="-cta "]):not(:disabled):not(.disabled)`;
+const NO_SNOW_IN = '.codesphere-navbar, .codesphere-mobile-menu, [role="dialog"], [aria-modal="true"], .snow-play';
+
 const OPEN = { height: 84, edge: 70, drop: 9 }; // room for heaps above the box
 const CLIPPED = { height: 20, edge: 10, drop: 0 }; // the box cuts off what sticks out
+const BUTTON = { height: 16, edge: 6, drop: 0 }; // a thin layer inside the button
 // Their decorations would spill out if they stopped cutting off.
 const STAY_CLIPPED = '.contact-cta-panel, .os-program-card';
 
@@ -35,7 +42,7 @@ const STAY_CLIPPED = '.contact-cta-panel, .os-program-card';
 function openUp(box) {
   const style = getComputedStyle(box);
   if (style.overflowY === 'visible') return true;
-  if (box.matches(STAY_CLIPPED)) return false;
+  if (box.matches(STAY_CLIPPED) || !box.matches(BOXES)) return false;
   box.style.setProperty('--snow-corner', style.borderBottomLeftRadius);
   box.dataset.snowOpen = '';
   const edges = box.getBoundingClientRect();
@@ -66,13 +73,30 @@ function looksLikeBox(box) {
     || (style.borderTopStyle !== 'none' && parseFloat(style.borderTopWidth) > 0);
 }
 
+// Any other box that looks like a card: round corners and a background or
+// border of its own, and not a small control, a pop-up or a moving decoration.
+const CARD_TAGS = /^(DIV|A|SECTION|ARTICLE|ASIDE|LI|FORM|P)$/;
+const NOT_CARDS = /skeleton|tabs|switch|search|badge|chip|pill|label|orbit|strip|ticker|marquee|toast|pop-?up|menu|dropdown|modal|overlay|editor|monaco|tox|terminal|progress|stage|flip|snow/i;
+
+function isCardLike(box) {
+  const style = getComputedStyle(box);
+  if (parseFloat(style.borderTopLeftRadius) < 6 || /absolute|fixed|sticky/.test(style.position) || style.display === 'inline') return false;
+  if (NOT_CARDS.test(box.getAttribute('class') || '') || !looksLikeBox(box)) return false;
+  for (let el = box.parentElement; el && el !== document.body; el = el.parentElement) {
+    if (getComputedStyle(el).position === 'fixed') return false;
+  }
+  return true;
+}
+
 function createCap(box, { still }) {
-  const shape = openUp(box) ? OPEN : CLIPPED;
+  const button = box.matches(BUTTONS);
+  let shape = BUTTON;
+  if (!button) shape = openUp(box) ? OPEN : CLIPPED;
   const { edge, drop } = shape;
   const canvas = document.createElement('canvas');
-  canvas.className = `snow-cap${drop ? '' : ' is-clipped'}`;
+  canvas.className = `snow-cap${drop ? '' : ' is-clipped'}${button ? ' is-button' : ''}`;
   canvas.setAttribute('aria-hidden', 'true');
-  box.dataset.snowcap = '';
+  box.dataset.snowcap = button ? 'button' : '';
   box.append(canvas);
 
   const ctx = canvas.getContext('2d');
@@ -90,7 +114,7 @@ function createCap(box, { still }) {
     drawBank(ctx, bank, fill);
   };
 
-  const depth = (x) => (drop ? 7.5 : 6) + Math.sin(x / 23 + shift) * 1.3 + Math.sin(x / 57 + shift * 2) * (drop ? 2.2 : 1.4);
+  const depth = (x) => (button ? 4 + Math.sin(x / 13 + shift) * 0.8 : 0) || (drop ? 7.5 : 6) + Math.sin(x / 23 + shift) * 1.3 + Math.sin(x / 57 + shift * 2) * (drop ? 2.2 : 1.4);
 
   const resize = () => {
     const width = canvas.clientWidth;
@@ -122,7 +146,8 @@ function createCap(box, { still }) {
   const stopPlay = still ? null : joinPlay({
     box,
     canvas,
-    max: edge - 6,
+    button,
+    max: button ? edge - 0.5 : edge - 6,
     edge: () => edge,
     width: () => bank.width,
     snow: () => bank.snow,
@@ -153,34 +178,76 @@ function coverBoxes() {
   const caps = new Map(); // box -> its cap, or null while it is far from view
   let timer = 0;
 
+  const waiting = new Set(); // in view, but still loading or empty
+  const checked = new WeakSet(); // looked at by isCardLike
+
+  const cover = (box) => {
+    const { width, height } = box.getBoundingClientRect();
+    const tall = box.matches(BUTTONS) ? 34 : 48;
+    const bare = !looksLikeBox(box);
+    box.toggleAttribute('data-snowless', bare); // no painted snow there either
+    if (width < 90 || height < tall || bare) {
+      waiting.add(box);
+      return;
+    }
+    waiting.delete(box);
+    caps.set(box, createCap(box, { still }));
+  };
+
   // Snow is made just before a box scrolls into view.
   const view = new IntersectionObserver((entries) => {
-    for (const { target: box, isIntersecting, boundingClientRect: r } of entries) {
-      if (!isIntersecting || caps.get(box) || !caps.has(box)) continue;
-      if (r.width < 90 || r.height < 48 || !looksLikeBox(box)) continue;
-      caps.set(box, createCap(box, { still }));
+    for (const { target: box, isIntersecting } of entries) {
+      if (caps.get(box) || !caps.has(box)) continue;
+      if (isIntersecting) cover(box);
+      else waiting.delete(box);
     }
   }, { rootMargin: '200px 0px' });
 
   const drop = (box) => {
     view.unobserve(box);
+    waiting.delete(box);
+    box.removeAttribute('data-snowless');
     caps.get(box)?.destroy();
     caps.delete(box);
+  };
+
+  const add = (box) => {
+    if (caps.has(box) || box.closest(NO_SNOW_IN)) return;
+    caps.set(box, null);
+    view.observe(box);
+  };
+
+  const findCards = () => {
+    for (const box of document.querySelectorAll('#root *')) {
+      if (checked.has(box) || !CARD_TAGS.test(box.tagName)) continue;
+      const { offsetWidth: width, offsetHeight: height } = box;
+      if (width < 140 || height < 56 || height > 620) continue; // may still be loading: look again next time
+      checked.add(box);
+      if (caps.has(box) || box.matches(BUTTONS) || !isCardLike(box)) continue;
+      // One layer of snow is enough: not on boxes in a box, nor around them.
+      if (box.querySelector(BOXES) || box.querySelector('.snow-ledge')) continue;
+      let inside = box.parentElement;
+      while (inside && !caps.has(inside) && !inside.querySelector(':scope > .snow-ledge')) inside = inside.parentElement;
+      if (!inside) add(box);
+    }
   };
 
   const scan = () => {
     timer = 0;
     // Also redo a box whose content was replaced, snow included.
     for (const [box, cap] of caps) if (!box.isConnected || (cap && !cap.canvas.isConnected)) drop(box);
-    for (const box of document.querySelectorAll(BOXES)) {
-      if (caps.has(box) || box.querySelector(':scope > .snow-ledge') || box.closest('[role="dialog"], [aria-modal="true"]')) continue;
-      caps.set(box, null);
-      view.observe(box);
-    }
+    for (const box of document.querySelectorAll(BOXES)) if (!box.querySelector(':scope > .snow-ledge')) add(box);
+    findCards();
+    document.querySelectorAll(BUTTONS).forEach(add);
+    waiting.forEach(cover);
   };
   scan();
-  const changes = new MutationObserver(() => {
-    if (!timer) timer = setTimeout(scan, 150);
+  const ours = (node) => node.nodeType === 1 && /^snow-/.test(node.getAttribute('class') || '');
+  const changes = new MutationObserver((records) => {
+    if (timer) return;
+    // Snow that comes and goes is no reason to look again, unless a page removed it.
+    if (records.every((r) => ours(r.target) || (r.addedNodes.length && [...r.addedNodes].every(ours)))) return;
+    timer = setTimeout(scan, 150);
   });
   changes.observe(document.body, { childList: true, subtree: true });
 

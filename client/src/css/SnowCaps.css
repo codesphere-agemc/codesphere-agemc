@@ -22,6 +22,12 @@ canvas.snow-cap.is-clipped {
   height: 20px;
 }
 
+canvas.snow-cap.is-button { height: 16px; }
+
+/* Button snow is real too. !important: the painted snow is set by a long list of
+   button classes (winter.css). */
+[data-theme="winter"] :is([data-snowcap="button"], [data-snowless])::before { content: none !important; }
+
 /* The live snow replaces the painted caps of the Christmas version (winter.css). */
 [data-theme="winter"] :is(.card, .apt-panel, .apt-qcard, .forum-card, .hk-card, .mat-card, .news-card,
   .pe-card, .ph-card, .ph-guided, .rc-card, .rec-card, .ru-card, .profile-section-card,
@@ -87,6 +93,7 @@ canvas.snow-cap.is-clipped {
     -webkit-tap-highlight-color: transparent;
   }
   .is-clipped + .snow-touch { top: 0; right: 0; left: 0; height: 24px; }
+  .is-button + .snow-touch { height: 16px; }
   .snow-ledge > .snow-touch { top: auto; right: 0; bottom: 2px; left: 0; }
   .snow-ball::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
 }
