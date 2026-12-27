@@ -43,8 +43,10 @@ function fit(ctx, text, { from, to, lines: most }) {
 function heading(ctx, text, y, options) {
   const { size, lines } = fit(ctx, text, options);
   ctx.fillStyle = INK;
-  lines.forEach((line, i) => ctx.fillText(line, LEFT, y + size * 0.95 + i * size * 1.12));
-  return y + size * 0.95 + (lines.length - 1) * size * 1.12;
+  // Some scripts, such as Bengali, have strokes taller than Latin capitals.
+  const top = y + Math.max(size * 0.95, ctx.measureText(lines[0]).actualBoundingBoxAscent + 14);
+  lines.forEach((line, i) => ctx.fillText(line, LEFT, top + i * size * 1.12));
+  return top + (lines.length - 1) * size * 1.12;
 }
 
 function stub(ctx, cert) {

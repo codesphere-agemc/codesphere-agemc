@@ -1,6 +1,7 @@
 /* Admin: after an event (pages/AdminEventAfter.jsx). Built on SiteVersions.css. */
 .aea { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
 .aea .sv-head h1 { overflow-wrap: anywhere; }
+.aea .sv-head a { color: var(--text-main, #10243A); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .aea-part { display: grid; justify-items: start; gap: 14px; padding: 22px; border: 1px solid var(--line, rgba(16, 36, 58, .12)); border-radius: 16px; background: var(--bg-card, #fff); }
 .aea-part h2 { margin: 0; font-size: 1.3rem; font-weight: 800; }
 .aea-part p { margin: 0; }

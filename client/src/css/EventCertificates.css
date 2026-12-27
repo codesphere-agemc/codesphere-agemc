@@ -16,5 +16,5 @@
 .evc-list a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .evc-list strong { font-size: .95rem; overflow-wrap: anywhere; }
 .evc-list span { color: var(--text-muted, #536579); font-size: .85rem; }
-.evc-mine { margin-bottom: 26px; }
+.evc-mine { margin: 26px 0; }
 .evc-mine h2 { margin: 0 0 12px; font-size: 1.15rem; font-weight: 800; }

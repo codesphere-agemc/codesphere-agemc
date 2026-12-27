@@ -95,7 +95,7 @@ export default function CheckInScreen() {
             <h1>{event.title}</h1>
             {data.state === 'open' && <p className="ed-how">Scan with your phone’s camera to check in.</p>}
             <p className="ed-count"><strong>{data.present}</strong> here now</p>
-            <p className="ed-soft">{data.registered} registered beforehand{data.walkIns > 0 && `, ${data.walkIns} walked in`}</p>
+            <p className="ed-soft">{data.registeredHere} of {data.registered} who registered{data.walkIns > 0 && `, and ${data.walkIns} who walked in`}</p>
             {error && !stale && <p className="ed-warn" role="status">Connection problem. Trying again…</p>}
           </div>
         </div>

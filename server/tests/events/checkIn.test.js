@@ -54,7 +54,7 @@ run(async () => {
   check('someone who cancelled may still come', (await enter(pass, 'chitra')).data.walkIn === true);
 
   const now = await screen();
-  check('the screen counts them', now.present === 3 && now.registered === 1 && now.walkIns === 2, now);
+  check('the screen counts them', now.present === 3 && now.registered === 1 && now.registeredHere + now.walkIns === now.present && now.walkIns === 2, now);
 
   await call('POST', `/events/${ids.git}/register`, {}, 'dev');
   await call('PATCH', `/events/admin/${ids.git}/attendance/${ids.dev}`, { status: 'absent' }, 'admin');

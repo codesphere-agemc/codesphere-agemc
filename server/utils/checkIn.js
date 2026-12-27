@@ -117,7 +117,8 @@ async function screen(id, now = Date.now()) {
     closesAt: new Date(checkInClosesAt(event)),
     ...(state === 'open' ? { code: codeAt(id, Math.floor(now / STEP_MS)), refreshIn: STEP_MS - (now % STEP_MS) } : {}),
     registered: rows.filter((r) => !r.walkIn).length,
-    walkIns: rows.filter((r) => r.walkIn).length,
+    registeredHere: rows.filter((r) => !r.walkIn && here.has(String(r.user))).length,
+    walkIns: rows.filter((r) => r.walkIn && here.has(String(r.user))).length,
     present: rows.filter((r) => here.has(String(r.user))).length,
   };
 }
