@@ -2204,7 +2204,7 @@ export default function Admin() {
                         </Link>
                         <Link className="admin-secondary-button" to={afterEventPath(selectedAttendanceEvent)}>
                           <i className="bi bi-patch-check" aria-hidden="true" />
-                          Certificates
+                          Certificates and feedback
                         </Link>
                       </>
                     )}

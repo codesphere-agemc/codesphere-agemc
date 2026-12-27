@@ -36,6 +36,12 @@ const attendanceSchema = new mongoose.Schema(
       type: Date,
       default: Date.now,
     },
+
+    // Set once this person has been asked for feedback (utils/eventFeedback.js).
+    feedbackAsk: {
+      type: String,
+      default: null,
+    },
   },
   { timestamps: true }
 );

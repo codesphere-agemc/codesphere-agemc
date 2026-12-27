@@ -116,6 +116,7 @@ const Capsule = lazy(() => import('./pages/Capsule'));
 const CheckIn = lazy(() => import('./pages/CheckIn'));
 const CheckInScreen = lazy(() => import('./pages/CheckInScreen'));
 const EventCertificate = lazy(() => import('./pages/EventCertificate'));
+const EventFeedback = lazy(() => import('./pages/EventFeedback'));
 const AdminEventAfter = lazy(() => import('./pages/AdminEventAfter'));
 
 // Event certificates have codes that start with EV-; the rest are the hunt's.
@@ -339,6 +340,7 @@ function AppRoutes() {
 
       {/* Checking in at the door: open to guests, who sign in after scanning. */}
       <Route path="/check-in/:id" element={<Suspense fallback={null}><CheckIn /></Suspense>} />
+      <Route path="/feedback/:id" element={<ProtectedRoute><Suspense fallback={null}><EventFeedback /></Suspense></ProtectedRoute>} />
       <Route path="/admin/events/:id" element={<ProtectedRoute adminOnly><AdminToolLayout><Suspense fallback={null}><AdminEventAfter /></Suspense></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/events/:id/check-in" element={<ProtectedRoute adminOnly><Suspense fallback={null}><CheckInScreen /></Suspense></ProtectedRoute>} />
 
@@ -415,8 +417,8 @@ function AppRoutes() {
 const MobileApp = isApp() ? lazy(() => import('./mobile/MobileApp')) : null;
 
 // Snow and music on every page, except the New Year ones, which have a night sky
-// of their own, and check-in, where people are in a hurry.
-const PLAIN_PAGE = /^\/(2026|2027|hunt|capsule|certificate\/.+|check-in\/.+|admin\/events\/.+\/check-in)$/;
+// of their own, and check-in and feedback, where people are in a hurry.
+const PLAIN_PAGE = /^\/(2026|2027|hunt|capsule|certificate\/.+|check-in\/.+|feedback\/.+|admin\/events\/.+\/check-in)$/;
 function SeasonalLayers() {
   const { pathname } = useLocation();
   if (PLAIN_PAGE.test(pathname)) return null;

@@ -1,5 +1,5 @@
 /* The day of an event: checking in (/check-in/:id), the organisers' screen
-   (/admin/events/:id/check-in) and event certificates. The same colours in every site version. */
+   (/admin/events/:id/check-in) event certificates and feedback. The same colours in every site version. */
 
 .ed-page {
   --ed-ink: #0b1b2c;
@@ -85,3 +85,25 @@
 .ed-proof-head h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; }
 .ed-proof-head p { max-width: 62ch; font-size: 1.1rem; }
 .ed-proof .ct-sheet canvas { box-shadow: 0 18px 50px rgba(11, 27, 44, .16); }
+
+/* ---------- Feedback (/feedback/:id) ---------- */
+.ed-card.ed-wide { width: min(600px, 100%); }
+.ed-form { display: grid; gap: 12px; width: 100%; min-width: 0; }
+.ed-form fieldset { min-width: 0; margin: 10px 0 4px; padding: 0; border: 0; }
+.ed-form legend, .ed-form > label { float: none; margin: 0 0 4px; font-size: 1rem; font-weight: 700; }
+.ed-form small { color: var(--ed-soft); font-weight: 500; }
+.ed-form textarea { width: 100%; padding: 12px; border: 1px solid #8294a6; border-radius: 10px; background: #fff; color: var(--ed-ink); font: inherit; resize: vertical; }
+.ed-form textarea:focus-visible { outline: 3px solid #2875a8; outline-offset: 1px; }
+.ed-form .ed-btn { justify-self: start; margin-top: 6px; }
+.ed-rating { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.ed-rating label { position: relative; min-width: 0; }
+.ed-rating input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ed-rating span { display: grid; align-content: start; justify-items: center; height: 100%; padding: 10px 4px; border: 1px solid #8294a6; border-radius: 10px; color: var(--ed-soft); font-size: .82rem; line-height: 1.25; text-align: center; }
+.ed-rating b { color: var(--ed-ink); font-size: 1.5rem; line-height: 1.3; }
+.ed-rating input:checked + span { border-color: var(--ed-ink); background: var(--ed-ink); color: #fff; }
+.ed-rating input:checked + span b { color: #fff; }
+.ed-rating input:focus-visible + span { outline: 3px solid #2875a8; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .ed-rating { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .ed-rating span { grid-template-columns: 2em 1fr; align-items: center; justify-items: start; padding: 6px 14px; font-size: 1rem; }
+}

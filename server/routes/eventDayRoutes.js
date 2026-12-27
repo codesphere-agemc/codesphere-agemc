@@ -1,5 +1,5 @@
-// Everything around the day of an event: checking in at the door, and the
-// certificates afterwards.
+// Everything around the day of an event: checking in at the door, and
+// certificates and feedback afterwards.
 // Mounted on /api/events, before eventRoutes.
 const express = require('express');
 const mongoose = require('mongoose');
@@ -7,6 +7,7 @@ const { protect, adminOnly } = require('../middleware/authMiddleware');
 const { createLimiter } = require('../utils/rateLimit');
 const checkIn = require('../utils/checkIn');
 const certificates = require('../utils/eventCertificates');
+const feedback = require('../utils/eventFeedback');
 
 const router = express.Router();
 const writeLimiter = createLimiter({ windowMs: 10 * 60 * 1000, max: 30 });
@@ -54,5 +55,12 @@ router.post('/admin/:id/certificates', protect, adminOnly, handle('Could not iss
 
 // PATCH /api/events/admin/certificates/:code { name?, withdrawn? }
 router.patch('/admin/certificates/:code', protect, adminOnly, handle('Could not change the certificate.', (req) => certificates.change(req.params.code, req.body || {}, req.user._id)));
+
+// ---------- feedback ----------
+
+router.get('/:id/feedback', protect, memberOnly, handle('Could not load the form.', (req) => feedback.overview(req.params.id, req.user)));
+// POST /api/events/:id/feedback { rating, useful, change }
+router.post('/:id/feedback', protect, memberOnly, writeLimiter, handle('Could not send your feedback. Try again.', (req) => feedback.save(req.params.id, req.user, req.body || {})));
+router.get('/admin/:id/feedback', protect, adminOnly, handle('Could not load the feedback.', (req) => feedback.summary(req.params.id)));
 
 module.exports = router;

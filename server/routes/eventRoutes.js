@@ -14,6 +14,8 @@ const Attendance = require('../models/Attendance');
 const Registration = require('../models/Registration');
 const { protect, adminOnly } = require('../middleware/authMiddleware');
 const { syncBadgesQuietly } = require('../utils/badges');
+const EventFeedback = require('../models/EventFeedback');
+const { waitingFor } = require('../utils/eventFeedback');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
 
 const router = express.Router();
@@ -403,6 +405,7 @@ router.get('/my-registrations', protect, memberOnly, async (req, res) => {
         .lean()
       : [];
 
+    const feedbackFor = await waitingFor(req.user._id, events);
     const eventsById = new Map(events.map((event) => [String(event._id), event]));
 
     return registrations
@@ -410,6 +413,7 @@ router.get('/my-registrations', protect, memberOnly, async (req, res) => {
       .map((registration) => ({
         ...registration,
         event: eventsById.get(String(registration.event)),
+        feedbackOpen: feedbackFor.has(String(registration.event)),
       }));
   };
 
@@ -739,6 +743,7 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
     await Promise.all([
       Registration.deleteMany({ event: event._id }),
       Attendance.deleteMany({ event: event._id }),
+      EventFeedback.deleteMany({ event: event._id }),
     ]);
 
     if (event.bannerImage?.publicId) {

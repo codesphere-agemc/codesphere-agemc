@@ -27,6 +27,7 @@ const TYPE_ICONS = {
   'bug-daily': 'bi-bug',
   'hunt-clue': 'bi-braces',
   certificate: 'bi-patch-check',
+  'event-feedback': 'bi-chat-heart',
   hackathon: 'bi-trophy',
   'host-review': 'bi-megaphone',
   project: 'bi-rocket-takeoff',
@@ -44,6 +45,7 @@ const MUTE_LABELS = {
   'aptitude-daily': 'Daily aptitude reminder in the app (9 AM)',
   'bug-daily': 'Daily bug reminder in the app (6 PM)',
   'hunt-clue': 'New Lost Commit clue (7 PM, 1 to 5 January)',
+  'event-feedback': 'Feedback after an event I attended',
 };
 
 // Live updates arrive over SSE; polling is only a slow safety net.

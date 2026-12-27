@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AdminCertificates from '../components/AdminCertificates';
+import AdminEventFeedback from '../components/AdminEventFeedback';
 import Navbar from '../components/Navbar';
 import { apiRequest } from '../lib/api';
 import { eventDay } from '../lib/eventDay';
@@ -31,6 +32,7 @@ export default function AdminEventAfter() {
           {error && <p className="sv-msg is-error" role="alert">{error}</p>}
           {!data && !error && <p className="sv-muted">Loading…</p>}
           {data && <AdminCertificates eventId={id} data={data} onChange={setData} />}
+          {data && <AdminEventFeedback eventId={id} />}
         </div>
       </main>
     </>
