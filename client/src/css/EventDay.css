@@ -1,0 +1,79 @@
+/* The day of an event: checking in (/check-in/:id) and the organisers' screen
+   (/admin/events/:id/check-in). The same colours in every site version. */
+
+.ed-page {
+  --ed-ink: #0b1b2c;
+  --ed-soft: #4f6175;
+  --ed-line: rgba(11, 27, 44, .16);
+  --ed-orange: #c83a1a;
+  --ed-green: #13784a;
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  color: var(--ed-ink);
+  background: #e9f1f8;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.5;
+}
+.ed-page :is(h1, h2, h3) { margin: 0; color: var(--ed-ink); font-family: 'Manrope', system-ui, sans-serif; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; }
+.ed-page p { margin: 0; }
+.ed-soft { color: var(--ed-soft); }
+.ed-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--ed-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ed-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ed-btn:hover { border-color: var(--ed-ink); color: var(--ed-ink); }
+.ed-btn.is-main { border-color: var(--ed-orange); background: var(--ed-orange); color: #fff; }
+.ed-btn.is-main:hover { background: #a92e12; color: #fff; }
+.ed-btn:focus-visible, .ed-page a:focus-visible { outline: 3px solid #2875a8; outline-offset: 2px; }
+.ed-btn:disabled { opacity: .55; }
+
+/* ---------- On the phone, at the door ---------- */
+.ed-door { display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 24px; padding: calc(24px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
+.ed-logo img { display: block; height: 44px; width: auto; }
+.ed-card { align-self: center; display: grid; justify-items: start; gap: 14px; width: min(440px, 100%); padding: 32px 26px; border-radius: 18px; background: #fff; box-shadow: 0 18px 50px rgba(11, 27, 44, .12); }
+.ed-card h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); line-height: 1.1; }
+.ed-event { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
+.ed-card .ed-actions { margin-top: 8px; }
+.ed-tick { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--ed-green); color: #fff; font-size: 2.6rem; animation: ed-in .45s cubic-bezier(.3, 1.5, .5, 1); }
+.ed-tick.is-trouble { background: #fbe9e3; color: var(--ed-orange); font-size: 2rem; animation: none; }
+@keyframes ed-in { from { transform: scale(.4); opacity: 0; } }
+
+/* ---------- On the projector ---------- */
+.ed-screen { display: grid; grid-template-rows: auto 1fr; }
+.ed-screen header { display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 3vw, 40px); }
+.ed-screen header img { height: clamp(36px, 5vh, 56px); width: auto; }
+.ed-screen header a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ed-soft); font-weight: 700; text-decoration: none; }
+.ed-screen-wait { place-self: center; }
+.ed-screen-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 88px); padding: 0 clamp(16px, 5vw, 90px) clamp(24px, 5vh, 60px); }
+.ed-qr { display: grid; place-items: center; width: min(76vh, 46vw); aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: #fff; }
+.ed-qr svg { display: block; width: 100%; height: 100%; }
+.ed-qr p { max-width: 22ch; padding: 20px; font-size: clamp(1.1rem, 2vw, 1.7rem); font-weight: 700; text-align: center; }
+.ed-screen-text { display: grid; gap: clamp(10px, 2vh, 22px); }
+.ed-screen h1 { font-size: clamp(1.8rem, 4.2vw, 4.2rem); line-height: 1.05; }
+.ed-how { font-size: clamp(1.15rem, 2.2vw, 2.1rem); }
+.ed-count { margin-top: clamp(6px, 3vh, 36px) !important; font-size: clamp(1.15rem, 2.2vw, 2.1rem); }
+.ed-count strong { margin-right: .12em; color: var(--ed-orange); font-family: 'Manrope', system-ui, sans-serif; font-size: 3em; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.ed-screen-text .ed-soft { font-size: clamp(1rem, 1.5vw, 1.4rem); }
+.ed-warn { color: var(--ed-orange); font-weight: 700; }
+
+@media (max-width: 760px), (orientation: portrait) {
+  .ed-screen-body { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .ed-qr { width: min(100%, 62vh); justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-tick { animation: none; }
+}

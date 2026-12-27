@@ -413,6 +413,15 @@
   letter-spacing: -0.3px;
 }
 
+.admin-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-heading-actions .admin-secondary-button { text-decoration: none; }
+
 .admin-panel-subtitle {
   margin: 0;
 

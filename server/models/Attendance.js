@@ -20,6 +20,13 @@ const attendanceSchema = new mongoose.Schema(
       required: true,
       default: 'absent',
     },
+    // 'qr': the member scanned the code at the door. 'admin': marked by hand.
+    via: {
+      type: String,
+      enum: ['admin', 'qr'],
+      default: 'admin',
+    },
+
     markedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

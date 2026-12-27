@@ -307,6 +307,7 @@ router.post('/:id/register', protect, memberOnly, async (req, res) => {
     if (registration) {
       registration.status = 'registered';
       registration.registeredAt = new Date();
+      registration.walkIn = false;
       registration.cancelledAt = null;
 
       await registration.save();
@@ -357,6 +358,12 @@ router.delete('/:id/register', protect, memberOnly, async (req, res) => {
     if (!registration) {
       return res.status(404).json({
         message: 'Active registration not found.',
+      });
+    }
+
+    if (await Attendance.exists({ event: id, user: req.user._id, status: 'present' })) {
+      return res.status(409).json({
+        message: 'You already checked in to this event, so your registration stays.',
       });
     }
 
@@ -934,6 +941,8 @@ router.get(
             status: record?.status || 'absent',
             attendanceId: record?._id || null,
             markedAt: record?.markedAt || null,
+            via: record?.via || null,
+            walkIn: Boolean(registration.walkIn),
           };
         });
 
@@ -1003,6 +1012,7 @@ router.patch(
         {
           $set: {
             status,
+            via: 'admin',
             markedBy: req.user._id,
             markedAt: new Date(),
           },

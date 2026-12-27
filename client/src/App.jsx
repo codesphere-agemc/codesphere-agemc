@@ -111,6 +111,10 @@ const Certificate = lazy(() => import('./pages/Certificate'));
 const Changelog2026 = lazy(() => import('./pages/Changelog2026'));
 const Capsule = lazy(() => import('./pages/Capsule'));
 
+// The day of an event: also loaded only when opened.
+const CheckIn = lazy(() => import('./pages/CheckIn'));
+const CheckInScreen = lazy(() => import('./pages/CheckInScreen'));
+
 function HomePage() {
   useSeo({ path: '/' });
   usePauseOffscreen();
@@ -324,6 +328,10 @@ function AppRoutes() {
       <Route path="/register" element={<Register />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
+      {/* Checking in at the door: open to guests, who sign in after scanning. */}
+      <Route path="/check-in/:id" element={<Suspense fallback={null}><CheckIn /></Suspense>} />
+      <Route path="/admin/events/:id/check-in" element={<ProtectedRoute adminOnly><Suspense fallback={null}><CheckInScreen /></Suspense></ProtectedRoute>} />
+
       <Route path="/events/:slug" element={<ProtectedRoute anyRole><EventDetails /></ProtectedRoute>} />
 
       {/* Protected user dashboard */}
@@ -397,11 +405,11 @@ function AppRoutes() {
 const MobileApp = isApp() ? lazy(() => import('./mobile/MobileApp')) : null;
 
 // Snow and music on every page, except the New Year ones, which have a night sky
-// of their own.
-const NIGHT_PAGE = /^\/(2026|2027|hunt|capsule|certificate\/.+)$/;
+// of their own, and check-in, where people are in a hurry.
+const PLAIN_PAGE = /^\/(2026|2027|hunt|capsule|certificate\/.+|check-in\/.+|admin\/events\/.+\/check-in)$/;
 function SeasonalLayers() {
   const { pathname } = useLocation();
-  if (NIGHT_PAGE.test(pathname)) return null;
+  if (PLAIN_PAGE.test(pathname)) return null;
   return (
     <>
       <WinterSnowfall />
