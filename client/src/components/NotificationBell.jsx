@@ -23,6 +23,7 @@ const TYPE_ICONS = {
   'news-digest': 'bi-newspaper',
   'news-daily': 'bi-lightning-charge',
   'aptitude-daily': 'bi-calculator',
+  'time-capsule': 'bi-envelope-open',
   'bug-daily': 'bi-bug',
   hackathon: 'bi-trophy',
   'host-review': 'bi-megaphone',

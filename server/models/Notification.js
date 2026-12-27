@@ -24,6 +24,7 @@ const notificationSchema = new mongoose.Schema(
         'news-daily',
         'aptitude-daily',
         'bug-daily',
+        'time-capsule',
         'hackathon',
         'host-review',
         'project',

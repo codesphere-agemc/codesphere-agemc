@@ -1,0 +1,177 @@
+/* The time capsule and the wish lanterns (/capsule). The night page, buttons
+   and dialog come from Hunt.css. */
+
+.cp-page { background: #0c1238; }
+
+/* ---------- the sky over the campus ---------- */
+
+.cp-stage { position: relative; display: flex; flex-direction: column; min-height: max(100svh, 640px); overflow: hidden; background: linear-gradient(#04071a, #0d1440 55%, #2a2560); isolation: isolate; }
+.cp-campus { position: absolute; inset: auto 0 0; z-index: -1; height: max(56.25vw, 60vh); max-height: 100%; background: url('../launch/campus-night.webp') center bottom / cover no-repeat; pointer-events: none; }
+/* Lanterns keep clear of the words: beside them on wide screens, below on phones. */
+.cp-air { position: absolute; inset: 0 0 0 max(42%, clamp(16px, 7vw, 110px) + 464px); }
+.cp-far { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.cp-far i { position: absolute; top: var(--y); width: 9px; height: 12px; border-radius: 45% 45% 25% 25%; background: #ffbe62; box-shadow: 0 0 14px 3px rgba(255, 170, 70, .5); scale: var(--s); animation: cp-drift linear infinite alternate; }
+@keyframes cp-drift { to { transform: translate(var(--x), -90px); } }
+
+.cp-stage .hu-top { position: relative; z-index: 3; }
+.cp-pause { min-width: 104px; gap: 6px; background: #0a1033; }
+.cp-words { position: relative; z-index: 2; display: grid; justify-items: start; gap: 16px; width: min(440px, 100% - 32px); margin: clamp(8px, 7vh, 84px) 0 0 clamp(16px, 7vw, 110px); }
+.cp-words h1 { margin: 0; font-size: clamp(2.7rem, 6.4vw, 5.2rem); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
+.cp-words p { font-size: 1.15rem; overflow-wrap: anywhere; }
+.cp-own { display: grid; justify-items: start; gap: 4px; }
+.cp-link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--hu-soft); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.cp-link:hover { color: var(--hu-gold); }
+.cp-sure { display: grid; justify-items: start; gap: 12px; }
+.cp-error { color: #ffb59c; font-weight: 600; }
+
+.cp-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.cp-rise, .cp-launched { position: absolute; top: 100%; left: 50%; width: 0; }
+.cp-rise { animation: cp-rise linear infinite; will-change: transform; }
+@keyframes cp-rise { from { transform: translateY(0); } to { transform: translateY(var(--to)); } }
+.cp-launched { z-index: 2; animation: cp-launch 11s cubic-bezier(.3, .1, .5, 1) forwards; }
+@keyframes cp-launch {
+  0% { transform: translateY(-120px) scale(1.5); }
+  18% { transform: translateY(-190px) scale(1.5); }
+  100% { transform: translateY(var(--to)) scale(.8); }
+}
+.is-paused :is(.cp-rise, .cp-launched, .cp-lantern), .cp-far.is-paused i { animation-play-state: paused; }
+
+.cp-lantern {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 142px;
+  height: 178px;
+  padding: 20px 11px 16px;
+  border-radius: 48% 48% 16% 16% / 24% 24% 7% 7%;
+  background:
+    linear-gradient(90deg, rgba(120, 45, 5, .3), transparent 18% 82%, rgba(120, 45, 5, .3)),
+    radial-gradient(120% 95% at 50% 100%, #fff3cd, #ffcf7a 34%, #f9a549 72%, #ec8a34);
+  color: #351300;
+  text-align: center;
+  box-shadow: 0 22px 60px 4px rgba(255, 160, 60, .34);
+}
+/* The ring at the bottom and the flame inside it. */
+.cp-lantern::after { content: ''; position: absolute; inset: auto 9% -4px; height: 9px; border-radius: 50%; background: radial-gradient(closest-side, #fff, #ffd98c 55%, #a8501a); }
+.cp-sky .cp-lantern { margin-left: -71px; animation: cp-sway 7s ease-in-out infinite alternate; }
+.cp-rise:nth-child(3n) .cp-lantern { animation-duration: 9s; animation-delay: -4s; }
+.cp-rise:nth-child(3n + 1) .cp-lantern { animation-duration: 8s; animation-delay: -2s; }
+@keyframes cp-sway { from { transform: translateX(-7px) rotate(-1.6deg); } to { transform: translateX(7px) rotate(1.6deg); } }
+.cp-lantern-text { font: 700 1.14rem/1.24 'Manrope', system-ui, sans-serif; overflow-wrap: anywhere; }
+.is-medium .cp-lantern-text { font-size: 1rem; }
+.is-long .cp-lantern-text { font-size: .86rem; }
+.cp-lantern-name { max-width: 100%; overflow: hidden; font-size: .84rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.cp-lantern.is-mine { box-shadow: 0 0 0 2px #fff3cd, 0 22px 70px 10px rgba(255, 180, 80, .5); }
+
+/* ---------- writing a wish, on the lantern ---------- */
+
+.cp-dialog { width: min(420px, 100% - 24px); border: 0; background: transparent; overflow: visible; }
+.cp-dialog::backdrop { background: rgba(3, 6, 24, .93); }
+.cp-dialog form { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.cp-dialog .hu-close { justify-self: end; margin: 0; }
+.cp-dialog h2 { margin: 0 0 6px; }
+.cp-dialog h2 label { margin: 0; font: inherit; }
+.cp-dialog p { margin: 0; }
+.cp-lantern.is-writing { width: 260px; height: 312px; margin-bottom: 18px; padding: 44px 24px 26px; box-shadow: 0 30px 110px 14px rgba(255, 160, 60, .42); }
+.cp-lantern.is-writing:focus-within { box-shadow: 0 0 0 3px #fff3cd, 0 30px 110px 14px rgba(255, 160, 60, .42); }
+.cp-lantern textarea { width: 100%; flex: 1; padding: 0; border: 0; background: none; color: inherit; font: 700 1.45rem/1.26 'Manrope', system-ui, sans-serif; text-align: center; resize: none; outline: 0; }
+.cp-lantern textarea::placeholder { color: #6d3208; opacity: 1; }
+.cp-lantern.is-writing .cp-lantern-name { font-size: 1rem; }
+
+/* Room for a phone's keyboard, and for a phone held sideways. */
+@media (max-width: 560px), (max-height: 640px) {
+  .cp-lantern.is-writing { width: 236px; height: 244px; padding: 34px 20px 20px; }
+  .cp-lantern textarea { font-size: 1.3rem; }
+}
+@media (max-height: 640px) {
+  .cp-dialog { overflow: auto; }
+}
+
+/* ---------- the letter, on an inland letter's blue paper ---------- */
+
+.cp-body { width: min(1120px, 100% - 32px); padding-top: clamp(48px, 9vw, 104px); }
+.cp-letter { display: grid; gap: 28px; }
+.cp-letter-words { display: grid; justify-items: start; align-content: start; gap: 14px; max-width: 46ch; }
+.cp-letter-words h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.04; letter-spacing: -.035em; outline: 0; }
+.cp-writing { display: grid; justify-items: start; gap: 14px; min-width: 0; }
+.cp-paper {
+  --rule: 34px;
+  width: 100%;
+  padding: 20px clamp(16px, 4vw, 34px) 28px;
+  border-radius: 4px;
+  background: #c9def0;
+  color: #14274a;
+}
+.cp-paper:focus-within { outline: 3px solid var(--hu-gold); outline-offset: 3px; }
+.cp-paper label, .cp-dear { display: block; font-weight: 700; line-height: var(--rule); }
+.cp-paper textarea, .cp-text {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--rule) * 10);
+  padding: 0;
+  border: 0;
+  background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), rgba(20, 60, 120, .26) calc(var(--rule) - 1px) var(--rule)) local;
+  color: inherit;
+  font: 500 1.1rem/var(--rule) 'DM Sans', system-ui, sans-serif;
+  resize: none;
+  outline: 0 !important;
+}
+.cp-paper textarea::placeholder { color: #4a628a; opacity: 1; }
+.cp-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.cp-inland {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  justify-items: end;
+  gap: 40px;
+  width: 100%;
+  max-width: 560px;
+  min-height: 330px;
+  padding: 120px clamp(18px, 4vw, 34px) 26px;
+  border-radius: 4px;
+  background: linear-gradient(rgba(20, 60, 120, .13), transparent 12px), #c9def0;
+  color: #14274a;
+  transform-origin: top;
+}
+.cp-inland::before { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(20, 60, 120, .3); border-radius: 2px; pointer-events: none; }
+.cp-inland.is-fresh { animation: cp-fold .9s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes cp-fold { from { opacity: .4; transform: perspective(1200px) rotateX(-78deg); } }
+.cp-to, .cp-from { display: grid; min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.cp-to { width: 62%; font-size: 1.12rem; }
+.cp-to b { font-size: 1.35rem; line-height: 1.25; }
+.cp-to :is(b, span), .cp-from span { padding-bottom: 3px; border-bottom: 1px solid rgba(20, 60, 120, .34); }
+.cp-from { justify-self: start; width: 46%; font-size: .92rem; }
+.cp-inland small { color: #3d5680; font-size: .86rem; }
+.cp-postmark { position: absolute; top: 20px; right: 20px; width: min(220px, 56%); fill: none; stroke: #1c2f57; stroke-width: 2.2; opacity: .78; transform: rotate(-7deg); }
+.cp-postmark text { fill: #1c2f57; stroke: none; font: 700 11.5px 'DM Sans', system-ui, sans-serif; }
+.cp-postmark .cp-ring-text { font-size: 11px; letter-spacing: 2.3px; }
+.cp-inland.is-fresh .cp-postmark { animation: cp-stamp .28s .85s cubic-bezier(.2, 1.4, .5, 1) both; }
+@keyframes cp-stamp { from { opacity: 0; transform: rotate(-16deg) scale(1.7); } }
+
+/* ---------- every wish, in words ---------- */
+
+.cp-list { margin: 18px 0 20px; padding: 0; columns: 3 250px; column-gap: 40px; list-style: none; }
+.cp-list li { padding: 11px 0; border-bottom: 1px solid var(--hu-line); break-inside: avoid; overflow-wrap: anywhere; }
+.cp-list span { color: var(--hu-gold); font-weight: 600; white-space: nowrap; }
+
+@media (min-width: 900px) {
+  .cp-letter { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
+}
+@media (max-width: 899px) {
+  .cp-stage { min-height: max(100svh, 700px); }
+  .cp-campus { height: 40vh; background-position: 40% bottom; }
+  .cp-words { width: auto; margin: 0 clamp(16px, 4vw, 40px); gap: 12px; }
+  .cp-air { position: relative; inset: auto; order: 1; flex: 1; min-height: 400px; margin-top: 12px; }
+  .cp-sky { overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 90px); mask: linear-gradient(transparent, #000 90px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-rise { animation: none; transform: translateY(var(--still)); }
+  .cp-launched { display: none; }
+  .cp-far i, .cp-sky .cp-lantern, .cp-inland.is-fresh, .cp-inland.is-fresh .cp-postmark { animation: none; }
+  .cp-pause { display: none; }
+}

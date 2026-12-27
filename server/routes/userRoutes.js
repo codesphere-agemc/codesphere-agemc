@@ -1021,6 +1021,7 @@ const deleteSelfAccount = async (req, res) => {
       await Promise.allSettled([
         Project.deleteMany({ user: userId }), // PortfolioProject (models/PortfolioProject.js)
         UserBadge.deleteMany({ user: userId }),
+        require('../utils/capsule').forget(userId),
         Notification.deleteMany({ user: userId }),
         ChallengeProgress.deleteMany({ user: userId }),
         DebugProgress.deleteMany({ user: userId }),

@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
-import { changelogSeen } from '../lib/changelogSeen';
 import { getHunt } from '../lib/hunt';
+import { seen } from '../lib/seen';
 import { clockParts } from '../launch/timeline';
 import '../css/Launch2027.css';
 
@@ -18,14 +18,16 @@ const hiddenOne = () => {
   }
 };
 
-// Home page: the way to the 2026 changelog (/2026, until they have opened it),
-// the New Year launch (/2027) and, once it has started, the Lost Commit hunt
-// (/hunt). Each shows only after an admin turns it on.
+// Home page: the way to the Lost Commit hunt (/hunt, once it has started), the
+// 2026 changelog (/2026) and the time capsule (/capsule), each until they have
+// opened it, and the New Year launch (/2027). Each shows only after an admin
+// turns it on.
 export default function LaunchBanner() {
   const { token } = useAuth();
   const [launch, setLaunch] = useState(null); // { at, endsAt, offset }
   const [hunt, setHunt] = useState(null);
   const [changelog, setChangelog] = useState(false);
+  const [capsule, setCapsule] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [hidden, setHidden] = useState(hiddenOne);
 
@@ -42,7 +44,8 @@ export default function LaunchBanner() {
       setNow(Date.now());
       setHunt(r.open ? r : null);
     }).catch(() => {});
-    if (!changelogSeen()) apiRequest('/changelog/status').then((r) => { if (alive) setChangelog(r.enabled); }).catch(() => {});
+    if (!seen('changelog_2026')) apiRequest('/changelog/status').then((r) => { if (alive) setChangelog(r.enabled); }).catch(() => {});
+    if (!seen('capsule')) apiRequest('/capsule/status').then((r) => { if (alive) setCapsule(r.enabled && r.writing); }).catch(() => {});
     return () => { alive = false; };
   }, [token]);
 
@@ -56,8 +59,9 @@ export default function LaunchBanner() {
   }, [shown, soon]);
 
   let invite = null;
-  if (hunt && !hunt.ended && !hunt.finishedAt && now + hunt.offset >= hunt.startsAt) {
-    const open = hunt.days.filter((d) => d.open && !d.solved).length;
+  const open = hunt?.days?.filter((d) => d.open && !d.solved).length;
+  const nearMidnight = launch && Math.abs(left) < DAY_S; // then it comes first
+  if (hunt && !hunt.ended && !hunt.finishedAt && now + hunt.offset >= hunt.startsAt && (open || !capsule)) {
     const found = hunt.days.filter((d) => d.solved).length;
     invite = {
       id: `hunt${hunt.days.filter((d) => d.open).length}`, // comes back when a new clue opens
@@ -66,8 +70,10 @@ export default function LaunchBanner() {
       text: !open ? `${found} of 5 pieces found` : open === 1 ? '1 clue is waiting' : `${open} clues are waiting`,
       go: open ? 'Hunt' : 'Look',
     };
-  } else if (changelog && !(launch && Math.abs(left) < DAY_S)) { // midnight comes first when it is near
+  } else if (changelog && !nearMidnight) {
     invite = { id: 'changelog', to: '/2026', title: token ? 'Your 2026 is ready' : 'CodeSphere’s 2026', text: 'The year as release notes', go: 'Read' };
+  } else if (capsule && !nearMidnight) {
+    invite = { id: 'capsule', to: '/capsule', title: 'Write to yourself in 2027', text: 'Locked until 31 December 2027', go: 'Write' };
   } else if (launch && now + launch.offset <= launch.endsAt) {
     const { days, hours, minutes, seconds } = clockParts(left);
     const when = days > 0 ? `${days}d ${Number(hours)}h` : Number(hours) > 0 ? `${Number(hours)}h ${Number(minutes)}m` : `${minutes}:${seconds}`;
