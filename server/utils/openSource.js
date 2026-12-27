@@ -125,6 +125,21 @@ async function openSourceXp({ since = null, until = null, userIds = null } = {})
   return result;
 }
 
+/**
+ * Every merged pull request: { ready, list: [{ user, at }] }, `user` being the
+ * member's id or null. ready is false when GitHub hasn't answered yet.
+ */
+async function mergedPulls() {
+  const [{ pulls, at }, users] = await Promise.all([githubData(), loadMembers()]);
+  const byLogin = membersByLogin(users);
+  return {
+    ready: at > 0 || process.env.OPEN_SOURCE_OFFLINE === '1',
+    list: pulls
+      .filter((pr) => pr.merged_at && pr.user?.login && pr.user.type !== 'Bot')
+      .map((pr) => ({ user: String(byLogin.get(pr.user.login.toLowerCase())?._id || '') || null, at: new Date(pr.merged_at) })),
+  };
+}
+
 // Rows for the open-source board, ranked by XP (merged PRs).
 async function openSourceBoard() {
   const [{ pulls, contributors, at, stale }, users] = await Promise.all([githubData({ wait: true }), loadMembers()]);
@@ -183,6 +198,7 @@ module.exports = {
   githubData,
   githubHandle,
   openSourceXp,
+  mergedPulls,
   openSourceBoard,
   setGithubDataForTests,
 };

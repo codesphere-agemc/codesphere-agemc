@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
+import { changelogSeen } from '../lib/changelogSeen';
 import { getHunt } from '../lib/hunt';
 import { clockParts } from '../launch/timeline';
 import '../css/Launch2027.css';
 
+const DAY_S = 86400;
 const HIDE_KEY = 'codesphere_launch_invite_hidden'; // for this visit
 
 const hiddenOne = () => {
@@ -16,12 +18,14 @@ const hiddenOne = () => {
   }
 };
 
-// Home page: the way to the New Year launch (/2027) and, once it has started,
-// to the Lost Commit hunt (/hunt). Each shows only after an admin turns it on.
+// Home page: the way to the 2026 changelog (/2026, until they have opened it),
+// the New Year launch (/2027) and, once it has started, the Lost Commit hunt
+// (/hunt). Each shows only after an admin turns it on.
 export default function LaunchBanner() {
   const { token } = useAuth();
   const [launch, setLaunch] = useState(null); // { at, endsAt, offset }
   const [hunt, setHunt] = useState(null);
+  const [changelog, setChangelog] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const [hidden, setHidden] = useState(hiddenOne);
 
@@ -38,6 +42,7 @@ export default function LaunchBanner() {
       setNow(Date.now());
       setHunt(r.open ? r : null);
     }).catch(() => {});
+    if (!changelogSeen()) apiRequest('/changelog/status').then((r) => { if (alive) setChangelog(r.enabled); }).catch(() => {});
     return () => { alive = false; };
   }, [token]);
 
@@ -61,6 +66,8 @@ export default function LaunchBanner() {
       text: !open ? `${found} of 5 pieces found` : open === 1 ? '1 clue is waiting' : `${open} clues are waiting`,
       go: open ? 'Hunt' : 'Look',
     };
+  } else if (changelog && !(launch && Math.abs(left) < DAY_S)) { // midnight comes first when it is near
+    invite = { id: 'changelog', to: '/2026', title: token ? 'Your 2026 is ready' : 'CodeSphere’s 2026', text: 'The year as release notes', go: 'Read' };
   } else if (launch && now + launch.offset <= launch.endsAt) {
     const { days, hours, minutes, seconds } = clockParts(left);
     const when = days > 0 ? `${days}d ${Number(hours)}h` : Number(hours) > 0 ? `${Number(hours)}h ${Number(minutes)}m` : `${minutes}:${seconds}`;

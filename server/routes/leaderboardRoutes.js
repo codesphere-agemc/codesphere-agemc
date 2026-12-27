@@ -581,3 +581,4 @@ router.get('/opensource', optionalAuth, async (req, res) => {
 router.testHooks = { rankedPeriod, freezeSeason, winnersEmail: () => lastWinnersEmail };
 
 module.exports = router;
+module.exports.periodScores = periodScores; // also used by utils/changelog.js

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import AdminChangelog from '../components/AdminChangelog';
 import AdminHunt from '../components/AdminHunt';
 import Navbar from '../components/Navbar';
 import { apiRequest } from '../lib/api';
@@ -119,6 +120,7 @@ export default function AdminNewYear() {
               </li>
             </ul>
           )}
+          <AdminChangelog />
           <AdminHunt />
         </div>
       </main>

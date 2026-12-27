@@ -128,6 +128,7 @@ app.use('/api/share', shareRoutes);
 app.use('/api/app', require('./routes/appRoutes')); // Android app: updates and push devices
 app.use('/api/launch', require('./routes/launchRoutes')); // New Year launch (/2027)
 app.use('/api/hunt', require('./routes/huntRoutes')); // The Lost Commit treasure hunt (/hunt)
+app.use('/api/changelog', require('./routes/changelogRoutes')); // Everyone's 2026 as release notes (/2026)
 app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
 const PORT = process.env.PORT || 5000;
