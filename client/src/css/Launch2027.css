@@ -307,6 +307,24 @@
 .ln-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; font-weight: 600; text-shadow: 0 1px 8px #04071a; }
 .ln-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--ln-ink); font-weight: 600; text-decoration: none; }
 .ln-link:hover { color: var(--ln-gold); }
+.ln-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--ln-glass);
+  color: var(--ln-ink);
+  font: 600 .92rem var(--ln-mono);
+  text-decoration: none;
+  animation: ln-flicker 7s steps(1) infinite;
+}
+.ln-hint b { color: #ff9c7a; }
+.ln-hint:hover, .ln-hint:focus-visible { color: var(--ln-gold); animation: none; }
+.is-still .ln-hint { animation: none; }
+/* Two short dips, then still for a long while: never more than three flashes a second. */
+@keyframes ln-flicker { 0%, 6%, 13% { opacity: .35; } 3%, 9%, 16% { opacity: 1; } }
 .ln-paused { margin: 0; padding: 10px 16px; border-radius: 10px; background: var(--ln-glass); font-weight: 600; }
 
 .ln-note {

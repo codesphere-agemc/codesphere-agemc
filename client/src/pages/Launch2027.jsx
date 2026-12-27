@@ -3,6 +3,7 @@ import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { getCalendarUrl } from '../lib/calendar';
+import { getHunt } from '../lib/hunt';
 import { siteOrigin } from '../lib/platform';
 import { isAdminUser } from '../lib/roles';
 import { useSeo } from '../lib/seo';
@@ -17,6 +18,7 @@ import '../css/Launch2027.css';
 
 const COOLDOWN_MS = 2600;
 const DOCK_AFTER_S = 6; // the opening gets the screen to itself first
+const HINT_AFTER_S = 7; // when the first commit of 2027 goes missing (see /hunt)
 const STYLES = [
   { id: 'peony', label: 'Classic', icon: 'bi-stars' },
   { id: 'ring', label: 'Ring', icon: 'bi-record-circle' },
@@ -89,7 +91,7 @@ function Terminal({ lines, innerRef }) {
   );
 }
 
-function Stage({ show, watching, total, setTotal, now, rehearsal, preview, user, skyRef }) {
+function Stage({ show, watching, total, setTotal, now, rehearsal, preview, user, token, skyRef }) {
   const still = useMemo(() => reducedMotion(), []);
   const [low] = useState(() => lowPower());
   const [stats, setStats] = useState(null);
@@ -211,6 +213,18 @@ function Stage({ show, watching, total, setTotal, now, rehearsal, preview, user,
 
   const phase = phaseAt(left);
   const live = phase === 'live';
+
+  // The first sign of the Lost Commit, if the hunt is on. Asked again a little
+  // after midnight, at a different moment on each screen.
+  const [hunt, setHunt] = useState(false);
+  useEffect(() => {
+    if (hunt) return undefined;
+    let gone = false;
+    const timer = setTimeout(() => {
+      getHunt(token).then((r) => { if (!gone) setHunt(Boolean(r.open && !r.ended && !r.finishedAt)); }).catch(() => {});
+    }, live ? Math.random() * 6000 : 0);
+    return () => { gone = true; clearTimeout(timer); };
+  }, [live, token, hunt]);
 
   // Between other people's fireworks the sky stays gently alive.
   useEffect(() => {
@@ -371,6 +385,9 @@ function Stage({ show, watching, total, setTotal, now, rehearsal, preview, user,
 
       {live && -left >= DOCK_AFTER_S && !replaying && (
         <section className="ln-dock" aria-label="Launch a firework">
+          {hunt && -left >= HINT_AFTER_S && (
+            <Link to="/hunt" className="ln-hint"><b>warn</b> <span>first commit of 2027 not found</span></Link>
+          )}
           {canLaunch && user && (
             <div className="ln-panel">
               <fieldset className="ln-styles">
@@ -445,5 +462,5 @@ export default function Launch2027() {
     );
   }
   if (!launch.show.open) return <Navigate to="/" replace />;
-  return <Stage key={`${rehearsal}|${preview}`} {...launch} rehearsal={rehearsal} preview={preview} user={user} skyRef={skyRef} />;
+  return <Stage key={`${rehearsal}|${preview}`} {...launch} rehearsal={rehearsal} preview={preview} user={user} token={token} skyRef={skyRef} />;
 }
