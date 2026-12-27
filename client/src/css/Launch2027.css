@@ -406,6 +406,10 @@ body:has(.codesphere-mobile-menu.active) .ln-invite { visibility: hidden; }
 /* ---------- admin page (AdminNewYear.jsx) ---------- */
 
 .ny-list { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.ny-heading { margin: 44px 0 4px; font-size: 1.5rem; font-weight: 800; }
+.ny-table { margin-top: 10px; overflow-x: auto; }
+.ny-table table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.ny-table :is(th, td) { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--border-color, #c9d5e2); text-align: left; white-space: nowrap; }
 .ny-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
 .ny-row input[type='datetime-local'], .ny-row input[readonly] { min-height: 42px; padding: 0 12px; border: 1px solid var(--border-color, #c9d5e2); border-radius: 9px; background: transparent; color: inherit; }
 .ny-row input[readonly] { flex: 1 1 260px; font-family: ui-monospace, Consolas, monospace; font-size: .88rem; }

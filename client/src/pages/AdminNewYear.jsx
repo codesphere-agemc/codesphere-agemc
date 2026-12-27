@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import AdminHunt from '../components/AdminHunt';
 import Navbar from '../components/Navbar';
 import { apiRequest } from '../lib/api';
 import { siteOrigin } from '../lib/platform';
@@ -118,6 +119,7 @@ export default function AdminNewYear() {
               </li>
             </ul>
           )}
+          <AdminHunt />
         </div>
       </main>
     </>

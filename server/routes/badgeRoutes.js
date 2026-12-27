@@ -24,7 +24,7 @@ router.get('/catalog', (req, res) => {
   res.json({
     groups: BADGE_GROUPS,
     levels: LEVELS,
-    badges: BADGES.map((badge) => ({ ...publicBadge(badge), type: badge.type })),
+    badges: BADGES.map((badge) => ({ ...publicBadge(badge), type: badge.type, limited: badge.limited })),
     maxShowcase: MAX_SHOWCASE,
   });
 });
@@ -56,7 +56,7 @@ router.get('/username/:username', protect, async (req, res) => {
 
     return res.json({
       badges,
-      totalCount: BADGES.filter((b) => b.type !== 'coming-soon').length,
+      totalCount: BADGES.filter((b) => b.type !== 'coming-soon' && (!b.limited || earnedIds.has(b.id))).length,
       showcase: (member.badgeShowcase || []).filter((id) => earnedIds.has(id)),
     });
   } catch (error) {

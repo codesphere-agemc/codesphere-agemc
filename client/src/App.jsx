@@ -88,6 +88,7 @@ import AdminRecruitments from './pages/AdminRecruitments';
 import AdminSiteVersions from './pages/AdminSiteVersions';
 import AdminNewYear from './pages/AdminNewYear';
 import LaunchBanner from './components/LaunchBanner';
+import HuntSpot from './components/HuntSpot';
 import AdminAnalytics from './pages/AdminAnalytics';
 import VisitTracker from './components/VisitTracker';
 import Results from './pages/Results';
@@ -105,6 +106,7 @@ import { isApp } from './lib/platform';
 
 // The New Year launch: loaded only by people who open it.
 const Launch2027 = lazy(() => import('./pages/Launch2027'));
+const Hunt = lazy(() => import('./pages/Hunt'));
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -294,6 +296,7 @@ function AppRoutes() {
       <Route path="/admin/site-versions" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminSiteVersions /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/new-year" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminNewYear /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/2027" element={<Suspense fallback={null}><Launch2027 /></Suspense>} />
+      <Route path="/hunt" element={<Suspense fallback={null}><Hunt /></Suspense>} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
       <Route path="/admin/aptitude" element={<ProtectedRoute staff="aptitude-editor"><AdminToolLayout><AdminAptitude /></AdminToolLayout></ProtectedRoute>} />
@@ -387,11 +390,11 @@ function AppRoutes() {
 // Never loaded on the website.
 const MobileApp = isApp() ? lazy(() => import('./mobile/MobileApp')) : null;
 
-// Snow and music on every page, except the New Year launch, which has its own
-// sky and sounds.
+// Snow and music on every page, except the New Year launch and the hunt, which
+// have a night sky of their own.
 function SeasonalLayers() {
   const { pathname } = useLocation();
-  if (pathname === '/2027') return null;
+  if (pathname === '/2027' || pathname === '/hunt') return null;
   return (
     <>
       <WinterSnowfall />
@@ -414,6 +417,7 @@ export default function App() {
             <SeasonalLayers />
             <VisitTracker />
             <AppRoutes />
+            <HuntSpot />
             <FloatingThemeToggle />
             <BadgeCelebration />
             <GetAppBanner />
