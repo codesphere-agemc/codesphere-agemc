@@ -25,8 +25,9 @@ export function restingSpot(balls, r, lx, h, width) {
     const up = b.h - ground;
     if (Math.abs(up) < d) {
       const side = Math.sqrt(d * d - up * up);
-      add(b.lx - side, ground, [], SNAP);
-      add(b.lx + side, ground, [], SNAP);
+      const pull = h > b.h && Math.abs(b.lx - lx) < d * 0.45 ? 0 : SNAP; // not one that comes down on top of it
+      add(b.lx - side, ground, [], pull);
+      add(b.lx + side, ground, [], pull);
     }
     add(b.lx, b.h + d, [b]); // on top of it
     // In the dip between it and another one.
@@ -109,11 +110,13 @@ export function recognise(balls) {
 
   const columns = columnsOf(balls);
   if (!columns) {
-    const dips = balls.filter((b) => b.on.length === 2 && b.on.every((u) => row.includes(u)));
-    const top = balls.filter((b) => b.on.length && b.on.every((u) => dips.includes(u)));
-    if (row.length !== 3 || dips.length !== 2 || 5 + top.length !== n) return null;
-    if (n === 5) return { kind: 'igloo', way: 1, main: row[1] };
-    if (n === 6) return { kind: 'tree', way: 1, main: row[1] };
+    // Balls of different sizes pile up unevenly, so only the layers count.
+    const upper = balls.filter((b) => b.on.length);
+    const highest = upper.reduce((a, b) => (b.h > a.h ? b : a));
+    const onUpper = highest.on.some((u) => upper.includes(u));
+    if (row.length !== 3) return null;
+    if (n === 5 && !(onUpper && highest.on.length === 1)) return { kind: 'igloo', way: 1, main: row[1] };
+    if (n === 6 && onUpper) return { kind: 'tree', way: 1, main: row[1] };
     return null;
   }
 

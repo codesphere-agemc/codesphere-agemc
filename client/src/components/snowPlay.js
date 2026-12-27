@@ -20,6 +20,7 @@ import { SAY, drawBuild } from './snowArt';
 import { columnsOf, fits, groupsOf, onGround, recognise, restack, restingOn, restingSpot, tooMuch, touch, touching } from './snowBuild';
 
 const BIGGEST = 23; // Radius of the largest ball, px.
+const HANDFUL = 15; // Radius of the largest ball grabbed at once. Larger ones are rolled.
 const SMALLEST = 6;
 const BIGGEST_ON_BUTTON = 10;
 const DRAG = 5; // Moved this far, a press is a drag, px.
@@ -619,7 +620,7 @@ function scoop({ bank, p }, x) {
   const area = takeSnow(bank.snow(), local - 30, local + 30, 0.85);
   bank.changed();
   throwSnow(x, p.edge - 6, 0, 5);
-  return newBall(clamp(radiusOf(area) * 1.15, bank.button ? 7 : 12, biggestOn(bank)));
+  return newBall(clamp(radiusOf(area) * 1.15, bank.button ? 7 : 12, Math.min(HANDFUL, biggestOn(bank))));
 }
 
 function onDown(event) {
