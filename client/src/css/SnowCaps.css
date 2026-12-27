@@ -135,6 +135,29 @@ canvas.snow-cap.is-button { height: 16px; }
 }
 .snow-says::after { content: ""; position: absolute; top: 100%; left: 50%; border: 6px solid transparent; border-top-color: #13293D; translate: -50% 0; }
 
+.snow-tag {
+  position: absolute;
+  z-index: 300;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(320px, 90vw);
+  padding: 6px 12px;
+  border: 1px solid #C9DDEC;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(19, 41, 61, .18);
+  color: #13293D;
+  font-size: .8rem;
+  line-height: 1.35;
+  translate: -50% 0;
+}
+.snow-tag button { min-height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: #B3261E; color: #fff; font-weight: 600; }
+.snow-tag button:hover { background: #8F1D17; }
+
 .sf-look { translate: calc(var(--look-x, 0px) * .16) calc(var(--look-y, 0px) * .16); }
 .sf-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: sf-blink 4.6s linear infinite; }
 .sf-glow { animation: sf-glow 2.4s ease-in-out infinite alternate; }

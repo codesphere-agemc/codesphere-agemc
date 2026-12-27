@@ -144,3 +144,21 @@ export function recognise(balls) {
   if (n === 5 && Math.min(...sizes) >= Math.max(...sizes) * 0.7) return { kind: 'worm', way: 1, main: ends[1] };
   return null;
 }
+
+/** For a build that was saved: finds out again which ball lies on which. */
+export function restack(balls) {
+  for (const ball of balls) {
+    ball.on = [];
+    if (Math.abs(ball.h - onGround(ball.r)) < 1.5) continue;
+    const under = balls.filter((b) => b.h < ball.h - 1 && touching(b, ball)).sort((a, b) => apart(a, ball) - apart(b, ball));
+    const straight = under.find((b) => Math.abs(b.lx - ball.lx) < 2);
+    const left = under.find((b) => b.lx < ball.lx);
+    const right = under.find((b) => b.lx > ball.lx);
+    if (straight) ball.on = [straight];
+    else ball.on = left && right ? [left, right] : under.slice(0, 1);
+  }
+  return balls;
+}
+
+/** Can these balls lie here, next to the ones that are there already? */
+export const fits = (balls, others, width) => balls.every((b) => b.lx > EDGE && b.lx < width - EDGE && free(others, b));

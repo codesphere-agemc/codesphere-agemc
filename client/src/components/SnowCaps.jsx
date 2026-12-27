@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { isAdminUser } from '../lib/roles';
 import { reducedMotion, snowAllowed } from '../lib/theme';
 import { COL, drawBank, recover, snowFill } from './snowBank';
 import { joinPlay } from './snowPlay';
+import { shareSnow } from './snowShare';
 import '../css/SnowCaps.css';
 
 // Snow on top of every box on every page, in the Christmas and Winter
@@ -262,11 +265,19 @@ function coverBoxes() {
 
 export default function SnowCaps() {
   const { christmas, snowfall } = useTheme();
+  const { user } = useAuth();
   const { pathname } = useLocation();
   // Not on editors and exams (lib/theme.js).
   const on = (christmas || snowfall) && snowAllowed(pathname);
   const version = christmas ? 'christmas' : 'winter'; // each cuts off its boxes differently
 
   useEffect(() => (on ? coverBoxes() : undefined), [on, version]);
+  // What members build can be seen by everyone (snowShare.js).
+  const isAdmin = isAdminUser(user);
+  const signedIn = Boolean(user);
+  useEffect(() => {
+    if (!on || reducedMotion()) return undefined;
+    return shareSnow({ page: pathname.replace(/(.)\/+$/, '$1'), user: signedIn, isAdmin });
+  }, [on, version, pathname, signedIn, isAdmin]);
   return null;
 }

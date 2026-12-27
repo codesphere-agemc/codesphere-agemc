@@ -17,7 +17,7 @@
 // after this file has moved some of them.
 import { addHeap, columnAt, takeSnow, throwSnow } from './snowBank';
 import { SAY, drawBuild } from './snowArt';
-import { columnsOf, groupsOf, onGround, recognise, restingOn, restingSpot, tooMuch, touch, touching } from './snowBuild';
+import { columnsOf, fits, groupsOf, onGround, recognise, restack, restingOn, restingSpot, tooMuch, touch, touching } from './snowBuild';
 
 const BIGGEST = 23; // Radius of the largest ball, px.
 const SMALLEST = 6;
@@ -36,7 +36,11 @@ const banks = new Set();
 let resting = []; // balls that lie still: { bank, lx, h, on } (snowBuild.js), build, ex and ey (still rolling there)
 // bank, balls, head (the ball with a face), what (recognise in snowBuild.js), fig (its
 // picture: { el, dx, say }), says (the bubble over it)
+// shared, note, refused, left: see snowShare.js
 const builds = new Set();
+const ballOf = new WeakMap(); // its element -> the ball
+let watcher = null; // snowShare.js: { joined(), changed(bank, lost), tag(build) }
+let tag = null; // who made the build under the cursor: { build, el, hideAt }
 let flying = [];
 let held = null; // { ball, x, y, id, lift }
 let rolling = null; // the ball the cursor is pushing
@@ -78,7 +82,7 @@ function bankAt(x, y) {
 
 // The snow must not get in the way of a link or button that isn't its own box.
 function mayGrab(target, { bank, p }, y) {
-  if (!target?.closest || target.closest(OFF_LIMITS)) return false;
+  if (!target?.closest || target.closest(OFF_LIMITS) || target.closest('.snow-tag')) return false;
   const control = target.closest('a, button, input, textarea, select, label, [contenteditable="true"]');
   if (!control || control === bank.box || control.contains(bank.box)) return true;
   return bank.box.contains(control) && y <= p.edge + 4;
@@ -130,15 +134,16 @@ function newBall(r) {
   const el = document.createElement('div');
   el.className = 'snow-ball';
   el.innerHTML = BALL;
-  const ball = { el, r, x: 0, y: 0, vx: 0, vy: 0, turn: Math.random() * 360 };
+  const ball = { el, r, x: 0, y: 0, vx: 0, vy: 0, turn: Math.random() * 360, off: null, foreign: false };
+  ballOf.set(el, ball);
   ball.snow = el.querySelector('.sb-snow');
   el.addEventListener('pointerdown', (event) => pressBall(event, ball));
   resizeBall(ball, r);
   layer.append(el);
-  if (resting.length + flying.length > MOST_BALLS) {
-    const oldest = resting.find((b) => b !== rolling);
+  if (resting.filter((b) => !b.build?.shared).length + flying.length > MOST_BALLS) {
+    const oldest = resting.find((b) => b !== rolling && !b.build?.shared);
     if (oldest) {
-      melt(groupsOf(ballsOn(oldest.bank)).find((g) => g.includes(oldest)));
+      melt(oldest.build ? ballsOn(oldest.bank).filter((b) => b.build === oldest.build) : [oldest]);
       stir(oldest.bank);
     }
   }
@@ -244,6 +249,39 @@ function poke(build) {
   wake();
 }
 
+// A small label under a build says who made it.
+function showTag(build, stay = 0) {
+  if (tag && tag.build !== build) hideTag();
+  if (!tag) {
+    const data = build && builds.has(build) && watcher?.tag(build);
+    if (!data) return;
+    const el = document.createElement('div');
+    el.className = 'snow-tag';
+    el.append(data.text);
+    if (data.remove) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.tabIndex = -1; // the layer is hidden from keyboards and screen readers
+      button.textContent = 'Remove';
+      button.addEventListener('click', () => {
+        button.disabled = true;
+        data.remove().then(hideTag, () => { button.disabled = false; button.textContent = 'Try again'; });
+      });
+      el.append(button);
+    }
+    layer.append(el);
+    tag = { build, el };
+  }
+  tag.hideAt = performance.now() + stay;
+  tag.over = !stay;
+  wake();
+}
+
+function hideTag() {
+  tag?.el.remove();
+  tag = null;
+}
+
 // The worm wriggles to the end of its box and peeks over it.
 function crawl(build, dt, p) {
   const { balls, bank, what: { way }, fig } = build;
@@ -260,6 +298,19 @@ function crawl(build, dt, p) {
   return true;
 }
 
+function newBuild(bank, balls) {
+  const build = { bank, balls, middle: () => middleOf(build.balls), alive: () => builds.has(build) };
+  builds.add(build);
+  return build;
+}
+
+// Two builds that were saved stay two, even with a ball between them.
+function keepApart(balls) {
+  const [first, ...others] = new Set(balls.map((b) => b.build).filter((b) => b?.shared && builds.has(b)));
+  if (!others.length) return [balls];
+  return [balls.filter((b) => !others.includes(b.build)), ...others.map((o) => balls.filter((b) => b.build === o))].filter((g) => g.length || first);
+}
+
 function forget(build) {
   build.balls = build.balls.filter((b) => b.build === build);
   undress(build);
@@ -270,17 +321,18 @@ function forget(build) {
 function findBuilds(bank) {
   const before = [...builds].filter((b) => b.bank === bank);
   const taken = new Set();
-  for (const balls of groupsOf(ballsOn(bank))) {
-    const known = balls.map((b) => b.build).find((b) => b && builds.has(b) && !taken.has(b));
-    const build = known || { bank, balls };
+  for (const balls of groupsOf(ballsOn(bank)).flatMap(keepApart)) {
+    const known = balls.map((b) => b.build).filter((b) => b && builds.has(b) && !taken.has(b));
+    const build = known.find((b) => b.shared) || known[0] || newBuild(bank, balls);
     taken.add(build);
-    builds.add(build);
     if (build.balls.some((b) => !balls.includes(b))) undress(build);
     build.balls = balls;
     balls.forEach((ball) => { ball.build = build; });
     dress(build);
   }
-  before.filter((b) => !taken.has(b)).forEach(forget);
+  const lost = before.filter((b) => !taken.has(b));
+  lost.forEach(forget);
+  watcher?.changed(bank, lost);
 }
 
 // Where a bank's ground is on the screen, and whether it can be seen.
@@ -343,7 +395,7 @@ function collapse(ball, extra = 0) {
 }
 
 function putDown(bank, ball, spot, from = null) {
-  Object.assign(ball, spot, { bank, build: null, fallsAt: 0, ex: 0, ey: 0 });
+  Object.assign(ball, spot, { bank, build: null, off: null, fallsAt: 0, ex: 0, ey: 0 });
   if (from) Object.assign(ball, { ex: from.lx - spot.lx, ey: spot.h - from.h });
   ball.el.style.zIndex = Math.round(ball.h);
   resting.push(ball);
@@ -478,6 +530,11 @@ function step(now) {
     if (!places.has(ball.bank)) places.set(ball.bank, groundOf(ball.bank));
     placeBall(ball, places.get(ball.bank));
   }
+  if (tag && (!builds.has(tag.build) || held || (!tag.over && now > tag.hideAt))) hideTag();
+  if (tag) {
+    const p = places.get(tag.build.bank);
+    if (p) moveTo(tag.el, clamp(p.left + middleOf(tag.build.balls), 120, Math.max(120, root().clientWidth - 120)), p.ground + 9);
+  }
   let crawling = false;
   for (const build of builds) {
     const { head, fig, says, balls, bank } = build;
@@ -529,6 +586,7 @@ function swallowClick() {
 }
 
 function hold(ball, event) {
+  ball.foreign = false;
   const lift = event.pointerType === 'touch' ? ball.r + LIFT : 0;
   held = { ball, x: event.clientX, y: event.clientY, id: event.pointerId, lift };
   Object.assign(ball, { vx: 0, vy: 0 });
@@ -605,7 +663,10 @@ function dragOff(event) {
 }
 
 function onUp(event) {
-  if (event.type === 'pointerup' && event.pointerId === pressed?.id) poke(pressed.ball?.build);
+  if (event.type === 'pointerup' && event.pointerId === pressed?.id && pressed.ball?.build) {
+    poke(pressed.ball.build);
+    if (event.pointerType === 'touch') showTag(pressed.ball.build, 4000);
+  }
   pressed = null;
   if (held && event.pointerId === held.id) {
     const { ball } = held;
@@ -752,8 +813,11 @@ function look() {
     else push(from, to);
     from = to;
   }
+  const ball = ballOf.get(b.target?.closest?.('.snow-ball'));
+  if (ball?.build) showTag(ball.build);
+  else if (tag?.over && !b.target?.closest?.('.snow-tag')) Object.assign(tag, { over: false, hideAt: performance.now() + 500 });
   const spot = bankAt(b.x, b.y);
-  hand(b.target?.closest?.('.snow-ball') || (spot && mayGrab(b.target, spot, b.y)) ? 'open' : '');
+  hand(ball || (spot && mayGrab(b.target, spot, b.y)) ? 'open' : '');
 }
 
 // A finger moving sideways along the snow pushes it like the cursor does. It
@@ -834,6 +898,53 @@ function addStrip(bank) {
   return strip;
 }
 
+/* ---------- For snowShare.js ---------- */
+
+export const playBanks = () => banks;
+export const isPlaying = () => Boolean(held || flying.length);
+export const watchPlay = (next) => { watcher = next; };
+
+/** Takes a build off the screen without a trace. Nobody knocked it down. */
+export function dropBuild(build) {
+  build.left = true;
+  melt(resting.filter((b) => b.build === build));
+  forget(build);
+}
+
+function leave(bank) {
+  builds.forEach((b) => { if (b.bank === bank) dropBuild(b); });
+  melt(ballsOn(bank));
+  bank.stirredAt = 0;
+}
+
+/** Clears all balls and builds, when another page opens. */
+export function clearPlay() {
+  banks.forEach(leave);
+  flying.forEach((ball) => ball.el.remove());
+  flying = [];
+  hideTag();
+}
+
+/** Puts a saved build on a bank, if there is room for it. */
+export function showBuild(bank, { id, rev, mine, name, at, balls: saved }) {
+  const width = bank.width();
+  const there = ballsOn(bank);
+  const lay = (shift) => saved.map(({ x, h, r }) => ({ lx: at * width + shift + x, h, r }));
+  const half = Math.max(...saved.map((b) => Math.abs(b.x) + b.r));
+  // On a narrower screen, or where something else stands: as near as it fits.
+  const shifts = Array.from({ length: Math.ceil(width / 8) }, (_, i) => (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 16);
+  const shift = half * 2 > width + 40 ? undefined : shifts.find((s) => fits(lay(s), there, width));
+  if (shift === undefined) return;
+  const balls = lay(shift).map((spot, i) => Object.assign(newBall(spot.r), spot, { bank, off: saved[i].x, foreign: !mine, fallsAt: 0, ex: 0, ey: 0 }));
+  restack(balls).forEach((ball) => { ball.el.style.zIndex = Math.round(ball.h); });
+  resting.push(...balls);
+  const build = newBuild(bank, balls);
+  build.shared = { id, rev, mine, name, size: balls.length };
+  balls.forEach((ball) => { ball.build = build; });
+  dress(build);
+  wake();
+}
+
 /** Lets people play with a bank of snow. Returns a function that stops it. */
 export function joinPlay(bank) {
   if (!banks.size) EVENTS.forEach(([name, run]) => window.addEventListener(name, run, { passive: !['mousedown', 'dragstart'].includes(name) }));
@@ -844,14 +955,15 @@ export function joinPlay(bank) {
       break;
     }
   }
+  bank.builds = () => [...builds].filter((b) => b.bank === bank);
   banks.add(bank);
   const strip = addStrip(bank);
+  watcher?.joined();
   return () => {
     strip.remove();
     if (tapped?.bank === bank) tapped = null;
     banks.delete(bank);
-    melt(ballsOn(bank));
-    builds.forEach((b) => { if (b.bank === bank) forget(b); });
+    leave(bank);
     if (gathered?.bank === bank) gathered = null;
     if (banks.size) return;
     EVENTS.forEach(([name, run]) => window.removeEventListener(name, run));
@@ -860,6 +972,7 @@ export function joinPlay(bank) {
     clearTimeout(idle);
     resting = [];
     builds.clear();
+    tag = null;
     flying = [];
     held = null;
     rolling = null;
