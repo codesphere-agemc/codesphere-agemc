@@ -103,6 +103,7 @@ import { useSeo } from './lib/seo';
 import { usePauseOffscreen } from './lib/offscreen';
 import { isAdminUser } from './lib/roles';
 import { isApp } from './lib/platform';
+import { isEventCertificate } from './lib/certificateLink';
 
 // The New Year launch: loaded only by people who open it.
 const Launch2027 = lazy(() => import('./pages/Launch2027'));
@@ -114,6 +115,14 @@ const Capsule = lazy(() => import('./pages/Capsule'));
 // The day of an event: also loaded only when opened.
 const CheckIn = lazy(() => import('./pages/CheckIn'));
 const CheckInScreen = lazy(() => import('./pages/CheckInScreen'));
+const EventCertificate = lazy(() => import('./pages/EventCertificate'));
+const AdminEventAfter = lazy(() => import('./pages/AdminEventAfter'));
+
+// Event certificates have codes that start with EV-; the rest are the hunt's.
+function AnyCertificate() {
+  const { code } = useParams();
+  return isEventCertificate(code) ? <EventCertificate /> : <Certificate />;
+}
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -306,7 +315,7 @@ function AppRoutes() {
       <Route path="/2026" element={<Suspense fallback={null}><Changelog2026 /></Suspense>} />
       <Route path="/capsule" element={<Suspense fallback={null}><Capsule /></Suspense>} />
       <Route path="/hunt" element={<Suspense fallback={null}><Hunt /></Suspense>} />
-      <Route path="/certificate/:code" element={<Suspense fallback={null}><Certificate /></Suspense>} />
+      <Route path="/certificate/:code" element={<Suspense fallback={null}><AnyCertificate /></Suspense>} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
       <Route path="/admin/aptitude" element={<ProtectedRoute staff="aptitude-editor"><AdminToolLayout><AdminAptitude /></AdminToolLayout></ProtectedRoute>} />
@@ -330,6 +339,7 @@ function AppRoutes() {
 
       {/* Checking in at the door: open to guests, who sign in after scanning. */}
       <Route path="/check-in/:id" element={<Suspense fallback={null}><CheckIn /></Suspense>} />
+      <Route path="/admin/events/:id" element={<ProtectedRoute adminOnly><AdminToolLayout><Suspense fallback={null}><AdminEventAfter /></Suspense></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/events/:id/check-in" element={<ProtectedRoute adminOnly><Suspense fallback={null}><CheckInScreen /></Suspense></ProtectedRoute>} />
 
       <Route path="/events/:slug" element={<ProtectedRoute anyRole><EventDetails /></ProtectedRoute>} />

@@ -1,0 +1,20 @@
+/* Admin: after an event (pages/AdminEventAfter.jsx). Built on SiteVersions.css. */
+.aea { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
+.aea .sv-head h1 { overflow-wrap: anywhere; }
+.aea-part { display: grid; justify-items: start; gap: 14px; padding: 22px; border: 1px solid var(--line, rgba(16, 36, 58, .12)); border-radius: 16px; background: var(--bg-card, #fff); }
+.aea-part h2 { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.aea-part p { margin: 0; }
+.aea-main { min-height: 42px; padding: 0 18px; border: 0; border-radius: 10px; background: #c83a1a; color: #fff; font-weight: 700; }
+.aea-main:hover:not(:disabled) { background: #a92e12; }
+.aea-main:focus-visible { outline: 3px solid #2875a8; outline-offset: 2px; }
+.aea-main:disabled { opacity: .55; }
+.aea-sure { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.aea-sure p { font-weight: 700; }
+.aea-list { width: 100%; margin: 6px 0 0; padding: 0; list-style: none; }
+.aea-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line, rgba(16, 36, 58, .12)); }
+.aea-list li > div { flex: 1 1 220px; display: grid; min-width: 0; overflow-wrap: anywhere; }
+.aea-list li.is-off strong { text-decoration: line-through; }
+.aea-list .sv-muted { font-size: .85rem; }
+.aea-list form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.aea-list form label { width: 100%; font-size: .85rem; font-weight: 700; }
+.aea-list form input { flex: 1 1 200px; min-width: 0; min-height: 40px; padding: 0 12px; border: 1px solid var(--line, rgba(16, 36, 58, .3)); border-radius: 10px; }

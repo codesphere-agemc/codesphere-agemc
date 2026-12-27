@@ -11,6 +11,7 @@ import DashboardProfileSidebar from '../components/DashboardProfileSidebar';
 import ProfileBadges from '../components/ProfileBadges';
 import DashboardDiscover from '../components/DashboardDiscover';
 import MyResults from '../components/MyResults';
+import EventCertificates from '../components/EventCertificates';
 import ProfileAvatar from '../components/ProfileAvatar';
 import MyProjectsSection from '../components/MyProjectsSection';
 import BadgeLeaderboard from '../components/BadgeLeaderboard';
@@ -536,7 +537,10 @@ export default function UserDashboard() {
             ) : pathname === '/user/me' ? (
               <ProfileSection view="profile" />
             ) : pathname === '/user/activities' ? (
-              <EventRegistrationsSection />
+              <>
+                <EventRegistrationsSection />
+                <EventCertificates wrap={(list) => <section className="evc-mine"><h2>Your event certificates</h2>{list}</section>} />
+              </>
             ) : pathname === '/user/results' ? (
               <MyResults />
             ) : user?.username &&

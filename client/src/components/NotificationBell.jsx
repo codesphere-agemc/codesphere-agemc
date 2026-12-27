@@ -26,6 +26,7 @@ const TYPE_ICONS = {
   'time-capsule': 'bi-envelope-open',
   'bug-daily': 'bi-bug',
   'hunt-clue': 'bi-braces',
+  certificate: 'bi-patch-check',
   hackathon: 'bi-trophy',
   'host-review': 'bi-megaphone',
   project: 'bi-rocket-takeoff',

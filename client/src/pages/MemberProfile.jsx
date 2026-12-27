@@ -4,6 +4,7 @@ import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
 import Navbar from '../components/Navbar';
 import BadgeStrip from '../components/BadgeStrip';
+import EventCertificates from '../components/EventCertificates';
 import CodingStats from '../components/CodingStats';
 import ProfileAvatar from '../components/ProfileAvatar';
 import { photoUrlOf } from '../lib/avatar';
@@ -379,6 +380,11 @@ export default function MemberProfile({
               <div className="member-profile-main">
 
                 <CodingStats username={member.username} />
+
+                <EventCertificates
+                  username={member.username}
+                  wrap={(list) => <Section title="Event certificates" icon="bi-patch-check">{list}</Section>}
+                />
 
                 <Section title="Academic information" icon="bi-mortarboard-fill">
                   <div className="member-profile-facts">

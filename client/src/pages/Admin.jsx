@@ -13,7 +13,7 @@ import Navbar from '../components/Navbar';
 import AdminInsightCards from '../components/AdminInsightCards';
 import { AdminSidebar, AdminMobileNav } from '../components/AdminNav';
 import { WORKSPACE } from '../lib/adminNav';
-import { checkInScreenPath } from '../lib/eventDay';
+import { afterEventPath, checkInScreenPath } from '../lib/eventDay';
 import '../css/Admin.css';
 import { sortCoreMembers } from '../utils/coreMemberRoleOrder';
 import RichTextEditor from '../components/RichTextEditor';
@@ -2196,22 +2196,28 @@ export default function Admin() {
                   </div>
 
                   <div className="admin-heading-actions">
-                  {selectedAttendanceEvent && (
-                    <Link className="admin-secondary-button" to={checkInScreenPath(selectedAttendanceEvent)}>
-                      <i className="bi bi-qr-code" aria-hidden="true" />
-                      Check-in screen
-                    </Link>
-                  )}
+                    {selectedAttendanceEvent && (
+                      <>
+                        <Link className="admin-secondary-button" to={checkInScreenPath(selectedAttendanceEvent)}>
+                          <i className="bi bi-qr-code" aria-hidden="true" />
+                          Check-in screen
+                        </Link>
+                        <Link className="admin-secondary-button" to={afterEventPath(selectedAttendanceEvent)}>
+                          <i className="bi bi-patch-check" aria-hidden="true" />
+                          Certificates
+                        </Link>
+                      </>
+                    )}
 
-                  <button
-                    type="button"
-                    className="admin-secondary-button"
-                    onClick={() => loadAttendance()}
-                    disabled={!selectedAttendanceEvent || attendanceLoading}
-                  >
-                    <i className="bi bi-arrow-clockwise" />
-                    Refresh
-                  </button>
+                    <button
+                      type="button"
+                      className="admin-secondary-button"
+                      onClick={() => loadAttendance()}
+                      disabled={!selectedAttendanceEvent || attendanceLoading}
+                    >
+                      <i className="bi bi-arrow-clockwise" />
+                      Refresh
+                    </button>
                   </div>
                 </div>
 

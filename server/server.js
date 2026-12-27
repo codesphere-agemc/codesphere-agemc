@@ -90,7 +90,7 @@ const { startPracticeReminders } = require('./utils/practiceReminders');
 const { startSectionSpotlight } = require('./utils/sectionSpotlight');
 
 app.use('/api/auth', authRoutes);
-app.use('/api/events', require('./routes/eventDayRoutes')); // check-in; before eventRoutes (it has a /:id catch-all)
+app.use('/api/events', require('./routes/eventDayRoutes')); // check-in and certificates; before eventRoutes (it has a /:id catch-all)
 app.use('/api/events', eventRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/portfolio-projects', portfolioProjectRoutes); // profile portfolio (not the Project Hub)

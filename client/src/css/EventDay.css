@@ -1,5 +1,5 @@
-/* The day of an event: checking in (/check-in/:id) and the organisers' screen
-   (/admin/events/:id/check-in). The same colours in every site version. */
+/* The day of an event: checking in (/check-in/:id), the organisers' screen
+   (/admin/events/:id/check-in) and event certificates. The same colours in every site version. */
 
 .ed-page {
   --ed-ink: #0b1b2c;
@@ -77,3 +77,11 @@
 @media (prefers-reduced-motion: reduce) {
   .ed-tick { animation: none; }
 }
+
+/* ---------- A certificate (/certificate/EV-…) ---------- */
+.ed-proof { display: grid; grid-template-columns: minmax(0, min(960px, 100%)); align-content: start; justify-content: center; gap: 28px; padding: calc(24px + env(safe-area-inset-top)) 16px 70px; }
+.ed-proof .ed-logo { justify-self: start; }
+.ed-proof-head { display: grid; gap: 10px; }
+.ed-proof-head h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; }
+.ed-proof-head p { max-width: 62ch; font-size: 1.1rem; }
+.ed-proof .ct-sheet canvas { box-shadow: 0 18px 50px rgba(11, 27, 44, .16); }

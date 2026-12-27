@@ -1,6 +1,7 @@
 // The First Commit 2027 certificate, for the first ten to finish the Lost Commit
 // hunt. Drawn on a canvas, so the page, the image and the PDF are the same.
 import logo from '../assets/logo.webp';
+import { certificatePath } from './certificateLink';
 import { fitLines, fontsReady, HEAD, MONO, SANS, wrap } from './canvasText';
 import { medalImage, metalFor } from './medal';
 import { imagePdf } from './pdf';
@@ -24,11 +25,11 @@ export const certificateDate = (at) => part(at, { day: 'numeric', month: 'long',
 // As git prints it: Tue Jan 5 19:21:07 2027 +0530
 const gitDate = (at) => `${part(at, { weekday: 'short' })} ${part(at, { month: 'short' })} ${part(at, { day: 'numeric' })} ${part(at, { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })} ${part(at, { year: 'numeric' })} +0530`;
 
-export const certificatePath = (code) => `/certificate/${code}`;
+export { certificatePath };
 export const nth = (place) => ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][place - 1] || `number ${place}`;
 
 let logoImage = null;
-function loadLogo() {
+export function loadLogo() {
   logoImage ||= new Promise((resolve) => {
     const image = new Image();
     image.onload = () => resolve(image);
@@ -157,15 +158,21 @@ export async function drawCertificate(canvas, cert, scale = 1) {
   }
 }
 
-/** The certificate as a file, ready to print. */
-export async function certificateFile(cert, type) {
+/** Text made safe for a file name, in any script. */
+export const fileWord = (text) => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'member';
+
+/** Whatever draw(canvas, scale) draws, as a file ready to print: { file, name }. */
+export async function canvasFile(draw, { type, title, name }) {
   const canvas = document.createElement('canvas');
-  await drawCertificate(canvas, cert, PRINT_SCALE);
+  await draw(canvas, PRINT_SCALE);
   const blob = await new Promise((resolve, reject) => {
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not make the file.'))), type === 'pdf' ? 'image/jpeg' : 'image/png', 0.93);
   });
-  const file = type === 'pdf' ? await imagePdf(blob, canvas.width, canvas.height, `First Commit 2027, ${cert.name}`) : blob;
+  const file = type === 'pdf' ? await imagePdf(blob, canvas.width, canvas.height, title) : blob;
   canvas.width = 0; // gives the memory back at once on phones
-  const who = cert.name.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'member';
-  return { file, name: `first-commit-2027-${who}.${type === 'pdf' ? 'pdf' : 'png'}` };
+  return { file, name: `${name}.${type === 'pdf' ? 'pdf' : 'png'}` };
 }
+
+export const certificateFile = (cert, type) => canvasFile((canvas, scale) => drawCertificate(canvas, cert, scale), {
+  type, title: `First Commit 2027, ${cert.name}`, name: `first-commit-2027-${fileWord(cert.name)}`,
+});
