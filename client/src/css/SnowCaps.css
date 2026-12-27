@@ -64,8 +64,30 @@ canvas.snow-cap.is-clipped {
   overflow: visible;
 }
 
+/* Snow is too thin for a finger: this strip around it feels the touches.
+   Sideways swipes roll the snow, up and down still scrolls the page. */
+.snow-touch { display: none; }
+
 /* Small balls are hard to hit with a finger. */
 @media (pointer: coarse) {
+  .snow-touch {
+    position: absolute !important;
+    z-index: 4 !important;
+    top: -18px;
+    right: -3px;
+    left: -3px;
+    display: block;
+    height: 32px;
+    margin: 0;
+    pointer-events: auto;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .is-clipped + .snow-touch { top: 0; right: 0; left: 0; height: 24px; }
+  .snow-ledge > .snow-touch { top: auto; right: 0; bottom: 2px; left: 0; }
   .snow-ball::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
 }
 

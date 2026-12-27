@@ -3,7 +3,9 @@
 // - grab a snowball (or a fistful of snow), carry it, drop it or throw it;
 // - two balls on top of each other get a face, three make a snowman;
 // - a fourth ball, or a hard throw, knocks it down into a heap.
-// On touch screens a tap on the snow makes a snowball, which can be dragged.
+// On touch screens a sideways swipe rolls the snow, a tap makes a snowball hop
+// out, and a finger drags or throws a ball. Snow is too thin for a finger, so
+// each bank gets a taller see-through strip that feels the touches.
 //
 // A bank of snow is { box, canvas, max, edge(), width(), snow(), changed() }:
 // max is the deepest it can be, edge() how far the box's top edge is below the
@@ -15,17 +17,18 @@ const BIGGEST = 23; // Radius of the largest ball, px.
 const SMALLEST = 6;
 const MOST_BALLS = 36;
 const GRAVITY = 1500; // px per second²
+const LIFT = 30; // A dragged ball floats this far above the finger, which would hide it.
 const HARD = 950; // Balls this fast burst, and knock snowmen down (px per second).
 
 const banks = new Set();
 let stacks = []; // { bank, x, balls: [bottom, ..., top], fallsAt }
 let flying = [];
-let held = null; // { ball, x, y, id }
+let held = null; // { ball, x, y, id, lift }
 let rolling = null; // the stack (of one ball) the cursor is pushing
 let cursor = null; // { x, y, target }
 let before = null; // the cursor at the last look
 let gathered = null; // { bank, area, way } snow pushed together, not yet a ball
-let tapped = null; // a finger that landed on snow
+let tapped = null; // a finger on the snow: { id, bank, x, y, at, swiping }
 let layer = null;
 let raf = 0;
 let last = 0;
@@ -281,7 +284,7 @@ function step(now) {
   if (held) {
     const { ball } = held;
     const tx = clamp(held.x, ball.r, root().clientWidth - ball.r);
-    const ty = clamp(held.y, ball.r, window.innerHeight - ball.r);
+    const ty = clamp(held.y - held.lift, ball.r, window.innerHeight - ball.r);
     // It swings a little behind the hand.
     const k = 1 - Math.exp(-dt * 20);
     const x = ball.x + (tx - ball.x) * k;
@@ -333,7 +336,8 @@ function swallowClick() {
 }
 
 function hold(ball, event) {
-  held = { ball, x: event.clientX, y: event.clientY, id: event.pointerId };
+  const lift = event.pointerType === 'touch' ? ball.r + LIFT : 0;
+  held = { ball, x: event.clientX, y: event.clientY, id: event.pointerId, lift };
   Object.assign(ball, { vx: 0, vy: 0 });
   Object.assign(ball.el.dataset, { head: '', body: '' });
   ball.el.style.zIndex = 99;
@@ -371,12 +375,14 @@ function scoop({ bank, p }, x) {
 
 function onDown(event) {
   before = null;
-  if (event.button || held) return;
-  const spot = bankAt(event.clientX, event.clientY);
-  if (!spot || !mayGrab(event.target, spot, event.clientY)) return;
-  // A finger may be starting to scroll: wait and see if it was a tap.
+  if (event.button || held || tapped) return;
+  const { clientX: x, clientY: y } = event;
+  const strip = strips.get(event.target);
+  const spot = strip ? { bank: strip, p: placeOf(strip) } : bankAt(x, y);
+  if (!spot || !mayGrab(strip ? beneath(x, y) : event.target, spot, y)) return;
+  // A finger may be starting to scroll: wait and see what it does.
   if (event.pointerType === 'touch') {
-    tapped = { x: event.clientX, y: event.clientY, at: event.timeStamp };
+    tapped = { id: event.pointerId, bank: spot.bank, x, y, at: event.timeStamp, swiping: false };
     return;
   }
   const ball = scoop(spot, event.clientX);
@@ -394,12 +400,16 @@ function onUp(event) {
     wake();
     return;
   }
+  if (event.pointerId !== tapped?.id) return;
   const tap = tapped;
   tapped = null;
-  if (!tap || event.type !== 'pointerup' || event.timeStamp - tap.at > 450) return;
+  before = null;
+  rolling = null;
+  gathered = null;
+  if (tap.swiping || event.type !== 'pointerup' || event.timeStamp - tap.at > 450) return;
   if (Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > 10) return;
-  const spot = bankAt(tap.x, tap.y);
-  if (!spot) return;
+  if (!banks.has(tap.bank)) return;
+  const spot = { bank: tap.bank, p: placeOf(tap.bank) };
   const ball = scoop(spot, tap.x);
   ball.x = tap.x;
   ball.y = spot.p.edge - ball.r - 14;
@@ -525,12 +535,37 @@ function look() {
   hand(b.target?.closest?.('.snow-ball') || (spot && mayGrab(b.target, spot, b.y)) ? 'open' : '');
 }
 
+// A finger moving sideways along the snow pushes it like the cursor does. It
+// need not stay exactly on it: only leaving it by far counts.
+function swipe({ pointerId, clientX: x, clientY: y, target }) {
+  if (pointerId !== tapped?.id || !banks.has(tapped.bank)) return;
+  const line = placeOf(tapped.bank).edge - 2;
+  if (!tapped.swiping) {
+    const across = Math.abs(x - tapped.x);
+    if (across < 6 || across < Math.abs(y - tapped.y)) return;
+    tapped.swiping = true;
+    before = { x: tapped.x, y: line };
+  }
+  if (Math.abs(y - line) > 60) {
+    before = null;
+    rolling = null;
+    return;
+  }
+  cursor = { x, y: line, target };
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(look);
+}
+
 function onMove(event) {
   if (held) {
     if (event.pointerId === held.id) Object.assign(held, { x: event.clientX, y: event.clientY });
     return;
   }
-  if (event.pointerType === 'touch') return; // that finger is scrolling
+  if (event.pointerType === 'touch') {
+    swipe(event);
+    return;
+  }
   cursor = { x: event.clientX, y: event.clientY, target: event.target };
   if (queued) return;
   queued = true;
@@ -545,6 +580,33 @@ const EVENTS = [
   ['scroll', onScroll], ['mousedown', onMouseDown],
 ];
 
+/* ---------- The strip that feels fingers (shown on touch screens only) ---------- */
+
+const strips = new WeakMap(); // strip -> its bank
+
+// What a finger would have touched without the strip.
+const beneath = (x, y) => document.elementsFromPoint(x, y).find((el) => !strips.has(el));
+
+function addStrip(bank) {
+  const strip = document.createElement('div');
+  strip.className = 'snow-touch';
+  strip.setAttribute('aria-hidden', 'true');
+  strips.set(strip, bank);
+  // A tap that made no snowball goes to the button or link under the strip.
+  strip.addEventListener('click', (event) => {
+    const control = beneath(event.clientX, event.clientY)?.closest('a, button, input, textarea, select, label');
+    if (!control || control.contains(strip)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    control.focus({ preventScroll: true });
+    control.click();
+  });
+  // Resting a finger on the snow must not open the card's link menu.
+  strip.addEventListener('contextmenu', (event) => event.preventDefault());
+  bank.canvas.after(strip);
+  return strip;
+}
+
 /** Lets people play with a bank of snow. Returns a function that stops it. */
 export function joinPlay(bank) {
   if (!banks.size) EVENTS.forEach(([name, run]) => window.addEventListener(name, run, { passive: name !== 'mousedown' }));
@@ -556,7 +618,10 @@ export function joinPlay(bank) {
     }
   }
   banks.add(bank);
+  const strip = addStrip(bank);
   return () => {
+    strip.remove();
+    if (tapped?.bank === bank) tapped = null;
     banks.delete(bank);
     stacks.filter((s) => s.bank === bank).forEach(melt);
     if (gathered?.bank === bank) gathered = null;
