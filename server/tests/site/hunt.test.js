@@ -138,11 +138,11 @@ const CLUES = [clue(1), clue(2), clue(3), clue(4), clue(5, { body: 'First piece 
   check('the team can finish, without a place', staff.finished && staff.place === null, staff);
   await Promise.all(players.map((key) => call('POST', '/hunt/open', { day: 5, path: '/page-5' }, key)));
   const answers = await Promise.all(players.map((key) => right(key, 5)));
-  // Twelve finish in the same instant, one of them with a double tap.
-  const ends = await Promise.all([...players.map((key, i) => call('POST', '/hunt/answer', { day: 5, answer: answers[i] }, key)), call('POST', '/hunt/answer', { day: 5, answer: answers[0] }, 'm0')]);
+  // Twelve finish in the same instant, and every one of them double taps.
+  const ends = await Promise.all([...players, ...players].map((key, i) => call('POST', '/hunt/answer', { day: 5, answer: answers[i % 12] }, key)));
   const places = (await HuntProgress.find({ place: { $ne: null } }).lean()).map((p) => p.place).sort((a, b) => a - b);
-  check('twelve at once: every place given once', places.length === 12 && new Set(places).size === 12, places);
-  check('everyone was told they finished', ends.every((e) => e.data.finished), ends.map((e) => e.status));
+  check('twelve at once, all double tapping: places 1 to 12, none skipped', places.join() === Array.from({ length: 12 }, (_, i) => i + 1).join(), places);
+  check('everyone was told their place, on both taps', ends.every((e, i) => e.data.finished && e.data.place > 0 && e.data.place === ends[i % 12].data.place), ends.map((e) => e.data.place));
   const top = (await HuntProgress.find({ place: { $lte: 10 } }).lean()).map((p) => String(p.user));
   const goldFor = (await UserBadge.find({ badgeId: 'first-commit-2027-gold' }).lean()).map((b) => String(b.user));
   check('gold badge: exactly the first ten', goldFor.length === 10 && goldFor.every((id) => top.includes(id)), goldFor.length);

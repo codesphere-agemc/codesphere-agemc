@@ -25,6 +25,7 @@ const huntProgressSchema = new mongoose.Schema(
     finishedAt: { type: Date, default: null, index: true },
     ranked: { type: Boolean, default: false }, // the CodeSphere team plays without a place
     place: { type: Number, default: null },
+    placingAt: { type: Date, default: null }, // when a request started giving them a place
   },
   { timestamps: true },
 );

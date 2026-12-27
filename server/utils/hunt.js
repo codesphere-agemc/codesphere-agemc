@@ -28,6 +28,7 @@ const TRIES = 3; // wrong answers before a short wait
 const WAIT_MS = 30 * 1000;
 const MAX_WAIT_MS = 5 * 60 * 1000;
 const CACHE_MS = 10 * 1000;
+const PLACING_MS = 10 * 1000; // a place that was never written down may be asked for again
 
 const opensAt = (day) => STARTS_AT + (day - 1) * DAY_MS;
 // A clue's hint opens together with the next clue, a day later.
@@ -269,11 +270,20 @@ async function finish(user, at) {
   const [team, member] = await Promise.all([teamMemberIds(), User.exists({ _id: user._id, role: 'user' })]);
   const ranked = Boolean(member) && !team.has(String(user._id));
   await HuntProgress.updateOne({ user: user._id, finishedAt: null }, { $set: { finishedAt: at, ranked } });
-  let progress = await HuntProgress.findOne({ user: user._id }).lean();
-  if (progress.ranked && !progress.place) {
+  // Only one request may take a number for this member: with a double tap, the
+  // second would use up the next person's place.
+  const claimed = await HuntProgress.updateOne(
+    { user: user._id, ranked: true, place: null, $or: [{ placingAt: null }, { placingAt: { $lt: new Date(at.getTime() - PLACING_MS) } }] },
+    { $set: { placingAt: at } },
+  );
+  if (claimed.modifiedCount) {
     const { finishers: place } = await Hunt.findOneAndUpdate({ key: KEY }, { $inc: { finishers: 1 } }, { returnDocument: 'after' }).lean();
-    const saved = await HuntProgress.updateOne({ user: user._id, place: null }, { $set: { place } });
-    progress = saved.modifiedCount ? { ...progress, place } : await HuntProgress.findOne({ user: user._id }).lean();
+    await HuntProgress.updateOne({ user: user._id }, { $set: { place } });
+  }
+  let progress = await HuntProgress.findOne({ user: user._id }).lean();
+  for (let tries = 0; progress.ranked && !progress.place && tries < 20; tries += 1) {
+    await new Promise((resolve) => { setTimeout(resolve, 100); }); // eslint-disable-line no-await-in-loop
+    progress = await HuntProgress.findOne({ user: user._id }).lean(); // eslint-disable-line no-await-in-loop
   }
   if (!member) return { progress, newBadges: [] };
   const ids = ['first-commit-2027', ...(progress.place && progress.place <= GOLD_PLACES ? ['first-commit-2027-gold'] : [])];
