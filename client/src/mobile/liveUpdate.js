@@ -20,7 +20,7 @@ const AUTO_KEY = 'codesphere_app_auto_update'; // last build switched to on open
 
 // Pages where a reload could lose work: tests, code and forms. And the New Year
 // launch, so midnight isn't interrupted.
-const BUSY_PAGE = /^\/(2027|aptitude\/(exam|practice|daily)|playground|reverse-coding\/|projects\/(challenges|guided)\/|admin|host\/|login|register|reset-password|contact)|\/(new|edit)$/;
+const BUSY_PAGE = /^\/(2027|hunt|aptitude\/(exam|practice|daily)|playground|reverse-coding\/|projects\/(challenges|guided)\/|admin|host\/|login|register|reset-password|contact)|\/(new|edit)$/;
 export const isBusyPage = (pathname) => BUSY_PAGE.test(pathname);
 
 let checking = null;

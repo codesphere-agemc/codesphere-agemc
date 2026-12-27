@@ -1,0 +1,179 @@
+/* The Lost Commit treasure hunt: the page (/hunt), the scrap that hides a clue
+   on other pages, and the clue window. Night colours, as on /2027. */
+
+.hu-page, .hu-dialog, .hu-scrap {
+  --hu-ink: #eef2ff;
+  --hu-soft: #aab5d8;
+  --hu-gold: #ffc861;
+  --hu-green: #7ee2a8;
+  --hu-panel: #0e1538;
+  --hu-line: rgba(168, 184, 240, .22);
+  --hu-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+}
+
+.hu-page {
+  position: relative;
+  z-index: 1000;
+  min-height: 100dvh;
+  color: var(--hu-ink);
+  background: linear-gradient(#04071a, #0a1033 45%, #171a48);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.hu-page :is(h1, h2, h3), .hu-dialog h2 { color: var(--hu-ink); font-family: 'Manrope', system-ui, sans-serif; text-wrap: balance; }
+.hu-page p { margin: 0; }
+.hu-quiet { color: var(--hu-soft); }
+.hu-mono { font-family: var(--hu-mono); color: var(--hu-gold); }
+
+.hu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top)) clamp(16px, 4vw, 40px) 14px;
+}
+.hu-top a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--hu-ink); font-weight: 700; text-decoration: none; }
+.hu-top a:hover { color: var(--hu-gold); }
+
+.hu-body { display: grid; gap: clamp(36px, 6vw, 60px); width: min(860px, 100% - 32px); margin: 0 auto; padding: clamp(16px, 4vw, 44px) 0 90px; }
+.hu-body section { min-width: 0; }
+.hu-intro { display: grid; justify-items: start; gap: 16px; }
+.hu-intro > p:not([class]) { max-width: 60ch; font-size: 1.15rem; }
+.hu-intro h1 { margin: 0; font-size: clamp(2.5rem, 7.4vw, 4.6rem); font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+.hu-body h2 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.hu-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.hu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hu-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--hu-ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hu-btn:hover { border-color: var(--hu-gold); color: var(--hu-gold); }
+.hu-btn.is-main { border-color: var(--hu-gold); background: var(--hu-gold); color: #241a02; }
+.hu-btn.is-main:hover { background: #ffd789; color: #241a02; }
+.hu-btn:disabled { opacity: .6; }
+:is(.hu-page, .hu-dialog) :is(a, button, input, summary):focus-visible, .hu-scrap:focus-visible { outline: 3px solid var(--hu-gold); outline-offset: 3px; }
+
+/* ---------- the commit ---------- */
+
+.hu-commit { padding: clamp(18px, 4vw, 34px); border: 1px solid var(--hu-line); border-radius: 14px; background: var(--hu-panel); font-family: var(--hu-mono); }
+.hu-hash { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px clamp(12px, 2.4vw, 22px); }
+.hu-word { color: var(--hu-soft); font-size: clamp(1rem, 2.6vw, 1.4rem); }
+.hu-slots { display: flex; gap: clamp(6px, 1.4vw, 12px); font-size: clamp(2rem, 9.4vw, 4.4rem); line-height: 1.1; }
+.hu-slots b { font-weight: 700; color: rgba(170, 181, 216, .38); }
+.hu-slots b.is-found { color: var(--hu-gold); }
+.hu-commit.is-whole .hu-slots { gap: 0; }
+.hu-commit dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 18px 0; color: var(--hu-soft); font-size: clamp(.82rem, 2.2vw, .98rem); }
+.hu-commit dt { font-weight: 400; }
+.hu-commit dd { margin: 0; color: var(--hu-ink); overflow-wrap: anywhere; }
+.hu-commit-message { display: flex; flex-wrap: wrap; gap: 8px; padding-left: clamp(12px, 4vw, 38px); }
+.hu-commit-message i { width: 6.5em; height: 1.1em; border-radius: 2px; background: #25305f; }
+.hu-commit-message i:nth-of-type(2) { width: 3.5em; }
+.hu-commit-message i:nth-of-type(3) { width: 9em; }
+
+/* ---------- clues, as the lines of a diff ---------- */
+
+.hu-days, .hu-first { margin: 18px 0 0; padding: 0; list-style: none; }
+.hu-day { display: grid; grid-template-columns: 1.6ch 1fr auto; align-items: center; gap: 4px 14px; padding: 14px 16px; border-top: 1px solid var(--hu-line); }
+.hu-day:last-child { border-bottom: 1px solid var(--hu-line); }
+.hu-day h3 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+.hu-day p { color: var(--hu-soft); }
+.hu-sign { align-self: start; font: 700 1.3rem/1.35 var(--hu-mono); }
+.hu-day.is-solved { background: rgba(126, 226, 168, .09); }
+.hu-day.is-solved .hu-sign { color: var(--hu-green); }
+.hu-day.is-open { background: rgba(255, 200, 97, .09); }
+.hu-day.is-open .hu-sign { color: var(--hu-gold); }
+.hu-day.is-open p { color: var(--hu-ink); }
+.hu-day.is-closed h3 { color: var(--hu-soft); }
+
+.hu-first { margin-bottom: 14px; }
+.hu-first li { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 9px 0; border-bottom: 1px solid var(--hu-line); }
+.hu-first b { min-width: 2ch; color: var(--hu-gold); font-variant-numeric: tabular-nums; }
+.hu-first span { flex: 1; font-weight: 600; }
+.hu-first time { color: var(--hu-soft); }
+
+.hu-medal { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; }
+.hu-medal span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--hu-metal); box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .4), inset 0 -8px 14px rgba(0, 0, 0, .22); color: #241a02; font: 800 1.7rem 'Manrope', system-ui, sans-serif; }
+.hu-medal.is-gold { --hu-metal: linear-gradient(145deg, #ffe9a6, #f0b429 55%, #c98a12); }
+.hu-medal.is-silver { --hu-metal: linear-gradient(145deg, #fff, #bcc6d8 55%, #8b97ad); }
+.hu-medal.is-bronze { --hu-metal: linear-gradient(145deg, #ffd9b5, #cd8246 55%, #995527); }
+
+/* ---------- the scrap, on other pages ---------- */
+
+.hu-scrap {
+  position: fixed;
+  right: 0;
+  top: 46%;
+  z-index: 1035;
+  min-width: 58px;
+  min-height: 48px;
+  padding: 0 10px 0 14px;
+  border: 0;
+  background: #0a1033;
+  color: var(--hu-gold);
+  font: 700 1.02rem var(--hu-mono);
+  /* A torn left edge. */
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 6px 100%, 0 84%, 8px 68%, 2px 50%, 9px 34%, 3px 16%);
+  animation: hu-peek .7s 1.6s cubic-bezier(.16, 1, .3, 1) both;
+}
+.hu-scrap:hover { background: #1a2460; }
+@keyframes hu-peek { from { transform: translateX(100%); } }
+body:has(.codesphere-mobile-menu.active) .hu-scrap { visibility: hidden; }
+
+/* ---------- the clue window ---------- */
+
+.hu-dialog {
+  width: min(580px, 100% - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hu-line);
+  border-radius: 16px;
+  background: var(--hu-panel);
+  color: var(--hu-ink);
+  font: 400 1.03rem/1.6 'DM Sans', system-ui, sans-serif;
+  outline: 0;
+}
+.hu-dialog::backdrop { background: rgba(3, 6, 24, .74); }
+.hu-dialog-body { padding: 14px clamp(16px, 4vw, 28px) 26px; }
+.hu-dialog header { display: flex; align-items: center; justify-content: space-between; color: var(--hu-soft); font-weight: 600; }
+.hu-close { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 10px; background: none; color: var(--hu-soft); }
+.hu-close:hover { color: var(--hu-ink); }
+.hu-dialog h2 { margin: 2px 0 12px; font-size: 1.65rem; font-weight: 800; letter-spacing: -.025em; }
+.hu-dialog p { margin: 0 0 14px; white-space: pre-line; }
+.hu-story { color: var(--hu-soft); }
+.hu-code { margin: 0 0 16px; padding: 14px 16px; overflow-x: auto; border-radius: 10px; background: #050920; color: #dfe6ff; font: 500 .93rem/1.65 var(--hu-mono); tab-size: 4; }
+.hu-code code { color: inherit; font: inherit; }
+.hu-dialog label { display: block; margin-bottom: 6px; font-weight: 700; }
+.hu-answer { display: flex; gap: 10px; }
+.hu-answer input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #56629a; border-radius: 10px; background: #050920; color: var(--hu-ink); font: 600 1.15rem var(--hu-mono); }
+.hu-answer .hu-btn { min-width: 112px; min-height: 48px; }
+.hu-dialog .hu-message { min-height: 1.6em; margin: 8px 0 6px; color: #ffb59c; font-weight: 600; }
+.hu-dialog .hu-quiet { margin-bottom: 0; }
+.hu-hint { margin-bottom: 16px; }
+.hu-hint summary { min-height: 44px; padding: 9px 0; color: var(--hu-gold); font-weight: 700; cursor: pointer; }
+.hu-hint p { margin: 0; }
+.hu-found { display: grid; justify-items: center; gap: 4px; padding: 10px 0 4px; text-align: center; }
+.hu-piece { color: var(--hu-gold); font: 700 5.4rem/1.15 var(--hu-mono); animation: hu-land .7s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes hu-land { from { opacity: 0; transform: scale(1.7); } }
+
+@media (max-width: 560px) {
+  .hu-day { grid-template-columns: 1.4ch 1fr; padding: 14px 10px; }
+  .hu-day .hu-btn { grid-column: 2; justify-self: start; margin-top: 6px; }
+  .hu-hash { display: block; }
+  .hu-code { padding: 12px; font-size: .82rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hu-scrap, .hu-piece { animation: none; }
+}

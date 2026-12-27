@@ -8,6 +8,9 @@
 //               a half-year race (routes/leaderboardRoutes.js)
 //   coming-soon shown locked until the feature exists
 //
+// limited: true   could be earned only at one event, so members see it only if
+//                 they have it
+//
 // For auto/self badges, `metric` names a value in the stats object built by
 // utils/badges.js and `target` is the value needed. Never change an existing
 // `id`: earned badges are stored by id.
@@ -26,6 +29,7 @@ const BADGE_GROUPS = [
   { id: 'opensource', label: 'Open source', icon: 'bi-github' },
   { id: 'community', label: 'Community', icon: 'bi-people' },
   { id: 'race', label: 'Half-year race', icon: 'bi-trophy' },
+  { id: 'limited', label: 'One-time events', icon: 'bi-hourglass-split' },
 ];
 
 const BADGES = [
@@ -122,6 +126,10 @@ const BADGES = [
   { id: 'season-champion', group: 'race', emoji: '🥇', name: 'Half-year Champion', tier: 'legend', type: 'award', how: 'Finish 1st in a half-year race (Jan–Jun or Jul–Dec).' },
   { id: 'season-runner-up', group: 'race', emoji: '🥈', name: 'Half-year Runner-up', tier: 'gold', type: 'award', how: 'Finish 2nd in a half-year race.' },
   { id: 'season-third', group: 'race', emoji: '🥉', name: 'Half-year Third Place', tier: 'silver', type: 'award', how: 'Finish 3rd in a half-year race.' },
+
+  // The Lost Commit treasure hunt, 1 to 10 January 2027 (utils/hunt.js)
+  { id: 'first-commit-2027', group: 'limited', emoji: '🎆', name: 'First Commit 2027', tier: 'silver', type: 'award', limited: true, how: 'Restored the lost commit in the New Year treasure hunt.' },
+  { id: 'first-commit-2027-gold', group: 'limited', emoji: '✨', name: 'First Commit 2027: First Ten', tier: 'gold', type: 'award', limited: true, how: 'Among the first ten to restore the lost commit.' },
 ];
 
 // Developer levels by total XP. Levels never go down (XP never decreases).

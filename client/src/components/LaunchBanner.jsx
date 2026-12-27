@@ -1,66 +1,92 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
+import { getHunt } from '../lib/hunt';
 import { clockParts } from '../launch/timeline';
 import '../css/Launch2027.css';
 
 const HIDE_KEY = 'codesphere_launch_invite_hidden'; // for this visit
 
-const hidden = () => {
+const hiddenOne = () => {
   try {
-    return sessionStorage.getItem(HIDE_KEY) === '1';
+    return sessionStorage.getItem(HIDE_KEY);
   } catch {
-    return false;
+    return null;
   }
 };
 
-// Home page: the way to the New Year launch (/2027), once an admin turns it on.
+// Home page: the way to the New Year launch (/2027) and, once it has started,
+// to the Lost Commit hunt (/hunt). Each shows only after an admin turns it on.
 export default function LaunchBanner() {
-  const [show, setShow] = useState(null); // { at, endsAt, offset }
+  const { token } = useAuth();
+  const [launch, setLaunch] = useState(null); // { at, endsAt, offset }
+  const [hunt, setHunt] = useState(null);
   const [now, setNow] = useState(() => Date.now());
+  const [hidden, setHidden] = useState(hiddenOne);
 
   useEffect(() => {
-    if (hidden()) return undefined;
     let alive = true;
     apiRequest('/launch').then((r) => {
       // Admins can open a launch that is still off, but the invitation waits for everyone.
-      if (alive && r.open && r.enabled) {
-        setNow(Date.now());
-        setShow({ at: r.at, endsAt: r.endsAt, offset: r.now - Date.now() });
-      }
+      if (!alive || !r.open || !r.enabled) return;
+      setNow(Date.now());
+      setLaunch({ at: r.at, endsAt: r.endsAt, offset: r.now - Date.now() });
+    }).catch(() => {});
+    getHunt(token).then((r) => {
+      if (!alive) return;
+      setNow(Date.now());
+      setHunt(r.open ? r : null);
     }).catch(() => {});
     return () => { alive = false; };
-  }, []);
+  }, [token]);
 
-  const left = show ? (show.at - now - show.offset) / 1000 : 0;
+  const left = launch ? (launch.at - now - launch.offset) / 1000 : 0;
   const soon = left > 0 && left < 3600;
+  const shown = Boolean(launch || hunt);
   useEffect(() => {
-    if (!show) return undefined;
+    if (!shown) return undefined;
     const timer = setInterval(() => setNow(Date.now()), soon ? 1000 : 30000);
     return () => clearInterval(timer);
-  }, [show, soon]);
+  }, [shown, soon]);
 
-  if (!show || now + show.offset > show.endsAt) return null;
+  let invite = null;
+  if (hunt && !hunt.ended && !hunt.finishedAt && now + hunt.offset >= hunt.startsAt) {
+    const open = hunt.days.filter((d) => d.open && !d.solved).length;
+    const found = hunt.days.filter((d) => d.solved).length;
+    invite = {
+      id: `hunt${hunt.days.filter((d) => d.open).length}`, // comes back when a new clue opens
+      to: '/hunt',
+      title: 'The Lost Commit',
+      text: !open ? `${found} of 5 pieces found` : open === 1 ? '1 clue is waiting' : `${open} clues are waiting`,
+      go: open ? 'Hunt' : 'Look',
+    };
+  } else if (launch && now + launch.offset <= launch.endsAt) {
+    const { days, hours, minutes, seconds } = clockParts(left);
+    const when = days > 0 ? `${days}d ${Number(hours)}h` : Number(hours) > 0 ? `${Number(hours)}h ${Number(minutes)}m` : `${minutes}:${seconds}`;
+    invite = left > 0
+      ? { id: 'launch', to: '/2027', title: `2027 goes live in ${when}`, text: 'Count down with the club', go: 'Join in' }
+      : { id: 'live', to: '/2027', title: 'Hello, 2027!', text: 'Put your name in the sky', go: 'Launch' };
+  }
+  if (!invite || invite.id === hidden) return null;
 
-  const { days, hours, minutes, seconds } = clockParts(left);
-  const when = days > 0 ? `${days}d ${Number(hours)}h` : Number(hours) > 0 ? `${Number(hours)}h ${Number(minutes)}m` : `${minutes}:${seconds}`;
   const hide = () => {
     try {
-      sessionStorage.setItem(HIDE_KEY, '1');
+      sessionStorage.setItem(HIDE_KEY, invite.id);
     } catch {
       // Hidden until the page reloads.
     }
-    setShow(null);
+    setHidden(invite.id);
   };
 
   return (
-    <aside className="ln-invite" aria-label="New Year launch">
-      <Link to="/2027">
+    <aside className="ln-invite" aria-label="New Year at CodeSphere">
+      <Link to={invite.to}>
         <span>
-          <b>{left > 0 ? `2027 goes live in ${when}` : 'Hello, 2027!'}</b>
-          <small>{left > 0 ? 'Count down with the club' : 'Put your name in the sky'}</small>
+          <b>{invite.title}</b>
+          <small>{invite.text}</small>
         </span>
-        <span className="ln-invite-go">{left > 0 ? 'Join in' : 'Launch'}</span>
+        <span className="ln-invite-go">{invite.go}</span>
       </Link>
       <button type="button" onClick={hide} aria-label="Hide"><i className="bi bi-x-lg" aria-hidden="true" /></button>
     </aside>
