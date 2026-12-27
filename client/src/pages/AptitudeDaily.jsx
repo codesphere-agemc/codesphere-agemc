@@ -274,6 +274,7 @@ export default function AptitudeDaily() {
               </div>
               <div className="apt-topic-cta apt-section">
                 <Link to="/aptitude/practice" className="apt-btn apt-btn-primary">Keep practising</Link>
+                <Link to="/aptitude/revise" className="apt-btn">Revise mistakes</Link>
                 <Link to="/aptitude/leaderboard" className="apt-btn">Leaderboard</Link>
               </div>
             </>

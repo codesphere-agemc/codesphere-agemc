@@ -8,6 +8,7 @@ const {
 const User = require('../models/User');
 const { protect, optionalAuth } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate } = require('../utils/progress');
+const { addMistakes } = require('../utils/revision');
 const { aptitudeSummary } = require('../utils/activity');
 const { teamMemberIds } = require('../utils/teamMembers');
 const { afterAnswer, liveStreak, reconcileAptitudeStreak, newBadgesFor } = require('./aptitudeRoutes');
@@ -193,13 +194,8 @@ router.post('/daily/submit', protect, async (req, res) => {
     }));
   }
   const wrong = answered.filter((a) => !a.correct).map((a) => String(a.question));
-  const progress = await AptitudeProgress.findOne({ user: userId }).select('mistakes').lean();
-  const have = new Set((progress?.mistakes || []).map((m) => String(m.question)));
-  const update = {};
-  if (xp) update.$inc = { bonusXp: xp };
-  const fresh = wrong.filter((id) => !have.has(id)).map((id) => ({ question: id, at: now }));
-  if (fresh.length) update.$push = { mistakes: { $each: fresh } };
-  if (Object.keys(update).length) await AptitudeProgress.updateOne({ user: userId }, update, { upsert: true });
+  if (xp) await AptitudeProgress.updateOne({ user: userId }, { $inc: { bonusXp: xp } }, { upsert: true });
+  await addMistakes(userId, wrong, now);
 
   const after = answered.length ? await afterAnswer(userId, day) : { rewards: [], streak: 0, bestStreak: 0, streakFreezers: 0 };
   res.json({

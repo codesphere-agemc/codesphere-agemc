@@ -110,6 +110,7 @@ const Hunt = lazy(() => import('./pages/Hunt'));
 const Certificate = lazy(() => import('./pages/Certificate'));
 const Changelog2026 = lazy(() => import('./pages/Changelog2026'));
 const Capsule = lazy(() => import('./pages/Capsule'));
+const AptitudeRevise = lazy(() => import('./pages/AptitudeRevise'));
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -270,6 +271,7 @@ function AppRoutes() {
       <Route path="/aptitude/results/:attemptId" element={<AptitudeResult />} />
       <Route path="/aptitude/progress" element={<AptitudeProgress />} />
       <Route path="/aptitude/mistakes" element={<AptitudeMistakes />} />
+      <Route path="/aptitude/revise" element={<Suspense fallback={null}><AptitudeRevise /></Suspense>} />
       <Route path="/aptitude/daily" element={<AptitudeDaily />} />
       <Route path="/aptitude/leaderboard" element={<AptitudeLeaderboard />} />
       <Route path="/materials" element={<ProtectedRoute anyRole><Materials /></ProtectedRoute>} />

@@ -9,6 +9,7 @@ const { protect } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate, highestFreezerMilestone, hasUncreditedRecentFreeze, recordFrozenDay } = require('../utils/progress');
 const resources = require('../data/aptitudeResources');
 const { syncBadges } = require('../utils/badges');
+const { addMistakes, countsFor } = require('../utils/revision');
 
 // Badges newly earned by a student; never fails the request that triggered it.
 async function newBadgesFor(userId) {
@@ -120,6 +121,7 @@ async function summaryFor(userId) {
     streakFreezers: streak > 0 ? (progress?.streakFreezers || 0) : 0,
     bookmarks: progress?.bookmarks?.length || 0,
     mistakes: (progress?.mistakes || []).filter((m) => !m.understood).length,
+    toRevise: progress ? [...(await countsFor([progress])).values()][0] : 0,
     level: levelFor(solved.length),
   };
 }
@@ -387,18 +389,12 @@ async function afterAnswer(userId, today) {
   };
 }
 
-// POST /api/aptitude/questions/:id/answer { selected, seconds }
-router.post('/questions/:id/answer', protect, async (req, res) => {
-  const q = await findPublished(req.params.id);
-  if (!q) return res.status(404).json({ message: 'Question not found.' });
-  const selected = Number(req.body?.selected);
-  if (!Number.isInteger(selected) || selected < 0 || selected >= q.options.length) {
-    return res.status(400).json({ message: 'Choose one of the options.' });
-  }
-  const seconds = Math.min(7200, Math.max(0, Math.round(Number(req.body?.seconds) || 0)));
+// Saves one practice answer: XP, notebook, streak and goals. Returns what the page shows.
+// selected is null for "I don't know" (smart revision only).
+async function recordAnswer(userId, q, selected, time) {
+  const seconds = Math.min(7200, Math.max(0, Math.round(Number(time) || 0)));
   const correct = selected === q.answer;
   const today = dateInIndia();
-  const userId = req.user._id;
 
   // XP only for the first correct answer, and not after peeking at the solution.
   let xp = 0;
@@ -409,7 +405,7 @@ router.post('/questions/:id/answer', protect, async (req, res) => {
     ]);
     if (!alreadySolved && !progress) xp = XP_BY_DIFFICULTY[q.difficulty] || 0;
   }
-  const record = { user: userId, question: q._id, category: q.category, topic: q.topic, difficulty: q.difficulty, selected, correct, seconds, mode: 'practice', day: today };
+  const record = { user: userId, question: q._id, category: q.category, topic: q.topic, difficulty: q.difficulty, ...(selected === null ? {} : { selected }), correct, seconds, mode: 'practice', day: today };
   try {
     await AptitudeAttempt.create({ ...record, xp });
   } catch (error) {
@@ -419,24 +415,10 @@ router.post('/questions/:id/answer', protect, async (req, res) => {
     await AptitudeAttempt.create({ ...record, xp: 0 });
   }
 
-  // Wrong answers go to the mistake notebook (once); a later correct answer
-  // leaves the entry for the student to mark as understood.
-  if (!correct) {
-    await AptitudeProgress.updateOne(
-      { user: userId, 'mistakes.question': { $ne: q._id } },
-      { $push: { mistakes: { question: q._id, at: new Date() } } },
-      { upsert: false },
-    ).then(async (r) => {
-      if (!r.matchedCount) {
-        // No progress document yet, or already in the notebook.
-        const exists = await AptitudeProgress.exists({ user: userId });
-        if (!exists) await AptitudeProgress.create({ user: userId, mistakes: [{ question: q._id }] }).catch(() => {});
-      }
-    });
-  }
+  if (!correct) await addMistakes(userId, [q._id]);
 
   const after = await afterAnswer(userId, today);
-  res.json({
+  return {
     correct,
     ...solutionOf(q),
     selected,
@@ -447,7 +429,18 @@ router.post('/questions/:id/answer', protect, async (req, res) => {
     answeredToday: after.answeredToday,
     goals: DAILY_GOALS.map((g) => ({ ...g, done: after.answeredToday >= g.count })),
     badges: correct ? await newBadgesFor(userId) : [],
-  });
+  };
+}
+
+// POST /api/aptitude/questions/:id/answer { selected, seconds }
+router.post('/questions/:id/answer', protect, async (req, res) => {
+  const q = await findPublished(req.params.id);
+  if (!q) return res.status(404).json({ message: 'Question not found.' });
+  const selected = Number(req.body?.selected);
+  if (!Number.isInteger(selected) || selected < 0 || selected >= q.options.length) {
+    return res.status(400).json({ message: 'Choose one of the options.' });
+  }
+  res.json(await recordAnswer(req.user._id, q, selected, req.body?.seconds));
 });
 
 module.exports = router;
@@ -455,6 +448,8 @@ module.exports.summaryFor = summaryFor;
 module.exports.liveStreak = liveStreak;
 module.exports.reconcileAptitudeStreak = reconcileAptitudeStreak;
 module.exports.afterAnswer = afterAnswer;
+module.exports.recordAnswer = recordAnswer;
+module.exports.publicQuestion = publicQuestion;
 module.exports.newBadgesFor = newBadgesFor;
 module.exports.DAILY_GOALS = DAILY_GOALS;
 module.exports.STREAK_BONUS = STREAK_BONUS;
