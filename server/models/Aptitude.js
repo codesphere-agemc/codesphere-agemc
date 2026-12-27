@@ -68,6 +68,10 @@ const progressSchema = new Schema(
       question: { type: ObjectId, ref: 'AptitudeQuestion' },
       at: { type: Date, default: Date.now },
       understood: { type: Boolean, default: false },
+      // Smart revision (utils/revision.js); days are YYYY-MM-DD, India time.
+      step: { type: Number, default: 0 }, // right answers in a row
+      due: { type: String, default: '' }, // comes back on this day
+      revised: { type: String, default: '' }, // last revised on this day
     }],
     // Solutions opened before answering: those questions earn no XP.
     revealed: [{ type: ObjectId, ref: 'AptitudeQuestion' }],

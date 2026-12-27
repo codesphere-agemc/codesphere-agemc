@@ -58,7 +58,8 @@ export default function AptitudeMistakes() {
             <Link to="/aptitude" className="apt-back"><i className="bi bi-arrow-left" aria-hidden="true" /> Aptitude</Link>
             <span className="apt-eyebrow"><i className="bi bi-journal-x" aria-hidden="true" /> Mistake notebook</span>
             <h1>Learn from what went wrong</h1>
-            <p>Every question you got wrong in practice or a mock test lands here with its solution. Mark it understood once it clicks.</p>
+            <p>Every question you got wrong in practice or a mock test lands here with its solution. Each one comes back to revise after 1, 3 and 7 days, until you know it.</p>
+            {user && <Link to="/aptitude/revise" className="apt-btn apt-btn-primary apt-hero-go">{data?.toRevise ? `Revise today (${data.toRevise})` : 'Revise'}</Link>}
           </div>
         </header>
 
@@ -106,7 +107,7 @@ export default function AptitudeMistakes() {
                       <strong>{q.code}</strong>
                       <span className="apt-chip">{q.topicName}</span>
                       <span className={`apt-chip diff-${DIFFICULTY[q.difficulty]?.tone}`}>{DIFFICULTY[q.difficulty]?.label}</span>
-                      <span className="apt-marks">{new Date(q.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                      <span className="apt-marks">{new Date(q.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}{q.ready ? ', ready to revise' : q.due && `, back ${new Date(`${q.due}T12:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`}</span>
                     </div>
                     <p className="apt-statement">{q.statement}</p>
                     <div className="apt-options">

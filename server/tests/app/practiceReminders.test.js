@@ -58,7 +58,9 @@ const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
     { user: done, streak: 3, lastCompletedDate: today, completed: [] },
   ]);
   await AptitudeDailyAttempt.collection.insertOne({ user: done, day: today, submittedAt: new Date(), answers: [] });
-  await AptitudeProgress.collection.insertOne({ user: asha, streak: 2, lastCompletedDate: shiftDate(today, -1), completed: [] });
+  const [known, gone] = await AptitudeQuestion.find().select('_id').limit(2).lean();
+  await AptitudeQuestion.collection.updateOne({ _id: gone._id }, { $set: { status: 'archived' } });
+  await AptitudeProgress.collection.insertOne({ user: asha, streak: 2, lastCompletedDate: shiftDate(today, -1), completed: [], mistakes: [known, gone].map((q) => ({ question: q._id, at: daysAgo(5) })) });
 
   // ---------- when ----------
   const all = (type) => Notification.find({ type }).lean();
@@ -84,7 +86,7 @@ const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
   const of = (rows, id) => rows.find((r) => String(r.user) === String(id));
   check('each opens its page', aptitude.every((n) => n.link === '/aptitude/daily') && bugs.every((n) => n.link === '/playground#debugging-arena'));
   check('the bug reminder has the streak', of(bugs, asha).title === 'Keep your 5-day streak going' && of(bugs, fresh).title === 'Today’s bug is waiting for you');
-  check('so does the aptitude one', /^Keep your 2-day streak going\. \d+ questions in \d+ minutes?\. Earn up to \d+ XP\.$/.test(of(aptitude, asha).body) && /^\d+ questions/.test(of(aptitude, fresh).body), of(aptitude, asha).body);
+  check('so does the aptitude one', /^Keep your 2-day streak going\. \d+ questions in \d+ minutes?\. Earn up to \d+ XP\. Then revise 1 you got wrong before\.$/.test(of(aptitude, asha).body) && /^\d+ questions.*XP\.$/.test(of(aptitude, fresh).body), of(aptitude, asha).body);
   check('no question text', !JSON.stringify(aptitude).includes('SECRET QUESTION'));
 
   const jobs = await load('utils/insights').jobInsights();

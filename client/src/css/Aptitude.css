@@ -37,6 +37,7 @@
   color: #fff;
 }
 .apt-hero.small { padding: 26px 0 24px; }
+.apt-hero-go { margin-top: 16px; }
 .apt-hero-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
 .apt-eyebrow {
   display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid rgba(255, 255, 255, .22);
