@@ -91,3 +91,56 @@ export function columnsOf(balls) {
 
 /** Will it fall? Too high, or a big ball on a much smaller one. */
 export const tooMuch = (ball, tallest) => ball.h + ball.r > tallest || (ball.on.length === 1 && ball.r > ball.on[0].r * 2.2);
+
+/* ---------- What a build is ---------- */
+
+const SMALL = 0.74; // A ball counts as small next to one that is this much larger.
+
+/**
+ * The special thing a build is, or null for a plain one:
+ * { kind, way, main } with way: 1 when it faces right, -1 left, and main: the
+ * ball that matters most (a cat's body, the worm's head, the laptop).
+ * Only whole builds count, so the largest match always wins.
+ */
+export function recognise(balls) {
+  const n = balls.length;
+  const row = balls.filter((b) => !b.on.length).sort((a, b) => a.lx - b.lx);
+  const ends = [row[0], row[row.length - 1]];
+
+  const columns = columnsOf(balls);
+  if (!columns) {
+    const dips = balls.filter((b) => b.on.length === 2 && b.on.every((u) => row.includes(u)));
+    const top = balls.filter((b) => b.on.length && b.on.every((u) => dips.includes(u)));
+    if (row.length !== 3 || dips.length !== 2 || 5 + top.length !== n) return null;
+    if (n === 5) return { kind: 'igloo', way: 1, main: row[1] };
+    if (n === 6) return { kind: 'tree', way: 1, main: row[1] };
+    return null;
+  }
+
+  const high = columns.map((c) => c.length);
+  if (columns.length === 1 && n === 3) {
+    const [low, middle, top] = columns[0];
+    if (middle.r > low.r * 1.12 && top.r > middle.r * 1.12) return { kind: 'handstand', way: 1, main: low };
+    return { kind: 'snowman', way: 1, main: top };
+  }
+  if (columns.length === 2 && n === 4 && Math.max(...high) === 3) {
+    const [laptop] = columns[high.indexOf(1)];
+    return { kind: 'programmer', way: high[0] === 1 ? -1 : 1, main: laptop };
+  }
+  if (columns.length >= 3) {
+    const between = high.slice(1, -1);
+    if (Math.min(high[0], high[high.length - 1]) > Math.max(1, ...between)) return { kind: 'castle', way: 1, main: row[1] };
+  }
+  if (high.some((h) => h > 1)) return null;
+
+  const big = ends[0].r >= ends[1].r ? ends[0] : ends[1];
+  const others = row.filter((b) => b !== big);
+  if ((n === 2 || n === 4) && others.every((b) => b.r <= big.r * SMALL)) {
+    // The cat's head is the small one. Mother duck swims ahead of her ducklings.
+    const right = big === ends[1];
+    return n === 2 ? { kind: 'cat', way: right ? -1 : 1, main: big } : { kind: 'ducks', way: right ? 1 : -1, main: big };
+  }
+  const sizes = row.map((b) => b.r);
+  if (n === 5 && Math.min(...sizes) >= Math.max(...sizes) * 0.7) return { kind: 'worm', way: 1, main: ends[1] };
+  return null;
+}

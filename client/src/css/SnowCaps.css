@@ -111,6 +111,65 @@ canvas.snow-cap.is-button { height: 16px; }
 
 .snow-ball.is-wobbling svg { animation: sb-wobble .28s ease-in-out infinite alternate; }
 
+/* ---------- What builds turn into (snowArt.js) ---------- */
+.snow-ball.is-hidden { opacity: 0; }
+
+.snow-fig, .snow-says { position: absolute; z-index: 200; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.snow-fig svg { position: absolute; top: -150px; left: -100px; width: 200px; height: 160px; overflow: visible; transform-origin: 100px 150px; animation: sf-rise .5s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.snow-fig.is-poked svg { animation: sf-hop .5s ease-out; }
+.snow-fig.is-programmer, .snow-fig.is-handstand { z-index: 201; }
+
+.snow-says {
+  z-index: 300;
+  width: max-content;
+  height: auto;
+  padding: 5px 11px;
+  border-radius: 12px;
+  background: #13293D;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  translate: -50% -100%;
+  animation: sb-pop .2s ease-out;
+}
+.snow-says::after { content: ""; position: absolute; top: 100%; left: 50%; border: 6px solid transparent; border-top-color: #13293D; translate: -50% 0; }
+
+.sf-look { translate: calc(var(--look-x, 0px) * .16) calc(var(--look-y, 0px) * .16); }
+.sf-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: sf-blink 4.6s linear infinite; }
+.sf-glow { animation: sf-glow 2.4s ease-in-out infinite alternate; }
+.sf-festive { display: none; }
+:root[data-festive] .sf-festive { display: inline; }
+.sf-light { animation: sf-light 2.7s ease-in-out infinite; }
+.sf-star { transform-box: fill-box; transform-origin: 50% 55%; animation: sf-star 2.2s ease-in-out infinite alternate; }
+.sf-flag { transform-box: fill-box; transform-origin: 0 50%; animation: sf-flag 1.3s ease-in-out infinite alternate; }
+.sf-breathe { transform-origin: 0 0; animation: sf-breathe 1.9s ease-in-out infinite alternate; }
+.sf-tail { transform: rotate(var(--turn, 0deg)); transition: transform .25s ease-out; }
+.sf-waddle { animation: sf-waddle .5s ease-in-out infinite alternate; }
+.sf-wriggle { animation: sf-wriggle .7s ease-in-out infinite alternate; }
+.sf-head { transition: transform .8s cubic-bezier(.4, 1.5, .5, 1); }
+.is-peeking .sf-head { transform: translate(1px, 4px) rotate(32deg); }
+.is-peeking .sf-wriggle { animation-duration: 1.8s; }
+.sf-kick { animation: sf-kick .55s ease-in-out infinite alternate; }
+.sf-kick.is-left { animation-delay: -.55s; }
+.sf-code path { stroke-dasharray: 30; animation: sf-type 3s steps(9) infinite; }
+.sf-code path:nth-child(2) { animation-delay: -.3s; }
+.sf-code path:nth-child(3) { animation-delay: -.6s; }
+.sf-bug { opacity: 0; animation: sf-bug 6s ease-in-out infinite; }
+
+@keyframes sf-rise { from { opacity: 0; transform: translateY(8px) scale(.6); } }
+@keyframes sf-hop { 40% { transform: translateY(-9px) scale(.97, 1.05); } 75% { transform: scale(1.04, .95); } }
+@keyframes sf-blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
+@keyframes sf-glow { from { opacity: .7; } }
+@keyframes sf-light { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes sf-star { to { transform: scale(1.15) rotate(8deg); } }
+@keyframes sf-flag { from { transform: skewY(-5deg); } to { transform: skewY(6deg) scaleX(.93); } }
+@keyframes sf-breathe { to { transform: scaleY(1.05); } }
+@keyframes sf-waddle { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-1px); } }
+@keyframes sf-wriggle { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes sf-kick { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes sf-type { 0% { stroke-dashoffset: 30; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes sf-bug { 0%, 62%, 100% { opacity: 0; } 68%, 92% { opacity: 1; } }
 @keyframes sb-pop { from { opacity: 0; scale: .4; } }
 @keyframes sb-drop { from { opacity: 0; transform: translateY(-40px); } }
 @keyframes sb-wobble { from { transform: translateX(-3px) rotate(-7deg); } to { transform: translateX(3px) rotate(7deg); } }

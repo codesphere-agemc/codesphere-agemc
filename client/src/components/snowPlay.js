@@ -3,6 +3,8 @@
 // - grab a snowball (or a fistful of snow), carry it, drop it or throw it;
 // - put balls beside, between and on top of each other to build walls, towers
 //   and pyramids (snowBuild.js); a column of two gets a face, three a snowman;
+// - some arrangements turn into something: an igloo, a tree, a castle, a cat,
+//   ducks, a worm, a programmer, a handstand (recognise, snowArt.js);
 // - too high, too big for the one below, or a hard throw: it falls into a heap.
 // - on a button only a drag plays: a plain click or tap still presses it.
 // On touch screens a sideways swipe rolls the snow, a tap makes a snowball hop
@@ -14,12 +16,13 @@
 // top of the canvas, snow() its depths (snowBank.js), and changed() is called
 // after this file has moved some of them.
 import { addHeap, columnAt, takeSnow, throwSnow } from './snowBank';
-import { columnsOf, groupsOf, onGround, restingOn, restingSpot, tooMuch, touch, touching } from './snowBuild';
+import { SAY, drawBuild } from './snowArt';
+import { columnsOf, groupsOf, onGround, recognise, restingOn, restingSpot, tooMuch, touch, touching } from './snowBuild';
 
 const BIGGEST = 23; // Radius of the largest ball, px.
 const SMALLEST = 6;
 const BIGGEST_ON_BUTTON = 10;
-const DRAG = 5; // Moved this far, a press on a button is a drag, px.
+const DRAG = 5; // Moved this far, a press is a drag, px.
 const MOST_BALLS = 60;
 const QUIET = 450; // A build is looked at once nothing has moved on it for this long, ms.
 const GRAVITY = 1500; // px per second²
@@ -31,14 +34,16 @@ const OFF_LIMITS = '.codesphere-navbar, .codesphere-mobile-menu, [role="dialog"]
 
 const banks = new Set();
 let resting = []; // balls that lie still: { bank, lx, h, on } (snowBuild.js), build, ex and ey (still rolling there)
-const builds = new Set(); // { bank, balls, head }
+// bank, balls, head (the ball with a face), what (recognise in snowBuild.js), fig (its
+// picture: { el, dx, say }), says (the bubble over it)
+const builds = new Set();
 let flying = [];
 let held = null; // { ball, x, y, id, lift }
 let rolling = null; // the ball the cursor is pushing
 let cursor = null; // { x, y, target }
 let before = null; // the cursor at the last look
 let gathered = null; // { bank, area, way } snow pushed together, not yet a ball
-let pressed = null; // the mouse went down on a button's snow: { id, x, y }
+let pressed = null; // went down on a ball, or on a button's snow, and hasn't moved yet: { id, ball or bank, x, y }
 let tapped = null; // a finger on the snow: { id, bank, x, y, at, swiping }
 let layer = null;
 let raf = 0;
@@ -127,7 +132,7 @@ function newBall(r) {
   el.innerHTML = BALL;
   const ball = { el, r, x: 0, y: 0, vx: 0, vy: 0, turn: Math.random() * 360 };
   ball.snow = el.querySelector('.sb-snow');
-  el.addEventListener('pointerdown', (event) => grabBall(event, ball));
+  el.addEventListener('pointerdown', (event) => pressBall(event, ball));
   resizeBall(ball, r);
   layer.append(el);
   if (resting.length + flying.length > MOST_BALLS) {
@@ -152,6 +157,12 @@ function show(ball, x, y) {
   ball.at = at;
 }
 
+// Puts a picture or bubble at a point on the screen.
+function moveTo(el, x, y) {
+  const at = `translate(${(x + window.scrollX).toFixed(1)}px, ${(y + window.scrollY).toFixed(1)}px)`;
+  if (el.style.transform !== at) el.style.transform = at;
+}
+
 /* ---------- Builds: balls that rest on the snow and on each other ---------- */
 
 const ballsOn = (bank) => resting.filter((b) => b.bank === bank);
@@ -164,17 +175,95 @@ function stir(bank) {
   wake();
 }
 
-// A column of balls gets a face on top. columns: columnsOf(build.balls)
-function dress(build, columns) {
-  build.balls.forEach((ball) => Object.assign(ball.el.dataset, { head: '', body: '' }));
-  const tall = columns?.find((c) => c.length > 1);
-  build.head = null;
-  if (!tall || columns.some((c) => c !== tall && c.length > 1)) return;
-  const head = tall[tall.length - 1];
-  head.el.dataset.head = tall.length > 2 ? 'full' : 'plain';
-  head.turn = 0;
-  tall[tall.length - 2].el.dataset.body = 'yes';
-  build.head = head;
+const middleOf = (balls) => (Math.min(...balls.map((b) => b.lx - b.r)) + Math.max(...balls.map((b) => b.lx + b.r))) / 2;
+
+// Back to plain balls.
+function undress(build) {
+  build.fig?.el.remove();
+  build.says?.remove();
+  Object.assign(build, { fig: null, says: null, head: null, what: null, look: '' });
+  build.balls.filter((b) => b.build === build).forEach((ball) => {
+    Object.assign(ball.el.dataset, { head: '', body: '' });
+    ball.el.classList.remove('is-hidden');
+  });
+}
+
+// What the balls of a build turn into: a face on top of a column, or a picture.
+function dress(build) {
+  const { balls, bank } = build;
+  const what = recognise(balls);
+  const look = `${what?.kind} ${balls.map((b) => [b.lx, b.h, b.r].map(Math.round)).sort().join(' ')}`;
+  if (look === build.look) return;
+  undress(build);
+  Object.assign(build, { what, look });
+
+  const columns = columnsOf(balls);
+  const tall = columns?.filter((c) => c.length > 1) || [];
+  if (tall.length === 1 && what?.kind !== 'handstand') {
+    const [column] = tall;
+    const head = column[column.length - 1];
+    head.el.dataset.head = column.length > 2 ? 'full' : 'plain';
+    head.turn = 0;
+    column[column.length - 2].el.dataset.body = 'yes';
+    build.head = head;
+  }
+
+  if (!what) return;
+  // The worm sets off for the nearest end of the box.
+  if (what.kind === 'worm') what.way = middleOf(balls) > placeOf(bank).width / 2 ? 1 : -1;
+  const x0 = middleOf(balls);
+  const art = drawBuild(what, balls, x0);
+  if (!art) return;
+  const el = document.createElement('div');
+  el.className = `snow-fig is-${what.kind}`;
+  el.innerHTML = art.html;
+  art.hide.forEach((ball) => ball.el.classList.add('is-hidden'));
+  layer.append(el);
+  build.fig = { el, dx: x0 - balls[0].lx, say: art.say };
+  throwSnow(balls[0].x, balls[0].y, 0, 10);
+}
+
+// A click on a build: it says something and jumps a little.
+function poke(build) {
+  if (!build || !builds.has(build)) return;
+  const words = build.fig?.say || (build.head ? SAY : null);
+  if (!words) return;
+  build.says?.remove();
+  const el = document.createElement('div');
+  el.className = 'snow-says';
+  build.said = ((build.said ?? -1) + 1) % words.length;
+  el.textContent = words[build.said];
+  layer.append(el);
+  build.says = el;
+  build.fig?.el.classList.add('is-poked');
+  setTimeout(() => {
+    el.remove();
+    if (build.says === el) build.says = null;
+    build.fig?.el.classList.remove('is-poked');
+  }, 1900);
+  wake();
+}
+
+// The worm wriggles to the end of its box and peeks over it.
+function crawl(build, dt, p) {
+  const { balls, bank, what: { way }, fig } = build;
+  if (fig.el.classList.contains('is-peeking') || p.hidden || p.edge < 0 || p.edge > window.innerHeight) return false;
+  const head = balls.reduce((a, b) => ((b.lx - a.lx) * way > 0 ? b : a));
+  const end = way > 0 ? p.width - 9 : 9;
+  if ((end - head.lx) * way <= 0) {
+    fig.el.classList.add('is-peeking');
+    return false;
+  }
+  const ahead = (b) => b.build !== build && (b.lx - head.lx) * way > 0 && (b.lx - head.lx) * way < head.r + b.r + 6;
+  if (ballsOn(bank).some(ahead)) return false;
+  balls.forEach((ball) => { ball.lx += way * 9 * dt; });
+  return true;
+}
+
+function forget(build) {
+  build.balls = build.balls.filter((b) => b.build === build);
+  undress(build);
+  builds.delete(build);
 }
 
 // The balls on a bank that touch each other are one build.
@@ -183,14 +272,15 @@ function findBuilds(bank) {
   const taken = new Set();
   for (const balls of groupsOf(ballsOn(bank))) {
     const known = balls.map((b) => b.build).find((b) => b && builds.has(b) && !taken.has(b));
-    const build = known || { bank };
+    const build = known || { bank, balls };
     taken.add(build);
     builds.add(build);
+    if (build.balls.some((b) => !balls.includes(b))) undress(build);
     build.balls = balls;
     balls.forEach((ball) => { ball.build = build; });
-    dress(build, columnsOf(balls));
+    dress(build);
   }
-  before.filter((b) => !taken.has(b)).forEach((b) => builds.delete(b));
+  before.filter((b) => !taken.has(b)).forEach(forget);
 }
 
 // Where a bank's ground is on the screen, and whether it can be seen.
@@ -216,7 +306,7 @@ function placeBall(ball, p) {
 }
 
 // The face turns to the cursor.
-function lookAround({ x, y, el }) {
+function lookAround(x, y, el) {
   if (!cursor) return;
   const dx = cursor.x - x;
   const dy = cursor.y - y;
@@ -224,11 +314,13 @@ function lookAround({ x, y, el }) {
   const look = Math.min(1, far / 60);
   el.style.setProperty('--look-x', `${((dx / far) * look * 11).toFixed(1)}px`);
   el.style.setProperty('--look-y', `${((dy / far) * look * 8).toFixed(1)}px`);
+  el.style.setProperty('--turn', `${((dx / far) * look * 16).toFixed(1)}deg`);
   // The carrot points to the side the cursor is on.
   if (Math.abs(dx) > 8) el.style.setProperty('--nose', dx < 0 ? -1 : 1);
 }
 
 function takeAway(balls) {
+  new Set(balls.map((b) => b.build)).forEach((build) => { if (build && builds.has(build)) undress(build); });
   resting = resting.filter((b) => !balls.includes(b));
   if (balls.includes(rolling)) rolling = null;
 }
@@ -386,9 +478,25 @@ function step(now) {
     if (!places.has(ball.bank)) places.set(ball.bank, groundOf(ball.bank));
     placeBall(ball, places.get(ball.bank));
   }
-  for (const { head } of builds) if (head) lookAround(head);
+  let crawling = false;
+  for (const build of builds) {
+    const { head, fig, says, balls, bank } = build;
+    const p = places.get(bank);
+    if (!p || !balls.length) continue;
+    if (build.what?.kind === 'worm' && fig) crawling = crawl(build, dt, p) || crawling;
+    if (head) lookAround(head.x, head.y, head.el);
+    if (!fig && !says) continue;
+    const x = p.left + balls[0].lx + (fig?.dx || 0);
+    const visible = balls[0].el.style.visibility;
+    if (fig) {
+      moveTo(fig.el, x, p.ground);
+      fig.el.style.visibility = visible;
+      lookAround(x, p.ground - 20, fig.el);
+    }
+    if (says) moveTo(says, x, Math.min(...balls.map((b) => p.ground - b.h - b.r)) - 12);
+  }
   raf = 0;
-  if (held || flying.length || now - movedAt < 600 || [...banks].some((b) => b.stirredAt)) raf = requestAnimationFrame(step);
+  if (held || flying.length || crawling || now - movedAt < 600 || [...banks].some((b) => b.stirredAt)) raf = requestAnimationFrame(step);
   // Nothing moves: only follow the boxes now and then, as when one lifts on hover.
   else if (resting.length) idle = setTimeout(wake, 150);
 }
@@ -433,9 +541,14 @@ function hold(ball, event) {
   wake();
 }
 
-function grabBall(event, ball) {
-  if (event.button || held) return;
+// A click pokes the build, a drag takes the ball.
+function pressBall(event, ball) {
+  if (event.button || held || pressed || ball.fallsAt) return;
   event.stopPropagation();
+  pressed = { id: event.pointerId, ball, x: event.clientX, y: event.clientY };
+}
+
+function grabBall(event, ball) {
   if (ball.fallsAt) return;
   if (resting.includes(ball)) pullOut(ball);
   flying = flying.filter((b) => b !== ball);
@@ -453,7 +566,7 @@ function scoop({ bank, p }, x) {
 
 function onDown(event) {
   before = null;
-  if (event.button || held || tapped) return;
+  if (event.button || held || tapped || pressed) return;
   const { clientX: x, clientY: y } = event;
   const strip = strips.get(event.target);
   const spot = strip ? { bank: strip, p: placeOf(strip) } : bankAt(x, y);
@@ -472,21 +585,27 @@ function onDown(event) {
   hold(ball, event);
 }
 
-// The mouse pressed a button's snow and moves: far enough and it is a grab.
+// A press moves: far enough and it is a grab.
 function dragOff(event) {
   if (event.pointerId !== pressed.id) return;
   if (!event.buttons) pressed = null; // let go outside the window
   else if (Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > DRAG) {
     const { bank, x } = pressed;
+    let { ball } = pressed;
     pressed = null;
+    if (ball) {
+      if (ball.el.isConnected) grabBall(event, ball);
+      return;
+    }
     if (!banks.has(bank)) return;
-    const ball = scoop({ bank, p: placeOf(bank) }, x);
+    ball = scoop({ bank, p: placeOf(bank) }, x);
     show(ball, event.clientX, event.clientY);
     hold(ball, event);
   }
 }
 
 function onUp(event) {
+  if (event.type === 'pointerup' && event.pointerId === pressed?.id) poke(pressed.ball?.build);
   pressed = null;
   if (held && event.pointerId === held.id) {
     const { ball } = held;
@@ -666,12 +785,12 @@ function onMove(event) {
     if (event.pointerId === held.id) Object.assign(held, { x: event.clientX, y: event.clientY });
     return;
   }
-  if (event.pointerType === 'touch') {
-    swipe(event);
-    return;
-  }
   if (pressed) {
     dragOff(event);
+    return;
+  }
+  if (event.pointerType === 'touch') {
+    swipe(event);
     return;
   }
   cursor = { x: event.clientX, y: event.clientY, target: event.target };
@@ -732,7 +851,7 @@ export function joinPlay(bank) {
     if (tapped?.bank === bank) tapped = null;
     banks.delete(bank);
     melt(ballsOn(bank));
-    builds.forEach((b) => { if (b.bank === bank) builds.delete(b); });
+    builds.forEach((b) => { if (b.bank === bank) forget(b); });
     if (gathered?.bank === bank) gathered = null;
     if (banks.size) return;
     EVENTS.forEach(([name, run]) => window.removeEventListener(name, run));
