@@ -97,6 +97,7 @@ export default function Changelog2026() {
   const [again, setAgain] = useState(0);
   const [clubPicked, setClubPicked] = useState(false);
   const [next, setNext] = useState(false); // is the launch page open?
+  const [invite, setInvite] = useState(false); // may the card ask people to it?
   const [capsule, setCapsule] = useState(false); // and the time capsule?
 
   useEffect(() => {
@@ -108,7 +109,7 @@ export default function Changelog2026() {
         if (data.open) seen('changelog_2026', true);
       })
       .catch((error) => { if (!gone) setLoaded({ token, error: error.message }); });
-    apiRequest('/launch').then((r) => { if (!gone) setNext(Boolean(r.open)); }).catch(() => {});
+    apiRequest('/launch').then((r) => { if (gone) return; setNext(Boolean(r.open)); setInvite(Boolean(r.open && r.enabled && r.now < r.at)); }).catch(() => {});
     apiRequest('/capsule/status').then((r) => { if (!gone) setCapsule(r.enabled && r.writing); }).catch(() => {});
     return () => { gone = true; };
   }, [token, again]);
@@ -120,12 +121,12 @@ export default function Changelog2026() {
     if (!data?.open) return null;
     const { mine, club, firstDay, lastDay, today } = data;
     if (isClub) {
-      return { isClub, firstDay, lastDay, today, who: { ...club, title: 'Everyone at CodeSphere', since: firstDay, subtitle: `${plural(club.members, 'member')}, ${number(club.xp)} XP` } };
+      return { isClub, firstDay, lastDay, today, invite, who: { ...club, title: 'Everyone at CodeSphere', since: firstDay, subtitle: `${plural(club.members, 'member')}, ${number(club.xp)} XP` } };
     }
     const since = mine.joinedAt && inIndia(mine.joinedAt) > firstDay ? inIndia(mine.joinedAt) : firstDay;
     const subtitle = mine.xp ? `${mine.level ? `${mine.level}, ` : ''}${number(mine.xp)} XP` : `Joined on ${dayName(since)}`;
-    return { isClub, firstDay, lastDay, today, who: { ...mine, title: mine.name, since, subtitle } };
-  }, [data, isClub]);
+    return { isClub, firstDay, lastDay, today, invite, who: { ...mine, title: mine.name, since, subtitle } };
+  }, [data, isClub, invite]);
 
   if (data && !data.open) return <Navigate to="/" replace />;
 
