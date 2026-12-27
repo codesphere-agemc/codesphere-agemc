@@ -5,8 +5,8 @@ import { apiRequest } from '../lib/api';
 import {
   cardFile, cardHeight, CARD_WIDTH, dayName, drawCard, hourName, inIndia, monthName, notes, number,
 } from '../lib/changelog';
-import { changelogSeen } from '../lib/changelogSeen';
 import { saveFile } from '../lib/saveFile';
+import { seen } from '../lib/seen';
 import { sharePicture } from '../lib/share';
 import { useSeo } from '../lib/seo';
 import '../css/Hunt.css';
@@ -97,6 +97,7 @@ export default function Changelog2026() {
   const [again, setAgain] = useState(0);
   const [clubPicked, setClubPicked] = useState(false);
   const [next, setNext] = useState(false); // is the launch page open?
+  const [capsule, setCapsule] = useState(false); // and the time capsule?
 
   useEffect(() => {
     let gone = false;
@@ -104,10 +105,11 @@ export default function Changelog2026() {
       .then((data) => {
         if (gone) return;
         setLoaded({ token, data });
-        if (data.open) changelogSeen(true);
+        if (data.open) seen('changelog_2026', true);
       })
       .catch((error) => { if (!gone) setLoaded({ token, error: error.message }); });
     apiRequest('/launch').then((r) => { if (!gone) setNext(Boolean(r.open)); }).catch(() => {});
+    apiRequest('/capsule/status').then((r) => { if (!gone) setCapsule(r.enabled && r.writing); }).catch(() => {});
     return () => { gone = true; };
   }, [token, again]);
 
@@ -159,10 +161,11 @@ export default function Changelog2026() {
                   {empty && <Link className="hu-btn is-main" to="/playground">Fix today’s bug</Link>}
                 </div>
               </div>
-              {next && (
+              {(next || capsule) && (
                 <section className="cl-release is-next">
                   <h2>v2027.0 <span>{data.final ? 'Out now' : 'Next release'}</span></h2>
-                  <p>{data.final ? 'It’s live. ' : 'Goes live at midnight on 1 January. '}<Link to="/2027">{data.final ? 'See the launch' : 'Count down with us'}</Link></p>
+                  {next && <p>{data.final ? 'It’s live. ' : 'Goes live at midnight on 1 January. '}<Link to="/2027">{data.final ? 'See the launch' : 'Count down with us'}</Link></p>}
+                  {capsule && <p>What should be in it? <Link to="/capsule">Write yourself a letter for the end of 2027</Link></p>}
                 </section>
               )}
               {[...who.months].reverse().map((m) => <Release key={m.month} {...m} isClub={isClub} />)}

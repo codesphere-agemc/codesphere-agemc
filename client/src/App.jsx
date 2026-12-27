@@ -109,6 +109,7 @@ const Launch2027 = lazy(() => import('./pages/Launch2027'));
 const Hunt = lazy(() => import('./pages/Hunt'));
 const Certificate = lazy(() => import('./pages/Certificate'));
 const Changelog2026 = lazy(() => import('./pages/Changelog2026'));
+const Capsule = lazy(() => import('./pages/Capsule'));
 
 function HomePage() {
   useSeo({ path: '/' });
@@ -299,6 +300,7 @@ function AppRoutes() {
       <Route path="/admin/new-year" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminNewYear /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/2027" element={<Suspense fallback={null}><Launch2027 /></Suspense>} />
       <Route path="/2026" element={<Suspense fallback={null}><Changelog2026 /></Suspense>} />
+      <Route path="/capsule" element={<Suspense fallback={null}><Capsule /></Suspense>} />
       <Route path="/hunt" element={<Suspense fallback={null}><Hunt /></Suspense>} />
       <Route path="/certificate/:code" element={<Suspense fallback={null}><Certificate /></Suspense>} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
@@ -396,7 +398,7 @@ const MobileApp = isApp() ? lazy(() => import('./mobile/MobileApp')) : null;
 
 // Snow and music on every page, except the New Year ones, which have a night sky
 // of their own.
-const NIGHT_PAGE = /^\/(2026|2027|hunt|certificate\/.+)$/;
+const NIGHT_PAGE = /^\/(2026|2027|hunt|capsule|certificate\/.+)$/;
 function SeasonalLayers() {
   const { pathname } = useLocation();
   if (NIGHT_PAGE.test(pathname)) return null;
