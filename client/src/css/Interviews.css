@@ -1,0 +1,16 @@
+/* Interview experiences. Most of the look comes from Recruitments.css. */
+.iv-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.iv-body { max-width: 860px; }
+.iv-body .rec-section + .rec-section { margin-top: 16px; }
+.iv-card h2, .iv-card p { overflow-wrap: anywhere; }
+.iv-by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; color: rgba(255, 255, 255, .82); font-size: .92rem; }
+.iv-by a { color: #fff; font-weight: 700; }
+.iv-filter { max-width: 100%; padding: 9px 12px; border: 1px solid var(--rec-line); border-radius: 12px; background: #fff; color: var(--rec-navy); font: inherit; font-size: .88rem; font-weight: 700; }
+.iv-round { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--rec-line); border-radius: 14px; background: #fbfcfe; }
+.iv-round-head { display: flex; align-items: flex-end; gap: 8px; }
+.iv-round-head label { flex: 1; min-width: 0; }
+.iv-pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 22px; }
+.iv-admin-text { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--rec-line); }
+.iv-admin-text h3 { margin: 12px 0 4px; font-size: .92rem; font-weight: 800; }
+.iv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.rec-detail-head div.rec-org { display: block; }

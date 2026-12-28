@@ -28,6 +28,7 @@ const TYPE_ICONS = {
   'hunt-clue': 'bi-braces',
   certificate: 'bi-patch-check',
   'event-feedback': 'bi-chat-heart',
+  interview: 'bi-chat-square-quote',
   hackathon: 'bi-trophy',
   'host-review': 'bi-megaphone',
   project: 'bi-rocket-takeoff',

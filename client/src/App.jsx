@@ -111,6 +111,10 @@ const Hunt = lazy(() => import('./pages/Hunt'));
 const Certificate = lazy(() => import('./pages/Certificate'));
 const Changelog2026 = lazy(() => import('./pages/Changelog2026'));
 const Capsule = lazy(() => import('./pages/Capsule'));
+const Interviews = lazy(() => import('./pages/Interviews'));
+const InterviewDetail = lazy(() => import('./pages/InterviewDetail'));
+const InterviewEditor = lazy(() => import('./pages/InterviewEditor'));
+const AdminInterviews = lazy(() => import('./pages/AdminInterviews'));
 const AptitudeRevise = lazy(() => import('./pages/AptitudeRevise'));
 
 // The day of an event: also loaded only when opened.
@@ -311,6 +315,14 @@ function AppRoutes() {
       <Route path="/recruitments/:id/edit" element={<ProtectedRoute anyRole><RecruitmentEditor /></ProtectedRoute>} />
       <Route path="/recruitments/:slug" element={<RecruitmentDetail />} />
       <Route path="/admin/recruitments" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminRecruitments /></AdminToolLayout></ProtectedRoute>} />
+
+      {/* Interview experiences written by members */}
+      <Route path="/interviews" element={<ProtectedRoute anyRole><Suspense fallback={null}><Interviews /></Suspense></ProtectedRoute>} />
+      <Route path="/interviews/new" element={<ProtectedRoute><Suspense fallback={null}><InterviewEditor key="new" /></Suspense></ProtectedRoute>} />
+      <Route path="/interviews/:id" element={<ProtectedRoute anyRole><Suspense fallback={null}><InterviewDetail /></Suspense></ProtectedRoute>} />
+      <Route path="/interviews/:id/edit" element={<ProtectedRoute><Suspense fallback={null}><InterviewEditor /></Suspense></ProtectedRoute>} />
+      <Route path="/admin/interviews" element={<ProtectedRoute adminOnly><AdminToolLayout><Suspense fallback={null}><AdminInterviews /></Suspense></AdminToolLayout></ProtectedRoute>} />
+
       <Route path="/admin/analytics" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminAnalytics /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/site-versions" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminSiteVersions /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/new-year" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminNewYear /></AdminToolLayout></ProtectedRoute>} />
