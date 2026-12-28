@@ -5,7 +5,7 @@ const { run, start } = require('../events/helpers');
 
 run(async () => {
   const { add, call, check, finish, ids, load } = await start([
-    ['/api/birthday', 'routes/birthdayRoutes'], ['/api/badges', 'routes/badgeRoutes'], ['/api/newsletter', 'routes/newsletterRoutes'], ['/api/leaderboard', 'routes/leaderboardRoutes'],
+    ['/api/birthday', 'routes/birthdayRoutes'], ['/api/badges', 'routes/badgeRoutes'], ['/api/newsletter', 'routes/newsletterRoutes'], ['/api/leaderboard', 'routes/leaderboardRoutes'], ['/api/users', 'routes/userRoutes'],
   ]);
   const { dateInIndia, shiftDate } = load('utils/progress');
   const today = dateInIndia();
@@ -42,6 +42,18 @@ run(async () => {
   check('nothing about their age', Object.keys(seen.members[0]).sort().join() === 'id,name,profileImage,sent,username');
   check('not yourself', (await list('asha')).members.map((m) => m.name).join() === 'Bimal Sen');
   check('members only', (await call('GET', '/birthday/today')).status === 401);
+
+  // ---------- the day and month, never the year ----------
+  await person('soon', shiftDate(today, 7));
+  await person('later', shiftDate(today, 8));
+  await person('next', shiftDate(today, 1));
+  const coming = await list('karim');
+  check('the next seven days, the nearest first', coming.coming.map((m) => m.name).join() === 'Next Sen,Soon Sen' && coming.coming[0].day === shiftDate(today, 1), coming.coming);
+  const profile = async (who, by) => (await call('GET', `/users/profile/${who}`, null, by)).data.member;
+  check('on the profile', (await profile('asha', 'karim')).birthday === today.slice(5));
+  check('the year is nowhere', !JSON.stringify([coming, await profile('asha', 'karim')]).includes('2005') && !('dateOfBirth' in await profile('asha', 'karim')));
+  await call('PUT', '/newsletter/me', { birthdayShown: false }, 'next');
+  check('hidden in both places', (await list('karim')).coming.map((m) => m.name).join() === 'Soon Sen' && (await profile('next', 'karim')).birthday === '' && !('birthdayHidden' in await profile('next', 'karim')));
 
   // ---------- wishes ----------
   const wish = (to, who, id = 'cake') => call('POST', `/birthday/wish/${ids[to]}`, { wish: id }, who);

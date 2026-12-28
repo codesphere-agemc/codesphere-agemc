@@ -81,6 +81,29 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('turning off removes the phone', (await Subscription.countDocuments({ endpoint: /phone/ })) === 0);
   check('a test with no device says so', (await call('POST', '/push/test', { id: asha })).status === 502);
 
+  // ---------- quickly, and to everyone ----------
+  const { sendToBrowser } = require('../../utils/webPush');
+  const { pushToBrowsers } = require('../../utils/push');
+  await Subscription.deleteMany({});
+  for (let i = 0; i < 100; i += 1) await call('POST', '/push/subscription', { id: asha, body: sub(`many${i}`) });
+  const arrived = [];
+  const began = Date.now();
+  setWebPushTransportForTests(async (target) => {
+    await wait(target.endpoint.endsWith('/many0') ? 1500 : 5);
+    arrived.push({ endpoint: target.endpoint, after: Date.now() - began });
+    return 'sent';
+  });
+  const all = await pushToBrowsers([asha], { title: 'Hi' });
+  check('each of 100 devices once', all.sent === 100 && new Set(arrived.map((a) => a.endpoint)).size === 100, JSON.stringify(all));
+  check('one slow phone holds up nobody', arrived.filter((a) => !a.endpoint.endsWith('/many0')).every((a) => a.after < 1200), JSON.stringify(arrived.slice(-3)));
+  const tries = async (code) => {
+    let n = 0;
+    setWebPushTransportForTests(async () => { n += 1; if (n === 1) throw Object.assign(new Error('x'), { statusCode: code }); return 'sent'; }, 10);
+    return `${await sendToBrowser(sub('x'), { title: 'Hi' })} ${n}`;
+  };
+  check('a busy push service is tried once more', await tries(503) === 'sent 2' && await tries(429) === 'sent 2');
+  check('other errors are not', await tries(410) === 'invalid 1' && await tries(400) === 'failed 1');
+
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   server.close();
   await mongoose.disconnect();

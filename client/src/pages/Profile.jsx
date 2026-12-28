@@ -1982,7 +1982,7 @@ export default function Profile({
         disabled: Boolean(profile.birthDateFixed),
         hint: profile.birthDateFixed
           ? 'You’ve corrected this once. Ask an admin to change it.'
-          : 'Only you and the admins see the date. You can correct it once.',
+          : 'Members see the day and month, never the year. You can correct it once.',
       },
       { name: 'bio', label: 'About me', type: 'textarea', full: true, placeholder: 'Tell the community about yourself...' },
     ],

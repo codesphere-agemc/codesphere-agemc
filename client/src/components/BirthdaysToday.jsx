@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
+import { dayAndMonth } from '../lib/birthday';
 import MemberLink from './MemberLink';
 import ProfileAvatar from './ProfileAvatar';
 import '../css/Birthday.css';
 
-// Whose birthday it is, with a ready-made wish to send. Nothing on other days.
+// Whose birthday it is, with a ready-made wish to send, and whose is in the next
+// week. Nothing when there are none.
 export default function BirthdaysToday() {
   const { user } = useAuth();
   const [data, setData] = useState(null);
@@ -21,7 +23,8 @@ export default function BirthdaysToday() {
     return () => { alive = false; };
   }, [isMember]);
 
-  if (!data?.members?.length) return null;
+  const coming = data?.coming || [];
+  if (!data?.members?.length && !coming.length) return null;
 
   const send = async (member, wish) => {
     setBusy(true);
@@ -38,9 +41,9 @@ export default function BirthdaysToday() {
   };
 
   return (
-    <section className="bday-today" aria-labelledby="bday-today-title">
-      <h2 id="bday-today-title">{data.members.length === 1 ? 'Birthday today' : 'Birthdays today'}</h2>
-      <ul>
+    <section className="bday-today" aria-label="Birthdays">
+      {data.members.length > 0 && <h2>{data.members.length === 1 ? 'Birthday today' : 'Birthdays today'}</h2>}
+      {data.members.length > 0 && <ul>
         {data.members.map((member) => {
           const open = picking === member.id && !member.sent;
           return (
@@ -66,7 +69,23 @@ export default function BirthdaysToday() {
             </li>
           );
         })}
-      </ul>
+      </ul>}
+      {coming.length > 0 && <h2>{coming.length === 1 ? 'Birthday coming up' : 'Birthdays coming up'}</h2>}
+      {coming.length > 0 && (
+        <ul>
+          {coming.map((member) => (
+            <li key={member.id}>
+              <div className="bday-person">
+                <ProfileAvatar user={member} className="bday-avatar" loading="lazy" />
+                <div>
+                  <MemberLink user={member} />
+                  <p>{dayAndMonth(member.day)}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

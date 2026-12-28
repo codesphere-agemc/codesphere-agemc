@@ -8,13 +8,14 @@ const Notification = require('../models/Notification');
 const User = require('../models/User');
 const WISHES = require('../data/birthdayWishes');
 const { syncBadgesQuietly } = require('../utils/badges');
-const { birthdayCount, birthdayToday, birthdayXp, midnight, todayInIndia } = require('../utils/birthday');
+const { birthDaysOn, birthdayCount, birthdayToday, birthdayXp, isBirthday, midnight, todayInIndia } = require('../utils/birthday');
 const { startToday } = require('../utils/birthdayJob');
 const { notify } = require('../utils/notify');
 const { shiftDate } = require('../utils/progress');
 
 const router = express.Router();
 const GIFT_XP = [20, 100];
+const COMING_DAYS = 7;
 const wishText = new Map(WISHES.map((w) => [w.id, w.text]));
 const person = (user) => ({ id: String(user._id), name: user.name, username: user.username || '', profileImage: user.profileImage?.url || '' });
 
@@ -77,18 +78,31 @@ function ensureStarted(today) {
   return started.work;
 }
 
-// GET /api/birthday/today: whose birthday it is, without anyone's age. Members
-// who hide theirs aren't listed.
+// Birthdays in the next week, the nearest first.
+async function comingUp(today, exceptId) {
+  const days = Array.from({ length: COMING_DAYS }, (_, i) => shiftDate(today, i + 1));
+  const users = await User.find({
+    _id: { $ne: exceptId }, role: 'user', birthdayHidden: { $ne: true }, dateOfBirth: { $regex: `^\\d{4}-(${days.flatMap(birthDaysOn).join('|')})$` },
+  }).select('name username profileImage dateOfBirth').sort({ name: 1 }).lean();
+  return days.flatMap((day) => users.filter((u) => isBirthday(u.dateOfBirth, day)).map((u) => ({ ...person(u), day })));
+}
+
+// GET /api/birthday/today: whose birthday it is, and whose is coming up, without
+// anyone's age. Members who hide theirs aren't listed.
 router.get('/today', protect, handle('Could not load today’s birthdays.', async (req) => {
   const today = todayInIndia();
   await ensureStarted(today);
-  const rows = await Birthday.find({ day: today, user: { $ne: req.user._id } }).select('user wishes').lean();
+  const [rows, coming] = await Promise.all([
+    Birthday.find({ day: today, user: { $ne: req.user._id } }).select('user wishes').lean(),
+    comingUp(today, req.user._id),
+  ]);
   const users = await User.find({ _id: { $in: rows.map((r) => r.user) }, role: 'user', birthdayHidden: { $ne: true } })
     .select('name username profileImage').sort({ name: 1 }).lean();
   const wishes = new Map(rows.map((r) => [String(r.user), r.wishes.find((w) => String(w.from) === String(req.user._id))]));
   return {
     members: users.map((user) => ({ ...person(user), sent: wishText.get(wishes.get(String(user._id))?.wish) || '' })),
     choices: WISHES,
+    coming,
   };
 }));
 

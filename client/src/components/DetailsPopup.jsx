@@ -78,7 +78,7 @@ function Dialog() {
 
         <span className="mdet-label" id="mdet-birth-label">Date of birth</span>
         <BirthDateInput id="mdet-birth" value={birthDate} onChange={setBirthDate} disabled={saving} />
-        <p className="mdet-hint">Only you and the admins see the date. Members can wish you on the day, or you can hide it in your profile. Check it before saving: you can correct it once.</p>
+        <p className="mdet-hint">Members see the day and month so they can wish you, never the year. You can hide it in your profile. Check it before saving: you can correct it once.</p>
 
         {error && <p className="mdet-error" role="alert">{error}</p>}
         <button type="submit" className="mdet-save" disabled={saving}>{saving ? 'Saving…' : 'Save details'}</button>

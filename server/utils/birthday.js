@@ -22,6 +22,9 @@ function birthDaysOn(day) {
 }
 const isBirthday = (dateOfBirth, day) => /^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth || '') && birthDaysOn(day).includes(dateOfBirth.slice(5));
 
+/** The day and month other members see (MM-DD), or '' if it's hidden or missing. Never the year. */
+const publicBirthday = (user) => (!user.birthdayHidden && /^\d{4}-\d{2}-\d{2}$/.test(user.dateOfBirth || '') ? user.dateOfBirth.slice(5) : '');
+
 /** Today's birthday of a member, started if it hasn't been yet, or null. */
 async function birthdayToday(user, today = todayInIndia()) {
   if (user?.role !== 'user') return null;
@@ -85,4 +88,4 @@ const forget = (userId) => Promise.all([
   Birthday.updateMany({ 'wishes.from': userId }, { $pull: { wishes: { from: userId } } }),
 ]);
 
-module.exports = { EXTRA, todayInIndia, midnight, birthDaysOn, isBirthday, birthdayToday, birthdayXp, birthdayCount, settle, forget };
+module.exports = { EXTRA, todayInIndia, midnight, birthDaysOn, isBirthday, publicBirthday, birthdayToday, birthdayXp, birthdayCount, settle, forget };
