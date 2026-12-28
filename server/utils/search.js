@@ -6,6 +6,7 @@ const { DailyNews } = require('../models/DailyNews');
 const Event = require('../models/Event');
 const { ForumThread } = require('../models/Forum');
 const { Hackathon } = require('../models/Hackathon');
+const InterviewExperience = require('../models/InterviewExperience');
 const { NewsDigest } = require('../models/News');
 const { Project } = require('../models/Project');
 const StudyGuide = require('../models/StudyGuide');
@@ -63,6 +64,11 @@ const groups = (now) => [
     id: 'forum',
     label: 'Forum',
     parts: [[ForumThread, { fields: ['title', 'tags'], only: { status: 'visible' }, select: 'title replyCount', sort: { lastActivityAt: -1 }, show: (t) => ({ title: t.title, detail: `${t.replyCount || 0} ${t.replyCount === 1 ? 'reply' : 'replies'}`, path: `/forum/${t._id}` }) }]],
+  },
+  {
+    id: 'interviews',
+    label: 'Interview experiences',
+    parts: [[InterviewExperience, { fields: ['company', 'role'], only: { status: 'published' }, select: 'company role year', sort: { publishedAt: -1 }, title: 'company', show: (x) => ({ title: `${x.company}: ${x.role}`, detail: `Interview, ${x.year}`, path: `/interviews/${x._id}` }) }]],
   },
   {
     id: 'news',

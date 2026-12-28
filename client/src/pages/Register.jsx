@@ -6,6 +6,8 @@ import { useNotice } from '../context/NoticeContext';
 import '../css/Register.css';
 import { useSeo } from '../lib/seo';
 import SnowLedge from '../components/SnowLedge';
+import BirthDateInput from '../components/BirthDateInput';
+import { DEPARTMENTS, birthDateProblem } from '../lib/memberDetails';
 
 const DEFAULT_COLLEGE = 'ALIPURDUAR GOVERNMENT ENGINEERING AND MANAGEMENT COLLEGE';
 
@@ -36,6 +38,8 @@ export default function Register() {
   const [collegeName, setCollegeName] = useState(DEFAULT_COLLEGE);
   const [yearOfStudy, setYearOfStudy] = useState('');
   const [graduationYear, setGraduationYear] = useState('');
+  const [department, setDepartment] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [password, setPassword] = useState('');
@@ -55,13 +59,19 @@ export default function Register() {
   async function handleSendOtp(event) {
     event.preventDefault();
 
-    if (!name.trim() || !collegeName.trim() || !yearOfStudy || !graduationYear) {
+    if (!name.trim() || !collegeName.trim() || !yearOfStudy || !graduationYear || !department) {
       showNotice({
         tone: 'error',
         kicker: 'Missing details',
         title: 'Complete your details',
-        message: 'Please fill in your name, college, year of study and graduation year.',
+        message: 'Please fill in your name, college, department, year of study and graduation year.',
       });
+      return;
+    }
+
+    const dateProblem = birthDateProblem(dateOfBirth);
+    if (dateProblem) {
+      showNotice({ tone: 'error', kicker: 'Date of birth', title: 'Check your date of birth', message: dateProblem });
       return;
     }
 
@@ -180,7 +190,9 @@ export default function Register() {
         password,
         collegeName.trim(),
         yearOfStudy,
-        graduationYear
+        graduationYear,
+        department,
+        dateOfBirth
       );
 
       // Back to the page they were on (e.g. an event), else the dashboard.
@@ -272,6 +284,24 @@ export default function Register() {
               placeholder="Your college name"
               required
             />
+
+            <label htmlFor="register-department">Department</label>
+            <select
+              id="register-department"
+              value={department}
+              onChange={(event) => setDepartment(event.target.value)}
+              required
+            >
+              <option value="">Select your department</option>
+              {DEPARTMENTS.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+
+            <label htmlFor="register-birth" id="register-birth-label">Date of birth</label>
+            <BirthDateInput id="register-birth" value={dateOfBirth} onChange={setDateOfBirth} />
 
             <label htmlFor="register-year">Year of study</label>
             <select

@@ -4,6 +4,15 @@
   "outputDirectory": "dist",
   "headers": [
     {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=31536000"
+        }
+      ]
+    },
+    {
       "source": "/app-bundle/latest.json",
       "headers": [
         {
@@ -52,7 +61,7 @@
       "destination": "/api/meta?path=/"
     },
     {
-      "source": "/((?:events|projects|hackathons|user|admin|forum|materials|reverse-coding|news|updates|leaderboard|app|2027)(?:/.*)?)",
+      "source": "/((?:events|projects|hackathons|user|admin|forum|materials|reverse-coding|news|updates|leaderboard|app|certificate|2027)(?:/.*)?)",
       "has": [
         {
           "type": "header",
@@ -67,7 +76,7 @@
       "destination": "/coding-club/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/).*)",
       "destination": "/index.html"
     }
   ]

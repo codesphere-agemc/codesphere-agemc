@@ -1,20 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import logo from '../assets/logo.webp';
+import CertificateShare from '../components/CertificateShare';
 import CertificateSheet from '../components/CertificateSheet';
 import { apiRequest } from '../lib/api';
 import { certificatePath } from '../lib/certificate';
-import { drawEventCertificate, eventCertificateFile, eventDates, eventKind } from '../lib/eventCertificate';
+import { certificateReason, drawEventCertificate, eventCertificateFile, eventDates, eventKind, PARTICIPANT } from '../lib/eventCertificate';
 import { useSeo } from '../lib/seo';
-import { shareLink } from '../lib/share';
 import '../css/EventDay.css';
 
-// /certificate/EV-…: a certificate for attending an event. Anyone with the link
+// /certificate/EV-…: a certificate for an event or a competition. Anyone with the link
 // can open it, so it also shows that a printed one is real.
 export default function EventCertificate() {
   const { code } = useParams();
   const [found, setFound] = useState(null); // { code, cert } or { code, error }
-  const [copied, setCopied] = useState(false);
   useSeo({ title: 'Certificate', path: certificatePath(code), description: 'A CodeSphere event certificate.', noindex: true });
 
   useEffect(() => {
@@ -28,10 +27,6 @@ export default function EventCertificate() {
   const current = found?.code === code ? found : null;
   const cert = current?.cert;
   const status = current?.error?.status;
-  const share = async () => {
-    const done = await shareLink({ title: cert.title, text: `${cert.name} attended ${cert.title} with CodeSphere.`, path: certificatePath(cert.code) });
-    setCopied(done === 'copied');
-  };
 
   return (
     <main className="ed-page ed-proof">
@@ -47,19 +42,23 @@ export default function EventCertificate() {
         <>
           <div className="ed-proof-head">
             <h1>{cert.name}</h1>
-            <p>This certificate is real. CodeSphere gave it for attending <strong>{cert.title}</strong>, {eventKind(cert)}, on {eventDates(cert)}.</p>
+            <p>This certificate is real. {cert.name} {certificateReason(cert)} <strong>{cert.title}</strong>, {eventKind(cert)}, on {eventDates(cert)}.</p>
           </div>
           <CertificateSheet
             cert={cert}
             draw={drawEventCertificate}
             makeFile={eventCertificateFile}
-            label={`Certificate for ${cert.name}, who attended ${cert.title} on ${eventDates(cert)}. Code ${cert.code}.`}
+            label={`Certificate for ${cert.name}, who ${certificateReason(cert)} ${cert.title} on ${eventDates(cert)}. Code ${cert.code}.`}
             button="ed-btn"
             row="ed-actions"
-          >
-            <button type="button" className="ed-btn" onClick={share}>Share</button>
-            {copied && <span role="status">Link copied.</span>}
-          </CertificateSheet>
+          />
+          <CertificateShare
+            cert={cert}
+            title={cert.award && cert.award !== PARTICIPANT ? `${cert.title}: ${cert.award}` : cert.title}
+            text={`${cert.mine ? 'I' : cert.name} ${certificateReason(cert)} ${cert.title}. Here is the certificate from CodeSphere.`}
+            issuedAt={cert.issuedAt}
+            makeFile={eventCertificateFile}
+          />
         </>
       )}
     </main>

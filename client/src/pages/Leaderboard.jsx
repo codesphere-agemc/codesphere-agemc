@@ -7,6 +7,7 @@ import { loadBadgeCatalog } from '../lib/badges';
 import OpenSourceContributors from '../components/OpenSourceContributors';
 import SeasonBoard, { SeasonBanner } from '../components/SeasonBoard';
 import ProfileAvatar from '../components/ProfileAvatar';
+import '../css/MemberLink.css';
 import '../css/Leaderboard.css';
 
 const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year'];
@@ -175,6 +176,7 @@ function ProfileModal({ row, onClose, catalog }) {
     { key: 'aptitude', label: 'Aptitude', icon: 'bi-calculator', xp: row.aptitudeXp || 0, color: '#10B981', always: false },
     { key: 'project', label: 'Projects', icon: 'bi-kanban', xp: row.projectXp || 0, color: '#F59E0B', always: false },
     { key: 'github', label: 'GitHub', icon: 'bi-github', xp: row.githubXp || 0, color: '#24292F', always: false },
+    { key: 'birthday', label: 'Birthday bonus', icon: 'bi-cake2', xp: row.birthdayXp || 0, color: '#DB2777', always: false },
   ];
   const visibleXpSegments = xpSegments.filter((s) => s.always || s.xp > 0);
   const xpBarTotal = xpSegments.reduce((sum, s) => sum + s.xp, 0) || row.xp || 0;

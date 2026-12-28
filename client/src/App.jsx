@@ -12,6 +12,7 @@ import {
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NoticeProvider } from './context/NoticeContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { BirthdayProvider, useBirthday } from './context/BirthdayContext';
 import WinterSnowfall from './components/WinterSnowfall';
 import ChristmasMusic from './components/ChristmasMusic';
 
@@ -31,94 +32,103 @@ import TeamCarousel from './components/TeamCarousel';
 import CTA from './components/CTA';
 import About from './components/About';
 import Footer from './components/Footer';
+import PageLoad from './components/PageLoad';
 
-import Login from './pages/Login';
-import Register from './pages/Register';
-import ResetPassword from './pages/ResetPassword';
-import Admin from './pages/Admin';
-import UpdateDetails from './pages/UpdateDetails';
-import EventsPage from './pages/EventsPage';
-import EventDetails from './pages/EventDetails';
-import Team from './pages/Team';
-import Contact from './pages/Contact';
-import CodingClub from './pages/CodingClub';
-import GetApp from './pages/GetApp';
 import GetAppBanner from './components/GetAppBanner';
-import OpenSource from './pages/OpenSource';
-import Playground from './pages/Playground';
-import Leaderboard from './pages/Leaderboard';
-import Forum from './pages/Forum';
-import ForumNew from './pages/ForumNew';
-import ForumThread from './pages/ForumThread';
-import AdminForum from './pages/AdminForum';
-import ReverseCoding from './pages/ReverseCoding';
-import ReverseChallenge from './pages/ReverseChallenge';
-import AdminReverse from './pages/AdminReverse';
-import News from './pages/News';
-import AdminNews from './pages/AdminNews';
-import Materials from './pages/Materials';
-import Aptitude from './pages/Aptitude';
-import AptitudeTopic from './pages/AptitudeTopic';
-import AptitudePractice from './pages/AptitudePractice';
-import AptitudeTests from './pages/AptitudeTests';
-import AptitudeExam from './pages/AptitudeExam';
-import AptitudeResult from './pages/AptitudeResult';
-import AptitudeProgress from './pages/AptitudeProgress';
-import AptitudeMistakes from './pages/AptitudeMistakes';
-import AptitudeDaily from './pages/AptitudeDaily';
-import AptitudeLeaderboard from './pages/AptitudeLeaderboard';
-import AdminAptitude from './pages/AdminAptitude';
-import BuildChallenge from './pages/BuildChallenge';
-import AdminMaterials from './pages/AdminMaterials';
-import Hackathons from './pages/Hackathons';
-import HackathonDetail from './pages/HackathonDetail';
-import AdminHackathons from './pages/AdminHackathons';
-import HostSubmit from './pages/HostSubmit';
-import MyHosting from './pages/MyHosting';
-import AdminReview from './pages/AdminReview';
-import ProjectHub from './pages/ProjectHub';
-import ProjectDetail from './pages/ProjectDetail';
-import ProjectEditor from './pages/ProjectEditor';
-import GuidedProject from './pages/GuidedProject';
-import AdminProjects from './pages/AdminProjects';
-import Recruitments from './pages/Recruitments';
-import RecruitmentDetail from './pages/RecruitmentDetail';
-import RecruitmentEditor from './pages/RecruitmentEditor';
-import AdminRecruitments from './pages/AdminRecruitments';
-import AdminSiteVersions from './pages/AdminSiteVersions';
-import AdminNewYear from './pages/AdminNewYear';
+import DetailsPopup from './components/DetailsPopup';
 import LaunchBanner from './components/LaunchBanner';
 import HuntSpot from './components/HuntSpot';
-import AdminAnalytics from './pages/AdminAnalytics';
 import VisitTracker from './components/VisitTracker';
-import Results from './pages/Results';
-import ResultDetail from './pages/ResultDetail';
-import AdminResults from './pages/AdminResults';
-import ResultEditor from './pages/ResultEditor';
 
-import UserDashboard from './pages/UserDashboard';
-import { AdminToolLayout } from './components/AdminNav';
+import { lazyPage } from './lib/lazyPage';
 import { rememberPage } from './lib/returnTo';
 import { useSeo } from './lib/seo';
 import { usePauseOffscreen } from './lib/offscreen';
+import { isBusyPage } from './lib/birthday';
 import { isAdminUser } from './lib/roles';
 import { isApp } from './lib/platform';
 import { isEventCertificate } from './lib/certificateLink';
 
-// The New Year launch: loaded only by people who open it.
-const Launch2027 = lazy(() => import('./pages/Launch2027'));
-const Hunt = lazy(() => import('./pages/Hunt'));
-const Certificate = lazy(() => import('./pages/Certificate'));
-const Changelog2026 = lazy(() => import('./pages/Changelog2026'));
-const Capsule = lazy(() => import('./pages/Capsule'));
-const AptitudeRevise = lazy(() => import('./pages/AptitudeRevise'));
-
-// The day of an event: also loaded only when opened.
-const CheckIn = lazy(() => import('./pages/CheckIn'));
-const CheckInScreen = lazy(() => import('./pages/CheckInScreen'));
-const EventCertificate = lazy(() => import('./pages/EventCertificate'));
-const EventFeedback = lazy(() => import('./pages/EventFeedback'));
-const AdminEventAfter = lazy(() => import('./pages/AdminEventAfter'));
+// Each page is downloaded only when someone opens it. A page has to import every
+// style file it uses: styles from other pages may not be there.
+const Admin = lazyPage(() => import('./pages/Admin'));
+const AdminAnalytics = lazyPage(() => import('./pages/AdminAnalytics'));
+const AdminAptitude = lazyPage(() => import('./pages/AdminAptitude'));
+const AdminEventAfter = lazyPage(() => import('./pages/AdminEventAfter'));
+const AdminForum = lazyPage(() => import('./pages/AdminForum'));
+const AdminHackathons = lazyPage(() => import('./pages/AdminHackathons'));
+const AdminInterviews = lazyPage(() => import('./pages/AdminInterviews'));
+const AdminMaterials = lazyPage(() => import('./pages/AdminMaterials'));
+const AdminNews = lazyPage(() => import('./pages/AdminNews'));
+const AdminNewYear = lazyPage(() => import('./pages/AdminNewYear'));
+const AdminProjects = lazyPage(() => import('./pages/AdminProjects'));
+const AdminRecruitments = lazyPage(() => import('./pages/AdminRecruitments'));
+const AdminResultCertificates = lazyPage(() => import('./pages/AdminResultCertificates'));
+const AdminResults = lazyPage(() => import('./pages/AdminResults'));
+const AdminReverse = lazyPage(() => import('./pages/AdminReverse'));
+const AdminReview = lazyPage(() => import('./pages/AdminReview'));
+const AdminSiteVersions = lazyPage(() => import('./pages/AdminSiteVersions'));
+const Aptitude = lazyPage(() => import('./pages/Aptitude'));
+const AptitudeDaily = lazyPage(() => import('./pages/AptitudeDaily'));
+const AptitudeExam = lazyPage(() => import('./pages/AptitudeExam'));
+const AptitudeLeaderboard = lazyPage(() => import('./pages/AptitudeLeaderboard'));
+const AptitudeMistakes = lazyPage(() => import('./pages/AptitudeMistakes'));
+const AptitudePractice = lazyPage(() => import('./pages/AptitudePractice'));
+const AptitudeProgress = lazyPage(() => import('./pages/AptitudeProgress'));
+const AptitudeResult = lazyPage(() => import('./pages/AptitudeResult'));
+const AptitudeRevise = lazyPage(() => import('./pages/AptitudeRevise'));
+const AptitudeTests = lazyPage(() => import('./pages/AptitudeTests'));
+const AptitudeTopic = lazyPage(() => import('./pages/AptitudeTopic'));
+const BuildChallenge = lazyPage(() => import('./pages/BuildChallenge'));
+const Capsule = lazyPage(() => import('./pages/Capsule'));
+const Certificate = lazyPage(() => import('./pages/Certificate'));
+const ChallengeFriend = lazyPage(() => import('./pages/ChallengeFriend'));
+const Changelog2026 = lazyPage(() => import('./pages/Changelog2026'));
+const CheckIn = lazyPage(() => import('./pages/CheckIn'));
+const CheckInScreen = lazyPage(() => import('./pages/CheckInScreen'));
+const CodingClub = lazyPage(() => import('./pages/CodingClub'));
+const Contact = lazyPage(() => import('./pages/Contact'));
+const EventCertificate = lazyPage(() => import('./pages/EventCertificate'));
+const EventDetails = lazyPage(() => import('./pages/EventDetails'));
+const EventFeedback = lazyPage(() => import('./pages/EventFeedback'));
+const EventsPage = lazyPage(() => import('./pages/EventsPage'));
+const Forum = lazyPage(() => import('./pages/Forum'));
+const ForumNew = lazyPage(() => import('./pages/ForumNew'));
+const ForumThread = lazyPage(() => import('./pages/ForumThread'));
+const GetApp = lazyPage(() => import('./pages/GetApp'));
+const GuidedProject = lazyPage(() => import('./pages/GuidedProject'));
+const HackathonDetail = lazyPage(() => import('./pages/HackathonDetail'));
+const Hackathons = lazyPage(() => import('./pages/Hackathons'));
+const HostSubmit = lazyPage(() => import('./pages/HostSubmit'));
+const Hunt = lazyPage(() => import('./pages/Hunt'));
+const InterviewDetail = lazyPage(() => import('./pages/InterviewDetail'));
+const InterviewEditor = lazyPage(() => import('./pages/InterviewEditor'));
+const Interviews = lazyPage(() => import('./pages/Interviews'));
+const Launch2027 = lazyPage(() => import('./pages/Launch2027'));
+const Leaderboard = lazyPage(() => import('./pages/Leaderboard'));
+const Login = lazyPage(() => import('./pages/Login'));
+const Materials = lazyPage(() => import('./pages/Materials'));
+const MyHosting = lazyPage(() => import('./pages/MyHosting'));
+const News = lazyPage(() => import('./pages/News'));
+const OpenSource = lazyPage(() => import('./pages/OpenSource'));
+const Playground = lazyPage(() => import('./pages/Playground'));
+const ProjectDetail = lazyPage(() => import('./pages/ProjectDetail'));
+const ProjectEditor = lazyPage(() => import('./pages/ProjectEditor'));
+const ProjectHub = lazyPage(() => import('./pages/ProjectHub'));
+const RecruitmentDetail = lazyPage(() => import('./pages/RecruitmentDetail'));
+const RecruitmentEditor = lazyPage(() => import('./pages/RecruitmentEditor'));
+const Recruitments = lazyPage(() => import('./pages/Recruitments'));
+const Register = lazyPage(() => import('./pages/Register'));
+const ResetPassword = lazyPage(() => import('./pages/ResetPassword'));
+const ResultDetail = lazyPage(() => import('./pages/ResultDetail'));
+const ResultEditor = lazyPage(() => import('./pages/ResultEditor'));
+const Results = lazyPage(() => import('./pages/Results'));
+const ReverseChallenge = lazyPage(() => import('./pages/ReverseChallenge'));
+const ReverseCoding = lazyPage(() => import('./pages/ReverseCoding'));
+const Team = lazyPage(() => import('./pages/Team'));
+const UpdateDetails = lazyPage(() => import('./pages/UpdateDetails'));
+const UserDashboard = lazyPage(() => import('./pages/UserDashboard'));
+const AdminToolLayout = lazyPage(() => import('./components/AdminNav').then((m) => ({ default: m.AdminToolLayout })));
 
 // Event certificates have codes that start with EV-; the rest are the hunt's.
 function AnyCertificate() {
@@ -253,6 +263,7 @@ function AppRoutes() {
   ];
 
   return (
+    <PageLoad>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/events" element={<ProtectedRoute anyRole><EventsPage /></ProtectedRoute>} />
@@ -285,7 +296,9 @@ function AppRoutes() {
       <Route path="/aptitude/results/:attemptId" element={<AptitudeResult />} />
       <Route path="/aptitude/progress" element={<AptitudeProgress />} />
       <Route path="/aptitude/mistakes" element={<AptitudeMistakes />} />
-      <Route path="/aptitude/revise" element={<Suspense fallback={null}><AptitudeRevise /></Suspense>} />
+      <Route path="/aptitude/revise" element={<AptitudeRevise />} />
+      <Route path="/aptitude/challenge" element={<ChallengeFriend />} />
+      <Route path="/aptitude/challenge/:code" element={<ChallengeFriend />} />
       <Route path="/aptitude/daily" element={<AptitudeDaily />} />
       <Route path="/aptitude/leaderboard" element={<AptitudeLeaderboard />} />
       <Route path="/materials" element={<ProtectedRoute anyRole><Materials /></ProtectedRoute>} />
@@ -311,19 +324,28 @@ function AppRoutes() {
       <Route path="/recruitments/:id/edit" element={<ProtectedRoute anyRole><RecruitmentEditor /></ProtectedRoute>} />
       <Route path="/recruitments/:slug" element={<RecruitmentDetail />} />
       <Route path="/admin/recruitments" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminRecruitments /></AdminToolLayout></ProtectedRoute>} />
+
+      {/* Interview experiences written by members */}
+      <Route path="/interviews" element={<ProtectedRoute anyRole><Interviews /></ProtectedRoute>} />
+      <Route path="/interviews/new" element={<ProtectedRoute><InterviewEditor key="new" /></ProtectedRoute>} />
+      <Route path="/interviews/:id" element={<ProtectedRoute anyRole><InterviewDetail /></ProtectedRoute>} />
+      <Route path="/interviews/:id/edit" element={<ProtectedRoute><InterviewEditor /></ProtectedRoute>} />
+      <Route path="/admin/interviews" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminInterviews /></AdminToolLayout></ProtectedRoute>} />
+
       <Route path="/admin/analytics" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminAnalytics /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/site-versions" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminSiteVersions /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/new-year" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminNewYear /></AdminToolLayout></ProtectedRoute>} />
-      <Route path="/2027" element={<Suspense fallback={null}><Launch2027 /></Suspense>} />
-      <Route path="/2026" element={<Suspense fallback={null}><Changelog2026 /></Suspense>} />
-      <Route path="/capsule" element={<Suspense fallback={null}><Capsule /></Suspense>} />
-      <Route path="/hunt" element={<Suspense fallback={null}><Hunt /></Suspense>} />
-      <Route path="/certificate/:code" element={<Suspense fallback={null}><AnyCertificate /></Suspense>} />
+      <Route path="/2027" element={<Launch2027 />} />
+      <Route path="/2026" element={<Changelog2026 />} />
+      <Route path="/capsule" element={<Capsule />} />
+      <Route path="/hunt" element={<Hunt />} />
+      <Route path="/certificate/:code" element={<AnyCertificate />} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
       <Route path="/admin/aptitude" element={<ProtectedRoute staff="aptitude-editor"><AdminToolLayout><AdminAptitude /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/results" element={<ProtectedRoute staff="hackathon-organizer"><AdminToolLayout><AdminResults /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/results/new" element={<ProtectedRoute staff="hackathon-organizer"><AdminToolLayout><ResultEditor /></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/admin/results/:id/certificates" element={<ProtectedRoute staff="hackathon-organizer"><AdminToolLayout><AdminResultCertificates /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/results/:id/edit" element={<ProtectedRoute staff="hackathon-organizer"><AdminToolLayout><ResultEditor /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/projects" element={<ProtectedRoute staff="project-reviewer"><AdminToolLayout><AdminProjects /></AdminToolLayout></ProtectedRoute>} />
       
@@ -341,10 +363,10 @@ function AppRoutes() {
       <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* Checking in at the door: open to guests, who sign in after scanning. */}
-      <Route path="/check-in/:id" element={<Suspense fallback={null}><CheckIn /></Suspense>} />
-      <Route path="/feedback/:id" element={<ProtectedRoute><Suspense fallback={null}><EventFeedback /></Suspense></ProtectedRoute>} />
-      <Route path="/admin/events/:id" element={<ProtectedRoute adminOnly><AdminToolLayout><Suspense fallback={null}><AdminEventAfter /></Suspense></AdminToolLayout></ProtectedRoute>} />
-      <Route path="/admin/events/:id/check-in" element={<ProtectedRoute adminOnly><Suspense fallback={null}><CheckInScreen /></Suspense></ProtectedRoute>} />
+      <Route path="/check-in/:id" element={<CheckIn />} />
+      <Route path="/feedback/:id" element={<ProtectedRoute><EventFeedback /></ProtectedRoute>} />
+      <Route path="/admin/events/:id" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminEventAfter /></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/admin/events/:id/check-in" element={<ProtectedRoute adminOnly><CheckInScreen /></ProtectedRoute>} />
 
       <Route path="/events/:slug" element={<ProtectedRoute anyRole><EventDetails /></ProtectedRoute>} />
 
@@ -411,6 +433,7 @@ function AppRoutes() {
       {/* Unknown routes */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </PageLoad>
   );
 }
 
@@ -434,6 +457,15 @@ function SeasonalLayers() {
   );
 }
 
+// Downloaded only by a member whose birthday it is.
+const BirthdayParty = lazy(() => import('./components/BirthdayParty'));
+function Birthday() {
+  const { pathname } = useLocation();
+  const { birthday } = useBirthday();
+  if (!birthday || PLAIN_PAGE.test(pathname) || isBusyPage(pathname)) return null;
+  return <Suspense fallback={null}><BirthdayParty day={birthday.day} /></Suspense>;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -443,18 +475,22 @@ export default function App() {
         {/* Inside AuthProvider: admins may switch to versions that are off for everyone else. */}
         <ThemeProvider>
           <NoticeProvider>
-            <SeasonalLayers />
-            <VisitTracker />
-            <AppRoutes />
-            <HuntSpot />
-            <FloatingThemeToggle />
-            <BadgeCelebration />
-            <GetAppBanner />
-            {MobileApp && (
-              <Suspense fallback={null}>
-                <MobileApp />
-              </Suspense>
-            )}
+            <BirthdayProvider>
+              <SeasonalLayers />
+              <VisitTracker />
+              <AppRoutes />
+              <HuntSpot />
+              <FloatingThemeToggle />
+              <BadgeCelebration />
+              <GetAppBanner />
+              <DetailsPopup />
+              <Birthday />
+              {MobileApp && (
+                <Suspense fallback={null}>
+                  <MobileApp />
+                </Suspense>
+              )}
+            </BirthdayProvider>
           </NoticeProvider>
         </ThemeProvider>
       </AuthProvider>

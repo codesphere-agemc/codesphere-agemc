@@ -18,6 +18,7 @@ const QUICK = [
   { title: 'Previous Tests', text: 'Review every test you have taken.', icon: 'bi-clock-history', to: '/aptitude/tests#previous' },
   { title: 'Leaderboard', text: 'Weekly and all-time aptitude rankings.', icon: 'bi-bar-chart-steps', to: '/aptitude/leaderboard' },
   { title: 'Daily Challenge', text: 'A fresh set every day. Keep your streak.', icon: 'bi-lightning-charge', to: '/aptitude/daily' },
+  { title: 'Challenge a Friend', text: 'Send a friend the same five questions and compare.', icon: 'bi-people', to: '/aptitude/challenge' },
   { title: 'My Performance', text: 'Accuracy, weak topics and progress charts.', icon: 'bi-graph-up-arrow', to: '/aptitude/progress' },
 ];
 

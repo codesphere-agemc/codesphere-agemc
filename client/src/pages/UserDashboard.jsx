@@ -7,6 +7,8 @@ import { apiRequest } from '../lib/api';
 import Navbar from '../components/Navbar';
 import logo from '../assets/logo.webp';
 import CodingStats from '../components/CodingStats';
+import BirthdayPanel from '../components/BirthdayPanel';
+import BirthdaysToday from '../components/BirthdaysToday';
 import DashboardProfileSidebar from '../components/DashboardProfileSidebar';
 import ProfileBadges from '../components/ProfileBadges';
 import DashboardDiscover from '../components/DashboardDiscover';
@@ -122,6 +124,9 @@ function DashboardOverviewSection({ user }) {
           <p>Your profile progress, badges, and community achievements at a glance.</p>
         </div>
       </header>
+
+      <BirthdayPanel />
+      <BirthdaysToday />
 
       {error ? (
         <div className="dashboard-error" role="alert">

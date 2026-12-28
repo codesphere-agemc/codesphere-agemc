@@ -8,6 +8,8 @@ const { NewsDigest } = require('../models/News');
 const { DailyNews } = require('../models/DailyNews');
 const { ForumThread } = require('../models/Forum');
 const StudyGuide = require('../models/StudyGuide');
+const eventCertificates = require('../utils/eventCertificates');
+const hunt = require('../utils/hunt');
 
 const router = express.Router();
 
@@ -153,6 +155,19 @@ const metaForPath = async (rawPath) => {
       return buildMeta(path, {
         title: guide.title,
         description: guide.summary,
+      });
+    }
+  }
+
+  if (section === 'certificate' && slug) {
+    const isEvent = /^ev-/i.test(slug);
+    const cert = await (isEvent ? eventCertificates.read(slug) : hunt.certificate(slug));
+    if (!cert.status) {
+      const what = isEvent ? cert.title : 'The Lost Commit';
+      return buildMeta(path, {
+        title: `${cert.name}: ${what}`,
+        description: `${cert.place ? `Number ${cert.place} to restore the first commit of 2027` : cert.award || 'Attended'}. A certificate from ${SITE_NAME}. Open the link to check it.`,
+        image: '/share/certificate.jpg',
       });
     }
   }

@@ -13,6 +13,9 @@ const { protect, requireStaff, hasStaffRole } = require('../middleware/authMiddl
 const { notify } = require('../utils/notify');
 const multer = require('multer');
 const { storeImage, deleteImages } = require('../utils/forumMedia');
+const { handle } = require('../utils/handle');
+const certificates = require('../utils/eventCertificates');
+const sanitizeDescription = require('../utils/sanitizeDescription');
 
 // Banner upload: one JPEG/PNG/WebP image, up to 5 MB (contents are checked too).
 const bannerUpload = multer({
@@ -420,6 +423,16 @@ router.delete('/admin/:id', organizer, async (req, res) => {
   if (removed?.banner?.fileId) await deleteImages([{ fileId: removed.banner.fileId }]);
   res.json({ ok: true });
 });
+
+// ---------- Certificates (utils/eventCertificates.js) ----------
+
+const boardId = (req, res, next) => (isId(req.params.id) ? next() : res.status(404).json({ message: 'Not found.' }));
+router.get('/admin/:id/certificates', organizer, boardId, handle('Could not load certificates.', (req) => certificates.adminList('result', req.params.id)));
+// { winnersOnly? }
+router.post('/admin/:id/certificates', organizer, boardId, handle('Could not issue the certificates. Try again.', (req) => certificates.issue('result', req.params.id, req.user._id, req.body || {})));
+router.put('/admin/:id/certificates/design', organizer, boardId, handle('Could not save the design.', (req) => certificates.saveDesign('result', req.params.id, req.body || {}, req.user._id)));
+// { name?, award?, withdrawn? }
+router.patch('/admin/certificates/:code', organizer, handle('Could not change the certificate.', (req) => certificates.change('result', req.params.code, req.body || {}, req.user._id)));
 
 // ---------- Member routes ----------
 

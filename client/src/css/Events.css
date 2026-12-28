@@ -99,10 +99,10 @@
 
 .events-subtitle {
   max-width: 620px;
-  margin: 0;
-  color: var(--event-muted);
+  margin: .85rem 0 0;
+  color: var(--text-muted);
   font-size: 0.98rem;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 /* Responsive event grid */

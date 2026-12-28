@@ -6,7 +6,7 @@
 // only shows up as [member].
 const OWN_PAGES = {
   user: ['overview', 'milestone', 'me', 'activities', 'results', 'discover', 'projects', 'skills', 'badges', 'settings'],
-  admin: ['forum', 'reverse-coding', 'materials', 'review', 'recruitments', 'analytics', 'site-versions', 'aptitude', 'results', 'projects', 'hackathons', 'news', 'new-year', 'events'],
+  admin: ['forum', 'reverse-coding', 'materials', 'review', 'recruitments', 'interviews', 'analytics', 'site-versions', 'aptitude', 'results', 'projects', 'hackathons', 'news', 'new-year', 'events'],
 };
 
 export function cleanPageUrl(href) {
@@ -16,7 +16,7 @@ export function cleanPageUrl(href) {
     url.pathname = `/${area}/[member]`;
   } else {
     // Database ids: count every test attempt, draft… as one page.
-    url.pathname = url.pathname.replace(/\/[0-9a-f]{24}(?=\/|$)/gi, '/[id]').replace(/^\/certificate\/.+/, '/certificate/[code]');
+    url.pathname = url.pathname.replace(/\/[0-9a-f]{24}(?=\/|$)/gi, '/[id]').replace(/^\/certificate\/.+/, '/certificate/[code]').replace(/^\/aptitude\/challenge\/.+/, '/aptitude/challenge/[code]');
   }
   // Searches and filters stay private; campaign tags (utm_source…) are kept.
   for (const key of [...url.searchParams.keys()]) {

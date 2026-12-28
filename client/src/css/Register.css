@@ -25,7 +25,9 @@
 }
 
 .auth-eyebrow {
-  color: var(--gold-deep);
+  margin: 0;
+  color: var(--warm-e34d30);
+  font-size: 11px;
 }
 
 .auth-card h1 {

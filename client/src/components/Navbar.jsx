@@ -1,5 +1,5 @@
 
-import { lazy, Suspense, useState, useEffect, useRef } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -8,14 +8,18 @@ import winterLogo from '../assets/winter-logo.webp';
 import NotificationBell from './NotificationBell';
 import ThemeToggle from './ThemeToggle';
 import { FairyLights } from './Festive';
+import Bunting from './Bunting';
+import { useBirthday } from '../context/BirthdayContext';
+import { isBusyPage } from '../lib/birthday';
 import ProfileAvatar from './ProfileAvatar';
+import { lazyPage } from '../lib/lazyPage';
 import '../css/Navbar.css';
 import { isStaffAdmin } from '../lib/roles';
 import { APP_COMING_SOON } from '../lib/appStatus';
 import { APP_SECURITY_EVENT, isApp } from '../lib/platform';
 
 // Loaded the first time someone searches.
-const SearchDialog = lazy(() => import('./SearchDialog'));
+const SearchDialog = lazyPage(() => import('./SearchDialog'));
 
 // Top-level links and grouped sections (Learn / Discover / Community).
 const navItems = [
@@ -27,6 +31,7 @@ const navItems = [
       { label: 'Reverse Coding', path: '/reverse-coding', icon: 'bi-arrow-repeat', description: 'See the output, rebuild the code' },
       { label: 'Materials', path: '/materials', icon: 'bi-journal-bookmark', description: 'Study guides and resources' },
       { label: 'Aptitude', path: '/aptitude', icon: 'bi-calculator', description: 'Placement aptitude: practice, mock tests, progress' },
+      { label: 'Interview Experiences', path: '/interviews', icon: 'bi-chat-square-quote', description: 'What students were asked, round by round' },
     ],
   },
   {
@@ -140,6 +145,7 @@ function isDarkAt(x, y, nav) {
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { birthday } = useBirthday();
 
   const isAdminPage = location.pathname.startsWith('/admin') || location.pathname.startsWith('/user');
 
@@ -544,7 +550,7 @@ const Navbar = () => {
             </ul>
           </div>
         </div>
-        <FairyLights />
+        {birthday && !isBusyPage(location.pathname) ? <Bunting /> : <FairyLights />}
       </nav>
 
       {isSearchOpen && isAuthenticated && (

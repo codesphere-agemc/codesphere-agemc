@@ -25,7 +25,7 @@ export default function EventCertificates({ username = '', wrap = (list) => list
         <li key={c.code}>
           <Link to={certificatePath(c.code)}>
             <strong>{c.title}</strong>
-            <span>{shortDay(c.date)}</span>
+            <span>{c.award ? `${c.award}, ` : ''}{shortDay(c.date)}</span>
           </Link>
         </li>
       ))}

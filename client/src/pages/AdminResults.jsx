@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import { apiRequest } from '../lib/api';
+import { resultCertificatesPath } from '../lib/certificateLink';
 import { CATEGORY, fmt, formatDay } from '../lib/results';
 import '../css/Results.css';
 
@@ -97,6 +98,7 @@ export default function AdminResults() {
                 <div className="res-actions">
                   <Link to={`/results/${r.slug}`} className="res-btn">Preview</Link>
                   <Link to={`/admin/results/${r.id}/edit`} className="res-btn"><i className="bi bi-pencil" aria-hidden="true" /> Edit marks</Link>
+                  {r.status === 'published' && <Link to={resultCertificatesPath(r.id)} className="res-btn"><i className="bi bi-award" aria-hidden="true" /> Certificates</Link>}
                   {r.status === 'published'
                     ? <button type="button" className="res-btn" onClick={() => setPublished(r, false)}>Unpublish</button>
                     : <button type="button" className="res-btn res-btn-primary" onClick={() => setPublished(r, true)}>Publish</button>}

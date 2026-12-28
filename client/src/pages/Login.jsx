@@ -6,6 +6,7 @@ import { useNotice } from '../context/NoticeContext';
 import { useSeo } from '../lib/seo';
 import SnowLedge from '../components/SnowLedge';
 import { isApp } from '../lib/platform';
+import '../css/Register.css';
 
 // Android app only; never loaded on the website.
 const FingerprintSignIn = isApp() ? lazy(() => import('../mobile/FingerprintSignIn')) : null;

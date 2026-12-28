@@ -12,6 +12,7 @@ const { generateUniqueUsername } = require('../utils/username');
 const { findAccountByEmail } = require('../utils/accounts');
 const { renderOtpEmail } = require('../utils/emailTemplates');
 const { sendEmail } = require('../utils/mailer');
+const { needsDetails, newMemberProblem } = require('../utils/memberDetails');
 
 const router = express.Router();
 
@@ -299,7 +300,7 @@ router.post('/verify-otp', async (req, res) => {
 
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password, collegeName, yearOfStudy, graduationYear } = req.body;
+    const { name, email, password, collegeName, yearOfStudy, graduationYear, department, dateOfBirth } = req.body;
 
     if (
       typeof name !== 'string' ||
@@ -319,6 +320,9 @@ router.post('/register', async (req, res) => {
           'Please provide valid registration details. Password must be 8–128 characters.',
       });
     }
+
+    const detailsProblem = newMemberProblem({ department, dateOfBirth });
+    if (detailsProblem) return res.status(400).json({ message: detailsProblem.message });
 
     const normalizedEmail = normalizeEmail(email);
 
@@ -372,9 +376,10 @@ router.post('/register', async (req, res) => {
           phone: '',
           city: '',
           gender: '',
-          dateOfBirth: '',
+          dateOfBirth,
+          birthDateFixed: false,
           degree: '',
-          department: '',
+          department,
           graduationYear: graduationYear.trim(),
           github: '',
           linkedin: '',
@@ -735,6 +740,7 @@ router.post('/login', async (req, res) => {
       message: 'Login successful.',
       token,
       user: {
+        needsDetails: needsDetails(user),
         id: user._id,
         name: user.name,
         collegeName: user.collegeName,
@@ -765,6 +771,7 @@ router.get('/me', protect, async (req, res) => {
   res.json({
     token: renewedToken(req.auth, req.user),
     user: {
+      needsDetails: needsDetails(req.user),
       id: req.user._id,
       name: req.user.name,
       collegeName: req.user.collegeName,

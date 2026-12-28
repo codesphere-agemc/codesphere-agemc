@@ -22,6 +22,12 @@ const PREFERENCES = [
     description: 'Race announcements, prize news and when the winners are revealed.',
   },
   {
+    key: 'birthday',
+    icon: 'bi-cake2',
+    label: 'Birthday wishes',
+    description: 'One email a year, on your birthday.',
+  },
+  {
     key: 'subscribed',
     icon: 'bi-newspaper',
     label: 'Weekly Tech Brief',

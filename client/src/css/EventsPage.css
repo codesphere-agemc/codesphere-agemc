@@ -49,23 +49,6 @@
   white-space: nowrap;
 }
 
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 1.25rem;
-  color: var(--gold);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.section-eyebrow-line {
-  width: 28px;
-  height: 2px;
-  background: var(--gold);
-}
-
 .events-page-title {
   margin: 0;
   color: var(--navy);

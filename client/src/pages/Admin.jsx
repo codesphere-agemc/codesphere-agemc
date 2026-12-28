@@ -18,6 +18,7 @@ import '../css/Admin.css';
 import { sortCoreMembers } from '../utils/coreMemberRoleOrder';
 import RichTextEditor from '../components/RichTextEditor';
 import AdminBadgeAwards from '../components/AdminBadgeAwards';
+import AdminBirthDate from '../components/AdminBirthDate';
 import AdminStaffRoles from '../components/AdminStaffRoles';
 import MemberProfile from './MemberProfile';
 import BroadcastOptions from '../components/BroadcastOptions';
@@ -2153,6 +2154,11 @@ export default function Admin() {
                               <AdminBadgeAwards
                                 userId={registeredUser._id}
                                 userName={registeredUser.name}
+                              />
+                              <AdminBirthDate
+                                userId={registeredUser._id}
+                                userName={registeredUser.name}
+                                initial={registeredUser.dateOfBirth || ''}
                               />
                             </>
                           )}

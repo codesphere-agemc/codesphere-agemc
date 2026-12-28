@@ -516,41 +516,6 @@
   font-size: .85rem;
 }
 
-.safe-text {
-  color: #26384B;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.safe-text p { margin: 0 0 12px; }
-
-.safe-text code {
-  padding: 1px 6px;
-  border-radius: 6px;
-  background: #EEF3F8;
-  color: #B4361A;
-  font-size: .9em;
-}
-
-.safe-text pre {
-  margin: 0 0 12px;
-  padding: 12px 14px;
-  overflow-x: auto;
-  border-radius: 12px;
-  background: #0E1B2B;
-}
-
-.safe-text pre code {
-  padding: 0;
-  background: transparent;
-  color: #E6EDF3;
-}
-
-.safe-text a {
-  color: var(--blue);
-  word-break: break-all;
-}
-
 .forum-thread-body { margin-bottom: 10px; font-size: 1.02rem; }
 
 .forum-actions {
@@ -1061,14 +1026,6 @@
 }
 
 /* Mentions */
-.safe-text .mention {
-  padding: 0 4px;
-  border-radius: 6px;
-  background: #E6F1FB;
-  color: #1F65A0;
-  font-weight: 700;
-}
-
 .mention-box { position: relative; }
 .mention-box textarea { width: 100%; }
 

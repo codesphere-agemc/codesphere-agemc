@@ -1,0 +1,21 @@
+/* Small styles used by many pages. Pages are downloaded one at a time, so
+   anything they share belongs here and not in one page's own file. */
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-eyebrow-line {
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.small { font-size: .84rem; }

@@ -100,11 +100,16 @@ const userSchema = new mongoose.Schema(
       default: '',
     },
 
+    // YYYY-MM-DD. Shown only to the member and admins (utils/memberDetails.js).
     dateOfBirth: {
       type: String,
       trim: true,
       default: '',
     },
+    // The member has used their one correction of it.
+    birthDateFixed: { type: Boolean, default: false },
+    // Not shown to the club on their birthday.
+    birthdayHidden: { type: Boolean, default: false },
 
     degree: {
       type: String,
@@ -219,6 +224,8 @@ const userSchema = new mongoose.Schema(
     raceEmailsOptOut: { type: Boolean, default: false },
     // Daily practice email (utils/dailyPractice.js): on unless turned off.
     practiceEmailsOptOut: { type: Boolean, default: false },
+    // Birthday email (utils/birthdayJob.js): on unless turned off.
+    birthdayEmailsOptOut: { type: Boolean, default: false },
     // Last time the Android app was used or checked for notifications (kept to about 12 hours).
     appSeenAt: Date,
     // Notification types the student has muted (see utils/notify.js).

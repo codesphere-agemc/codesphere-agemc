@@ -14,10 +14,12 @@ router.get('/me', protect, (req, res) => {
     updates: !req.user.updateEmailsOptOut,
     race: !req.user.raceEmailsOptOut,
     practice: !req.user.practiceEmailsOptOut,
+    birthday: !req.user.birthdayEmailsOptOut,
+    birthdayShown: !req.user.birthdayHidden,
   });
 });
 
-// PUT /api/newsletter/me { subscribed, daily, updates, race, practice }: opt in or out.
+// PUT /api/newsletter/me { subscribed, daily, updates, race, practice, birthday, birthdayShown }: opt in or out.
 router.put('/me', protect, async (req, res) => {
   try {
     // { subscribed } = weekly Tech Brief, { daily } = daily "Today in Tech",
@@ -30,14 +32,19 @@ router.put('/me', protect, async (req, res) => {
     if ('race' in req.body) set.raceEmailsOptOut = !Boolean(req.body.race);
     // { practice } = the daily practice email (also stored as an opt-out).
     if ('practice' in req.body) set.practiceEmailsOptOut = !Boolean(req.body.practice);
+    // { birthday } = the birthday email, { birthdayShown } = the club sees whose birthday it is.
+    if ('birthday' in req.body) set.birthdayEmailsOptOut = !Boolean(req.body.birthday);
+    if ('birthdayShown' in req.body) set.birthdayHidden = !Boolean(req.body.birthdayShown);
     const user = await User.findByIdAndUpdate(req.user._id, { $set: set }, { new: true })
-      .select('newsletterOptIn dailyNewsOptIn updateEmailsOptOut raceEmailsOptOut practiceEmailsOptOut');
+      .select('newsletterOptIn dailyNewsOptIn updateEmailsOptOut raceEmailsOptOut practiceEmailsOptOut birthdayEmailsOptOut birthdayHidden');
     res.json({
       subscribed: user.newsletterOptIn,
       daily: user.dailyNewsOptIn,
       updates: !user.updateEmailsOptOut,
       race: !user.raceEmailsOptOut,
       practice: !user.practiceEmailsOptOut,
+      birthday: !user.birthdayEmailsOptOut,
+      birthdayShown: !user.birthdayHidden,
     });
   } catch (error) {
     console.error('Newsletter pref error:', error);
@@ -64,6 +71,10 @@ router.get('/unsubscribe', async (req, res) => {
     if (req.query.list === 'practice') {
       await User.updateOne({ _id: userId }, { $set: { practiceEmailsOptOut: true } });
       return res.send(page('Daily practice emails stopped', 'You won\'t get the daily practice email any more. You can turn it back on in your profile email preferences.'));
+    }
+    if (req.query.list === 'birthday') {
+      await User.updateOne({ _id: userId }, { $set: { birthdayEmailsOptOut: true } });
+      return res.send(page('Birthday emails stopped', 'You won\'t get an email on your birthday any more. You can turn it back on in your profile email preferences.'));
     }
     if (req.query.list === 'race') {
       await User.updateOne({ _id: userId }, { $set: { raceEmailsOptOut: true } });

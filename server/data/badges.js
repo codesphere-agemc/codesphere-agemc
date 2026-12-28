@@ -115,6 +115,9 @@ const BADGES = [
   { id: 'helpful-hand', group: 'community', emoji: '🤲', name: 'Helpful Hand', type: 'auto', metric: 'acceptedAnswers', target: 1, how: 'Have one of your forum replies accepted as the answer to someone else\'s question.' },
   { id: 'go-to-helper', group: 'community', emoji: '🌟', name: 'Go-To Helper', tier: 'gold', type: 'auto', metric: 'acceptedAnswers', target: 5, how: 'Have 5 of your forum replies accepted as answers.' },
 
+  // One for the first birthday; the text then counts them (utils/badges.js).
+  { id: 'birthday', group: 'community', emoji: '🎂', name: 'Birthday Star', type: 'auto', metric: 'birthdays', target: 1, how: 'Celebrate your birthday with CodeSphere.' },
+
   // Community (given by admins)
   { id: 'community-mentor', group: 'community', emoji: '🧑‍🏫', name: 'Community Mentor', type: 'admin', how: 'Help other students learn. Given by an admin.' },
   { id: 'builder', group: 'community', emoji: '🛠️', name: 'Builder', type: 'admin', how: 'Complete and showcase your first project. Given by an admin.' },

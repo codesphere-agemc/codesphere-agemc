@@ -31,7 +31,7 @@ export default function AdminEventAfter() {
           </header>
           {error && <p className="sv-msg is-error" role="alert">{error}</p>}
           {!data && !error && <p className="sv-muted">Loading…</p>}
-          {data && <AdminCertificates eventId={id} data={data} onChange={setData} />}
+          {data && <AdminCertificates base={`/events/admin/${id}`} changeAt="/events/admin/certificates" data={data} onChange={setData} />}
           {data && <AdminEventFeedback eventId={id} />}
         </div>
       </main>

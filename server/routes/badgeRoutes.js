@@ -36,7 +36,7 @@ router.get('/username/:username', protect, async (req, res) => {
   try {
     const username = String(req.params.username || '').toLowerCase().trim();
     const member = await User.findOne({ username, role: 'user' })
-      .select('badgeShowcase')
+      .select('badgeShowcase birthdayHidden')
       .lean();
 
     if (!member) {
@@ -45,7 +45,8 @@ router.get('/username/:username', protect, async (req, res) => {
 
     const [saved, medal] = await Promise.all([UserBadge.find({ user: member._id }).lean(), medalOf(member._id)]);
     const badges = saved
-      .filter((b) => badgesById.has(b.badgeId))
+      // Its date would give away a birthday the member hides.
+      .filter((b) => badgesById.has(b.badgeId) && !(b.badgeId === 'birthday' && member.birthdayHidden))
       .map((b) => ({
         ...publicBadge(badgesById.get(b.badgeId)),
         earned: true,

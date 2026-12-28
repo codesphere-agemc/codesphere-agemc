@@ -187,7 +187,7 @@ const CLUES = [clue(1), clue(2), clue(3), clue(4), clue(5, { body: 'First piece 
   const winner = winners.find((w) => w.place === 1);
   const paper = await call('GET', `/hunt/certificate/${winner.certificate.toLowerCase()}`);
   check('anyone can check it: full name, place and commit', paper.status === 200 && paper.data.name === `Member${winner.key.slice(1)} Das` && paper.data.place === 1 && paper.data.commit === winner.days.map((d) => d.piece).join(''), paper.data);
-  check('and nothing private', Object.keys(paper.data).sort().join() === 'code,commit,finishedAt,name,place', Object.keys(paper.data));
+  check('and nothing private', Object.keys(paper.data).sort().join() === 'code,commit,finishedAt,mine,name,place', Object.keys(paper.data));
   check('a made-up code finds nothing', (await call('GET', '/hunt/certificate/AAAAA-AAAAA')).status === 404 && (await call('GET', '/hunt/certificate/x')).status === 404);
   const unranked = await call('GET', '/hunt', null, 'staff');
   check('none for the team or for number 11 on', unranked.data.finishedAt && !unranked.data.certificate && pages.filter((p) => p.data.place > 10).every((p) => p.data.certificate === null));

@@ -185,7 +185,9 @@ export function AuthProvider({ children }) {
     password,
     collegeName,
     yearOfStudy,
-    graduationYear
+    graduationYear,
+    department,
+    dateOfBirth
   ) {
     const data = await apiRequest('/auth/register', {
       method: 'POST',
@@ -196,6 +198,8 @@ export function AuthProvider({ children }) {
         collegeName,
         yearOfStudy,
         graduationYear,
+        department,
+        dateOfBirth,
         app: isApp(),
       }),
     });
