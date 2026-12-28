@@ -1,6 +1,7 @@
 // /sitemap.xml for search engines (rewritten here in vercel.json).
 // Lists the pages anyone can open without signing in: fixed pages, every
-// aptitude topic, and published recruitment posts (fetched from the API).
+// aptitude topic, published recruitment posts, and the portfolios of members who
+// allowed it (fetched from the API).
 
 const SITE = 'https://codesphereagemc.vercel.app';
 
@@ -35,9 +36,10 @@ export default async function handler(req, res) {
   const urls = [...STATIC];
 
   if (api) {
-    const [catalog, recruitments] = await Promise.all([
+    const [catalog, recruitments, open] = await Promise.all([
       getJson(`${api}/aptitude/catalog`),
       getJson(`${api}/recruitments`),
+      getJson(`${api}/portfolio`),
     ]);
     (catalog?.categories || []).forEach((c) => (c.topics || []).forEach((t) => {
       if (t.slug) urls.push({ path: `/aptitude/topics/${t.slug}`, changefreq: 'weekly', priority: '0.7' });
@@ -45,6 +47,8 @@ export default async function handler(req, res) {
     (recruitments?.recruitments || []).forEach((r) => {
       if (r.slug) urls.push({ path: `/recruitments/${r.slug}`, changefreq: 'weekly', priority: '0.6', lastmod: r.updatedAt || r.createdAt });
     });
+    // Only members who said search engines may list their portfolio.
+    (open?.portfolios || []).forEach((p) => urls.push({ path: `/p/${encodeURIComponent(p.username)}`, changefreq: 'monthly', priority: '0.5', lastmod: p.updatedAt }));
   }
 
   const body = urls.map((u) => {

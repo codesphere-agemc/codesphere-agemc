@@ -131,6 +131,7 @@ app.use('/api/launch', require('./routes/launchRoutes')); // New Year launch (/2
 app.use('/api/hunt', require('./routes/huntRoutes')); // The Lost Commit treasure hunt (/hunt)
 app.use('/api/changelog', require('./routes/changelogRoutes')); // Everyone's 2026 as release notes (/2026)
 app.use('/api/capsule', require('./routes/capsuleRoutes')); // Time capsule and wish lanterns (/capsule)
+app.use('/api/portfolio', require('./routes/portfolioRoutes')); // public pages at /p/<username>
 app.use('/api/birthday', require('./routes/birthdayRoutes')); // triple XP, gifts and wishes on a member's birthday
 app.use('/api/snow', require('./routes/snowRoutes')); // Snow builds on the boxes of a page
 app.use('/api/aptitude-challenges', require('./routes/friendChallengeRoutes')); // five aptitude questions against a friend
