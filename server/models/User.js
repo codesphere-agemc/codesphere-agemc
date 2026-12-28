@@ -100,7 +100,8 @@ const userSchema = new mongoose.Schema(
       default: '',
     },
 
-    // YYYY-MM-DD. Shown only to the member and admins (utils/memberDetails.js).
+    // YYYY-MM-DD. The full date is for the member and admins (utils/memberDetails.js);
+    // others see the day and month (publicBirthday in utils/birthday.js).
     dateOfBirth: {
       type: String,
       trim: true,
@@ -108,7 +109,7 @@ const userSchema = new mongoose.Schema(
     },
     // The member has used their one correction of it.
     birthDateFixed: { type: Boolean, default: false },
-    // Not shown to the club on their birthday.
+    // The club doesn't see their birthday, on the day or before.
     birthdayHidden: { type: Boolean, default: false },
 
     degree: {

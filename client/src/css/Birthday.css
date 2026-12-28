@@ -108,6 +108,7 @@ body:has(.bday-bunting) .dashboard-page-heading { padding-top: 16px; }
 /* Birthdays today */
 .bday-today { margin-bottom: 22px; padding: 20px 22px; border: 1px solid var(--user-border, #e8edf2); border-radius: 18px; background: #fff; color: var(--navy); }
 .bday-today h2 { margin: 0 0 14px; font-size: 1.15rem; font-weight: 800; }
+.bday-today ul + h2 { margin-top: 24px; }
 .bday-today li + li { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--user-border, #e8edf2); }
 .bday-person p { margin: 2px 0 0; color: var(--text-muted); font-size: .9rem; }
 .bday-person .bday-button { flex: none; }

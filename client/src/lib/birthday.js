@@ -10,6 +10,9 @@ export function isBirthday(dateOfBirth, today) {
   return born === today.slice(5) || (born === '02-29' && today.endsWith('-02-28') && !isLeap(Number(today.slice(0, 4))));
 }
 
+/** '03-10' or '2027-03-10' as '10 March'. */
+export const dayAndMonth = (date) => new Date(`2000-${date.slice(-5)}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
 // No party during a timed test, or while someone is being checked in.
 export const isBusyPage = (pathname) => /^\/(aptitude\/exam|check-in)\/|\/check-in$/.test(pathname);
 

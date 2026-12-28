@@ -7,6 +7,7 @@ import BadgeStrip from '../components/BadgeStrip';
 import EventCertificates from '../components/EventCertificates';
 import CodingStats from '../components/CodingStats';
 import ProfileAvatar from '../components/ProfileAvatar';
+import { dayAndMonth } from '../lib/birthday';
 import { photoUrlOf } from '../lib/avatar';
 import ProjectCard from '../components/ProjectCard';
 import '../css/Profile.css';
@@ -341,6 +342,13 @@ export default function MemberProfile({
                   )}
 
                   <BadgeStrip username={member.username} />
+
+                  {member.birthday && (
+                    <div className="student-identity-footer">
+                      <span><i className="bi bi-cake2" aria-hidden="true" /> Birthday</span>
+                      <strong>{dayAndMonth(member.birthday)}</strong>
+                    </div>
+                  )}
 
                   {joinedDate && (
                     <div className="student-identity-footer">

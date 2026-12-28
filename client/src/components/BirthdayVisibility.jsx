@@ -3,7 +3,7 @@ import { apiRequest } from '../lib/api';
 import { useNotice } from '../context/NoticeContext';
 import '../css/Birthday.css';
 
-// Profile, under the date of birth: whether the club sees whose birthday it is.
+// Profile, under the date of birth: whether the club sees their birthday.
 export default function BirthdayVisibility() {
   const { showNotice } = useNotice();
   const [shown, setShown] = useState(null);
@@ -33,8 +33,8 @@ export default function BirthdayVisibility() {
     <label className="email-preference-row bday-shown">
       <span className="email-preference-icon" aria-hidden="true"><i className="bi bi-cake2" /></span>
       <span className="email-preference-copy">
-        <strong>Let the club wish me on my birthday</strong>
-        <small>Members see your name and photo that day, never your age. Turn this off and nobody sees it’s your birthday; your gifts and triple XP stay.</small>
+        <strong>Show my birthday to the club</strong>
+        <small>Members see the day and month on your profile and can wish you, but never the year or your age. Turn this off and nobody sees it; your gifts and triple XP stay.</small>
       </span>
       <span className="email-preference-switch">
         <input type="checkbox" checked={Boolean(shown)} onChange={toggle} disabled={shown === null || saving} />

@@ -9,6 +9,7 @@ const { protect, adminOnly, STAFF_ROLES } = require('../middleware/authMiddlewar
 const { notify } = require('../utils/notify');
 const { createLimiter } = require('../utils/rateLimit');
 const { DATE_MESSAGE, changeProblem, isBirthDate, needsDetails } = require('../utils/memberDetails');
+const { publicBirthday } = require('../utils/birthday');
 const { deleteImages } = require('../utils/forumMedia');
 const { saveProfileImage, removeProfileImage } = require('../utils/profileImages');
 const handleProfileUpload = require('../middleware/profileUpload');
@@ -816,7 +817,7 @@ router.get('/profile/:username', protect, async (req, res) => {
 
     const member = await User.findOne(filter)
       .select(
-      'name username collegeName degree department yearOfStudy graduationYear profileImage bio github linkedin portfolio skills skillDetails codingProfiles achievements createdAt'
+      'name username collegeName degree department yearOfStudy graduationYear profileImage bio github linkedin portfolio skills skillDetails codingProfiles achievements createdAt dateOfBirth birthdayHidden'
       )
       .lean();
 
@@ -826,6 +827,11 @@ router.get('/profile/:username', protect, async (req, res) => {
         message: 'Member profile not found.',
       });
     }
+
+    // Day and month only: the year never leaves the server.
+    member.birthday = publicBirthday(member);
+    delete member.dateOfBirth;
+    delete member.birthdayHidden;
 
     const showcaseProjects = await ShowcaseProject.find({
       $or: [
