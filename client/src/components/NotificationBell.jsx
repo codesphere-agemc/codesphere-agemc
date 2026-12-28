@@ -26,6 +26,7 @@ const TYPE_ICONS = {
   'time-capsule': 'bi-envelope-open',
   'bug-daily': 'bi-bug',
   'hunt-clue': 'bi-braces',
+  birthday: 'bi-cake2',
   certificate: 'bi-patch-check',
   'event-feedback': 'bi-chat-heart',
   interview: 'bi-chat-square-quote',
