@@ -8,7 +8,7 @@ import '../css/PushPrompt.css';
 const KEY = 'codesphere_push_asked';
 const ASK_AGAIN_MS = 14 * 24 * 60 * 60 * 1000;
 // Not over tests, editors, check-in or the New Year pages.
-const SKIP = /^\/(2026|2027|hunt|capsule|certificate|check-in|feedback|playground|aptitude\/(exam|practice|daily)|reverse-coding\/|login|register|admin\/)|\/(new|edit)$/;
+const SKIP = /^\/(p\/|2026|2027|hunt|capsule|certificate|check-in|feedback|playground|aptitude\/(exam|practice|daily)|reverse-coding\/|login|register|admin\/)|\/(new|edit)$/;
 const isPhone = () => /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 const askedAt = () => {

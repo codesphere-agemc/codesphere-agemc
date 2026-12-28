@@ -16,7 +16,7 @@ export function cleanPageUrl(href) {
     url.pathname = `/${area}/[member]`;
   } else {
     // Database ids: count every test attempt, draft… as one page.
-    url.pathname = url.pathname.replace(/\/[0-9a-f]{24}(?=\/|$)/gi, '/[id]').replace(/^\/certificate\/.+/, '/certificate/[code]').replace(/^\/aptitude\/challenge\/.+/, '/aptitude/challenge/[code]');
+    url.pathname = url.pathname.replace(/\/[0-9a-f]{24}(?=\/|$)/gi, '/[id]').replace(/^\/p\/.+/, '/p/[member]').replace(/^\/certificate\/.+/, '/certificate/[code]').replace(/^\/aptitude\/challenge\/.+/, '/aptitude/challenge/[code]');
   }
   // Searches and filters stay private; campaign tags (utm_source…) are kept.
   for (const key of [...url.searchParams.keys()]) {

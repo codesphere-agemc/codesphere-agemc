@@ -10,6 +10,7 @@ const { ForumThread } = require('../models/Forum');
 const StudyGuide = require('../models/StudyGuide');
 const eventCertificates = require('../utils/eventCertificates');
 const hunt = require('../utils/hunt');
+const portfolio = require('../utils/portfolio');
 
 const router = express.Router();
 
@@ -130,6 +131,18 @@ const metaForPath = async (rawPath) => {
           member.bio ||
           `${memberName} on ${SITE_NAME}${member.collegeName ? `, ${member.collegeName}` : ''}.`,
         image: member.profileImage?.url,
+      });
+    }
+  }
+
+  if (section === 'p' && slug) {
+    // One that is off gets the site's own preview, like a page that isn't there.
+    const page = await portfolio.read(slug);
+    if (!page.status) {
+      return buildMeta(path, {
+        title: page.name,
+        description: page.bio || `${page.name}'s portfolio${page.college ? `, ${page.college}` : ''}.`,
+        image: page.photo,
       });
     }
   }

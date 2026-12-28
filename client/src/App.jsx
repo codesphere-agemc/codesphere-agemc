@@ -89,6 +89,7 @@ const CheckIn = lazyPage(() => import('./pages/CheckIn'));
 const CheckInScreen = lazyPage(() => import('./pages/CheckInScreen'));
 const CodingClub = lazyPage(() => import('./pages/CodingClub'));
 const Contact = lazyPage(() => import('./pages/Contact'));
+const Portfolio = lazyPage(() => import('./pages/Portfolio'));
 const EventCertificate = lazyPage(() => import('./pages/EventCertificate'));
 const EventDetails = lazyPage(() => import('./pages/EventDetails'));
 const EventFeedback = lazyPage(() => import('./pages/EventFeedback'));
@@ -340,6 +341,8 @@ function AppRoutes() {
       <Route path="/2026" element={<Changelog2026 />} />
       <Route path="/capsule" element={<Capsule />} />
       <Route path="/hunt" element={<Hunt />} />
+      {/* A member's public portfolio: open to anyone once they turn it on. */}
+      <Route path="/p/:username" element={<Portfolio />} />
       <Route path="/certificate/:code" element={<AnyCertificate />} />
       <Route path="/results" element={<ProtectedRoute anyRole><Results /></ProtectedRoute>} />
       <Route path="/results/:slug" element={<ProtectedRoute anyRole><ResultDetail /></ProtectedRoute>} />
@@ -444,7 +447,7 @@ const MobileApp = isApp() ? lazy(() => import('./mobile/MobileApp')) : null;
 
 // Snow and music on every page, except the New Year ones, which have a night sky
 // of their own, and check-in and feedback, where people are in a hurry.
-const PLAIN_PAGE = /^\/(2026|2027|hunt|capsule|certificate\/.+|check-in\/.+|feedback\/.+|admin\/events\/.+\/check-in)$/;
+const PLAIN_PAGE = /^\/(2026|2027|hunt|capsule|p\/.+|certificate\/.+|check-in\/.+|feedback\/.+|admin\/events\/.+\/check-in)$/;
 function SeasonalLayers() {
   const { pathname } = useLocation();
   if (PLAIN_PAGE.test(pathname)) return null;

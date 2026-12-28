@@ -4,6 +4,7 @@ import BadgeStrip from './BadgeStrip';
 import ProfileAvatar from './ProfileAvatar';
 import BadgeLeaderboard from './BadgeLeaderboard';
 import ProfilePhotoModal from './ProfilePhotoModal';
+import { portfolioPath } from '../lib/portfolio';
 
 export default function DashboardProfileSidebar({
   user,
@@ -136,6 +137,9 @@ export default function DashboardProfileSidebar({
               className="student-identity-public-link"
             >
               <i className="bi bi-eye" aria-hidden="true" /> Profile View As
+            </Link>
+            <Link to={portfolioPath(username)} className="student-identity-public-link">
+              <i className="bi bi-person-vcard" aria-hidden="true" /> Public portfolio
             </Link>
           </div>
         )}

@@ -1,6 +1,6 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
@@ -8,6 +8,7 @@ import Navbar from '../components/Navbar';
 import DashboardProfileSidebar from '../components/DashboardProfileSidebar';
 import BadgeLeaderboard from '../components/BadgeLeaderboard';
 import EmailPreferences from '../components/EmailPreferences';
+import PortfolioSettings from '../components/PortfolioSettings';
 import ProjectCard from '../components/ProjectCard';
 import MyProjectsSection from '../components/MyProjectsSection';
 import '../css/Profile.css';
@@ -1377,7 +1378,9 @@ export default function Profile({
   const [loading, setLoading] = useState(!preview);
   const [skillSearch, setSkillSearch] = useState('');
   const [skillLevel, setSkillLevel] = useState('Intermediate');
-  const [openSection, setOpenSection] = useState('');
+  // /user/me?open=portfolio, from the portfolio page, opens those settings.
+  const wantsPortfolio = new URLSearchParams(useLocation().search).get('open') === 'portfolio';
+  const [openSection, setOpenSection] = useState(wantsPortfolio ? 'portfolio' : '');
 
   const [passwordForm, setPasswordForm] = useState({
     current: '',
@@ -2217,6 +2220,12 @@ export default function Profile({
 
                   {!preview && currentUser?.role !== 'admin' && (
                     <div className="profile-settings-grid">
+                      <PortfolioSettings
+                        open={openSection === 'portfolio'}
+                        onToggle={() => toggleSection('portfolio')}
+                        focus={wantsPortfolio}
+                      />
+
                       <EmailPreferences
                         email={currentUser?.email || ''}
                         open={openSection === 'email'}

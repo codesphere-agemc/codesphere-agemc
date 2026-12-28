@@ -2641,6 +2641,10 @@
   border-top: 1px solid #e6edf5;
 }
 
+.student-identity-public-link + .student-identity-public-link {
+  margin-top: 8px;
+}
+
 .student-identity-public-link {
   display: flex;
   align-items: center;
