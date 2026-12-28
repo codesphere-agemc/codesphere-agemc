@@ -252,9 +252,9 @@
 }
 
 .team-member-role {
-  margin: 0.4rem 0 0;
-  color: var(--text-muted);
-  font-size: 0.94rem;
+  margin: 0 0 12px;
+  color: #647589;
+  font-size: 12px;
   line-height: 1.6;
 }
 

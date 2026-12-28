@@ -1,14 +1,15 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SafeText from '../components/SafeText';
 import { apiRequest } from '../lib/api';
 import { formatDate } from '../lib/time';
+import { lazyPage } from '../lib/lazyPage';
 import '../css/Materials.css';
 
 // The 251-link library is loaded only when its tab is opened.
-const ResourceLibrary = lazy(() => import('../components/ResourceLibrary'));
+const ResourceLibrary = lazyPage(() => import('../components/ResourceLibrary'));
 
 const KIND_ICONS = { docs: 'bi-book', video: 'bi-play-btn', article: 'bi-file-text', practice: 'bi-controller', course: 'bi-mortarboard' };
 

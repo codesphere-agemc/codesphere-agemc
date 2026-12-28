@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -12,9 +12,10 @@ import ShareButton from '../components/ShareButton';
 import { GuidedActivity } from '../components/GuidedBuilders';
 import ChallengeCard from '../components/ChallengeCard';
 import { CHALLENGE_TYPES, CHALLENGE_DIFFICULTIES, MY_STATUS } from '../lib/buildChallenges';
+import { lazyPage } from '../lib/lazyPage';
 import '../css/Projects.css';
 
-const Teammates = lazy(() => import('../components/Teammates'));
+const Teammates = lazyPage(() => import('../components/Teammates'));
 const GUIDED_PAGE = 24;
 
 function GuidedCard({ g }) {

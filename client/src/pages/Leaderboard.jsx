@@ -7,6 +7,7 @@ import { loadBadgeCatalog } from '../lib/badges';
 import OpenSourceContributors from '../components/OpenSourceContributors';
 import SeasonBoard, { SeasonBanner } from '../components/SeasonBoard';
 import ProfileAvatar from '../components/ProfileAvatar';
+import '../css/MemberLink.css';
 import '../css/Leaderboard.css';
 
 const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year'];

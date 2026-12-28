@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import DOMPurify from 'dompurify';
 import Navbar from '../components/Navbar';
@@ -12,10 +12,11 @@ import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
 import { isPast, PHASES } from '../lib/hackathons';
+import { lazyPage } from '../lib/lazyPage';
 import '../css/Hackathons.css';
 import { isAdminUser } from '../lib/roles';
 
-const Teammates = lazy(() => import('../components/Teammates'));
+const Teammates = lazyPage(() => import('../components/Teammates'));
 
 const fmt = (d) => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 const hasHtml = (text = '') => /<\/?[a-z][\s\S]*>/i.test(text);

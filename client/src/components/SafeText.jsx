@@ -1,3 +1,5 @@
+import '../css/SafeText.css';
+
 // Renders user-written text with a small, safe formatting subset:
 //   ```code blocks```, `inline code`, **bold**, http(s) links and
 //   @[Name](userId) mentions.

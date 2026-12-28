@@ -1,5 +1,5 @@
 
-import { lazy, Suspense, useState, useEffect, useRef } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -9,13 +9,14 @@ import NotificationBell from './NotificationBell';
 import ThemeToggle from './ThemeToggle';
 import { FairyLights } from './Festive';
 import ProfileAvatar from './ProfileAvatar';
+import { lazyPage } from '../lib/lazyPage';
 import '../css/Navbar.css';
 import { isStaffAdmin } from '../lib/roles';
 import { APP_COMING_SOON } from '../lib/appStatus';
 import { APP_SECURITY_EVENT, isApp } from '../lib/platform';
 
 // Loaded the first time someone searches.
-const SearchDialog = lazy(() => import('./SearchDialog'));
+const SearchDialog = lazyPage(() => import('./SearchDialog'));
 
 // Top-level links and grouped sections (Learn / Discover / Community).
 const navItems = [
