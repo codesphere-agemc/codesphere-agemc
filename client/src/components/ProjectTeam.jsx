@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
@@ -141,6 +142,7 @@ export default function ProjectTeam({ project, onChange }) {
             ))}
           </ul>
           {project.canEdit && <InviteBox projectId={project.id} onDone={onChange} />}
+          {project.canEdit && <p className="ph-muted">Don&rsquo;t know who to invite? <Link to="/projects?tab=teammates">Post that you need someone</Link>.</p>}
         </section>
       )}
 

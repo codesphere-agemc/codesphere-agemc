@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import DOMPurify from 'dompurify';
 import Navbar from '../components/Navbar';
@@ -14,6 +14,8 @@ import { apiRequest } from '../lib/api';
 import { isPast, PHASES } from '../lib/hackathons';
 import '../css/Hackathons.css';
 import { isAdminUser } from '../lib/roles';
+
+const Teammates = lazy(() => import('../components/Teammates'));
 
 const fmt = (d) => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 const hasHtml = (text = '') => /<\/?[a-z][\s\S]*>/i.test(text);
@@ -305,6 +307,13 @@ export default function HackathonDetail() {
                   <section className="hk-block">
                     <h2>Rules</h2>
                     <div className="hk-prose"><SafeText text={h.rules} /></div>
+                  </section>
+                )}
+
+                {h.canRegister && h.teamMax > 1 && (
+                  <section className="hk-block">
+                    <h2>Find a teammate</h2>
+                    <Suspense fallback={null}><Teammates key={data.team?.id || 'none'} slug={slug} onChange={reload} /></Suspense>
                   </section>
                 )}
               </div>

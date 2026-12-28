@@ -1,0 +1,29 @@
+/* Find a teammate (components/Teammates.jsx), on hackathon pages and in Project Hub. */
+.tm { display: grid; gap: 14px; color: #10243a; }
+.tm-soft { margin: 0; color: #5b7083; font-size: .92rem; line-height: 1.5; }
+.tm-error { margin: 0; padding: 9px 12px; border-radius: 10px; background: #fef1f1; color: #a11b1b; font-size: .9rem; }
+.tm-ok { margin: 0; padding: 9px 12px; border-radius: 10px; background: #e9f8ef; color: #16794a; font-size: .9rem; }
+.tm-form { display: grid; gap: 10px; padding: 14px; border: 1px solid #dde6ef; border-radius: 14px; background: #f7fafd; }
+.tm-form label { display: grid; gap: 5px; font-size: .88rem; font-weight: 700; }
+.tm-form textarea, .tm-form select { width: 100%; padding: 9px 11px; border: 1px solid #cfd9e3; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-weight: 400; }
+.tm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 15px; border: 1px solid #cfd9e3; border-radius: 10px; background: #fff; color: #10243a; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.tm-btn:hover:not(:disabled) { border-color: #10243a; }
+.tm-btn:disabled { opacity: .5; cursor: not-allowed; }
+.tm-btn.is-main { border-color: #10243a; background: #10243a; color: #fff; }
+.tm-btn.is-quiet { border-color: transparent; background: none; color: #a11b1b; }
+.tm :is(button, a, textarea, select):focus-visible { outline: 3px solid #2875a8; outline-offset: 2px; }
+.tm-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tm-post { display: grid; gap: 10px; padding: 16px; border: 1px solid #dde6ef; border-radius: 16px; background: #fff; }
+.tm-post.is-mine { border-color: #2875a8; }
+.tm-post h3 { margin: 0; font-size: 1.02rem; font-weight: 800; overflow-wrap: anywhere; }
+.tm-post > p { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.tm-who { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: .9rem; }
+.tm-who > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.tm-who small { display: block; color: #5b7083; font-size: .84rem; }
+.tm-avatar { display: grid; flex: none; width: 36px; height: 36px; place-items: center; overflow: hidden; border-radius: 50%; background: #10243a; color: #fff; font-size: .8rem; font-weight: 800; }
+.tm-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.tm-replies { display: grid; gap: 10px; margin: 0; padding: 12px 0 0; border-top: 1px solid #dde6ef; list-style: none; }
+.tm-replies li { display: grid; gap: 8px; }
+.tm-replies p { margin: 0; overflow-wrap: anywhere; }
+.tm-hub { max-width: 820px; margin-top: 18px; }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -14,6 +14,7 @@ import ChallengeCard from '../components/ChallengeCard';
 import { CHALLENGE_TYPES, CHALLENGE_DIFFICULTIES, MY_STATUS } from '../lib/buildChallenges';
 import '../css/Projects.css';
 
+const Teammates = lazy(() => import('../components/Teammates'));
 const GUIDED_PAGE = 24;
 
 function GuidedCard({ g }) {
@@ -130,6 +131,7 @@ export default function ProjectHub() {
     { id: 'showcase', label: 'Showcase', icon: 'bi-grid-3x3-gap' },
     { id: 'guided', label: 'Guided projects', icon: 'bi-signpost-split' },
     { id: 'challenges', label: 'Challenges', icon: 'bi-lightning-charge' },
+    { id: 'teammates', label: 'Find a teammate', icon: 'bi-people' },
     ...(user ? [{ id: 'mine', label: 'My projects', icon: 'bi-person-workspace' }] : []),
   ];
 
@@ -175,7 +177,7 @@ export default function ProjectHub() {
                 </button>
               ))}
             </div>
-            {tab !== 'mine' && (
+            {tab !== 'mine' && tab !== 'teammates' && (
               <div className="ph-filters">
                 {(tab === 'showcase' || tab === 'guided' || tab === 'challenges') && (
                   <form role="search" onSubmit={(e) => { e.preventDefault(); update({ q: search.trim() }); }} className="ph-search">
@@ -293,6 +295,8 @@ export default function ProjectHub() {
                   )}
             </section>
           )}
+
+          {tab === 'teammates' && <section className="tm-hub" aria-label="Find a teammate"><Suspense fallback={null}><Teammates /></Suspense></section>}
 
           {tab === 'mine' && user && (
             !mine ? <div className="ph-card ph-skeleton" /> : (
