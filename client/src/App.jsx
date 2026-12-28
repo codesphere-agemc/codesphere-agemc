@@ -60,6 +60,7 @@ const AdminNews = lazyPage(() => import('./pages/AdminNews'));
 const AdminNewYear = lazyPage(() => import('./pages/AdminNewYear'));
 const AdminProjects = lazyPage(() => import('./pages/AdminProjects'));
 const AdminRecruitments = lazyPage(() => import('./pages/AdminRecruitments'));
+const AdminResultCertificates = lazyPage(() => import('./pages/AdminResultCertificates'));
 const AdminResults = lazyPage(() => import('./pages/AdminResults'));
 const AdminReverse = lazyPage(() => import('./pages/AdminReverse'));
 const AdminReview = lazyPage(() => import('./pages/AdminReview'));
@@ -341,6 +342,7 @@ function AppRoutes() {
       <Route path="/admin/aptitude" element={<ProtectedRoute staff="aptitude-editor"><AdminToolLayout><AdminAptitude /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/results" element={<ProtectedRoute staff="hackathon-organizer"><AdminToolLayout><AdminResults /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/results/new" element={<ProtectedRoute staff="hackathon-organizer"><AdminToolLayout><ResultEditor /></AdminToolLayout></ProtectedRoute>} />
+      <Route path="/admin/results/:id/certificates" element={<ProtectedRoute staff="hackathon-organizer"><AdminToolLayout><AdminResultCertificates /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/results/:id/edit" element={<ProtectedRoute staff="hackathon-organizer"><AdminToolLayout><ResultEditor /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/projects" element={<ProtectedRoute staff="project-reviewer"><AdminToolLayout><AdminProjects /></AdminToolLayout></ProtectedRoute>} />
       

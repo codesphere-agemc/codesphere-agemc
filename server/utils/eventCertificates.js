@@ -1,11 +1,11 @@
-// Certificates for people who attended an event. An admin issues them after
-// checking the attendance list; anyone with the code can check one.
+// Certificates for people who attended an event or took part in a competition.
+// An admin issues them after checking the list; anyone with the code can check one.
 const crypto = require('crypto');
-const Attendance = require('../models/Attendance');
-const Event = require('../models/Event');
 const EventCertificate = require('../models/EventCertificate');
 const User = require('../models/User');
+const designs = require('./certificateDesign');
 const { notify } = require('./notify');
+const programs = require('./certificatePrograms');
 
 const LETTERS = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const CODE = /^EV-[2-9A-HJ-NP-Z]{5}-[2-9A-HJ-NP-Z]{5}$/;
@@ -17,7 +17,7 @@ function newCode() {
 }
 
 const publicCertificate = (c) => ({
-  code: c.code, name: c.name, title: c.title, category: c.category, date: c.date, endDate: c.endDate, hostName: c.hostName, issuedAt: c.createdAt,
+  code: c.code, source: c.source || 'event', name: c.name, award: c.award || '', team: c.team || '', title: c.title, category: c.category, date: c.date, endDate: c.endDate, hostName: c.hostName, issuedAt: c.createdAt,
 });
 
 const findByCode = (code) => {
@@ -26,16 +26,19 @@ const findByCode = (code) => {
 };
 
 /** For anyone with the link. A withdrawn one says so, and nothing else. */
-async function read(code) {
+async function read(code, viewer) {
   const found = await findByCode(code);
   if (!found) return NOT_FOUND;
   if (found.withdrawnAt) return { status: 410, message: 'This certificate was withdrawn by CodeSphere and is no longer valid.' };
-  return publicCertificate(found);
+  const design = await designs.read(found.event);
+  return { ...publicCertificate(found), title: design?.title || found.title, design, mine: Boolean(viewer) && String(viewer._id) === String(found.user) };
 }
 
-const listOf = async (userId) => ({
-  certificates: (await EventCertificate.find({ user: userId, withdrawnAt: null }).sort({ date: -1 }).lean()).map(publicCertificate),
-});
+async function listOf(userId) {
+  const rows = await EventCertificate.find({ user: userId, withdrawnAt: null }).sort({ date: -1 }).lean();
+  const titles = await designs.titles(rows.map((c) => c.event));
+  return { certificates: rows.map((c) => ({ ...publicCertificate(c), title: titles.get(String(c.event)) || c.title })) };
+}
 
 async function listByUsername(username) {
   const user = await User.findOne({ username: String(username).toLowerCase() }).select('_id').lean();
@@ -43,69 +46,99 @@ async function listByUsername(username) {
 }
 
 // ---------- admin ----------
+// source is 'event' or 'result'; id is that event or results board.
 
-async function attendeesOf(eventId) {
-  const ids = await Attendance.distinct('user', { event: eventId, status: 'present' });
-  return User.find({ _id: { $in: ids } }).select('name').lean();
-}
+const isWinner = (person) => Boolean(person.award) && person.award !== programs.PARTICIPANT;
 
-/** What an admin sees: how many can be issued, and every one issued so far. */
-async function adminList(eventId) {
-  const event = await Event.findById(eventId).select('title date endDate status').lean();
-  if (!event) return { status: 404, message: 'Event not found.' };
-  const [attendees, issued] = await Promise.all([
-    attendeesOf(eventId),
-    EventCertificate.find({ event: eventId }).sort({ name: 1 }).lean(),
-  ]);
-  const here = new Set(attendees.map((u) => String(u._id)));
+async function listFor(program) {
+  const { people } = program;
+  const [issued, design] = await Promise.all([EventCertificate.find({ event: program.id }).sort({ name: 1 }).lean(), designs.read(program.id)]);
+  const now = new Map(people.map((p) => [p.user, p]));
   const have = new Set(issued.map((c) => String(c.user)));
+  const waiting = people.filter((p) => !have.has(p.user));
+  const [first] = people;
   return {
-    event: { id: String(event._id), title: event.title, date: event.date, endDate: event.endDate },
-    over: event.status === 'published' && new Date(event.endDate || event.date).getTime() <= Date.now(),
-    attended: here.size,
-    waiting: attendees.filter((u) => !have.has(String(u._id))).length,
-    certificates: issued.map((c) => ({ code: c.code, name: c.name, issuedAt: c.createdAt, withdrawn: Boolean(c.withdrawnAt), attended: here.has(String(c.user)) })),
+    event: { id: program.id, title: program.title, category: program.category, date: program.date, endDate: program.endDate, hostName: program.hostName },
+    source: program.source,
+    over: program.over,
+    attended: people.length,
+    waiting: waiting.length,
+    waitingWinners: waiting.filter(isWinner).length,
+    unlinked: program.unlinked,
+    example: { name: first?.name || 'Your Name', award: first?.award || '', team: first?.team || '' },
+    design,
+    previousDesign: design ? null : await designs.previous(program.id),
+    certificates: issued.map((c) => {
+      const person = now.get(String(c.user));
+      return {
+        code: c.code,
+        name: c.name,
+        award: c.award || '',
+        team: c.team || '',
+        issuedAt: c.createdAt,
+        withdrawn: Boolean(c.withdrawnAt),
+        attended: Boolean(person),
+        // Set when the results changed after this was issued.
+        awardNow: person && person.award !== (c.award || '') ? person.award : null,
+      };
+    }),
   };
 }
 
-/** One for everyone marked present who has none yet. Safe to press twice. */
-async function issue(eventId, adminId) {
-  const event = await Event.findById(eventId).select('title category date endDate status origin hostName').lean();
-  if (!event) return { status: 404, message: 'Event not found.' };
-  if (event.status !== 'published' || new Date(event.endDate || event.date).getTime() > Date.now()) return { status: 409, message: 'Certificates can be issued once the event is over.' };
+/** What an admin sees: how many can be issued, and every one issued so far. */
+async function adminList(source, id) {
+  const program = await programs.load(source, id);
+  return program.status ? program : listFor(program);
+}
 
-  const have = new Set((await EventCertificate.distinct('user', { event: eventId })).map(String));
-  const people = (await attendeesOf(eventId)).filter((u) => !have.has(String(u._id)));
-  const made = await Promise.all(people.map((user) => EventCertificate.create({
+/** One for everyone who has none yet, or only for the winners. Safe to press twice. */
+async function issue(source, id, adminId, { winnersOnly } = {}) {
+  const program = await programs.load(source, id);
+  if (program.status) return program;
+  if (!program.over) return { status: 409, message: program.notYet };
+
+  const have = new Set((await EventCertificate.distinct('user', { event: program.id })).map(String));
+  const people = program.people.filter((p) => !have.has(p.user) && (winnersOnly !== true || isWinner(p)));
+  const made = await Promise.all(people.map((p) => EventCertificate.create({
     code: newCode(),
-    event: event._id,
-    user: user._id,
-    name: String(user.name || '').trim().slice(0, 100) || 'CodeSphere member',
-    title: event.title,
-    category: event.category,
-    date: event.date,
-    endDate: event.endDate,
-    hostName: event.origin === 'community' ? event.hostName : '',
+    source,
+    event: program.id,
+    user: p.user,
+    name: String(p.name || '').trim().slice(0, 100) || 'CodeSphere member',
+    award: p.award,
+    team: p.team,
+    title: program.title,
+    category: program.category,
+    date: program.date,
+    endDate: program.endDate,
+    hostName: program.hostName,
     issuedBy: adminId,
   }).catch((error) => (error.code === 11000 ? null : Promise.reject(error))))); // two admins at once
   const issued = made.filter(Boolean);
   await Promise.all(issued.map((c) => notify(c.user, {
     type: 'certificate',
     title: 'Your certificate is ready',
-    body: `Thank you for coming to ${event.title}. Download it or share the link.`,
+    body: `${isWinner(c) ? `${c.award}, ${c.title}.` : `Thank you for ${source === 'event' ? 'coming to' : 'taking part in'} ${c.title}.`} Download it or share the link.`,
     link: `/certificate/${c.code}`,
   })));
-  return { issued: issued.length, ...(await adminList(eventId)) };
+  return { issued: issued.length, ...(await listFor(program)) };
 }
 
-/** Corrects the name, withdraws a certificate, or gives it back. */
-async function change(code, { name, withdrawn }, adminId) {
+const oneLine = (value) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : null);
+
+/** Corrects the name or the award, withdraws a certificate, or gives it back. */
+async function change(source, code, { name, award, withdrawn }, adminId) {
   const found = await findByCode(code);
-  if (!found) return NOT_FOUND;
+  if (!found || found.source !== source) return NOT_FOUND;
   if (name !== undefined) {
-    const clean = typeof name === 'string' ? name.replace(/\s+/g, ' ').trim() : '';
+    const clean = oneLine(name);
     if (!clean || clean.length > 100) return { status: 400, message: 'Write a name of up to 100 characters.' };
     found.name = clean;
+  }
+  if (award !== undefined) {
+    const clean = oneLine(award);
+    if (clean === null || clean.length > 80) return { status: 400, message: 'Write an award of up to 80 characters.' };
+    found.award = clean || (source === 'result' ? programs.PARTICIPANT : '');
   }
   if (withdrawn !== undefined) {
     if (typeof withdrawn !== 'boolean') return { status: 400, message: 'Send withdrawn as true or false.' };
@@ -113,7 +146,15 @@ async function change(code, { name, withdrawn }, adminId) {
   }
   found.changedBy = adminId;
   await found.save();
-  return adminList(found.event).then((list) => (list.status ? { ok: true } : list));
+  const list = await adminList(source, found.event);
+  return list.status ? { ok: true } : list; // the event itself may be gone
 }
 
-module.exports = { adminList, change, issue, listByUsername, listOf, read };
+async function saveDesign(source, id, body, adminId) {
+  const program = await programs.load(source, id);
+  if (program.status) return program;
+  const { error } = await designs.save(program.id, body, adminId);
+  return error ? { status: 400, message: error } : listFor(program);
+}
+
+module.exports = { adminList, change, issue, listByUsername, listOf, read, saveDesign };

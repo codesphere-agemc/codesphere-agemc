@@ -1,0 +1,24 @@
+/* Sharing a certificate (components/CertificateShare.jsx). It takes its colours
+   from the page, dark for the hunt's certificate and light for the others. */
+.cs-share { display: grid; justify-items: start; gap: 14px; min-width: 0; }
+.cs-share h2 { margin: 0; color: inherit; font-size: 1.35rem; font-weight: 800; }
+.cs-share ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cs-share :is(li a, li button, .cs-profile) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cs-share :is(li a, li button):hover { border-color: currentColor; }
+.cs-share .cs-profile { border-color: #0a66c2; background: #0a66c2; color: #fff; font-weight: 700; }
+.cs-share .cs-profile:hover { background: #084f97; }
+.cs-share :is(a, button):focus-visible { outline: 3px solid #4d9fd6; outline-offset: 2px; }
+.cs-share p { min-height: 1.5em; margin: 0; }

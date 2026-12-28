@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import CertificateShare from '../components/CertificateShare';
 import CertificateSheet from '../components/CertificateSheet';
 import Medal3D from '../components/Medal3D';
 import { apiRequest } from '../lib/api';
-import { certificateDate, certificatePath, nth } from '../lib/certificate';
+import { certificateDate, certificateFile, certificatePath, nth } from '../lib/certificate';
 import { MEDALS } from '../lib/medal';
 import { useSeo } from '../lib/seo';
-import { shareLink } from '../lib/share';
 import '../css/Hunt.css';
 
 // Shows what a certificate looks like: /certificate/sample?place=2
@@ -22,7 +22,6 @@ export default function Certificate() {
   const place = params.get('place');
   const isSample = code === 'sample';
   const [found, setFound] = useState(null); // { code, cert } or { code, error }
-  const [copied, setCopied] = useState('');
   const [example, setExample] = useState(() => sample(place));
   if (isSample && example.place !== sample(place).place) setExample(sample(place));
   useSeo({ title: 'Certificate', path: certificatePath(code), description: 'A First Commit 2027 certificate from CodeSphere.', noindex: true });
@@ -38,10 +37,6 @@ export default function Certificate() {
 
   const current = found?.code === code ? found : null;
   const cert = isSample ? example : current?.cert;
-  const share = async () => {
-    const done = await shareLink({ title: 'First Commit 2027', text: `${cert.name} was the ${nth(cert.place)} to restore CodeSphere’s first commit of 2027.`, path: certificatePath(cert.code) });
-    if (done === 'copied') setCopied('Link copied.');
-  };
 
   return (
     <main className="hu-page">
@@ -69,10 +64,16 @@ export default function Certificate() {
                 </p>
               )}
             </div>
-            <CertificateSheet cert={cert}>
-              {!isSample && <button type="button" className="hu-btn" onClick={share}>Share</button>}
-              {copied && <span role="status">{copied}</span>}
-            </CertificateSheet>
+            <CertificateSheet cert={cert} />
+            {!isSample && (
+              <CertificateShare
+                cert={cert}
+                title="The Lost Commit, First Commit 2027"
+                text={cert.mine ? `I was the ${nth(cert.place)} to restore CodeSphere’s first commit of 2027.` : `${cert.name} was the ${nth(cert.place)} to restore CodeSphere’s first commit of 2027.`}
+                issuedAt={cert.finishedAt}
+                makeFile={certificateFile}
+              />
+            )}
             {MEDALS[cert.place] && <Medal3D key={cert.place} place={cert.place} line={cert.commit} />}
           </>
         )}

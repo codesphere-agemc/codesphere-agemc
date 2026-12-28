@@ -161,10 +161,13 @@ export async function drawCertificate(canvas, cert, scale = 1) {
 /** Text made safe for a file name, in any script. */
 export const fileWord = (text) => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'member';
 
-/** Whatever draw(canvas, scale) draws, as a file ready to print: { file, name }. */
+/**
+ * Whatever draw(canvas, scale) draws, as a file: { file, name }. type is 'pdf' or
+ * 'png', ready to print, or 'post', a smaller picture to share.
+ */
 export async function canvasFile(draw, { type, title, name }) {
   const canvas = document.createElement('canvas');
-  await draw(canvas, PRINT_SCALE);
+  await draw(canvas, type === 'post' ? 1 : PRINT_SCALE);
   const blob = await new Promise((resolve, reject) => {
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not make the file.'))), type === 'pdf' ? 'image/jpeg' : 'image/png', 0.93);
   });

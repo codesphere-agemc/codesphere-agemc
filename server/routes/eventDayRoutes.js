@@ -3,7 +3,7 @@
 // Mounted on /api/events, before eventRoutes.
 const express = require('express');
 const mongoose = require('mongoose');
-const { protect, adminOnly } = require('../middleware/authMiddleware');
+const { protect, adminOnly, optionalAuth } = require('../middleware/authMiddleware');
 const { createLimiter } = require('../utils/rateLimit');
 const checkIn = require('../utils/checkIn');
 const certificates = require('../utils/eventCertificates');
@@ -46,15 +46,16 @@ router.get('/admin/:id/check-in', protect, adminOnly, handle('Could not load che
 // ---------- certificates ----------
 
 // GET /api/events/certificates/EV-7KQ2M-9XWTR: open to anyone who has the code.
-router.get('/certificates/:code', handle('Could not load the certificate.', (req) => certificates.read(req.params.code)));
+router.get('/certificates/:code', optionalAuth, handle('Could not load the certificate.', (req) => certificates.read(req.params.code, req.user)));
 router.get('/certificates/member/:username', protect, handle('Could not load certificates.', (req) => certificates.listByUsername(req.params.username)));
 router.get('/my-certificates', protect, handle('Could not load your certificates.', (req) => certificates.listOf(req.user._id)));
 
-router.get('/admin/:id/certificates', protect, adminOnly, handle('Could not load certificates.', (req) => certificates.adminList(req.params.id)));
-router.post('/admin/:id/certificates', protect, adminOnly, handle('Could not issue the certificates. Try again.', (req) => certificates.issue(req.params.id, req.user._id)));
+router.get('/admin/:id/certificates', protect, adminOnly, handle('Could not load certificates.', (req) => certificates.adminList('event', req.params.id)));
+router.post('/admin/:id/certificates', protect, adminOnly, handle('Could not issue the certificates. Try again.', (req) => certificates.issue('event', req.params.id, req.user._id)));
+router.put('/admin/:id/certificates/design', protect, adminOnly, handle('Could not save the design.', (req) => certificates.saveDesign('event', req.params.id, req.body || {}, req.user._id)));
 
-// PATCH /api/events/admin/certificates/:code { name?, withdrawn? }
-router.patch('/admin/certificates/:code', protect, adminOnly, handle('Could not change the certificate.', (req) => certificates.change(req.params.code, req.body || {}, req.user._id)));
+// PATCH /api/events/admin/certificates/:code { name?, award?, withdrawn? }
+router.patch('/admin/certificates/:code', protect, adminOnly, handle('Could not change the certificate.', (req) => certificates.change('event', req.params.code, req.body || {}, req.user._id)));
 
 // ---------- feedback ----------
 

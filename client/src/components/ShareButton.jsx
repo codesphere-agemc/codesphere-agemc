@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import '../css/ShareAndPush.css';
 import { isApp, siteOrigin } from '../lib/platform';
+import { shareTargets } from '../lib/share';
 
 // Share a page: the phone's share sheet when available, otherwise a small menu
-// with WhatsApp, LinkedIn, X, email and Copy link. With copyText, "Copy" copies
+// with LinkedIn, WhatsApp, X, Threads and more, and Copy link. With copyText, "Copy" copies
 // the whole message and link (for sharing a question rather than a page).
 export default function ShareButton({ title, text = '', path, className = '', copyText = false, label = 'Share' }) {
   const [open, setOpen] = useState(false);
@@ -58,13 +59,7 @@ export default function ShareButton({ title, text = '', path, className = '', co
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const enc = encodeURIComponent;
-  const targets = [
-    { label: 'WhatsApp', icon: 'bi-whatsapp', href: `https://wa.me/?text=${enc(`${message}\n${url}`)}` },
-    { label: 'LinkedIn', icon: 'bi-linkedin', href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
-    { label: 'X', icon: 'bi-twitter-x', href: `https://twitter.com/intent/tweet?text=${enc(message)}&url=${enc(url)}` },
-    { label: 'Email', icon: 'bi-envelope', href: `mailto:?subject=${enc(title)}&body=${enc(`${message}\n\n${url}`)}` },
-  ];
+  const targets = shareTargets({ title, message, url });
 
   return (
     <div className={`share ${className}`} ref={ref}>

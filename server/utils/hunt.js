@@ -198,7 +198,7 @@ function certificateCode(hunt, userId) {
 const hasCertificate = (progress) => Boolean(progress?.place && progress.place <= GOLD_PLACES);
 
 /** What a certificate says. Anyone with its code can check it, also after the hunt. */
-async function certificate(code) {
+async function certificate(code, viewer) {
   const wanted = String(code || '').toUpperCase();
   if (!/^[2-9A-HJ-NP-Z]{5}-[2-9A-HJ-NP-Z]{5}$/.test(wanted)) return { status: 404, message: 'There is no certificate with that code.' };
   const hunt = await getHunt();
@@ -211,6 +211,7 @@ async function certificate(code) {
     place: row.place,
     finishedAt: row.finishedAt,
     commit: commitOf(hunt, row.user._id),
+    mine: Boolean(viewer) && String(viewer._id) === String(row.user._id),
   };
 }
 
