@@ -1,10 +1,10 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { apiRequest } from '../lib/api';
 import { isBirthday, todayInIndia } from '../lib/birthday';
 
-const BirthdayContext = createContext({ birthday: null, update: () => {} });
+const BirthdayContext = createContext({ birthday: null, update: () => {}, refresh: () => {} });
 export const useBirthday = () => useContext(BirthdayContext);
 
 // Holds the member's own birthday for the day it lasts (India time), null on
@@ -27,17 +27,25 @@ export function BirthdayProvider({ children }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!key) return undefined;
-    let alive = true;
-    apiRequest('/birthday').then((r) => alive && setAnswer({ key, birthday: r.birthday })).catch(() => {});
-    return () => { alive = false; };
+  // Asked again when they come back to the tab: wishes arrive all day.
+  const asked = useRef({ key: '', at: 0 });
+  const refresh = useCallback(() => {
+    if (!key || (asked.current.key === key && Date.now() - asked.current.at < 20 * 1000)) return;
+    asked.current = { key, at: Date.now() };
+    apiRequest('/birthday').then((r) => {
+      if (asked.current.key === key) setAnswer({ key, birthday: r.birthday });
+    }).catch(() => { asked.current.at = 0; });
   }, [key]);
+  useEffect(() => {
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
+  }, [refresh]);
 
   const birthday = key && answer.key === key ? answer.birthday : null;
   const update = useCallback((changes) => {
     setAnswer((current) => (current.birthday ? { ...current, birthday: { ...current.birthday, ...changes } } : current));
   }, []);
-  const value = useMemo(() => ({ birthday, update }), [birthday, update]);
+  const value = useMemo(() => ({ birthday, update, refresh }), [birthday, update, refresh]);
   return <BirthdayContext.Provider value={value}>{children}</BirthdayContext.Provider>;
 }

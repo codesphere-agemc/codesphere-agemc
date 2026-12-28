@@ -117,7 +117,7 @@ router.get('/', optionalAuth, async (req, res) => {
         const answered = debug ? debug.completed.length : 0;
         const fixed = debug ? debug.completed.filter((e) => e.correct).length : 0;
 
-        const badges = badgesByUser.get(id) || [];
+        const badges = (badgesByUser.get(id) || []).filter((badge) => badge !== 'birthday' || !user.birthdayHidden);
 
         return {
           id,

@@ -13,6 +13,7 @@ import MyProjectsSection from '../components/MyProjectsSection';
 import '../css/Profile.css';
 import { calculateProfileCompletion } from '../lib/profileCompletion';
 import { DEPARTMENTS, birthDateLimits } from '../lib/memberDetails';
+import BirthdayVisibility from '../components/BirthdayVisibility';
 
 import ProfileBadges from '../components/ProfileBadges';
 import { parseResumeText as parseResume, itemsToLines } from '../lib/resumeParser';
@@ -1284,6 +1285,7 @@ function ProfileSection({ section, profile, onSave, onAdd, onDelete, onReorder, 
                       </div>
                     </div>
                   )}
+                  {section.id === 'personal' && Boolean(profile.dateOfBirth) && <BirthdayVisibility />}
 
                   {!isCollection && hasEducation && (
                     <div className="profile-information-grid">
@@ -1980,7 +1982,7 @@ export default function Profile({
         disabled: Boolean(profile.birthDateFixed),
         hint: profile.birthDateFixed
           ? 'You’ve corrected this once. Ask an admin to change it.'
-          : 'Only you and the admins can see it. You can correct it once.',
+          : 'Only you and the admins see the date. You can correct it once.',
       },
       { name: 'bio', label: 'About me', type: 'textarea', full: true, placeholder: 'Tell the community about yourself...' },
     ],

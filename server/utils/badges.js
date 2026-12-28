@@ -155,7 +155,7 @@ function evaluateBadges(stats, savedBadges) {
       name: badge.name,
       tier: badge.tier || null,
       type: badge.type,
-      how: badge.how,
+      how: badge.id === 'birthday' && stats.birthdays ? `${stats.birthdays} ${stats.birthdays === 1 ? 'birthday' : 'birthdays'} celebrated with CodeSphere.` : badge.how,
       earned: Boolean(record),
       earnedAt: record?.earnedAt || null,
       note: record?.note || null,

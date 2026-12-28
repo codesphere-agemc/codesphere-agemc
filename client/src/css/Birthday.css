@@ -75,3 +75,52 @@ body:has(.bday-bunting) .dashboard-page-heading { padding-top: 16px; }
   .bday-flame, .is-out .bday-smoke { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 1100px) { .bday-balloons { display: none; } }
+
+/* Gift box */
+.bday-gift { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
+.bday-gift.is-open { margin-top: 34px; }
+.bday-gift svg { flex: none; overflow: visible; }
+.bday-shown { margin-top: 12px; }
+.bday-gift > div { display: grid; justify-items: start; gap: 3px; min-width: 0; }
+.bday-gift strong { font-size: 1.1rem; font-weight: 800; }
+.bday-gift.is-open strong { font-size: 1.6rem; line-height: 1.1; }
+.bday-gift span { color: var(--text-muted); font-size: .92rem; line-height: 1.5; }
+.bday-gift .bday-button { margin-top: 9px; }
+.bday-lid { transform-origin: 84px 44px; transition: transform .55s cubic-bezier(.2, .9, .3, 1); }
+.is-open .bday-lid { transform: translate(4px, -12px) rotate(24deg); }
+.bday-button.is-plain { border: 1px solid #c3d1de; background: #fff; color: var(--navy); }
+.bday-button.is-plain:hover { background: #f3f7fb; color: var(--navy); filter: none; }
+.bday-panel .bday-error, .bday-today .bday-error { color: #b3261e; font-size: .9rem; font-weight: 600; }
+
+/* Wishes and the card */
+.bday-more { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding-top: 24px; border-top: 1px solid var(--user-border, #e8edf2); }
+.bday-more h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+.bday-more p { margin: 0; color: var(--text-muted); font-size: .92rem; line-height: 1.55; }
+.bday-wishes ul, .bday-today ul { margin: 0; padding: 0; list-style: none; }
+.bday-wishes ul { display: grid; gap: 14px; max-height: 250px; margin-top: 12px; overflow-y: auto; }
+.bday-wishes li, .bday-person { display: flex; align-items: center; gap: 12px; }
+.bday-wishes li > div, .bday-person > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bday-avatar { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--navy); color: #fff; font-size: .85rem; font-weight: 800; object-fit: cover; }
+.bday-card { display: flex; align-items: center; gap: 20px; }
+.bday-card canvas { flex: none; width: 150px; height: auto; border-radius: 12px; }
+.bday-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* Birthdays today */
+.bday-today { margin-bottom: 22px; padding: 20px 22px; border: 1px solid var(--user-border, #e8edf2); border-radius: 18px; background: #fff; color: var(--navy); }
+.bday-today h2 { margin: 0 0 14px; font-size: 1.15rem; font-weight: 800; }
+.bday-today li + li { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--user-border, #e8edf2); }
+.bday-person p { margin: 2px 0 0; color: var(--text-muted); font-size: .9rem; }
+.bday-person .bday-button { flex: none; }
+.bday-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.bday-choices button { min-height: 44px; padding: 8px 16px; border: 1px solid #c3d1de; border-radius: 12px; background: #fff; color: var(--navy); font-size: .92rem; text-align: left; }
+.bday-choices button:hover { border-color: var(--gold-deep); background: #f6f9fc; }
+.bday-choices .bday-error { flex-basis: 100%; }
+.bday-today :focus-visible { outline: 3px solid color-mix(in srgb, var(--gold) 55%, transparent); outline-offset: 2px; }
+
+@media (max-width: 991px) { .bday-more { grid-template-columns: 1fr; } }
+@media (max-width: 767px) {
+  .bday-today { padding: 18px 16px; }
+  .bday-card { gap: 16px; }
+  .bday-card canvas { width: 116px; }
+}
+@media (prefers-reduced-motion: reduce) { .bday-lid { transition: none; } }

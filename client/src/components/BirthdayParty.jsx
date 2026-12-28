@@ -89,7 +89,7 @@ function Greeting({ name, onClose }) {
         <h2 id="bday-title">Happy birthday, {name}!</h2>
         <p id="bday-lead">Everything you do on CodeSphere today earns triple XP, until midnight.</p>
         <BirthdayCake />
-        <Link className="bday-button" to="/user/overview" onClick={onClose}>Go to my dashboard</Link>
+        <Link className="bday-button" to="/user/overview" onClick={onClose}>Open my gifts</Link>
       </div>
     </div>
   );
