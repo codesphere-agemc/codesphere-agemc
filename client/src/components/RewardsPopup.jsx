@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RaceShare from './RaceShare';
+import { useAuth } from '../context/AuthContext';
+import { isBirthday, todayInIndia } from '../lib/birthday';
 import { formatDay, loadSeason, rewardsSeenKey, seasonCountdown } from '../lib/season';
 import '../css/SeasonRace.css';
 
@@ -100,9 +102,12 @@ export function RewardsDialog({ data, onClose }) {
 
 // Home page: opens by itself once per visitor in each half-year race.
 export default function RewardsPopup() {
+  const { user } = useAuth();
+  const birthday = isBirthday(user?.dateOfBirth, todayInIndia()); // it waits until tomorrow
   const [data, setData] = useState(null);
 
   useEffect(() => {
+    if (birthday) return undefined;
     let alive = true;
     let timer;
     loadSeason()
@@ -118,7 +123,7 @@ export default function RewardsPopup() {
       })
       .catch(() => {});
     return () => { alive = false; clearTimeout(timer); };
-  }, []);
+  }, [birthday]);
 
   const close = useCallback(() => setData(null), []);
 

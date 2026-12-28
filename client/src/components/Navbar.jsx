@@ -8,6 +8,9 @@ import winterLogo from '../assets/winter-logo.webp';
 import NotificationBell from './NotificationBell';
 import ThemeToggle from './ThemeToggle';
 import { FairyLights } from './Festive';
+import Bunting from './Bunting';
+import { useBirthday } from '../context/BirthdayContext';
+import { isBusyPage } from '../lib/birthday';
 import ProfileAvatar from './ProfileAvatar';
 import { lazyPage } from '../lib/lazyPage';
 import '../css/Navbar.css';
@@ -142,6 +145,7 @@ function isDarkAt(x, y, nav) {
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { birthday } = useBirthday();
 
   const isAdminPage = location.pathname.startsWith('/admin') || location.pathname.startsWith('/user');
 
@@ -546,7 +550,7 @@ const Navbar = () => {
             </ul>
           </div>
         </div>
-        <FairyLights />
+        {birthday && !isBusyPage(location.pathname) ? <Bunting /> : <FairyLights />}
       </nav>
 
       {isSearchOpen && isAuthenticated && (

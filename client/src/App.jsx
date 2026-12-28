@@ -12,6 +12,7 @@ import {
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NoticeProvider } from './context/NoticeContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { BirthdayProvider, useBirthday } from './context/BirthdayContext';
 import WinterSnowfall from './components/WinterSnowfall';
 import ChristmasMusic from './components/ChristmasMusic';
 
@@ -43,6 +44,7 @@ import { lazyPage } from './lib/lazyPage';
 import { rememberPage } from './lib/returnTo';
 import { useSeo } from './lib/seo';
 import { usePauseOffscreen } from './lib/offscreen';
+import { isBusyPage } from './lib/birthday';
 import { isAdminUser } from './lib/roles';
 import { isApp } from './lib/platform';
 import { isEventCertificate } from './lib/certificateLink';
@@ -455,6 +457,15 @@ function SeasonalLayers() {
   );
 }
 
+// Downloaded only by a member whose birthday it is.
+const BirthdayParty = lazy(() => import('./components/BirthdayParty'));
+function Birthday() {
+  const { pathname } = useLocation();
+  const { birthday } = useBirthday();
+  if (!birthday || PLAIN_PAGE.test(pathname) || isBusyPage(pathname)) return null;
+  return <Suspense fallback={null}><BirthdayParty day={birthday.day} /></Suspense>;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -464,19 +475,22 @@ export default function App() {
         {/* Inside AuthProvider: admins may switch to versions that are off for everyone else. */}
         <ThemeProvider>
           <NoticeProvider>
-            <SeasonalLayers />
-            <VisitTracker />
-            <AppRoutes />
-            <HuntSpot />
-            <FloatingThemeToggle />
-            <BadgeCelebration />
-            <GetAppBanner />
-            <DetailsPopup />
-            {MobileApp && (
-              <Suspense fallback={null}>
-                <MobileApp />
-              </Suspense>
-            )}
+            <BirthdayProvider>
+              <SeasonalLayers />
+              <VisitTracker />
+              <AppRoutes />
+              <HuntSpot />
+              <FloatingThemeToggle />
+              <BadgeCelebration />
+              <GetAppBanner />
+              <DetailsPopup />
+              <Birthday />
+              {MobileApp && (
+                <Suspense fallback={null}>
+                  <MobileApp />
+                </Suspense>
+              )}
+            </BirthdayProvider>
           </NoticeProvider>
         </ThemeProvider>
       </AuthProvider>
