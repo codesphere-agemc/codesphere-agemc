@@ -100,11 +100,14 @@ const userSchema = new mongoose.Schema(
       default: '',
     },
 
+    // YYYY-MM-DD. Shown only to the member and admins (utils/memberDetails.js).
     dateOfBirth: {
       type: String,
       trim: true,
       default: '',
     },
+    // The member has used their one correction of it.
+    birthDateFixed: { type: Boolean, default: false },
 
     degree: {
       type: String,

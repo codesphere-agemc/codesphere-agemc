@@ -12,6 +12,7 @@ import ProjectCard from '../components/ProjectCard';
 import MyProjectsSection from '../components/MyProjectsSection';
 import '../css/Profile.css';
 import { calculateProfileCompletion } from '../lib/profileCompletion';
+import { DEPARTMENTS, birthDateLimits } from '../lib/memberDetails';
 
 import ProfileBadges from '../components/ProfileBadges';
 import { parseResumeText as parseResume, itemsToLines } from '../lib/resumeParser';
@@ -39,17 +40,6 @@ const previewUser = {
   department: 'Artificial Intelligence',
   yearOfStudy: '2nd Year',
 };
-
-const departments = [
-  'Artificial Intelligence',
-  'Computer Science and Engineering',
-  'Information Technology',
-  'Electronics and Communication Engineering',
-  'Electrical Engineering',
-  'Mechanical Engineering',
-  'Civil Engineering',
-  'Other',
-];
 
 const skillOptions = [
   'Java', 'C', 'C++', 'Python', 'JavaScript', 'TypeScript',
@@ -170,7 +160,7 @@ const sectionConfig = [
     fields: [
       { name: 'collegeName', label: 'College / University', placeholder: 'Enter your college name', required: true, full: true },
       { name: 'degree', label: 'Degree', type: 'select', options: ['B.Tech', 'B.E.', 'BCA', 'B.Sc', 'M.Tech', 'MCA', 'M.Sc', 'Diploma', 'Other'] },
-      { name: 'department', label: 'Department / Branch', type: 'select', options: departments },
+      { name: 'department', label: 'Department / Branch', type: 'select', options: DEPARTMENTS, required: true },
       { name: 'yearOfStudy', label: 'Current year', type: 'select', options: ['1st Year', '2nd Year', '3rd Year', '4th Year'] },
       { name: 'graduationYear', label: 'Expected graduation year', type: 'select', options: Array.from({ length: 9 }, (_, i) => String(new Date().getFullYear() + i)) },
     ],
@@ -478,7 +468,7 @@ function ResumeUpload({ profile, onApply, preview = false }) {
         throw new Error('No readable text was found in this resume.');
       }
 
-      const extracted = parseResume(text, { departments, skillOptions });
+      const extracted = parseResume(text, { departments: DEPARTMENTS, skillOptions });
 
       if (Object.keys(extracted).length === 0) {
         throw new Error(
@@ -738,7 +728,7 @@ function ResumeUpload({ profile, onApply, preview = false }) {
                           onChange={(event) => updateDraft(field, event.target.value)}
                         >
                           <option value="">Select department</option>
-                          {departments.map((department) => (
+                          {DEPARTMENTS.map((department) => (
                             <option key={department} value={department}>{department}</option>
                           ))}
                         </select>
@@ -920,7 +910,8 @@ function Field({ field, value, onChange }) {
           {field.type === 'select' ? (
             <select {...common}>
               <option value="">Select {field.label}</option>
-              {field.options.map((option) => (
+              {/* A choice that isn't offered any more stays selected. */}
+              {(value && !field.options.includes(value) ? [value, ...field.options] : field.options).map((option) => (
                 <option key={option} value={option}>
                   {field.optionLabels?.[option] || option}
                 </option>
@@ -932,8 +923,13 @@ function Field({ field, value, onChange }) {
             <input
               {...common}
               type={['url', 'date'].includes(field.type) ? field.type : 'text'}
+              min={field.min}
+              max={field.max}
+              disabled={field.disabled}
+              aria-describedby={field.hint ? `${field.name}-hint` : undefined}
             />
           )}
+          {field.hint && <small id={`${field.name}-hint`}>{field.hint}</small>}
         </>
       )}
     </div>
@@ -1975,7 +1971,17 @@ export default function Profile({
       { name: 'phone', label: 'Phone number', placeholder: 'Enter phone number' },
       { name: 'city', label: 'City', placeholder: 'Enter your city' },
       { name: 'gender', label: 'Gender', type: 'select', options: ['Male', 'Female', 'Prefer not to say', 'Other'] },
-      { name: 'dateOfBirth', label: 'Date of birth', type: 'date' },
+      {
+        name: 'dateOfBirth',
+        label: 'Date of birth',
+        type: 'date',
+        required: true,
+        ...birthDateLimits(),
+        disabled: Boolean(profile.birthDateFixed),
+        hint: profile.birthDateFixed
+          ? 'You’ve corrected this once. Ask an admin to change it.'
+          : 'Only you and the admins can see it. You can correct it once.',
+      },
       { name: 'bio', label: 'About me', type: 'textarea', full: true, placeholder: 'Tell the community about yourself...' },
     ],
   };

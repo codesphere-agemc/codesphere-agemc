@@ -8,6 +8,7 @@ const { createToken } = require('../utils/tokens');
 const { protect, adminOnly, STAFF_ROLES } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
 const { createLimiter } = require('../utils/rateLimit');
+const { DATE_MESSAGE, changeProblem, isBirthDate, needsDetails } = require('../utils/memberDetails');
 const { deleteImages } = require('../utils/forumMedia');
 const { saveProfileImage, removeProfileImage } = require('../utils/profileImages');
 const handleProfileUpload = require('../middleware/profileUpload');
@@ -311,6 +312,22 @@ router.put('/admin/:id/staff-roles', protect, adminOnly, async (req, res) => {
   } catch (error) {
     console.error('Staff roles error:', error);
     return res.status(500).json({ message: 'Could not update staff roles.' });
+  }
+});
+
+// PUT /api/users/admin/:id/date-of-birth { dateOfBirth }: for members who have
+// used their one correction.
+router.put('/admin/:id/date-of-birth', protect, adminOnly, async (req, res) => {
+  const { dateOfBirth } = req.body || {};
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ message: 'Invalid member.' });
+  if (!isBirthDate(dateOfBirth)) return res.status(400).json({ message: DATE_MESSAGE });
+  try {
+    const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'user' }, { $set: { dateOfBirth } }, { new: true }).select('dateOfBirth');
+    if (!user) return res.status(404).json({ message: 'Member not found.' });
+    return res.json({ dateOfBirth: user.dateOfBirth });
+  } catch (error) {
+    console.error('Change date of birth error:', error.message);
+    return res.status(500).json({ message: 'Could not change the date of birth.' });
   }
 });
 
@@ -674,6 +691,11 @@ router.patch('/profile', protect, async (req, res) => {
       );
     }
 
+    const detailsProblem = changeProblem(req.user, updates);
+    if (detailsProblem) {
+      return res.status(detailsProblem.status).json({ success: false, message: detailsProblem.message });
+    }
+
     const user = await User.findByIdAndUpdate(
       req.user._id,
       { $set: updates },
@@ -694,6 +716,7 @@ router.patch('/profile', protect, async (req, res) => {
       success: true,
       message: 'Profile updated successfully.',
       user,
+      needsDetails: needsDetails(user),
     });
   } catch (error) {
     console.error('Update profile error:', error.message);

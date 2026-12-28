@@ -34,6 +34,7 @@ import Footer from './components/Footer';
 import PageLoad from './components/PageLoad';
 
 import GetAppBanner from './components/GetAppBanner';
+import DetailsPopup from './components/DetailsPopup';
 import LaunchBanner from './components/LaunchBanner';
 import HuntSpot from './components/HuntSpot';
 import VisitTracker from './components/VisitTracker';
@@ -470,6 +471,7 @@ export default function App() {
             <FloatingThemeToggle />
             <BadgeCelebration />
             <GetAppBanner />
+            <DetailsPopup />
             {MobileApp && (
               <Suspense fallback={null}>
                 <MobileApp />

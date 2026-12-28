@@ -14,6 +14,7 @@
     "test:events": "node tests/events/checkIn.test.js && node tests/events/certificates.test.js && node tests/events/competitionCertificates.test.js && node tests/events/feedback.test.js",
     "test:interviews": "node tests/site/interviews.test.js",
     "test:teammates": "node tests/site/teammates.test.js",
+    "test:birthday": "node tests/birthday/details.test.js",
     "test:insights": "node tests/site/insights.test.js",
     "test:leaderboard": "node tests/leaderboard/season.test.js",
     "test:staff": "node tests/staff/staff.test.js",
