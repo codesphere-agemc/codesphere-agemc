@@ -29,6 +29,7 @@ const notificationSchema = new mongoose.Schema(
         'certificate',
         'event-feedback',
         'interview',
+        'challenge',
         'hackathon',
         'host-review',
         'project',

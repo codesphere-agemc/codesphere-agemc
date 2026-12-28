@@ -29,6 +29,7 @@ const TYPE_ICONS = {
   certificate: 'bi-patch-check',
   'event-feedback': 'bi-chat-heart',
   interview: 'bi-chat-square-quote',
+  challenge: 'bi-people',
   hackathon: 'bi-trophy',
   'host-review': 'bi-megaphone',
   project: 'bi-rocket-takeoff',

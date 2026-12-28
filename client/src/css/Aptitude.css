@@ -73,7 +73,7 @@
 @keyframes apt-shimmer { to { background-position: -200% 0; } }
 
 /* Quick access */
-.apt-quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.apt-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .apt-quick {
   position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--apt-line);
   border-radius: 16px; background: #fff; color: var(--apt-navy); text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s;
@@ -137,6 +137,7 @@ a.apt-quick:hover { color: var(--apt-navy); border-color: var(--apt-orange); tra
 }
 @media (max-width: 900px) {
   .apt-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apt-quick:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .apt-cat-grid, .apt-topic-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 575.98px) {

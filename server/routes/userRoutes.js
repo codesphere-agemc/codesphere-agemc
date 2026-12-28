@@ -1024,6 +1024,7 @@ const deleteSelfAccount = async (req, res) => {
         require('../utils/capsule').forget(userId),
         require('../utils/snow').forget(userId),
         require('../utils/interviews').forget(userId),
+        require('../utils/friendChallenges').forget(userId),
         Notification.deleteMany({ user: userId }),
         ChallengeProgress.deleteMany({ user: userId }),
         DebugProgress.deleteMany({ user: userId }),

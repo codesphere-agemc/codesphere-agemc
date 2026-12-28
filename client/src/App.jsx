@@ -115,6 +115,7 @@ const Interviews = lazy(() => import('./pages/Interviews'));
 const InterviewDetail = lazy(() => import('./pages/InterviewDetail'));
 const InterviewEditor = lazy(() => import('./pages/InterviewEditor'));
 const AdminInterviews = lazy(() => import('./pages/AdminInterviews'));
+const ChallengeFriend = lazy(() => import('./pages/ChallengeFriend'));
 const AptitudeRevise = lazy(() => import('./pages/AptitudeRevise'));
 
 // The day of an event: also loaded only when opened.
@@ -290,6 +291,8 @@ function AppRoutes() {
       <Route path="/aptitude/progress" element={<AptitudeProgress />} />
       <Route path="/aptitude/mistakes" element={<AptitudeMistakes />} />
       <Route path="/aptitude/revise" element={<Suspense fallback={null}><AptitudeRevise /></Suspense>} />
+      <Route path="/aptitude/challenge" element={<Suspense fallback={null}><ChallengeFriend /></Suspense>} />
+      <Route path="/aptitude/challenge/:code" element={<Suspense fallback={null}><ChallengeFriend /></Suspense>} />
       <Route path="/aptitude/daily" element={<AptitudeDaily />} />
       <Route path="/aptitude/leaderboard" element={<AptitudeLeaderboard />} />
       <Route path="/materials" element={<ProtectedRoute anyRole><Materials /></ProtectedRoute>} />

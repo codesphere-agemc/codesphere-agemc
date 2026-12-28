@@ -132,6 +132,7 @@ app.use('/api/hunt', require('./routes/huntRoutes')); // The Lost Commit treasur
 app.use('/api/changelog', require('./routes/changelogRoutes')); // Everyone's 2026 as release notes (/2026)
 app.use('/api/capsule', require('./routes/capsuleRoutes')); // Time capsule and wish lanterns (/capsule)
 app.use('/api/snow', require('./routes/snowRoutes')); // Snow builds on the boxes of a page
+app.use('/api/challenges', require('./routes/friendChallengeRoutes')); // five aptitude questions against a friend
 app.use('/api/interviews', require('./routes/interviewRoutes')); // interview experiences written by members
 app.use('/api/search', require('./routes/searchRoutes')); // the search in the top bar
 app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
