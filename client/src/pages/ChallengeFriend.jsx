@@ -39,7 +39,7 @@ function Home({ user }) {
   useEffect(() => {
     if (!member) return undefined;
     let cancelled = false;
-    Promise.all([apiRequest('/aptitude/catalog'), apiRequest('/challenges/topics'), apiRequest('/challenges')])
+    Promise.all([apiRequest('/aptitude/catalog'), apiRequest('/aptitude-challenges/topics'), apiRequest('/aptitude-challenges')])
       .then(([catalog, open, list]) => {
         if (cancelled) return;
         const ready = new Set(open.topics);
@@ -57,7 +57,7 @@ function Home({ user }) {
     setBusy(true);
     setError('');
     try {
-      const { code } = await post('/challenges', { topic });
+      const { code } = await post('/aptitude-challenges', { topic });
       navigate(`/aptitude/challenge/${code}`);
     } catch (err) {
       setError(err.message);
@@ -130,7 +130,7 @@ function Run({ c, onDone, onError }) {
     sent.current = true;
     setBusy(true);
     try {
-      const r = await post(`/challenges/${c.code}/submit`, { answers: latest.current });
+      const r = await post(`/aptitude-challenges/${c.code}/submit`, { answers: latest.current });
       try { localStorage.removeItem(draftKey(c.code)); } catch { /* Storage is off. */ }
       onDone(r.challenge);
     } catch (e) {
@@ -234,7 +234,7 @@ function Play({ code, user }) {
   const [c, setC] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const path = `/challenges/${code}`;
+  const path = `/aptitude-challenges/${code}`;
 
   const load = useCallback(() => apiRequest(path).then((r) => {
     setC(r.challenge);

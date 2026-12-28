@@ -3,7 +3,7 @@
 const { run, start } = require('../events/helpers');
 
 run(async () => {
-  const { add, call, check, finish, goTo, ids, load } = await start([['/api/challenges', 'routes/friendChallengeRoutes']]);
+  const { add, call, check, finish, goTo, ids, load } = await start([['/api/aptitude-challenges', 'routes/friendChallengeRoutes']]);
   const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress } = load('models/Aptitude');
   const Challenge = load('models/FriendChallenge');
   const Notification = load('models/Notification');
@@ -14,16 +14,16 @@ run(async () => {
   goTo('2027-01-10T10:00:00Z');
 
   // ---------- starting ----------
-  check('needs a member account', (await call('POST', '/challenges', { topic: 'percentage' })).status === 401 && (await call('POST', '/challenges', { topic: 'percentage' }, 'admin')).status === 403);
-  check('needs a real topic with five questions', (await Promise.all(['nope', undefined, { $ne: '' }].map((topic) => call('POST', '/challenges', { topic }, 'riya')))).every((r) => r.status === 400) && (await call('POST', '/challenges', { topic: 'average' }, 'riya')).status === 409);
-  check('topics offered have five questions', (await call('GET', '/challenges/topics')).data.topics.join() === 'percentage');
-  const { code } = (await call('POST', '/challenges', { topic: 'percentage' }, 'riya')).data;
-  const at = `/challenges/${code}`;
+  check('needs a member account', (await call('POST', '/aptitude-challenges', { topic: 'percentage' })).status === 401 && (await call('POST', '/aptitude-challenges', { topic: 'percentage' }, 'admin')).status === 403);
+  check('needs a real topic with five questions', (await Promise.all(['nope', undefined, { $ne: '' }].map((topic) => call('POST', '/aptitude-challenges', { topic }, 'riya')))).every((r) => r.status === 400) && (await call('POST', '/aptitude-challenges', { topic: 'average' }, 'riya')).status === 409);
+  check('topics offered have five questions', (await call('GET', '/aptitude-challenges/topics')).data.topics.join() === 'percentage');
+  const { code } = (await call('POST', '/aptitude-challenges', { topic: 'percentage' }, 'riya')).data;
+  const at = `/aptitude-challenges/${code}`;
   const saved = await Challenge.findOne({ code }).lean();
   check('five different questions', new Set(saved.questions.map(String)).size === 5);
   let r = await call('GET', at);
   check('a guest sees who and what, no questions', r.data.challenge.by === 'riya' && r.data.challenge.topicName === 'Percentage' && !r.data.challenge.questions && !r.data.challenge.players, r.data);
-  check('wrong links', (await call('GET', '/challenges/aaaaaaaaaa')).status === 404 && (await call('GET', '/challenges/x')).status === 404);
+  check('wrong links', (await call('GET', '/aptitude-challenges/aaaaaaaaaa')).status === 404 && (await call('GET', '/aptitude-challenges/x')).status === 404);
   check('can’t send before starting', (await call('POST', `${at}/submit`, { answers: [1, 1, 1, 1, 1] }, 'riya')).status === 409);
 
   // ---------- playing ----------
@@ -65,18 +65,18 @@ run(async () => {
   check('wrong ones go to the mistake notebook, shown ones earn nothing later', mineP.mistakes.length === 1 && mineP.revealed.length === 2, mineP);
 
   // ---------- list, expiry, limits ----------
-  r = (await call('GET', '/challenges', null, 'riya')).data.challenges;
+  r = (await call('GET', '/aptitude-challenges', null, 'riya')).data.challenges;
   check('my challenges', r.length === 1 && r[0].mine && r[0].correct === 3 && r[0].others === 3, r);
   await Challenge.updateOne({ code }, { $pull: { players: { user: (await Challenge.findOne({ code }).lean()).players[3].user } } });
   goTo('2027-01-17T10:01:00Z');
   check('the link closes after 7 days', (await call('POST', `${at}/start`, {}, 'git')).status === 410 && !(await call('GET', at, null, 'git')).data.challenge.open);
   check('players still see the scores', (await call('GET', at, null, 'dev')).data.challenge.players.length === 3);
   const made = [];
-  for (let i = 0; i < 11; i += 1) made.push((await call('POST', '/challenges', { topic: 'percentage' }, 'dev')).status); // eslint-disable-line no-await-in-loop
+  for (let i = 0; i < 11; i += 1) made.push((await call('POST', '/aptitude-challenges', { topic: 'percentage' }, 'dev')).status); // eslint-disable-line no-await-in-loop
   check('ten a day', made.filter((s) => s === 201).length === 10 && made[10] === 429, made);
   const other = await Challenge.findOne({ creator: ids.dev }).lean();
   await Challenge.updateOne({ _id: other._id }, { $set: { players: Array.from({ length: 20 }, () => ({ user: new (require('mongoose').Types.ObjectId)(), startedAt: new Date(), finishedAt: new Date() })) } });
-  check('twenty people at most', (await call('POST', `/challenges/${other.code}/start`, {}, 'git')).status === 409);
+  check('twenty people at most', (await call('POST', `/aptitude-challenges/${other.code}/start`, {}, 'git')).status === 409);
   await load('utils/friendChallenges').forget(ids.dev);
   check('a deleted account takes its own with it', await Challenge.countDocuments() === 1 && (await call('GET', at, null, 'riya')).data.challenge.players.length === 2);
   await finish();
