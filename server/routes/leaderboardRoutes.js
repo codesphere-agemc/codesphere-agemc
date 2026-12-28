@@ -8,6 +8,8 @@ const { reverseSummary, forumSummary, aptitudeSummary, projectSummary, huntXp } 
 const { openSourceXp, openSourceBoard, OS_REPO, XP_PER_MERGED_PR } = require('../utils/openSource');
 const { REWARDS, currentSeason, seasonRange, finishedSeasonIds } = require('../utils/seasons');
 const { teamMemberIds } = require('../utils/teamMembers');
+const { periodScores } = require('../utils/periodXp');
+const { birthdayXp } = require('../utils/birthday');
 const SeasonResult = require('../models/SeasonResult');
 const RaceAnnouncement = require('../models/RaceAnnouncement');
 const { optionalAuth, protect, adminOnly } = require('../middleware/authMiddleware');
@@ -78,7 +80,7 @@ router.get('/', optionalAuth, async (req, res) => {
 
     const [allUsers, team, debugDocs, challengeDocs, badgeDocs] = await Promise.all([
       User.find({ role: 'user', ...(year ? { yearOfStudy: year } : {}) })
-        .select('name username yearOfStudy collegeName createdAt badgeShowcase profileImage')
+        .select('name username yearOfStudy collegeName createdAt badgeShowcase profileImage birthdayHidden')
         .lean(),
       teamMemberIds(),
       DebugProgress.find().select('user completed streak bestStreak lastCompletedDate').lean(),
@@ -86,10 +88,11 @@ router.get('/', optionalAuth, async (req, res) => {
       UserBadge.find().select('user badgeId').lean(),
     ]);
     const users = allUsers.filter((u) => !team.has(String(u._id)));
-    const [reverseByUser, forumByUser, aptitudeByUser, projectsByUser, githubByUser, huntByUser] = await Promise.all([
+    const [reverseByUser, forumByUser, aptitudeByUser, projectsByUser, githubByUser, huntByUser, birthdayByUser] = await Promise.all([
       reverseSummary(), forumSummary(), aptitudeSummary(), projectSummary(),
       openSourceXp().catch(() => new Map()),
       huntXp(),
+      birthdayXp(),
     ]);
 
     // Earned badge ids per student (only badges that still exist).
@@ -128,7 +131,8 @@ router.get('/', optionalAuth, async (req, res) => {
           college: user.collegeName,
           memberSince: user.createdAt,
           xp: debugXp + challengeXp + (reverseByUser.get(id)?.xp || 0) + (aptitudeByUser.get(id)?.xp || 0) + (projectsByUser.get(id)?.xp || 0)
-            + (githubByUser.get(id)?.xp || 0) + (huntByUser.get(id) || 0),
+            + (githubByUser.get(id)?.xp || 0) + (huntByUser.get(id) || 0) + (birthdayByUser.get(id) || 0),
+          birthdayXp: user.birthdayHidden ? 0 : birthdayByUser.get(id) || 0,
           githubXp: githubByUser.get(id)?.xp || 0,
           mergedPRs: githubByUser.get(id)?.mergedPRs || 0,
           projectXp: projectsByUser.get(id)?.xp || 0,
@@ -201,86 +205,13 @@ router.get('/', optionalAuth, async (req, res) => {
 });
 
 
-// XP earned between `since` and `until` (exclusive; null = up to now) across
-// every section: debug arena, challenges, reverse coding, aptitude (with goal
-// and streak bonuses), build challenges, guided projects and merged GitHub
-// pull requests. Returns { scores, github }: Maps of userId -> XP.
-async function periodScores(since, until = null) {
-  const { ReverseAttempt } = require('../models/Reverse');
-  const { AptitudeAttempt, AptitudeTestAttempt, AptitudeDailyAttempt, AptitudeProgress } = require('../models/Aptitude');
-  const { DAILY_GOALS, STREAK_BONUS } = require('./aptitudeRoutes');
-  const goalXp = new Map(DAILY_GOALS.map((g) => [g.key, g.xp]));
-  // Goal keys look like 2026-11-30:answered5, so the day is in the key.
-  const dayOf = (date) => date.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
-  const sinceDay = dayOf(since);
-  const untilDay = until ? dayOf(until) : null;
-  const { BuildSubmission } = require('../models/BuildChallenge');
-  const { Project } = require('../models/Project');
-  const GUIDED_XP = { Beginner: 50, Intermediate: 100, Advanced: 150 };
-  const window = until ? { $gte: since, $lt: until } : { $gte: since };
-  const inWindow = (date) => date >= since && (!until || date < until);
-  const none = () => [];
-
-  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, builds, guided, aptGoals, github, hunt] = await Promise.all([
-    DebugProgress.find({ 'completed.completedAt': window }).select('user completed').lean().catch(none),
-    ChallengeProgress.find({ 'solved.solvedAt': window }).select('user solved').lean().catch(none),
-    // Reverse XP is the best score per challenge, so count only the gain in the window.
-    ReverseAttempt.aggregate([
-      { $match: { kind: 'submit', createdAt: until ? { $lt: until } : { $exists: true } } },
-      { $group: {
-        _id: { user: '$user', challenge: '$challenge' },
-        before: { $max: { $cond: [{ $lt: ['$createdAt', since] }, '$score', 0] } },
-        during: { $max: { $cond: [{ $gte: ['$createdAt', since] }, '$score', 0] } },
-      } },
-      { $project: { gain: { $max: [0, { $subtract: ['$during', '$before'] }] } } },
-      { $group: { _id: '$_id.user', xp: { $sum: '$gain' } } },
-    ]).catch(none),
-    AptitudeAttempt.aggregate([{ $match: { createdAt: window } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
-    AptitudeTestAttempt.aggregate([{ $match: { submittedAt: window } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
-    AptitudeDailyAttempt.aggregate([{ $match: { submittedAt: window } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
-    BuildSubmission.aggregate([{ $match: { status: 'passed', reviewedAt: window } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]).catch(none),
-    Project.aggregate([
-      { $match: { status: 'published', guided: { $ne: null }, publishedAt: window } },
-      { $lookup: { from: 'guidedprojects', localField: 'guided', foreignField: '_id', as: 'g', pipeline: [{ $project: { level: 1 } }] } },
-      { $unwind: '$g' },
-      { $group: { _id: { owner: '$owner', guided: '$guided' }, level: { $first: '$g.level' } } },
-    ]).catch(none),
-    AptitudeProgress.find({ 'goalsClaimed.0': { $exists: true } }).select('user goalsClaimed').lean().catch(none),
-    openSourceXp({ since, until }).catch(() => new Map()),
-    huntXp({ since, until }).catch(() => new Map()),
-  ]);
-
-  const scores = new Map();
-  const add = (id, xp) => {
-    if (!xp) return;
-    const key = String(id);
-    scores.set(key, (scores.get(key) || 0) + xp);
-  };
-  debugDocs.forEach((d) => add(d.user, debugXpTotal({ completed: d.completed.filter((e) => inWindow(e.completedAt)) }, levelOf)));
-  challengeDocs.forEach((d) => add(d.user, challengeXpTotal({ solved: d.solved.filter((e) => inWindow(e.solvedAt)) })));
-  [...reverse, ...practice, ...tests, ...dailies, ...builds].forEach((r) => add(r._id, r.xp));
-  guided.forEach((r) => add(r._id.owner, GUIDED_XP[r.level] || 0));
-  // Aptitude daily-goal and streak bonuses claimed in the window.
-  aptGoals.forEach((p) => p.goalsClaimed.forEach((key) => {
-    const [day, goal] = String(key).split(':');
-    if (!goal || day < sinceDay || (untilDay && day >= untilDay)) return;
-    add(p.user, goal.startsWith('streak') ? STREAK_BONUS.xp : goalXp.get(goal) || 0);
-  }));
-  hunt.forEach((xp, id) => add(id, xp));
-  const githubXp = new Map();
-  github.forEach((entry, id) => {
-    add(id, entry.xp);
-    githubXp.set(id, entry.xp);
-  });
-  return { scores, github: githubXp };
-}
-
 // Ranked rows for a window: students with XP (not the team), most first; ties share a rank.
 async function rankedPeriod(since, until = null) {
-  const [users, team, { scores, github }] = await Promise.all([
+  const [users, team, { scores, github }, birthdays] = await Promise.all([
     User.find({ role: 'user' }).select('name username profileImage yearOfStudy').lean(),
     teamMemberIds(),
     periodScores(since, until),
+    birthdayXp({ since, until }),
   ]);
   const rows = users
     .filter((u) => !team.has(String(u._id)))
@@ -292,7 +223,7 @@ async function rankedPeriod(since, until = null) {
         username: u.username || '',
         avatar: u.profileImage?.url || '',
         year: u.yearOfStudy || '',
-        xp: scores.get(id) || 0,
+        xp: (scores.get(id) || 0) + (birthdays.get(id) || 0),
         githubXp: github.get(id) || 0,
       };
     })

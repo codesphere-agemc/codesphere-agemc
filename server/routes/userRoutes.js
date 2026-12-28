@@ -1046,6 +1046,7 @@ const deleteSelfAccount = async (req, res) => {
         UserBadge.deleteMany({ user: userId }),
         require('../utils/capsule').forget(userId),
         require('../utils/snow').forget(userId),
+        require('../utils/birthday').forget(userId),
         require('../utils/interviews').forget(userId),
         require('../utils/teammates').forget(userId),
         require('../utils/friendChallenges').forget(userId),
