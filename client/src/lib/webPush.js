@@ -4,6 +4,7 @@ import { apiRequest } from './api';
 import { isApp } from './platform';
 
 const WORKER = '/push-sw.js';
+const ON_KEY = 'codesphere_push_on'; // this member turned notifications on here
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const supported = () => !isApp() && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -11,6 +12,20 @@ const supported = () => !isApp() && 'serviceWorker' in navigator && 'PushManager
 // iPhones and iPads only allow notifications after "Add to Home Screen".
 const isApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent)
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+const remember = (on) => {
+  try {
+    if (on) localStorage.setItem(ON_KEY, '1');
+    else localStorage.removeItem(ON_KEY);
+  } catch { /* Storage is off. */ }
+};
+const wasOn = () => {
+  try {
+    return localStorage.getItem(ON_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
 
 async function currentSubscription() {
   if (!supported()) return null;
@@ -53,10 +68,12 @@ export async function turnOnPush() {
     await subscription.unsubscribe().catch(() => {});
     throw error;
   }
+  remember(true);
   return 'on';
 }
 
 export async function turnOffPush() {
+  remember(false);
   const subscription = await currentSubscription();
   if (!subscription) return;
   await subscription.unsubscribe();
@@ -73,7 +90,11 @@ export const sendTestPush = () => apiRequest('/notifications/push/test', { metho
 export async function refreshSubscription() {
   try {
     const subscription = await currentSubscription();
-    if (subscription && Notification.permission === 'granted') await save(subscription);
+    if (!supported() || Notification.permission !== 'granted') return;
+    if (subscription) {
+      await save(subscription);
+      remember(true);
+    } else if (wasOn()) await turnOnPush(); // the browser dropped it: no question needed
   } catch {
     // Not important enough to disturb the page; it is tried on the next load.
   }
@@ -83,6 +104,7 @@ export async function refreshSubscription() {
 // notifications. If the server can't be told, the browser stops them itself.
 export async function forgetBrowser(authToken) {
   let subscription = null;
+  remember(false);
   try {
     subscription = await currentSubscription();
     if (!subscription) return;

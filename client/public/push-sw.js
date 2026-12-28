@@ -14,6 +14,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(self.registration.showNotification(data.title || 'CodeSphere', {
     body: data.body || '',
     icon: '/favicon1.png',
+    vibrate: [180, 80, 180],
     data: { link: data.link || '/' },
   }));
 });

@@ -7,19 +7,24 @@ const WebPushSubscription = require('../models/WebPushSubscription');
 const { isPushConfigured, sendToToken } = require('./fcm');
 const { sendToBrowser } = require('./webPush');
 
-const CONCURRENCY = 10;
+const CONCURRENCY = 40;
 
 async function sendAll(devices, payload, { Model = DeviceToken, send = (d) => sendToToken(d.token, payload) } = {}) {
   let sent = 0;
   const dead = [];
-  for (let i = 0; i < devices.length; i += CONCURRENCY) {
-    const batch = devices.slice(i, i + CONCURRENCY);
-    const results = await Promise.all(batch.map(send));
-    results.forEach((result, k) => {
+  // Each worker takes the next device as soon as it's free, so one slow phone
+  // doesn't hold up the rest.
+  let next = 0;
+  const worker = async () => {
+    while (next < devices.length) {
+      const device = devices[next];
+      next += 1;
+      const result = await send(device); // eslint-disable-line no-await-in-loop
       if (result === 'sent') sent += 1;
-      else if (result === 'invalid') dead.push(batch[k]._id);
-    });
-  }
+      else if (result === 'invalid') dead.push(device._id);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, devices.length) }, worker));
   if (dead.length) await Model.deleteMany({ _id: { $in: dead } });
   return { sent, removed: dead.length, attempted: devices.length };
 }

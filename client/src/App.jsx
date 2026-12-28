@@ -36,6 +36,7 @@ import PageLoad from './components/PageLoad';
 
 import GetAppBanner from './components/GetAppBanner';
 import DetailsPopup from './components/DetailsPopup';
+import PushPrompt from './components/PushPrompt';
 import LaunchBanner from './components/LaunchBanner';
 import HuntSpot from './components/HuntSpot';
 import VisitTracker from './components/VisitTracker';
@@ -484,6 +485,7 @@ export default function App() {
               <BadgeCelebration />
               <GetAppBanner />
               <DetailsPopup />
+              <PushPrompt />
               <Birthday />
               {MobileApp && (
                 <Suspense fallback={null}>
