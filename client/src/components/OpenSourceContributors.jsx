@@ -50,6 +50,7 @@ export default function OpenSourceContributors({ compact = false }) {
   const podium = ranked.slice(0, 3);
   const totalPRs = data?.totals?.mergedPRs ?? ranked.reduce((sum, p) => sum + p.mergedPRs, 0);
   const totalPoints = data?.totals?.points ?? ranked.reduce((sum, p) => sum + p.points, 0);
+  const totalCommits = data?.totals?.commits ?? ranked.reduce((sum, p) => sum + (p.commits || 0), 0);
   const contributorCount = data?.totals?.contributors ?? ranked.length;
 
   return (
@@ -68,6 +69,7 @@ export default function OpenSourceContributors({ compact = false }) {
       <div className="lb-os-summary">
         <div><i className="bi bi-people" aria-hidden="true" /><strong>{contributorCount}</strong><span>contributors</span></div>
         <div><i className="bi bi-git" aria-hidden="true" /><strong>{totalPRs}</strong><span>merged PRs</span></div>
+        <div><i className="bi bi-git" aria-hidden="true" /><strong>{totalCommits}</strong><span>commits</span></div>
         <div><i className="bi bi-stars" aria-hidden="true" /><strong>{totalPoints}</strong><span>points</span></div>
       </div>
 
@@ -110,7 +112,7 @@ export default function OpenSourceContributors({ compact = false }) {
                 <span className="lb-podium-year">@{person.github}</span>
                 <div className="lb-podium-metric">
                   <strong>{person.points} pts</strong>
-                  <span>{person.mergedPRs} merged PRs</span>
+                  <span>{person.mergedPRs} merged PRs · {person.commits || 0} commits</span>
                 </div>
                 <div className="lb-podium-block"><span>#{person.rank}</span></div>
               </a>
@@ -142,13 +144,14 @@ export default function OpenSourceContributors({ compact = false }) {
                   </span>
                   <span className="lb-detail">
                     <span title="Merged pull requests"><i className="bi bi-git" aria-hidden="true" /> {person.mergedPRs}</span>
+                    <span title="Commits"><i className="bi bi-code-slash" aria-hidden="true" /> {person.commits || 0}</span>
                     {person.openPRs > 0 && (
                       <span title="Open pull requests"><i className="bi bi-hourglass-split" aria-hidden="true" /> {person.openPRs}</span>
                     )}
                   </span>
                   <span className="lb-metric">
                     <strong>{person.points} pts</strong>
-                    <span>{person.mergedPRs} merged PRs</span>
+                    <span>{person.mergedPRs} merged PRs · {person.commits || 0} commits</span>
                   </span>
                 </a>
               </li>
