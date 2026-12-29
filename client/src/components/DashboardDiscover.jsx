@@ -16,7 +16,7 @@ export default function DashboardDiscover({ user, profileUsername }) {
   const [searchError, setSearchError] = useState('');
   const ownProfilePath = currentUser?.username
     ? `/user/${encodeURIComponent(currentUser.username)}`
-    : '/user/profile';
+    : '/user/me';
   const isViewingMember = Boolean(
     profileUsername &&
     profileUsername.toLowerCase() !== currentUser?.username?.toLowerCase()

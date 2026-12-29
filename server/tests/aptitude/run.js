@@ -7,7 +7,7 @@ const path = require('path');
 const files = fs.readdirSync(__dirname).filter((f) => f.endsWith('.test.js')).sort();
 let failed = 0;
 for (const file of files) {
-  const run = spawnSync(process.execPath, [path.join(__dirname, file)], { encoding: 'utf8', env: { ...process.env, JWT_SECRET: 'test-secret' } });
+  const run = spawnSync(process.execPath, [path.join(__dirname, file)], { encoding: 'utf8', env: { ...process.env, JWT_SECRET: 'test-secret', OPEN_SOURCE_OFFLINE: '1' } });
   const out = `${run.stdout || ''}${run.stderr || ''}`;
   const ok = run.status === 0 && /ALL PASS|All checks passed/.test(out);
   const checks = (out.match(/^PASS /gm) || []).length;

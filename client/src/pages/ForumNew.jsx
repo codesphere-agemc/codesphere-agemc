@@ -11,6 +11,7 @@ import RichTextEditor from '../components/RichTextEditor';
 import RichText from '../components/RichText';
 import '../css/Forum.css';
 import '../css/ForumSocial.css';
+import { isAdminUser } from '../lib/roles';
 
 export default function ForumNew() {
   const { user } = useAuth();
@@ -79,7 +80,7 @@ export default function ForumNew() {
     };
   }, []);
 
-  const isStaff = user?.role === 'admin';
+  const isStaff = isAdminUser(user);
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const limits = config?.limits;
 

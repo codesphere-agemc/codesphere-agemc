@@ -10,6 +10,7 @@ import { celebrateBadges } from '../lib/badges';
 import { makeZip } from '../lib/zip';
 import { LANGUAGES, EXAMPLES, STARTERS, CHALLENGES, TIPS } from '../data/playground';
 import '../css/Playground.css';
+import { saveFile } from '../lib/saveFile';
 
 const EDITOR_ORIGIN = 'https://onecompiler.com';
 const SAVE_KEY = (lang) => `codesphere_playground_${lang}`;
@@ -405,14 +406,7 @@ const Playground = () => {
     }
     const single = code.length === 1;
     const blob = single ? new Blob([code[0].content], { type: 'text/plain' }) : makeZip(code);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = single ? code[0].name : `codesphere-${language.id}.zip`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveFile(blob, single ? code[0].name : `codesphere-${language.id}.zip`);
     if (code.length < all.length) {
       showNotice({ tone: 'info', kicker: 'Download', title: 'Only code files downloaded', message: `${all.length - code.length} attached file(s), such as images, were left out.` });
     }

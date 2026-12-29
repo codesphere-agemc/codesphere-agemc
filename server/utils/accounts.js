@@ -18,9 +18,13 @@ async function findAccountByEmail(email, { withPassword = false } = {}) {
   return userQuery;
 }
 
+// Everyone who gets admin alerts: admin accounts and students with the Admin staff role.
 async function adminIds() {
-  const admins = await Admin.find({}).select('_id').lean();
-  return admins.map((admin) => admin._id);
+  const [admins, staffAdmins] = await Promise.all([
+    Admin.find({}).select('_id').lean(),
+    User.find({ staffRoles: 'admin' }).select('_id').lean(),
+  ]);
+  return [...admins, ...staffAdmins].map((account) => account._id);
 }
 
 module.exports = { findAccountById, findAccountByEmail, adminIds };

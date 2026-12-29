@@ -38,7 +38,7 @@ const jwt = req('jsonwebtoken');
   let r = await call('GET', '/analytics', null, null);
   check('analytics needs sign-in', r.status === 401);
   r = await call('GET', '/analytics');
-  check('empty analytics works', r.status === 200 && r.data.activity.length === 30 && r.data.weak.length === 0 && r.data.categories.length === 4);
+  check('empty analytics works', r.status === 200 && r.data.activity.length === 30 && r.data.weak.length === 0 && r.data.categories.length === require(path.join(SERVER, 'data/aptitudeTopics')).CATEGORIES.length);
 
   // Practice: percentage 3 questions all wrong, profit-and-loss right.
   const pct = await M.AptitudeQuestion.find({ topic: 'percentage' }).lean();

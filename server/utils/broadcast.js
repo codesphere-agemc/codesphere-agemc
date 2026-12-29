@@ -1,6 +1,7 @@
 const User = require('../models/User');
 const { notify } = require('./notify');
 const { isEmailConfigured, unsubscribeToken } = require('./newsletter');
+const { sendEmail: sendThroughBrevo, sendBulk } = require('./mailer');
 const {
   escapeHtml,
   renderEmail,
@@ -17,21 +18,48 @@ const replyTo = () => ({
   name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
 });
 
-async function sendUpdateEmails(users, { title, body, link, htmlBody = '', imageUrl = '', emailExcludeUserIds = [] }) {
+// Email lists members can leave on their own: the opt-out field on User, the
+// unsubscribe link's list and the footer line.
+const LISTS = {
+  updates: {
+    optOut: 'updateEmailsOptOut',
+    kind: 'announcements',
+    footerNote: 'You are receiving this because you opted in to community update emails.',
+  },
+  race: {
+    optOut: 'raceEmailsOptOut',
+    kind: 'announcements', // counted with the other update emails
+    footerNote: 'You are receiving this because half-year race emails are on in your CodeSphere email preferences.',
+  },
+};
+
+async function sendUpdateEmails(users, {
+  title, body, link, htmlBody = '', imageUrl = '', emailExcludeUserIds = [], list = 'updates', ctaLabel = '',
+}) {
   if (!isEmailConfigured()) {
     console.warn('Update email delivery skipped: Brevo is not configured.');
     return { sent: 0, attempted: 0, skipped: true };
   }
 
+  const settings = LISTS[list] || LISTS.updates;
   const excluded = new Set(emailExcludeUserIds.map(String));
-  const recipients = users.filter((user) => !user.updateEmailsOptOut && user.email && !excluded.has(String(user._id)));
+  const recipients = users.filter((user) => !user[settings.optOut] && user.email && !excluded.has(String(user._id)));
   if (!recipients.length) return { sent: 0, attempted: 0, skipped: false };
 
+  // Stopped when it would use the emails kept for sign-up codes (see mailer.js).
+  return sendBulk({ kind: settings.kind, subject: title, recipients: recipients.length }, () => sendBatches(recipients, {
+    title, body, link, htmlBody, imageUrl, list: LISTS[list] ? list : 'updates', settings, ctaLabel,
+  }));
+}
+
+async function sendBatches(recipients, {
+  title, body, link, htmlBody, imageUrl, list = 'updates', settings = LISTS.updates, ctaLabel = '',
+}) {
   let sent = 0;
   for (let i = 0; i < recipients.length; i += BATCH_SIZE) {
     const batch = recipients.slice(i, i + BATCH_SIZE);
     const versions = batch.map((user) => {
-      const unsubscribe = `${apiUrl()}/newsletter/unsubscribe?u=${user._id}&t=${unsubscribeToken(user._id)}&list=updates`;
+      const unsubscribe = `${apiUrl()}/newsletter/unsubscribe?u=${user._id}&t=${unsubscribeToken(user._id)}&list=${list}`;
       // A personal greeting reads like a message, not a newsletter (helps Gmail
       // keep it in the main inbox rather than Promotions).
       const firstName = (user.name || '').split(' ')[0] || 'there';
@@ -42,9 +70,9 @@ async function sendUpdateEmails(users, { title, body, link, htmlBody = '', image
         title,
         imageUrl,
         body: content,
-        ctaLabel: link ? 'Open on CodeSphere' : '',
+        ctaLabel: link ? (ctaLabel || 'Open on CodeSphere') : '',
         ctaUrl: link ? `${siteUrl()}${link}` : '',
-        footerNote: 'You are receiving this because you opted in to community update emails.',
+        footerNote: settings.footerNote,
         unsubscribeUrl: unsubscribe,
         preferencesUrl: preferencesUrl(),
       });
@@ -57,34 +85,19 @@ async function sendUpdateEmails(users, { title, body, link, htmlBody = '', image
     });
 
     try {
-      const response = await fetch(process.env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: {
-          'api-key': process.env.BREVO_API_KEY,
-          'Content-Type': 'application/json',
-          accept: 'application/json',
+      await sendThroughBrevo({
+        sender: {
+          name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
+          email: process.env.BREVO_SENDER_EMAIL,
         },
-        body: JSON.stringify({
-          sender: {
-            name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
-            email: process.env.BREVO_SENDER_EMAIL,
-          },
-          subject: title.slice(0, 150),
-          replyTo: replyTo(),
-          htmlContent: versions[0].htmlContent,
-          messageVersions: versions,
-        }),
-        signal: AbortSignal.timeout(20000),
-      });
-
-      if (!response.ok) {
-        console.error('Update email batch failed:', response.status, await response.text());
-        continue;
-      }
-
+        subject: title.slice(0, 150),
+        replyTo: replyTo(),
+        htmlContent: versions[0].htmlContent,
+        messageVersions: versions,
+      }, { kind: settings.kind, recipients: batch.length });
       sent += batch.length;
-    } catch (error) {
-      console.error('Update email batch failed:', error.message);
+    } catch {
+      // Already logged; carry on with the next batch.
     }
   }
 
@@ -107,7 +120,8 @@ async function broadcastUpdate({
 }) {
   try {
     const isEvent = type === 'event' || notificationType === 'event' || String(link || '').startsWith('/events');
-    const shouldSendEmail = Boolean(sendEmail) && isEvent;
+    const isAnnouncement = type === 'announcement' || (notificationType === 'announcement' && String(link || '').startsWith('/updates/'));
+    const shouldSendEmail = Boolean(sendEmail) && (isEvent || isAnnouncement);
 
     const query = { role: 'user' };
     if (Array.isArray(recipientUserIds)) query._id = { $in: recipientUserIds };
@@ -145,4 +159,4 @@ function getBroadcastOptions(body = {}) {
   };
 }
 
-module.exports = { broadcastUpdate, getBroadcastOptions };
+module.exports = { broadcastUpdate, getBroadcastOptions, sendUpdateEmails };

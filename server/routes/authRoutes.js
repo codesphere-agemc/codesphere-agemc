@@ -1,7 +1,7 @@
 
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+const { createToken, renewedToken } = require('../utils/tokens');
 const crypto = require('crypto');
 
 const User = require('../models/User');
@@ -11,6 +11,8 @@ const { protect } = require('../middleware/authMiddleware');
 const { generateUniqueUsername } = require('../utils/username');
 const { findAccountByEmail } = require('../utils/accounts');
 const { renderOtpEmail } = require('../utils/emailTemplates');
+const { sendEmail } = require('../utils/mailer');
+const { needsDetails, newMemberProblem } = require('../utils/memberDetails');
 
 const router = express.Router();
 
@@ -37,14 +39,6 @@ const OTP_EXPIRY_MINUTES = 5;
 const OTP_RESEND_SECONDS = 60;
 const MAX_OTP_ATTEMPTS = 5;
 
-function createToken(user) {
-  return jwt.sign(
-    { id: user._id.toString() },
-    process.env.JWT_SECRET,
-    { expiresIn: '1d' }
-  );
-}
-
 function normalizeEmail(email) {
   return email.trim().toLowerCase();
 }
@@ -66,48 +60,38 @@ function isValidEmail(email) {
 // ============================================
 
 async function sendOtpEmail(email, otp) {
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'api-key': process.env.BREVO_API_KEY,
-      'Content-Type': 'application/json',
-      accept: 'application/json',
+  const payload = {
+    sender: {
+      name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
+      email: process.env.BREVO_SENDER_EMAIL,
     },
-    body: JSON.stringify({
-      sender: {
-        name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
-        email: process.env.BREVO_SENDER_EMAIL,
-      },
 
-      to: [{ email }],
+    to: [{ email }],
 
-      subject: 'Your CodeSphere email verification code',
+    subject: 'Your CodeSphere email verification code',
 
-      textContent:
-        `Your CodeSphere email verification code is ${otp}. ` +
-        `It expires in ${OTP_EXPIRY_MINUTES} minutes. ` +
-        'If you did not request this code, you can ignore this email.',
+    textContent:
+      `Your CodeSphere email verification code is ${otp}. ` +
+      `It expires in ${OTP_EXPIRY_MINUTES} minutes. ` +
+      'If you did not request this code, you can ignore this email.',
 
-      htmlContent: renderOtpEmail({
-        title: 'Verify your email address.',
-        expiryMinutes: OTP_EXPIRY_MINUTES,
-        subtitle: 'EMAIL VERIFICATION',
-        otp,
+    htmlContent: renderOtpEmail({
+      title: 'Verify your email address.',
+      expiryMinutes: OTP_EXPIRY_MINUTES,
+      subtitle: 'EMAIL VERIFICATION',
+      otp,
 
-        description:
-          'Welcome to CodeSphere! Use the one-time password below to verify your email address and complete your registration.',
+      description:
+        'Welcome to CodeSphere! Use the one-time password below to verify your email address and complete your registration.',
 
-        securityMessage:
-          'If you did not try to create a CodeSphere account, you can safely ignore this email. Never share this code with anyone.',
-      }),
+      securityMessage:
+        'If you did not try to create a CodeSphere account, you can safely ignore this email. Never share this code with anyone.',
     }),
-  });
+  };
 
-  if (!response.ok) {
-    const details = await response.text();
-
-    console.error('Brevo email error:', details);
-
+  try {
+    await sendEmail(payload, { kind: 'codes' });
+  } catch {
     throw new Error('Unable to send verification email.');
   }
 }
@@ -118,48 +102,38 @@ async function sendOtpEmail(email, otp) {
 // ============================================
 
 async function sendPasswordResetEmail(email, otp) {
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'api-key': process.env.BREVO_API_KEY,
-      'Content-Type': 'application/json',
-      accept: 'application/json',
+  const payload = {
+    sender: {
+      name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
+      email: process.env.BREVO_SENDER_EMAIL,
     },
-    body: JSON.stringify({
-      sender: {
-        name: process.env.BREVO_SENDER_NAME || 'CodeSphere',
-        email: process.env.BREVO_SENDER_EMAIL,
-      },
 
-      to: [{ email }],
+    to: [{ email }],
 
-      subject: 'Your CodeSphere password reset code',
+    subject: 'Your CodeSphere password reset code',
 
-      textContent:
-        `Your CodeSphere password reset code is ${otp}. ` +
-        `It expires in ${OTP_EXPIRY_MINUTES} minutes. ` +
-        'If you did not request a password reset, you can ignore this email.',
+    textContent:
+      `Your CodeSphere password reset code is ${otp}. ` +
+      `It expires in ${OTP_EXPIRY_MINUTES} minutes. ` +
+      'If you did not request a password reset, you can ignore this email.',
 
-      htmlContent: renderOtpEmail({
-        title: 'Reset your password.',
-        expiryMinutes: OTP_EXPIRY_MINUTES,
-        subtitle: 'PASSWORD RESET',
-        otp,
+    htmlContent: renderOtpEmail({
+      title: 'Reset your password.',
+      expiryMinutes: OTP_EXPIRY_MINUTES,
+      subtitle: 'PASSWORD RESET',
+      otp,
 
-        description:
-          'We received a request to reset your CodeSphere account password. Enter the one-time password below to continue.',
+      description:
+        'We received a request to reset your CodeSphere account password. Enter the one-time password below to continue.',
 
-        securityMessage:
-          'If you did not request a password reset, do not share this code with anyone. You can safely ignore this email. Your existing password will remain unchanged unless you complete the reset process.',
-      }),
+      securityMessage:
+        'If you did not request a password reset, do not share this code with anyone. You can safely ignore this email. Your existing password will remain unchanged unless you complete the reset process.',
     }),
-  });
+  };
 
-  if (!response.ok) {
-    const details = await response.text();
-
-    console.error('Brevo password reset email error:', details);
-
+  try {
+    await sendEmail(payload, { kind: 'codes' });
+  } catch {
     throw new Error('Unable to send password reset email.');
   }
 }
@@ -326,7 +300,7 @@ router.post('/verify-otp', async (req, res) => {
 
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password, collegeName, yearOfStudy, graduationYear } = req.body;
+    const { name, email, password, collegeName, yearOfStudy, graduationYear, department, dateOfBirth } = req.body;
 
     if (
       typeof name !== 'string' ||
@@ -346,6 +320,9 @@ router.post('/register', async (req, res) => {
           'Please provide valid registration details. Password must be 8–128 characters.',
       });
     }
+
+    const detailsProblem = newMemberProblem({ department, dateOfBirth });
+    if (detailsProblem) return res.status(400).json({ message: detailsProblem.message });
 
     const normalizedEmail = normalizeEmail(email);
 
@@ -399,9 +376,10 @@ router.post('/register', async (req, res) => {
           phone: '',
           city: '',
           gender: '',
-          dateOfBirth: '',
+          dateOfBirth,
+          birthDateFixed: false,
           degree: '',
-          department: '',
+          department,
           graduationYear: graduationYear.trim(),
           github: '',
           linkedin: '',
@@ -469,7 +447,7 @@ router.post('/register', async (req, res) => {
     // Consume the verification record after successful registration.
     await EmailOtp.deleteOne({ _id: verification._id });
 
-    const token = createToken(user);
+    const token = createToken(user, { app: req.body.app === true });
 
     return res.status(201).json({
       message: 'Registration successful.',
@@ -708,6 +686,7 @@ router.post('/reset-password', async (req, res) => {
     }
 
     user.password = await bcrypt.hash(password, 12);
+    user.passwordChangedAt = new Date(); // signs out every device
     await user.save();
 
     // Consume the verified OTP so it cannot be reused.
@@ -755,12 +734,13 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    const token = createToken(user);
+    const token = createToken(user, { app: req.body.app === true });
 
     return res.json({
       message: 'Login successful.',
       token,
       user: {
+        needsDetails: needsDetails(user),
         id: user._id,
         name: user.name,
         collegeName: user.collegeName,
@@ -786,9 +766,12 @@ router.post('/login', async (req, res) => {
 // GET CURRENTLY AUTHENTICATED USER PROFILE
 // ============================================
 
+// `token` is only there when an app sign-in is due for renewal (utils/tokens.js).
 router.get('/me', protect, async (req, res) => {
   res.json({
+    token: renewedToken(req.auth, req.user),
     user: {
+      needsDetails: needsDetails(req.user),
       id: req.user._id,
       name: req.user.name,
       collegeName: req.user.collegeName,

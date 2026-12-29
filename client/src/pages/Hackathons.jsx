@@ -8,6 +8,7 @@ import { formatDate, timeAgo } from '../lib/time';
 import { SOURCES, PHASES, countdown, closesWithin } from '../lib/hackathons';
 import '../css/Hackathons.css';
 import '../css/Host.css';
+import { isAdminUser } from '../lib/roles';
 
 const MODE_ICON = { online: 'bi-globe2', offline: 'bi-geo-alt', hybrid: 'bi-diagram-2' };
 
@@ -192,7 +193,7 @@ export default function Hackathons() {
             )}
           </section>
 
-          {user?.role === 'admin' ? (
+          {isAdminUser(user) ? (
             <div className="host-cta">
               <div>
                 <strong>Managing a hackathon?</strong>

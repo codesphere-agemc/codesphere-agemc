@@ -3,6 +3,7 @@ import {
   FIELD_OPTIONS, buildImport, findHeaderRow, guessMapping, readSpreadsheet, templateCsv,
 } from '../lib/spreadsheet';
 import { fmt } from '../lib/results';
+import { saveFile } from '../lib/saveFile';
 
 const cellText = (v) => (v === null || v === undefined ? '' : v instanceof Date ? v.toLocaleDateString('en-IN') : String(v));
 
@@ -84,12 +85,7 @@ export default function ExcelImport({ criteria, noun, hasEntries, onImport }) {
 
   const downloadTemplate = () => {
     const blob = new Blob([templateCsv(criteria, noun)], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'result-template.csv';
-    a.click();
-    URL.revokeObjectURL(url);
+    saveFile(blob, 'result-template.csv');
   };
 
   const hasName = mapping.includes('name');

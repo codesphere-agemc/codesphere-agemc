@@ -8,7 +8,9 @@ import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import RichTextEditor from './RichTextEditor';
 import BroadcastOptions from './BroadcastOptions';
+import DeviceNotifications from './DeviceNotifications';
 import '../css/Updates.css';
+import { isAdminUser } from '../lib/roles';
 
 const TYPE_ICONS = {
   announcement: 'bi-megaphone',
@@ -20,6 +22,15 @@ const TYPE_ICONS = {
   'reverse-new': 'bi-arrow-repeat',
   'news-digest': 'bi-newspaper',
   'news-daily': 'bi-lightning-charge',
+  'aptitude-daily': 'bi-calculator',
+  'time-capsule': 'bi-envelope-open',
+  'bug-daily': 'bi-bug',
+  'hunt-clue': 'bi-braces',
+  birthday: 'bi-cake2',
+  certificate: 'bi-patch-check',
+  'event-feedback': 'bi-chat-heart',
+  interview: 'bi-chat-square-quote',
+  challenge: 'bi-people',
   hackathon: 'bi-trophy',
   'host-review': 'bi-megaphone',
   project: 'bi-rocket-takeoff',
@@ -34,6 +45,10 @@ const MUTE_LABELS = {
   'reverse-new': 'New Reverse Coding challenges',
   'news-digest': 'New Tech Brief editions',
   'news-daily': 'Daily "Today in Tech" (8 AM)',
+  'aptitude-daily': 'Daily aptitude reminder in the app (9 AM)',
+  'bug-daily': 'Daily bug reminder in the app (6 PM)',
+  'hunt-clue': 'New Lost Commit clue (7 PM, 1 to 5 January)',
+  'event-feedback': 'Feedback after an event I attended',
 };
 
 // Live updates arrive over SSE; polling is only a slow safety net.
@@ -58,7 +73,7 @@ export default function NotificationBell({ compact = false }) {
   const [publishing, setPublishing] = useState(false);
   const ref = useRef(null);
   const sentToRef = useRef(null);
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminUser(user);
 
   const closePublisher = useCallback(() => {
     setPublisherOpen(false);
@@ -339,6 +354,8 @@ export default function NotificationBell({ compact = false }) {
             </button>
           )}
 
+          <DeviceNotifications settingsOpen={showPrefs} />
+
           {showPrefs && data && (
             <div className="notif-prefs">
               <p>Notify me about:</p>
@@ -348,7 +365,7 @@ export default function NotificationBell({ compact = false }) {
                   {MUTE_LABELS[type] || type}
                 </label>
               ))}
-              <small>These settings control your in-app notifications.</small>
+              <small>These settings also apply to notifications on your phone.</small>
               <small>Moderation and account messages are always shown.</small>
             </div>
           )}
@@ -510,9 +527,26 @@ export default function NotificationBell({ compact = false }) {
                           pickRecipient(member);
                         }}
                       >
-                        <strong>{member.name}</strong>
-                        <small>@{member.username}</small>
-                        {member.note || member.email ? <small>{member.note || member.email}</small> : null}
+                        {member.profileImage?.url || member.profilePhoto?.url || member.avatarUrl ? (
+                          <img
+                            className="recipient-avatar"
+                            src={member.profileImage?.url || member.profilePhoto?.url || member.avatarUrl}
+                            alt=""
+                          />
+                        ) : (
+                          <span className="recipient-avatar recipient-avatar--fallback" aria-hidden="true">
+                            {member.username === 'all' ? (
+                              <i className="bi bi-people-fill" />
+                            ) : (
+                              (member.name || member.username || '?').slice(0, 1).toUpperCase()
+                            )}
+                          </span>
+                        )}
+                        <div className="recipient-meta">
+                          <strong>{member.name}</strong>
+                          <small>@{member.username}</small>
+                          {member.note || member.email ? <small>{member.note || member.email}</small> : null}
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -521,7 +555,7 @@ export default function NotificationBell({ compact = false }) {
               <small className="update-publisher-hint">
                 The update stays public. This only controls who receives the notification and email.
               </small>
-              <BroadcastOptions value={broadcastOptions} onChange={setBroadcastOptions} />
+              <BroadcastOptions value={broadcastOptions} onChange={setBroadcastOptions} allowEmail />
             </div>
 
             <footer className="update-publisher-footer">

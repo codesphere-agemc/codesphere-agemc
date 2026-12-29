@@ -3,6 +3,14 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
+// Some local networks refuse Node's SRV lookups for mongodb+srv:// URIs
+// (querySrv ECONNREFUSED), so use public DNS outside production.
+if (process.env.NODE_ENV !== 'production') {
+  require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+}
+
+const { measureRequests, startTraffic } = require('./utils/traffic');
+
 const app = express();
 
 const imagekit = require("./config/imagekit");
@@ -10,9 +18,13 @@ const imagekit = require("./config/imagekit");
 console.log("ImageKit client initialized:", !!imagekit);
 
 const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+// The Android app serves its pages from https://localhost (Capacitor); an iOS
+// build would use capacitor://localhost.
+const APP_ORIGINS = ['https://localhost', 'capacitor://localhost'];
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || origin === clientUrl || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+    if (!origin || origin === clientUrl || APP_ORIGINS.includes(origin)
+      || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
       return callback(null, true);
     }
     return callback(new Error('Not allowed by CORS'));
@@ -20,11 +32,14 @@ app.use(cors({
   credentials: true,
 }));
 app.use(express.json());
+app.use(measureRequests);
 
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
     message: 'CodeSphere API is running',
+    // Render sets RENDER_GIT_COMMIT; the deploy check workflow reads it.
+    commit: process.env.RENDER_GIT_COMMIT || null,
   });
 });
 
@@ -64,15 +79,18 @@ const aptitudeDailyRoutes = require('./routes/aptitudeDailyRoutes');
 const aptitudeAdminRoutes = require('./routes/aptitudeAdminRoutes');
 const buildChallengeRoutes = require('./routes/buildChallengeRoutes');
 const shareRoutes = require('./routes/shareRoutes');
+const siteRoutes = require('./routes/siteRoutes');
 const { startProjectSync } = require('./utils/projectSync');
 const { startHackathonSync } = require('./utils/hackathonSync');
 const { startNewsScheduler } = require('./utils/newsIngest');
 const { startReverseNotifications } = require('./utils/reverseNotifications');
 const { startDailyNews } = require('./utils/dailyNews');
-const { startBugReminder } = require('./utils/bugReminder');
+const { startDailyPractice } = require('./utils/dailyPractice');
+const { startPracticeReminders } = require('./utils/practiceReminders');
 const { startSectionSpotlight } = require('./utils/sectionSpotlight');
 
 app.use('/api/auth', authRoutes);
+app.use('/api/events', require('./routes/eventDayRoutes')); // check-in, certificates and feedback; before eventRoutes (it has a /:id catch-all)
 app.use('/api/events', eventRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/portfolio-projects', portfolioProjectRoutes); // profile portfolio (not the Project Hub)
@@ -106,7 +124,21 @@ app.use('/api/aptitude', aptitudeProgressRoutes);
 app.use('/api/aptitude', aptitudeDailyRoutes);
 app.use('/api/aptitude', aptitudeRoutes);
 app.use('/api/push', pushRoutes); // admin: email any item to everyone
+app.use('/api/insights', require('./routes/insightsRoutes')); // visits + admin analytics
 app.use('/api/share', shareRoutes);
+app.use('/api/app', require('./routes/appRoutes')); // Android app: updates and push devices
+app.use('/api/launch', require('./routes/launchRoutes')); // New Year launch (/2027)
+app.use('/api/hunt', require('./routes/huntRoutes')); // The Lost Commit treasure hunt (/hunt)
+app.use('/api/changelog', require('./routes/changelogRoutes')); // Everyone's 2026 as release notes (/2026)
+app.use('/api/capsule', require('./routes/capsuleRoutes')); // Time capsule and wish lanterns (/capsule)
+app.use('/api/portfolio', require('./routes/portfolioRoutes')); // public pages at /p/<username>
+app.use('/api/birthday', require('./routes/birthdayRoutes')); // triple XP, gifts and wishes on a member's birthday
+app.use('/api/snow', require('./routes/snowRoutes')); // Snow builds on the boxes of a page
+app.use('/api/aptitude-challenges', require('./routes/friendChallengeRoutes')); // five aptitude questions against a friend
+app.use('/api/teammates', require('./routes/teammateRoutes')); // find a teammate, on hackathons and in Project Hub
+app.use('/api/interviews', require('./routes/interviewRoutes')); // interview experiences written by members
+app.use('/api/search', require('./routes/searchRoutes')); // the search in the top bar
+app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
 const PORT = process.env.PORT || 5000;
 
@@ -119,6 +151,8 @@ async function startServer() {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB connected successfully');
 
+    // Saves visits and request counts for the admin Analytics page.
+    startTraffic();
     // Daily feed fetching + scheduled digest announcements (NEWS_SCHEDULER=off to disable).
     startNewsScheduler();
     startReverseNotifications();
@@ -128,10 +162,20 @@ async function startServer() {
     startHackathonSync();
     // Daily refresh of published projects' GitHub details (PROJECT_SYNC=off to disable).
     startProjectSync();
-    // Daily "Today's bug" reminder email with each member's streak, 9 AM IST (BUG_REMINDER=off, BUG_REMINDER_HOUR=0-23).
-    startBugReminder();
+    // Daily practice email (aptitude, bug, project, coding problem), 8 AM IST, live server only (DAILY_PRACTICE_EMAIL=off, DAILY_PRACTICE_HOUR=0-23).
+    startDailyPractice();
+    // App notifications: aptitude challenge at 9 AM, daily bug at 6 PM IST, live server only (DAILY_PRACTICE_NOTIFICATIONS=off).
+    startPracticeReminders();
+    // The Lost Commit: a notification when a clue opens, 7 PM on 1 to 5 January, live server only.
+    require('./utils/huntReminders').startHuntReminders();
+    // Asks attendees for feedback when an event ends, live server only.
+    require('./utils/eventFeedback').startEventFeedback();
     // Weekly section spotlight email, a different section each week (SECTION_SPOTLIGHT=off, SPOTLIGHT_DAY, SPOTLIGHT_HOUR).
     startSectionSpotlight();
+    // Starts birthdays at midnight IST, live server only (BIRTHDAYS=off).
+    require('./utils/birthdayJob').startBirthdays();
+    // Gives the time capsule letters back on 31 December 2027, live server only.
+    require('./utils/capsule').startCapsule();
 
     app.listen(PORT, () => {
       console.log(`CodeSphere API running on port ${PORT}`);

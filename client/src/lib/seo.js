@@ -1,10 +1,11 @@
 // Per-page title, description and canonical link for search engines.
-// Google renders the app, so setting these from React is enough.
+// Google renders the app, so setting these from React is enough. /coding-club is
+// also written as plain HTML at build time (see vite.config.js).
 import { useEffect } from 'react';
 
 export const SITE_URL = 'https://codesphereagemc.vercel.app';
 const SITE_NAME = 'CodeSphere';
-const DEFAULT_DESCRIPTION = 'CodeSphere is the AGEMC student developer community for events, hackathons, projects, aptitude practice, study materials and more.';
+const DEFAULT_DESCRIPTION = 'CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice.';
 
 function setMeta(attr, key, content) {
   let tag = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -27,13 +28,14 @@ function setCanonical(href) {
 }
 
 /**
- * useSeo({ title, description, path, noindex })
+ * useSeo({ title, fullTitle, description, path, noindex })
+ * fullTitle: the whole title, used as it is instead of title.
  * title: page name, shown as "title | CodeSphere". path: canonical path ("/aptitude").
  * noindex: keep the page out of search results (sign-in pages and similar).
  */
-export function useSeo({ title, description, path, noindex = false }) {
+export function useSeo({ title, fullTitle: exactTitle, description, path, noindex = false }) {
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - AGEMC Student Developer Community`;
+    const fullTitle = exactTitle || (title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | AGEMC Coding Club, Alipurduar`);
     const desc = (description || DEFAULT_DESCRIPTION).replace(/\s+/g, ' ').trim().slice(0, 160);
     const url = `${SITE_URL}${path ?? window.location.pathname}`;
     document.title = fullTitle;
@@ -45,5 +47,5 @@ export function useSeo({ title, description, path, noindex = false }) {
     setMeta('name', 'twitter:title', fullTitle);
     setMeta('name', 'twitter:description', desc);
     setCanonical(url);
-  }, [title, description, path, noindex]);
+  }, [title, exactTitle, description, path, noindex]);
 }

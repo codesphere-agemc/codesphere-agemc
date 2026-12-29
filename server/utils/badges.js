@@ -12,7 +12,10 @@ const Attendance = require('../models/Attendance');
 const { BUGS } = require('../data/debugBugs');
 const { BADGES, BADGE_GROUPS, LEVELS, MAX_SHOWCASE } = require('../data/badges');
 const { debugXpTotal, challengeXpTotal } = require('./progress');
-const { reverseSummary, forumSummary, aptitudeSummary, projectSummary } = require('./activity');
+const { reverseSummary, forumSummary, aptitudeSummary, projectSummary, huntXp } = require('./activity');
+const { openSourceXp } = require('./openSource');
+const { birthdayXp, birthdayCount } = require('./birthday');
+const { teamMemberIds } = require('./teamMembers');
 
 const bugsById = new Map(BUGS.map((bug) => [bug.id, bug]));
 const badgesById = new Map(BADGES.map((badge) => [badge.id, badge]));
@@ -41,7 +44,7 @@ function levelFor(xp) {
  * null), attendance: [{ category }] for events attended, user: { profileComplete },
  * reverse: { xp, solved } (Reverse Coding), forum: { posts, acceptedAnswers }.
  */
-function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}, forum = {}, aptitude = {}, projects = {} }) {
+function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}, forum = {}, aptitude = {}, projects = {}, openSource = {}, hunt = 0, birthday = 0, birthdays = 0 }) {
   const completed = debug?.completed || [];
   const fixed = completed.filter((e) => e.correct);
   const levelOf = (bugId) => bugsById.get(bugId)?.level;
@@ -83,7 +86,12 @@ function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}
   const reverseXp = reverse.xp || 0;
 
   return {
-    xp: debugXp + challengeXp + reverseXp + (aptitude.xp || 0) + (projects.xp || 0),
+    xp: debugXp + challengeXp + reverseXp + (aptitude.xp || 0) + (projects.xp || 0) + (openSource.xp || 0) + hunt + birthday,
+    birthdayXp: birthday,
+    birthdays,
+    huntXp: hunt,
+    githubXp: openSource.xp || 0,
+    mergedPRs: openSource.mergedPRs || 0,
     projectXp: projects.xp || 0,
     buildsPassed: projects.passed || 0,
     debugBuildsPassed: projects.debugging || 0,
@@ -135,7 +143,8 @@ function qualifiedBadgeIds(stats) {
 // Full badge list for display: earned info from saved UserBadges + progress.
 function evaluateBadges(stats, savedBadges) {
   const saved = new Map(savedBadges.map((b) => [b.badgeId, b]));
-  return BADGES.map((badge) => {
+  // One-time badges are listed only for the people who have them.
+  return BADGES.filter((badge) => !badge.limited || saved.has(badge.id)).map((badge) => {
     const record = saved.get(badge.id);
     const hasTarget = typeof badge.target === 'number';
     const current = hasTarget ? Math.min(stats[badge.metric] || 0, badge.target) : 0;
@@ -146,7 +155,7 @@ function evaluateBadges(stats, savedBadges) {
       name: badge.name,
       tier: badge.tier || null,
       type: badge.type,
-      how: badge.how,
+      how: badge.id === 'birthday' && stats.birthdays ? `${stats.birthdays} ${stats.birthdays === 1 ? 'birthday' : 'birthdays'} celebrated with CodeSphere.` : badge.how,
       earned: Boolean(record),
       earnedAt: record?.earnedAt || null,
       note: record?.note || null,
@@ -157,7 +166,7 @@ function evaluateBadges(stats, savedBadges) {
 
 async function loadStats(userId) {
   const id = new mongoose.Types.ObjectId(String(userId));
-  const [debug, challenge, attendance, user, reverse, forum, aptitude, projects] = await Promise.all([
+  const [debug, challenge, attendance, user, reverse, forum, aptitude, projects, openSource, hunt, birthday, birthdays] = await Promise.all([
     DebugProgress.findOne({ user: id }).lean(),
     ChallengeProgress.findOne({ user: id }).lean(),
     Attendance.find({ user: id, status: 'present' }).populate('event', 'category').lean(),
@@ -166,6 +175,10 @@ async function loadStats(userId) {
     forumSummary([id]),
     aptitudeSummary([id]),
     projectSummary([id]),
+    openSourceXp({ userIds: [id] }).catch(() => new Map()),
+    huntXp({ userIds: [id] }),
+    birthdayXp({ userIds: [id] }),
+    birthdayCount(id),
   ]);
   return buildStats({
     debug,
@@ -176,6 +189,10 @@ async function loadStats(userId) {
     forum: forum.get(String(id)) || {},
     aptitude: aptitude.get(String(id)) || {},
     projects: projects.get(String(id)) || {},
+    openSource: openSource.get(String(id)) || {},
+    hunt: hunt.get(String(id)) || 0,
+    birthday: birthday.get(String(id)) || 0,
+    birthdays,
   });
 }
 
@@ -209,16 +226,18 @@ async function syncBadges(userId) {
 }
 
 async function badgeLeaderboard(currentUserId, limit = 10) {
-  const users = await User.find({ role: 'user' })
-    .select('name username profileImage')
-    .lean();
+  const [everyone, team] = await Promise.all([
+    User.find({ role: 'user' }).select('name username profileImage').lean(),
+    teamMemberIds(), // the CodeSphere team isn't ranked
+  ]);
+  const users = everyone.filter((user) => !team.has(String(user._id)));
   const userIds = users.map((user) => user._id);
 
   if (!userIds.length) {
     return { leaderboard: [], currentUser: null, totalUsers: 0 };
   }
 
-  const [debugProgress, challengeProgress, reverse, aptitude, projects, badgeCounts] = await Promise.all([
+  const [debugProgress, challengeProgress, reverse, aptitude, projects, github, hunt, birthdays, badgeCounts] = await Promise.all([
     DebugProgress.find({ user: { $in: userIds } })
       .select('user completed.bugId completed.correct completed.xp')
       .lean(),
@@ -228,6 +247,9 @@ async function badgeLeaderboard(currentUserId, limit = 10) {
     reverseSummary(userIds),
     aptitudeSummary(userIds),
     projectSummary(userIds),
+    openSourceXp({ userIds }).catch(() => new Map()),
+    huntXp({ userIds }),
+    birthdayXp({ userIds }),
     UserBadge.aggregate([
       { $match: { user: { $in: userIds }, badgeId: { $in: [...badgesById.keys()] } } },
       { $group: { _id: '$user', count: { $sum: 1 } } },
@@ -244,7 +266,10 @@ async function badgeLeaderboard(currentUserId, limit = 10) {
       challengeXpTotal(challengeByUser.get(id)) +
       (reverse.get(id)?.xp || 0) +
       (aptitude.get(id)?.xp || 0) +
-      (projects.get(id)?.xp || 0);
+      (projects.get(id)?.xp || 0) +
+      (github.get(id)?.xp || 0) +
+      (hunt.get(id) || 0) +
+      (birthdays.get(id) || 0);
 
     return {
       id,

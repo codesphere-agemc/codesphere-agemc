@@ -58,7 +58,8 @@ export default function AptitudeMistakes() {
             <Link to="/aptitude" className="apt-back"><i className="bi bi-arrow-left" aria-hidden="true" /> Aptitude</Link>
             <span className="apt-eyebrow"><i className="bi bi-journal-x" aria-hidden="true" /> Mistake notebook</span>
             <h1>Learn from what went wrong</h1>
-            <p>Every question you got wrong in practice or a mock test lands here with its solution. Mark it understood once it clicks.</p>
+            <p>Every question you got wrong in practice or a mock test lands here with its solution. Each one comes back to revise after 1, 3 and 7 days, until you know it.</p>
+            {user && <Link to="/aptitude/revise" className="apt-btn apt-btn-primary apt-hero-go">{data?.toRevise ? `Revise today (${data.toRevise})` : 'Revise'}</Link>}
           </div>
         </header>
 
@@ -106,7 +107,7 @@ export default function AptitudeMistakes() {
                       <strong>{q.code}</strong>
                       <span className="apt-chip">{q.topicName}</span>
                       <span className={`apt-chip diff-${DIFFICULTY[q.difficulty]?.tone}`}>{DIFFICULTY[q.difficulty]?.label}</span>
-                      <span className="apt-marks">{new Date(q.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                      <span className="apt-marks">{new Date(q.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}{q.ready ? ', ready to revise' : q.due && `, back ${new Date(`${q.due}T12:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`}</span>
                     </div>
                     <p className="apt-statement">{q.statement}</p>
                     <div className="apt-options">
@@ -128,7 +129,7 @@ export default function AptitudeMistakes() {
                         {q.understood
                           ? <button type="button" className="apt-btn" onClick={() => mark(q.id, false)} disabled={busy === q.id}><i className="bi bi-arrow-counterclockwise" aria-hidden="true" /> Review again</button>
                           : <button type="button" className="apt-btn apt-btn-primary" onClick={() => mark(q.id, true)} disabled={busy === q.id}><i className="bi bi-check2" aria-hidden="true" /> Got it</button>}
-                        <Link to={`/aptitude/practice?topic=${q.topic}`} className="apt-btn">Practise {q.topicName}</Link>
+                        <Link to={`/aptitude/practice?topic=${q.topic}`} className="apt-btn">Practice {q.topicName}</Link>
                       </div>
                       <div className="apt-qactions-right">
                         <button type="button" className="apt-btn" onClick={() => remove(q.id)} disabled={busy === q.id} aria-label="Remove from notebook"><i className="bi bi-trash" aria-hidden="true" /> Remove</button>

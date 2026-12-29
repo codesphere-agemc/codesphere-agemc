@@ -31,7 +31,7 @@
     a[class$="-cta"], button[class$="-cta"], a[class*="-cta "], button[class*="-cta "]):not(:disabled):not(.disabled):is(:hover, :focus-visible) {
   transform: translateY(-2px);
   filter: brightness(1.06) saturate(1.08);
-  box-shadow: 0 10px 26px rgba(242, 85, 29, .35), 0 0 20px rgba(255, 122, 61, .3);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--warm-f2551d) 35%, transparent), 0 0 20px color-mix(in srgb, var(--warm-ff7a3d) 30%, transparent);
 }
 
 :is(.btn-gold, .btn-primary, .hero-btn-primary,
@@ -57,16 +57,17 @@
 :is(.btn-outline-primary, .btn-outline-secondary, .btn-light, .btn-secondary,
     [class*="btn-ghost"], [class*="btn-secondary"], .hero-btn-secondary):not(:disabled):not(.disabled):hover {
   transform: translateY(-2px);
-  border-color: rgba(242, 85, 29, .55);
-  box-shadow: 0 8px 20px rgba(16, 36, 58, .12), 0 0 14px rgba(255, 122, 61, .2);
+  border-color: color-mix(in srgb, var(--warm-f2551d) 55%, transparent);
+  box-shadow: 0 8px 20px rgba(16, 36, 58, .12), 0 0 14px color-mix(in srgb, var(--warm-ff7a3d) 20%, transparent);
 }
 
 /* Pressing a button pushes it back down. */
 :is(.btn, [class*="-btn"], [class$="-cta"]):not(:disabled):active { transform: translateY(0) scale(.98); }
 
+/* Moves with transform, not left: left re-lays out the page every frame. */
 @keyframes fx-shine {
-  0%, 60% { left: -60%; }
-  100% { left: 130%; }
+  0%, 60% { transform: translateX(0) skewX(-20deg); }
+  100% { transform: translateX(422%) skewX(-20deg); }
 }
 
 @media (hover: none) {

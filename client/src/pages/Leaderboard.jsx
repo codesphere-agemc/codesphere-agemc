@@ -5,7 +5,9 @@ import Footer from '../components/Footer';
 import { apiRequest } from '../lib/api';
 import { loadBadgeCatalog } from '../lib/badges';
 import OpenSourceContributors from '../components/OpenSourceContributors';
+import SeasonBoard, { SeasonBanner } from '../components/SeasonBoard';
 import ProfileAvatar from '../components/ProfileAvatar';
+import '../css/MemberLink.css';
 import '../css/Leaderboard.css';
 
 const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year'];
@@ -167,7 +169,17 @@ function ProfileModal({ row, onClose, catalog }) {
   // Pinned badges first.
   earned.sort((a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)));
   const totalBadges = (catalog?.badges || []).filter((b) => b.type !== 'coming-soon').length;
-  const bugShare = row.xp ? Math.round((row.debugXp / row.xp) * 100) : 0;
+  const xpSegments = [
+    { key: 'debug', label: 'Bugs', icon: 'bi-bug-fill', xp: row.debugXp || 0, color: '#FF6B4A', always: true },
+    { key: 'challenge', label: 'Challenges', icon: 'bi-code-square', xp: row.challengeXp || 0, color: '#0EA5E9', always: true },
+    { key: 'reverse', label: 'Reverse Coding', icon: 'bi-terminal', xp: row.reverseXp || 0, color: '#8B5CF6', always: true },
+    { key: 'aptitude', label: 'Aptitude', icon: 'bi-calculator', xp: row.aptitudeXp || 0, color: '#10B981', always: false },
+    { key: 'project', label: 'Projects', icon: 'bi-kanban', xp: row.projectXp || 0, color: '#F59E0B', always: false },
+    { key: 'github', label: 'GitHub', icon: 'bi-github', xp: row.githubXp || 0, color: '#24292F', always: false },
+    { key: 'birthday', label: 'Birthday bonus', icon: 'bi-cake2', xp: row.birthdayXp || 0, color: '#DB2777', always: false },
+  ];
+  const visibleXpSegments = xpSegments.filter((s) => s.always || s.xp > 0);
+  const xpBarTotal = xpSegments.reduce((sum, s) => sum + s.xp, 0) || row.xp || 0;
 
   return (
     <div className="lb-modal-backdrop" onClick={onClose} role="presentation">
@@ -244,13 +256,23 @@ function ProfileModal({ row, onClose, catalog }) {
 
         <div className="lb-modal-xp">
           <div className="lb-modal-xp-label">
-            <span><i className="bi bi-bug-fill" aria-hidden="true" /> Daily bugs {row.debugXp} XP</span>
-            <span><i className="bi bi-code-square" aria-hidden="true" /> Challenges {row.challengeXp} XP</span>
-            {row.aptitudeXp > 0 && <span><i className="bi bi-calculator" aria-hidden="true" /> Aptitude {row.aptitudeXp} XP</span>}
-            {row.projectXp > 0 && <span><i className="bi bi-kanban" aria-hidden="true" /> Projects {row.projectXp} XP</span>}
+            {visibleXpSegments.map((seg) => (
+              <span key={seg.key} className="lb-xp-pill">
+                <i className={`bi ${seg.icon}`} style={{ color: seg.color }} aria-hidden="true" />
+                {seg.label} <strong>{seg.xp} XP</strong>
+              </span>
+            ))}
           </div>
           <div className="lb-modal-xp-bar" aria-hidden="true">
-            <span style={{ width: `${bugShare}%` }} />
+            {xpBarTotal > 0 && xpSegments
+              .filter((seg) => seg.xp > 0)
+              .map((seg) => (
+                <span
+                  key={seg.key}
+                  style={{ width: `${(seg.xp / xpBarTotal) * 100}%`, background: seg.color }}
+                  title={`${seg.label}: ${seg.xp} XP`}
+                />
+              ))}
           </div>
         </div>
 
@@ -380,7 +402,16 @@ function Rules({ catalog }) {
 
       <details>
         <summary><span>2</span> How XP is calculated</summary>
-        <p><strong>Total XP = Daily bug XP + Coding challenge XP + Reverse Coding points</strong></p>
+        <p>
+          <strong>Total XP = Daily bug XP + Coding challenge XP + Reverse Coding points + Aptitude XP
+          + Project XP + GitHub XP</strong>
+        </p>
+        <h4>GitHub contributions (2× XP)</h4>
+        <p>
+          Every pull request merged into the <Link to="/leaderboard#open-source">CodeSphere repository</Link> earns
+          <strong> 60 XP</strong>, double the biggest reward for solving a problem (a Hard bug gives 30). Connect
+          GitHub or add your GitHub URL on your profile so your pull requests are linked to you.
+        </p>
         <h4>Daily bug</h4>
         <p>
           A <strong>correct</strong> fix earns XP for the bug&apos;s difficulty <strong>plus a streak bonus</strong> of
@@ -418,7 +449,17 @@ function Rules({ catalog }) {
       </details>
 
       <details>
-        <summary><span>3</span> How streaks work</summary>
+        <summary><span>3</span> Half-year race &amp; rewards</summary>
+        <ul>
+          <li>Two races every year: <strong>January – June</strong> and <strong>July – December</strong> (India time). The first starts on 1 January 2027.</li>
+          <li>Each race ranks only the XP you earn during those six months, from every section, including 60 XP per merged GitHub pull request.</li>
+          <li>The <strong>top 3</strong> of each half win a <strong>certificate, a badge and exciting prizes</strong>. Rewards go by performance.</li>
+          <li>Winners are locked in when the half ends; players with equal XP share a rank.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary><span>4</span> How streaks work</summary>
         <ul>
           <li>Your streak is the number of <strong>days in a row</strong> you fixed the daily bug <strong>correctly</strong>.</li>
           <li>You get one new bug each day and <strong>one attempt</strong>. A wrong answer doesn&apos;t add to your streak.</li>
@@ -429,7 +470,7 @@ function Rules({ catalog }) {
       </details>
 
       <details>
-        <summary><span>4</span> How your rank is decided</summary>
+        <summary><span>5</span> How your rank is decided</summary>
         <ul>
           <li><strong>Top XP:</strong> most XP first. Equal XP → longer current streak first.</li>
           <li><strong>Longest streak:</strong> longest current streak first. Equal streak → higher best streak, then more XP.</li>
@@ -440,7 +481,7 @@ function Rules({ catalog }) {
       </details>
 
       <details>
-        <summary><span>5</span> Badges &amp; levels</summary>
+        <summary><span>6</span> Badges &amp; levels</summary>
         <p>
           Badges are saved the moment you earn them and are <strong>never taken away</strong>,
           even if a streak ends. Pin up to 3 on your profile to show them here.
@@ -471,7 +512,7 @@ function Rules({ catalog }) {
       </details>
 
       <details>
-        <summary><span>6</span> Fair play &amp; privacy</summary>
+        <summary><span>7</span> Fair play &amp; privacy</summary>
         <ul>
           <li>Daily bug answers are checked on the server. The answer is never sent to your browser before you submit.</li>
           <li>Coding challenges are currently marked done by you, on trust. Only mark a challenge done when your code really works.</li>
@@ -483,8 +524,8 @@ function Rules({ catalog }) {
   );
 }
 
-const BOARD_FROM_HASH = { '#students': 'students', '#open-source': 'opensource' };
-const HASH_FOR_BOARD = { students: '#students', opensource: '#open-source' };
+const BOARD_FROM_HASH = { '#students': 'students', '#open-source': 'opensource', '#race': 'race' };
+const HASH_FOR_BOARD = { students: '#students', opensource: '#open-source', race: '#race' };
 const COMPACT_ROWS = 10;
 
 const Leaderboard = () => {
@@ -545,6 +586,8 @@ const Leaderboard = () => {
         <li><i className="bi bi-code-square" aria-hidden="true" /><span><strong>Coding challenges</strong> +10–50 XP each</span></li>
         <li><i className="bi bi-arrow-repeat" aria-hidden="true" /><span><strong>Reverse Coding</strong> points (best score counts)</span></li>
         <li><i className="bi bi-fire" aria-hidden="true" /><span><strong>Streak</strong> = days in a row you fixed the daily bug</span></li>
+        <li className="lb-rule-2x"><i className="bi bi-github" aria-hidden="true" /><span><strong>GitHub = 2× XP</strong> +60 XP for every merged pull request</span></li>
+        <li className="lb-rule-2x"><i className="bi bi-trophy-fill" aria-hidden="true" /><span><strong>Half-year race</strong> top 3 win a certificate, badge &amp; prizes</span></li>
       </ul>
       {board === 'students' ? (
         <a href="#rules" className="lb-rules-link"><i className="bi bi-info-circle" aria-hidden="true" /> Read all the rules</a>
@@ -609,11 +652,30 @@ const Leaderboard = () => {
                 <i className="bi bi-github" aria-hidden="true" /> Open Source
                 <small>GitHub contributors</small>
               </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={board === 'race'}
+                className={board === 'race' ? 'active' : ''}
+                onClick={() => switchBoard('race')}
+              >
+                <i className="bi bi-trophy-fill" aria-hidden="true" /> Half-year race
+                <small>Top 3 win prizes</small>
+              </button>
             </div>
+
+            <SeasonBanner onOpenRace={board === 'race' ? null : () => switchBoard('race')} />
 
           </header>
 
           {board === 'opensource' && <OpenSourceContributors />}
+
+          {board === 'race' && (
+            <>
+              <SeasonBoard />
+              {howToEarn}
+            </>
+          )}
 
           {board === 'both' && (
             <>
@@ -787,6 +849,10 @@ const Leaderboard = () => {
                     Today&apos;s bug <i className="bi bi-arrow-right" aria-hidden="true" />
                   </Link>
                 </>
+              ) : data.onTeam ? (
+                <p>
+                  <strong>You&apos;re on the CodeSphere team.</strong> Team members aren&apos;t ranked, so the board stays for students. You still earn XP and badges.
+                </p>
               ) : (
                 <>
                   <p>

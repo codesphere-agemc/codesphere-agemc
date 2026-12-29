@@ -1,0 +1,3452 @@
+[
+  {
+    "code": "QA-ALG-101",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "If a + b + c = 9 and ab + bc + ca = 26, find the value of a^3 + b^3 + c^3 - 3abc.",
+    "options": [
+      "27",
+      "36",
+      "45",
+      "54"
+    ],
+    "answer": 0,
+    "explanation": "a^3 + b^3 + c^3 - 3abc = (a + b + c)[(a + b + c)^2 - 3(ab + bc + ca)] = 9 * [81 - 3(26)] = 9 * (81 - 78) = 9 * 3 = 27.",
+    "hint": "Use the algebraic identity for a^3 + b^3 + c^3 - 3abc in terms of (a+b+c) and (ab+bc+ca).",
+    "shortcut": "S * (S^2 - 3P) = 9 * (81 - 78) = 27.",
+    "tags": [
+      "ssc-cgl",
+      "algebra",
+      "identities"
+    ]
+  },
+  {
+    "code": "QA-ALG-102",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "If x^2 - 5x + 1 = 0, find the value of (x^6 + x^4 + x^2 + 1) / x^3.",
+    "options": [
+      "110",
+      "115",
+      "120",
+      "125"
+    ],
+    "answer": 1,
+    "explanation": "Dividing x^2 - 5x + 1 = 0 by x gives x + 1/x = 5. The expression equals (x^3 + 1/x^3) + (x + 1/x). Since x^3 + 1/x^3 = 5^3 - 3(5) = 110, the total is 110 + 5 = 115.",
+    "hint": "Divide the given equation by x and rewrite the target fraction as powers of (x + 1/x).",
+    "shortcut": "(5^3 - 3*5) + 5 = 110 + 5 = 115.",
+    "tags": [
+      "ssc-cgl",
+      "algebra",
+      "reciprocal-equations"
+    ]
+  },
+  {
+    "code": "QA-ALG-103",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "If the roots of the equation x^2 - kx + 12 = 0 differ by 1, find the positive value of k.",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "Let roots be α and β. α + β = k and αβ = 12. (α - β)^2 = (α + β)^2 - 4αβ => 1^2 = k^2 - 48 => k^2 = 49 => k = 7 (positive).",
+    "hint": "Use (α - β)^2 = (α + β)^2 - 4αβ.",
+    "shortcut": "Two factors of 12 differing by 1 are 3 and 4; sum k = 3 + 4 = 7.",
+    "tags": [
+      "gate",
+      "algebra",
+      "quadratic-equations"
+    ]
+  },
+  {
+    "code": "QA-NUM-104",
+    "topic": "number-system",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Find the unit digit of 13^25 + 24^18 - 17^14.",
+    "options": [
+      "0",
+      "2",
+      "4",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Unit digit of 13^25 is 3^(25 mod 4) = 3^1 = 3. Unit digit of 24^18 (4 to an even power) is 6. Unit digit of 17^14 is 7^(14 mod 4) = 7^2 = 9. Thus 3 + 6 - 9 = 0.",
+    "hint": "Find the cyclicity of the unit digits 3, 4, and 7 modulo 4.",
+    "shortcut": "3 + 6 - 9 = 0.",
+    "tags": [
+      "upsc-csat",
+      "number-system",
+      "unit-digit"
+    ]
+  },
+  {
+    "code": "QA-NUM-105",
+    "topic": "number-system",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "How many trailing zeros are there in 125! ?",
+    "options": [
+      "28",
+      "30",
+      "31",
+      "32"
+    ],
+    "answer": 2,
+    "explanation": "Number of trailing zeros = floor(125/5) + floor(125/25) + floor(125/125) = 25 + 5 + 1 = 31.",
+    "hint": "Count the highest power of 5 dividing 125! using Legendre's formula.",
+    "shortcut": "25 + 5 + 1 = 31.",
+    "tags": [
+      "upsc-csat",
+      "number-system",
+      "factorials"
+    ]
+  },
+  {
+    "code": "QA-NUM-106",
+    "topic": "hcf-and-lcm",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Find the greatest 4-digit number which when divided by 12, 15, and 18 leaves a remainder of 7 in each case.",
+    "options": [
+      "9907",
+      "9943",
+      "9967",
+      "9987"
+    ],
+    "answer": 0,
+    "explanation": "LCM(12, 15, 18) = 180. Largest 4-digit multiple of 180: 9999 = 180 * 55 + 99, so 180 * 55 = 9900. Adding remainder 7 gives 9907.",
+    "hint": "Find the largest 4-digit multiple of LCM(12, 15, 18) and add 7.",
+    "shortcut": "LCM = 180; 9900 + 7 = 9907.",
+    "tags": [
+      "ssc-cgl",
+      "hcf-lcm",
+      "number-system"
+    ]
+  },
+  {
+    "code": "QA-NUM-107",
+    "topic": "number-system",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "If the 9-digit number 489x6378y is divisible by 72, find the value of √(8x + 6y) where x, y are digits.",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "Divisible by 72 means divisible by 8 and 9. For 8: 78y is divisible by 8 => y = 4 (784/8 = 98). For 9: sum of digits = 4+8+9+x+6+3+7+8+4 = 49 + x, which is divisible by 9 => x = 5 (54). Then √(8*5 + 6*4) = √(40 + 24) = √64 = 8.",
+    "hint": "Check divisibility by 8 using the last three digits first, then divisibility by 9 using digit sum.",
+    "shortcut": "784/8=98 => y=4; 49+x=54 => x=5; √(40+24) = 8.",
+    "tags": [
+      "ssc-cgl",
+      "divisibility",
+      "number-system"
+    ]
+  },
+  {
+    "code": "QA-APG-108",
+    "topic": "progressions",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "The sum of the first 5 terms of an arithmetic progression is 55, and the 8th term is 26. Find the 12th term.",
+    "options": [
+      "34",
+      "36",
+      "38",
+      "40"
+    ],
+    "answer": 2,
+    "explanation": "Sum of first 5 terms = 5 * (3rd term) = 55 => a3 = 11. Given a8 = 26, common difference d = (26 - 11) / (8 - 3) = 15 / 5 = 3. Thus a12 = a8 + 4d = 26 + 12 = 38.",
+    "hint": "The middle (3rd) term of 5 consecutive AP terms equals their average.",
+    "shortcut": "a3 = 55/5 = 11; find d from a8 - a3 = 5d.",
+    "tags": [
+      "gate",
+      "arithmetic-progression",
+      "sequences"
+    ]
+  },
+  {
+    "code": "QA-APG-109",
+    "topic": "progressions",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Find the sum to infinity of the series: 1 + 2/3 + 4/9 + 8/27 + ...",
+    "options": [
+      "2",
+      "2.5",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "This is an infinite geometric progression with first term a = 1 and common ratio r = 2/3 (< 1). Sum = a / (1 - r) = 1 / (1 - 2/3) = 1 / (1/3) = 3.",
+    "hint": "Use the infinite GP sum formula S = a / (1 - r).",
+    "shortcut": "1 / (1 - 2/3) = 3.",
+    "tags": [
+      "gate",
+      "geometric-progression",
+      "series"
+    ]
+  },
+  {
+    "code": "QA-GEO-110",
+    "topic": "geometry",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "In triangle ABC, DE is parallel to BC where D lies on AB and E lies on AC. If AD : DB = 2 : 3 and the area of triangle ADE is 16 cm^2, find the area of trapezium DBCE.",
+    "options": [
+      "64 cm^2",
+      "80 cm^2",
+      "84 cm^2",
+      "100 cm^2"
+    ],
+    "answer": 2,
+    "explanation": "AD : AB = 2 : (2 + 3) = 2 : 5. Since ΔADE ~ ΔABC, Area(ADE) / Area(ABC) = (2/5)^2 = 4/25. Thus Area(ABC) = 16 * (25/4) = 100 cm^2. Area(DBCE) = 100 - 16 = 84 cm^2.",
+    "hint": "Use the ratio of areas of similar triangles ΔADE and ΔABC.",
+    "shortcut": "16 * (25 - 4) / 4 = 4 * 21 = 84 cm^2.",
+    "tags": [
+      "ssc-cgl",
+      "geometry",
+      "similar-triangles"
+    ]
+  },
+  {
+    "code": "QA-GEO-111",
+    "topic": "geometry",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Two circles of radii 10 cm and 6 cm have their centers 20 cm apart. Find the length of their transverse common tangent.",
+    "options": [
+      "10 cm",
+      "12 cm",
+      "14 cm",
+      "16 cm"
+    ],
+    "answer": 1,
+    "explanation": "Length of transverse common tangent = √(d^2 - (r1 + r2)^2) = √(20^2 - (10 + 6)^2) = √(400 - 256) = √144 = 12 cm.",
+    "hint": "Use the formula √(d^2 - (r1 + r2)^2).",
+    "shortcut": "12-16-20 Pythagorean triplet -> 12 cm.",
+    "tags": [
+      "ssc-cgl",
+      "geometry",
+      "circles"
+    ]
+  },
+  {
+    "code": "QA-GEO-112",
+    "topic": "geometry",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Find the area of the triangle formed by the vertices (1, 2), (4, 6), and (7, 2).",
+    "options": [
+      "10 sq units",
+      "12 sq units",
+      "14 sq units",
+      "16 sq units"
+    ],
+    "answer": 1,
+    "explanation": "Base between (1, 2) and (7, 2) lies on y = 2 and has length 7 - 1 = 6. Height from (4, 6) to y = 2 is 6 - 2 = 4. Area = (1/2) * 6 * 4 = 12 sq units.",
+    "hint": "Notice two vertices share the same y-coordinate, giving a horizontal base.",
+    "shortcut": "0.5 * (7 - 1) * (6 - 2) = 12.",
+    "tags": [
+      "gate",
+      "coordinate-geometry",
+      "triangles"
+    ]
+  },
+  {
+    "code": "QA-TRG-113",
+    "topic": "geometry",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "If sec(θ) + tan(θ) = 3, find the value of sin(θ).",
+    "options": [
+      "3/5",
+      "4/5",
+      "3/4",
+      "5/13"
+    ],
+    "answer": 1,
+    "explanation": "Since sec^2(θ) - tan^2(θ) = 1, sec(θ) - tan(θ) = 1/3. Adding to sec(θ) + tan(θ) = 3 gives 2sec(θ) = 10/3 => sec(θ) = 5/3 => cos(θ) = 3/5. Thus sin(θ) = √(1 - 9/25) = 4/5.",
+    "hint": "Use sec^2(θ) - tan^2(θ) = 1 to find sec(θ) - tan(θ).",
+    "shortcut": "cos(θ) = 2k / (k^2 + 1) = 6/10 = 3/5 => sin(θ) = 4/5.",
+    "tags": [
+      "ssc-cgl",
+      "trigonometry",
+      "identities"
+    ]
+  },
+  {
+    "code": "QA-TRG-114",
+    "topic": "geometry",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "From the top of a 60 m high cliff, the angle of depression of a boat changes from 30° to 60° as it sails toward the cliff. Find the distance traveled by the boat.",
+    "options": [
+      "20√3 m",
+      "30√3 m",
+      "40√3 m",
+      "60√3 m"
+    ],
+    "answer": 2,
+    "explanation": "Initial distance = 60 / tan(30°) = 60√3 m. Final distance = 60 / tan(60°) = 60 / √3 = 20√3 m. Distance traveled = 60√3 - 20√3 = 40√3 m.",
+    "hint": "Compute horizontal distances at 30° and 60° and subtract them.",
+    "shortcut": "60 * (cot 30° - cot 60°) = 60 * (√3 - 1/√3) = 40√3 m.",
+    "tags": [
+      "ssc-cgl",
+      "heights-distances",
+      "trigonometry"
+    ]
+  },
+  {
+    "code": "QA-MEN-115",
+    "topic": "mensuration",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A solid metallic sphere of radius 6 cm is melted and recast into small spherical balls of radius 1.5 cm each. How many such balls can be formed?",
+    "options": [
+      "32",
+      "48",
+      "64",
+      "96"
+    ],
+    "answer": 2,
+    "explanation": "Number of balls = (R / r)^3 = (6 / 1.5)^3 = 4^3 = 64.",
+    "hint": "Total volume is conserved; divide the large sphere's volume by one small ball's volume.",
+    "shortcut": "(R/r)^3 = 4^3 = 64.",
+    "tags": [
+      "ssc-cgl",
+      "mensuration",
+      "spheres"
+    ]
+  },
+  {
+    "code": "QA-MEN-116",
+    "topic": "mensuration",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "The perimeter of a rhombus is 52 cm and one of its diagonals is 24 cm. Find the area of the rhombus.",
+    "options": [
+      "100 cm^2",
+      "120 cm^2",
+      "140 cm^2",
+      "156 cm^2"
+    ],
+    "answer": 1,
+    "explanation": "Side = 52 / 4 = 13 cm. Half of the given diagonal = 24 / 2 = 12 cm. Since diagonals bisect at 90°, half of the other diagonal = √(13^2 - 12^2) = 5 cm, so d2 = 10 cm. Area = (1/2) * 24 * 10 = 120 cm^2.",
+    "hint": "Diagonals of a rhombus bisect each other at right angles.",
+    "shortcut": "5-12-13 right triangle => d2 = 10 => Area = 0.5 * 24 * 10 = 120.",
+    "tags": [
+      "ssc-cgl",
+      "mensuration",
+      "rhombus"
+    ]
+  },
+  {
+    "code": "QA-PCT-117",
+    "topic": "percentage",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "In an election between two candidates, 10% of the voters did not cast their votes and 10% of the votes polled were declared invalid. The winning candidate secured 54% of the valid votes and won by a majority of 1,620 votes. Find the total number of enrolled voters.",
+    "options": [
+      "20,000",
+      "22,500",
+      "25,000",
+      "30,000"
+    ],
+    "answer": 2,
+    "explanation": "Let total voters = V. Valid votes = 0.9 * 0.9 * V = 0.81V. Winner gets 54% and loser gets 46% of valid votes; margin = 8% of 0.81V = 1620 => 0.08 * 0.81V = 1620 => 0.0648V = 1620 => V = 25,000.",
+    "hint": "Express the winning margin (54% - 46% = 8%) as a fraction of valid votes.",
+    "shortcut": "V * 0.9 * 0.9 * 0.08 = 1620 => V = 25,000.",
+    "tags": [
+      "upsc-csat",
+      "percentage",
+      "elections"
+    ]
+  },
+  {
+    "code": "QA-PLF-118",
+    "topic": "profit-and-loss",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A dishonest trader sells goods at cost price but uses a false weight of 800 g instead of 1 kg. What is his actual profit percentage?",
+    "options": [
+      "20%",
+      "22.5%",
+      "25%",
+      "30%"
+    ],
+    "answer": 2,
+    "explanation": "He charges for 1000 g while giving only 800 g. Profit = 200 g on an outlay of 800 g. Profit % = (200 / 800) * 100 = 25%.",
+    "hint": "Calculate profit over the actual quantity delivered (800 g).",
+    "shortcut": "(1000 - 800) / 800 = 1/4 = 25%.",
+    "tags": [
+      "ssc-cgl",
+      "profit-loss",
+      "faulty-weights"
+    ]
+  },
+  {
+    "code": "QA-SI-119",
+    "topic": "simple-interest",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "A sum of money invested at simple interest triples itself in 16 years. In how many years will it become 5 times itself at the same rate?",
+    "options": [
+      "24 years",
+      "28 years",
+      "32 years",
+      "36 years"
+    ],
+    "answer": 2,
+    "explanation": "Tripling means earning 2P interest in 16 years (i.e., P interest every 8 years). Becoming 5 times requires 4P interest, which takes 4 * 8 = 32 years.",
+    "hint": "Simple interest grows linearly: compare (n1 - 1) and (n2 - 1).",
+    "shortcut": "t2 / t1 = (5 - 1) / (3 - 1) = 4 / 2 = 2 => 16 * 2 = 32 years.",
+    "tags": [
+      "ssc-cgl",
+      "simple-interest",
+      "growth"
+    ]
+  },
+  {
+    "code": "QA-CI-120",
+    "topic": "compound-interest",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A sum of ₹10,000 is borrowed at 20% per annum compounded half-yearly. Find the compound interest at the end of 1.5 years.",
+    "options": [
+      "₹3,200",
+      "₹3,310",
+      "₹3,420",
+      "₹3,640"
+    ],
+    "answer": 1,
+    "explanation": "Half-yearly rate = 10%, number of half-year periods in 1.5 years = 3. Amount = 10000 * (1.1)^3 = 10000 * 1.331 = ₹13,310. CI = 13,310 - 10,000 = ₹3,310.",
+    "hint": "Halve the annual rate and double the time in years to count compounding periods.",
+    "shortcut": "10% for 3 periods = 33.1% of 10,000 = ₹3,310.",
+    "tags": [
+      "ssc-cgl",
+      "compound-interest",
+      "half-yearly"
+    ]
+  },
+  {
+    "code": "QA-RAT-121",
+    "topic": "ratio-and-proportion",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "The monthly incomes of A and B are in the ratio 5 : 4 and their monthly expenditures are in the ratio 7 : 5. If each saves ₹3,000 per month, find A's monthly income.",
+    "options": [
+      "₹8,000",
+      "₹9,000",
+      "₹10,000",
+      "₹12,000"
+    ],
+    "answer": 2,
+    "explanation": "Let incomes be 5x and 4x. (5x - 3000) / (4x - 3000) = 7 / 5 => 25x - 15000 = 28x - 21000 => 3x = 6000 => x = 2000. A's income = 5 * 2000 = ₹10,000.",
+    "hint": "Set up (5x - 3000) / (4x - 3000) = 7/5 and solve for x.",
+    "shortcut": "Cross-multiplication method: |5*5 - 4*7| = 3 parts = 3000*(7-5) = 6000 => 1 part = 2000 => A = 10,000.",
+    "tags": [
+      "upsc-csat",
+      "ratio-proportion",
+      "income-savings"
+    ]
+  },
+  {
+    "code": "QA-PRT-122",
+    "topic": "partnership",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A invests ₹40,000 in a business. After 4 months, B joins with ₹60,000. At the end of the year, they earn a total profit of ₹56,000. Find B's share of the profit.",
+    "options": [
+      "₹24,000",
+      "₹28,000",
+      "₹30,000",
+      "₹32,000"
+    ],
+    "answer": 1,
+    "explanation": "Investment * time ratio: A = 40,000 * 12 = 480,000; B = 60,000 * 8 = 480,000. Ratio = 1 : 1. B's share = 56,000 / 2 = ₹28,000.",
+    "hint": "Profit is shared in the ratio of (Capital × Time).",
+    "shortcut": "40*12 : 60*8 = 480 : 480 = 1 : 1 => ₹28,000.",
+    "tags": [
+      "ssc-cgl",
+      "partnership",
+      "ratios"
+    ]
+  },
+  {
+    "code": "QA-AVG-123",
+    "topic": "average",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "The average age of 24 students and their teacher is 15 years. When the teacher's age is excluded, the average decreases by 1 year. Find the teacher's age.",
+    "options": [
+      "36 years",
+      "38 years",
+      "39 years",
+      "40 years"
+    ],
+    "answer": 2,
+    "explanation": "Total of 25 people = 25 * 15 = 375. Total of 24 students = 24 * 14 = 336. Teacher's age = 375 - 336 = 39 years.",
+    "hint": "Subtract the sum of 24 students' ages from the sum of all 25 people's ages.",
+    "shortcut": "15 + 24 * 1 = 39 years.",
+    "tags": [
+      "upsc-csat",
+      "averages",
+      "ages"
+    ]
+  },
+  {
+    "code": "QA-AGE-124",
+    "topic": "problems-on-ages",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Five years ago, a father's age was 7 times his son's age. Five years hence, the father's age will be 3 times his son's age. Find the present age of the son.",
+    "options": [
+      "8 years",
+      "10 years",
+      "12 years",
+      "15 years"
+    ],
+    "answer": 1,
+    "explanation": "Let 5 years ago son = x, father = 7x. Ten years later (5 years hence): (7x + 10) = 3(x + 10) => 4x = 20 => x = 5. Present age of son = x + 5 = 10 years.",
+    "hint": "Express both ages relative to 5 years ago and bridge the 10-year gap.",
+    "shortcut": "7x + 10 = 3(x + 10) => x = 5 => present = 10.",
+    "tags": [
+      "ssc-cgl",
+      "ages",
+      "linear-equations"
+    ]
+  },
+  {
+    "code": "QA-TWK-125",
+    "topic": "pipes-and-cisterns",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Pipe A can fill a tank in 10 hours, Pipe B in 15 hours, and an outlet Pipe C can empty the full tank in 12 hours. If all three pipes are opened together, how long will it take to fill the tank?",
+    "options": [
+      "10 hours",
+      "12 hours",
+      "15 hours",
+      "18 hours"
+    ],
+    "answer": 1,
+    "explanation": "Take tank capacity = LCM(10, 15, 12) = 60 units. Rates: A = +6, B = +4, C = -5. Net rate = 6 + 4 - 5 = +5 units/hour. Time = 60 / 5 = 12 hours.",
+    "hint": "Treat the emptying pipe's rate as negative.",
+    "shortcut": "LCM = 60; net = 6 + 4 - 5 = 5 => 60/5 = 12 hours.",
+    "tags": [
+      "ssc-cgl",
+      "pipes-cisterns",
+      "time-and-work"
+    ]
+  },
+  {
+    "code": "QA-TSD-126",
+    "topic": "time-speed-and-distance",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Walking at 3/4 of his usual speed, a man reaches his office 20 minutes late. Find his usual time to reach the office.",
+    "options": [
+      "45 minutes",
+      "50 minutes",
+      "60 minutes",
+      "75 minutes"
+    ],
+    "answer": 2,
+    "explanation": "Speed ratio = 3 : 4, so time ratio = 4 : 3. Difference of 1 part = 20 minutes. Usual time (3 parts) = 3 * 20 = 60 minutes.",
+    "hint": "Time is inversely proportional to speed for a fixed distance.",
+    "shortcut": "Usual time = 20 * 3 / (4 - 3) = 60 minutes.",
+    "tags": [
+      "upsc-csat",
+      "time-speed-distance",
+      "ratios"
+    ]
+  },
+  {
+    "code": "QA-TSD-127",
+    "topic": "time-speed-and-distance",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Two runners A and B start simultaneously from the same point on a 600 m circular track and run in the same direction at speeds of 5 m/s and 8 m/s. After how many seconds will they meet again at the starting point?",
+    "options": [
+      "200 s",
+      "300 s",
+      "400 s",
+      "600 s"
+    ],
+    "answer": 3,
+    "explanation": "Time for A to complete 1 lap = 600 / 5 = 120 s. Time for B to complete 1 lap = 600 / 8 = 75 s. They meet at the starting point at LCM(120, 75) = 600 seconds.",
+    "hint": "Find the LCM of their individual lap times.",
+    "shortcut": "LCM(600/5, 600/8) = LCM(120, 75) = 600 s.",
+    "tags": [
+      "gate",
+      "circular-tracks",
+      "lcm"
+    ]
+  },
+  {
+    "code": "QA-PNC-128",
+    "topic": "permutation-and-combination",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "In how many ways can the letters of the word 'ENGINEERING' be arranged so that all the vowels always come together?",
+    "options": [
+      "2100",
+      "4200",
+      "6300",
+      "8400"
+    ],
+    "answer": 1,
+    "explanation": "'ENGINEERING' has 11 letters: E(3), N(3), G(2), I(2), R(1). Vowels = E,E,E,I,I (5 letters); consonants = N,N,N,G,G,R (6 letters). Treating all vowels as 1 block gives 7 items (with N repeated 3 times, G repeated 2 times): 7!/(3!2!) = 420. Internal arrangements of the 5 vowels: 5!/(3!2!) = 10. Total = 420 * 10 = 4200.",
+    "hint": "Group all 5 vowels into a single block and account for repeated letters.",
+    "shortcut": "[7! / (3!2!)] * [5! / (3!2!)] = 420 * 10 = 4200.",
+    "tags": [
+      "gate",
+      "permutations",
+      "combinatorics"
+    ]
+  },
+  {
+    "code": "QA-PNC-129",
+    "topic": "permutation-and-combination",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "From a group of 6 men and 4 women, a committee of 5 is to be formed such that at least 2 women are included. In how many ways can this be done?",
+    "options": [
+      "166",
+      "186",
+      "196",
+      "210"
+    ],
+    "answer": 1,
+    "explanation": "Total ways without restriction = C(10, 5) = 252. Subtract cases with 0 women [C(6,5)=6] and 1 woman [C(6,4)*C(4,1) = 15*4 = 60]. Valid ways = 252 - 6 - 60 = 186.",
+    "hint": "Use complementary counting: subtract committees with 0 or 1 woman from C(10, 5).",
+    "shortcut": "252 - (6 + 60) = 186.",
+    "tags": [
+      "upsc-csat",
+      "combinations",
+      "committees"
+    ]
+  },
+  {
+    "code": "QA-PRB-130",
+    "topic": "probability",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Two fair six-sided dice are rolled simultaneously. What is the probability that the sum of the numbers obtained is a prime number?",
+    "options": [
+      "5/12",
+      "7/18",
+      "1/2",
+      "13/36"
+    ],
+    "answer": 0,
+    "explanation": "Prime sums possible from 2 to 12 are 2, 3, 5, 7, 11. Counts: sum 2 (1), sum 3 (2), sum 5 (4), sum 7 (6), sum 11 (2). Total favorable = 1 + 2 + 4 + 6 + 2 = 15. Probability = 15 / 36 = 5/12.",
+    "hint": "Count outcomes for sums 2, 3, 5, 7, and 11 out of 36 total outcomes.",
+    "shortcut": "(1 + 2 + 4 + 6 + 2) / 36 = 15/36 = 5/12.",
+    "tags": [
+      "gate",
+      "probability",
+      "dice"
+    ]
+  },
+  {
+    "code": "QA-PRB-131",
+    "topic": "probability",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A speaks the truth in 75% of cases and B in 80% of cases. In what percentage of cases are they likely to contradict each other in stating the same fact?",
+    "options": [
+      "30%",
+      "35%",
+      "40%",
+      "45%"
+    ],
+    "answer": 1,
+    "explanation": "They contradict when one tells the truth and the other lies: P(A true, B false) + P(A false, B true) = (0.75 * 0.20) + (0.25 * 0.80) = 0.15 + 0.20 = 0.35 = 35%.",
+    "hint": "Sum P(A true and B false) + P(A false and B true).",
+    "shortcut": "0.75*0.2 + 0.25*0.8 = 0.35 (35%).",
+    "tags": [
+      "gate",
+      "probability",
+      "independent-events"
+    ]
+  },
+  {
+    "code": "QA-MIX-132",
+    "topic": "mixtures-and-alligation",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "In what ratio must rice costing ₹45/kg be mixed with rice costing ₹65/kg so that by selling the mixture at ₹60/kg, the grocer earns a profit of 20%?",
+    "options": [
+      "1 : 3",
+      "3 : 1",
+      "2 : 3",
+      "3 : 2"
+    ],
+    "answer": 1,
+    "explanation": "Selling price = ₹60 with 20% profit => Cost price of mixture = 60 / 1.20 = ₹50/kg. By alligation between 45 and 65 with mean 50: ratio = (65 - 50) : (50 - 45) = 15 : 5 = 3 : 1.",
+    "hint": "Find the cost price of the mixture first, then apply alligation.",
+    "shortcut": "CP = 60/1.2 = 50; (65-50):(50-45) = 3:1.",
+    "tags": [
+      "ssc-cgl",
+      "alligation",
+      "profit-loss"
+    ]
+  },
+  {
+    "code": "QA-LOG-133",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Find the value of log_3(27) + log_9(81) - log_2(16).",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "log_3(3^3) = 3; log_9(9^2) = 2; log_2(2^4) = 4. Thus 3 + 2 - 4 = 1.",
+    "hint": "Express each argument as a power of its base.",
+    "shortcut": "3 + 2 - 4 = 1.",
+    "tags": [
+      "gate",
+      "logarithms",
+      "basics"
+    ]
+  },
+  {
+    "code": "QA-FNC-134",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "If f(x) = (2x + 1) / (x - 3) for x ≠ 3, find the value of f(f(4)).",
+    "options": [
+      "3",
+      "19/6",
+      "19/5",
+      "21/6"
+    ],
+    "answer": 1,
+    "explanation": "f(4) = (8 + 1) / (4 - 3) = 9. Then f(f(4)) = f(9) = (18 + 1) / (9 - 3) = 19/6.",
+    "hint": "Evaluate f(4) first, then substitute the result back into f(x).",
+    "shortcut": "f(4) = 9 -> f(9) = 19/6.",
+    "tags": [
+      "gate",
+      "functions",
+      "algebra"
+    ]
+  },
+  {
+    "code": "QA-STA-135",
+    "topic": "average",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "If the variance of a dataset of 10 observations is 16, and each observation is multiplied by 3 and then increased by 5, what is the new standard deviation?",
+    "options": [
+      "12",
+      "17",
+      "48",
+      "144"
+    ],
+    "answer": 0,
+    "explanation": "Original SD = √16 = 4. Adding a constant (+5) does not change SD, while multiplying by 3 multiplies SD by 3. New SD = 4 * 3 = 12.",
+    "hint": "Standard deviation is independent of change of origin (+5) but depends on scale (*3).",
+    "shortcut": "New SD = |3| * √16 = 12.",
+    "tags": [
+      "gate",
+      "statistics",
+      "standard-deviation"
+    ]
+  },
+  {
+    "code": "QA-MOD-136",
+    "topic": "algebra",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "How many integer values of x satisfy the inequality |2x - 3| <= 7?",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "-7 <= 2x - 3 <= 7 => -4 <= 2x <= 10 => -2 <= x <= 5. Integers from -2 to 5 inclusive: -2, -1, 0, 1, 2, 3, 4, 5 (8 integers).",
+    "hint": "Rewrite |A| <= B as -B <= A <= B.",
+    "shortcut": "-2 <= x <= 5 => 5 - (-2) + 1 = 8 integers.",
+    "tags": [
+      "gate",
+      "inequalities",
+      "absolute-value"
+    ]
+  },
+  {
+    "code": "QA-SUR-137",
+    "topic": "number-system",
+    "category": "quantitative",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "If 2^(x - 1) + 2^(x + 1) = 320, find the value of x.",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "Factor out 2^(x - 1): 2^(x - 1) * (1 + 2^2) = 320 => 2^(x - 1) * 5 = 320 => 2^(x - 1) = 64 = 2^6 => x - 1 = 6 => x = 7.",
+    "hint": "Factor out 2^(x - 1) from the left-hand side.",
+    "shortcut": "320 / 5 = 64 = 2^6 => x - 1 = 6 => x = 7.",
+    "tags": [
+      "ssc-cgl",
+      "indices",
+      "algebra"
+    ]
+  },
+  {
+    "code": "QA-REM-138",
+    "topic": "number-system",
+    "category": "quantitative",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Find the remainder when (17^23 + 23^23) is divided by 20.",
+    "options": [
+      "0",
+      "4",
+      "10",
+      "16"
+    ],
+    "answer": 0,
+    "explanation": "For odd n, a^n + b^n is always divisible by (a + b). Here 17 + 23 = 40, which is divisible by 20. Hence the remainder is 0.",
+    "hint": "Recall the divisibility property of a^n + b^n when n is odd.",
+    "shortcut": "17 + 23 = 40, and 20 divides 40 => remainder 0.",
+    "tags": [
+      "upsc-csat",
+      "number-system",
+      "remainders"
+    ]
+  },
+  {
+    "code": "LR-SYL-101",
+    "topic": "syllogism",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Statements: 1. All metals are conductors. 2. Some conductors are insulators. 3. No insulator is a semiconductor.\nConclusions: I. Some conductors are not semiconductors. II. Some metals are insulators.\nWhich conclusion(s) logically follow?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 0,
+    "explanation": "From (2) and (3), the conductors that are insulators cannot be semiconductors, so Conclusion I follows. Metals are inside conductors, and insulators overlap conductors, but they do not necessarily overlap metals, so II does not follow.",
+    "hint": "Check if 'Some conductors are insulators' forces an overlap with 'metals'.",
+    "shortcut": "Some C are I + No I is S => Some C are not S (I follows); M and I have no definite link.",
+    "tags": [
+      "ssc-cgl",
+      "syllogism",
+      "deduction"
+    ]
+  },
+  {
+    "code": "LR-SYL-102",
+    "topic": "syllogism",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Statements: 1. No pen is a pencil. 2. All pencils are erasers.\nConclusions: I. Some erasers are not pens. II. No eraser is a pen.\nWhich conclusion(s) logically follow?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 0,
+    "explanation": "All pencils are erasers and no pencil is a pen; hence the erasers that are pencils cannot be pens (I follows). However, other erasers could be pens, so II does not necessarily follow.",
+    "hint": "Distinguish between 'Some A are not B' and 'No A is B'.",
+    "shortcut": "All P are E + No P is Pen => Some E are not Pen.",
+    "tags": [
+      "upsc-csat",
+      "syllogism",
+      "logic"
+    ]
+  },
+  {
+    "code": "LR-SER-103",
+    "topic": "number-series",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Find the next number in the series: 2, 6, 12, 20, 30, 42, ?",
+    "options": [
+      "54",
+      "56",
+      "58",
+      "60"
+    ],
+    "answer": 1,
+    "explanation": "Terms are n(n + 1): 1*2=2, 2*3=6, 3*4=12, 4*5=20, 5*6=30, 6*7=42. Next term = 7*8 = 56.",
+    "hint": "Look at the consecutive differences: +4, +6, +8, +10, +12...",
+    "shortcut": "7 * 8 = 56 (or 42 + 14 = 56).",
+    "tags": [
+      "ssc-cgl",
+      "number-series",
+      "patterns"
+    ]
+  },
+  {
+    "code": "LR-SER-104",
+    "topic": "number-series",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Find the missing term in the series: 4, 5, 12, 39, 160, ?",
+    "options": [
+      "795",
+      "800",
+      "805",
+      "810"
+    ],
+    "answer": 2,
+    "explanation": "Pattern: *1 + 1, *2 + 2, *3 + 3, *4 + 4, *5 + 5. Check: 4*1+1=5, 5*2+2=12, 12*3+3=39, 39*4+4=160. Next: 160*5 + 5 = 805.",
+    "hint": "Test a pattern of multiplying by n and adding n.",
+    "shortcut": "160 * 5 + 5 = 805.",
+    "tags": [
+      "ssc-cgl",
+      "number-series",
+      "mixed-operations"
+    ]
+  },
+  {
+    "code": "LR-SER-105",
+    "topic": "alphabet-series",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Find the next term in the series: AZ, CX, FU, JQ, ?",
+    "options": [
+      "OL",
+      "OM",
+      "PL",
+      "PM"
+    ],
+    "answer": 0,
+    "explanation": "First letters: A(+2)->C(+3)->F(+4)->J(+5)->O. Second letters are opposite pairs (sum to 27): O is 15th, opposite is 27 - 15 = 12th = L. Thus OL.",
+    "hint": "Notice each pair consists of opposite letters in the alphabet.",
+    "shortcut": "First letters +2, +3, +4, +5 -> O; opposite of O is L -> OL.",
+    "tags": [
+      "ssc-cgl",
+      "letter-series",
+      "alphabet"
+    ]
+  },
+  {
+    "code": "LR-COD-106",
+    "topic": "coding-and-decoding",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "In a certain code, 'DELHI' is coded as 43 and 'MUMBAI' is coded as 65. How will 'CHENNAI' be coded?",
+    "options": [
+      "59",
+      "60",
+      "61",
+      "62"
+    ],
+    "answer": 2,
+    "explanation": "Code = (sum of A=1..Z=26 positions) + (number of letters). DELHI = (4+5+12+8+9) + 5 = 38 + 5 = 43. MUMBAI = (13+21+13+2+1+9) + 6 = 59 + 6 = 65. CHENNAI = (3+8+5+14+14+1+9) + 7 = 54 + 7 = 61.",
+    "hint": "Sum the alphabetical positions (A=1..Z=26) and check the offset.",
+    "shortcut": "Sum(A=1..Z=26) + letter count.",
+    "tags": [
+      "ssc-cgl",
+      "coding-decoding",
+      "number-coding"
+    ]
+  },
+  {
+    "code": "LR-ARR-107",
+    "topic": "seating-arrangement",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 120,
+    "statement": "Five people P, Q, R, S, and T sit in a row facing North. Q sits to the immediate right of P. T sits at one of the extreme ends, while P does not sit at an extreme end. R sits between Q and S. Who sits in the middle?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "S"
+    ],
+    "answer": 1,
+    "explanation": "Since Q is immediately right of P (PQ) and R is between Q and S (QRS), we have the block P-Q-R-S. Since T is at an extreme end and P is not at an extreme end, the unique arrangement is T-P-Q-R-S, so Q sits in the middle.",
+    "hint": "Chain the adjacent blocks PQ and QRS together, then place T at the left end.",
+    "shortcut": "Order: T - P - Q - R - S -> middle is Q.",
+    "tags": [
+      "gate",
+      "seating-arrangement",
+      "linear"
+    ]
+  },
+  {
+    "code": "LR-ARR-108",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Four friends A, B, C, and D live on floors 1 to 4 (1 is bottom, 4 is top). A lives on an even-numbered floor. B lives immediately above D. C does not live on floor 1. Who lives on floor 4?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "Cannot be determined"
+    ],
+    "answer": 0,
+    "explanation": "A lives on an even floor (2 or 4). B is immediately above D, and C is not on floor 1, so floor 1 must be D, making B = floor 2. Thus A must be on floor 4, leaving floor 3 for C.",
+    "hint": "Determine who can occupy floor 1 first using the negative constraints.",
+    "shortcut": "Floor 1=D, Floor 2=B, Floor 3=C, Floor 4=A.",
+    "tags": [
+      "upsc-csat",
+      "floor-puzzle",
+      "deduction"
+    ]
+  },
+  {
+    "code": "LR-BLR-109",
+    "topic": "blood-relations",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Pointing to a photograph of a man, Priya said, 'His mother is the only daughter of my mother.' How is Priya related to the man in the photograph?",
+    "options": [
+      "Sister",
+      "Mother",
+      "Aunt",
+      "Cousin"
+    ],
+    "answer": 1,
+    "explanation": "'The only daughter of my mother' refers to Priya herself. Therefore, Priya is the mother of the man in the photograph.",
+    "hint": "Decode 'the only daughter of my mother' from Priya's perspective.",
+    "shortcut": "Only daughter of Priya's mother = Priya -> Priya is his mother.",
+    "tags": [
+      "ssc-cgl",
+      "blood-relations",
+      "pointing"
+    ]
+  },
+  {
+    "code": "LR-BLR-110",
+    "topic": "blood-relations",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "If 'A + B' means A is the father of B, 'A - B' means A is the sister of B, and 'A * B' means A is the wife of B, what does 'P * Q + R - S' mean?",
+    "options": [
+      "P is the mother of S",
+      "P is the aunt of S",
+      "P is the grandmother of S",
+      "P is the sister of S"
+    ],
+    "answer": 0,
+    "explanation": "P * Q means P is Q's wife. Q + R means Q is R's father. R - S means R is S's sister. Thus Q is the father of both R and S, and P is Q's wife, so P is the mother of S.",
+    "hint": "Build the family tree from left to right, tracking gender at each step.",
+    "shortcut": "P(wife) -- Q(father) -> R(sister) -- S => P is S's mother.",
+    "tags": [
+      "ssc-cgl",
+      "blood-relations",
+      "coded"
+    ]
+  },
+  {
+    "code": "LR-DIR-111",
+    "topic": "direction-sense",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "One morning after sunrise, Ravi was standing facing a pole. The shadow of the pole fell exactly to his right. Which direction was Ravi facing?",
+    "options": [
+      "North",
+      "South",
+      "East",
+      "West"
+    ],
+    "answer": 1,
+    "explanation": "In the morning, the sun is in the East, so all shadows fall toward the West. Since the shadow fell to Ravi's right, West is to his right, which means Ravi was facing South.",
+    "hint": "Determine the direction of the shadow first (morning sun is in the East).",
+    "shortcut": "Morning shadow = West; West on right => facing South.",
+    "tags": [
+      "ssc-cgl",
+      "direction-sense",
+      "shadows"
+    ]
+  },
+  {
+    "code": "LR-CLK-112",
+    "topic": "clock",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Find the acute angle between the hour hand and the minute hand of a clock at 4:20.",
+    "options": [
+      "0°",
+      "10°",
+      "15°",
+      "20°"
+    ],
+    "answer": 1,
+    "explanation": "Angle = |30H - 5.5M| = |30(4) - 5.5(20)| = |120 - 110| = 10°.",
+    "hint": "Use the clock angle formula |30H - 11M/2|.",
+    "shortcut": "|30*4 - 5.5*20| = |120 - 110| = 10°.",
+    "tags": [
+      "ssc-cgl",
+      "clocks",
+      "angles"
+    ]
+  },
+  {
+    "code": "LR-CAL-113",
+    "topic": "calendar",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Which of the following years has the exact same calendar as the year 2023?",
+    "options": [
+      "2028",
+      "2029",
+      "2034",
+      "2035"
+    ],
+    "answer": 2,
+    "explanation": "For a non-leap year that is 3 years after a leap year (2020 + 3 = 2023), the calendar repeats after 11 years: 2023 + 11 = 2034. (Odd days from 2023 to 2034: 11 years + 3 leap years 2024, 2028, 2032 = 14 ≡ 0 mod 7).",
+    "hint": "Count odd days from 2023 until the cumulative sum is a multiple of 7 and the target year is non-leap.",
+    "shortcut": "Leap+3 year repeats in +11 years: 2023 + 11 = 2034.",
+    "tags": [
+      "ssc-cgl",
+      "calendar",
+      "repetition"
+    ]
+  },
+  {
+    "code": "LR-DSF-114",
+    "topic": "data-sufficiency",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Question: What is the two-digit number N?\nStatement I: The sum of its two digits is 9.\nStatement II: The number obtained by reversing its digits is 27 more than N.\nWhich of the following is correct?",
+    "options": [
+      "Statement I alone is sufficient",
+      "Statement II alone is sufficient",
+      "Both Statements I and II together are sufficient",
+      "Both Statements I and II together are not sufficient"
+    ],
+    "answer": 2,
+    "explanation": "From I: x + y = 9 (many pairs). From II: (10y + x) - (10x + y) = 27 => y - x = 3 (many pairs like 14, 25, 36). Combining I and II: x + y = 9 and y - x = 3 => y = 6, x = 3, so N = 36 uniquely.",
+    "hint": "Check if each statement alone yields a unique two-digit number.",
+    "shortcut": "x+y=9 and y-x=3 uniquely gives N=36.",
+    "tags": [
+      "upsc-csat",
+      "data-sufficiency",
+      "numbers"
+    ]
+  },
+  {
+    "code": "LR-VEN-115",
+    "topic": "venn-diagrams",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "In an office of 80 employees, 50 drink tea, 40 drink coffee, and 10 drink neither tea nor coffee. How many employees drink BOTH tea and coffee?",
+    "options": [
+      "15",
+      "20",
+      "25",
+      "30"
+    ],
+    "answer": 1,
+    "explanation": "Employees drinking at least one = 80 - 10 = 70. Both = 50 + 40 - 70 = 20.",
+    "hint": "Subtract those who drink neither from the total before applying |A ∪ B| = |A| + |B| - |A ∩ B|.",
+    "shortcut": "(50 + 40) - (80 - 10) = 90 - 70 = 20.",
+    "tags": [
+      "gate",
+      "venn-diagram",
+      "sets"
+    ]
+  },
+  {
+    "code": "LR-CUB-116",
+    "topic": "cubes-and-dice",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Two positions of a standard 6-faced die are shown: Position 1 shows faces {2, 3, 5}, Position 2 shows faces {3, 4, 6}. Which number is on the face opposite to 3?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Faces adjacent to 3 are 2, 5 (from Pos 1) and 4, 6 (from Pos 2). The only remaining face not adjacent to 3 is 1, so 1 must be opposite 3.",
+    "hint": "List all four faces visible alongside 3 across the two views.",
+    "shortcut": "Adjacent to 3: {2, 4, 5, 6} -> opposite = 1.",
+    "tags": [
+      "ssc-cgl",
+      "dice",
+      "spatial-reasoning"
+    ]
+  },
+  {
+    "code": "LR-ORD-117",
+    "topic": "ranking-and-ordering",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Among five friends A, B, C, D, and E, A is taller than B but shorter than C. D is taller than C, and E is shorter than B. Who is the second tallest?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": 2,
+    "explanation": "From the clues: D > C > A > B > E. Thus D is tallest, and C is second tallest.",
+    "hint": "Chain the inequalities from tallest to shortest.",
+    "shortcut": "D > C > A > B > E -> 2nd tallest is C.",
+    "tags": [
+      "ssc-cgl",
+      "ranking",
+      "comparisons"
+    ]
+  },
+  {
+    "code": "LR-ANA-118",
+    "topic": "analogy",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the option that shares the same relationship as the given pair:\n7 : 350 :: 9 : ?",
+    "options": [
+      "720",
+      "729",
+      "738",
+      "747"
+    ],
+    "answer": 2,
+    "explanation": "7^3 + 7 = 343 + 7 = 350. Applying n^3 + n to 9: 9^3 + 9 = 729 + 9 = 738.",
+    "hint": "Compare 350 to 7^3 = 343.",
+    "shortcut": "n^3 + n => 9^3 + 9 = 738.",
+    "tags": [
+      "ssc-cgl",
+      "analogy",
+      "number-patterns"
+    ]
+  },
+  {
+    "code": "LR-ODD-119",
+    "topic": "odd-one-out",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Find the odd number-pair out:",
+    "options": [
+      "(12, 144)",
+      "(15, 225)",
+      "(17, 289)",
+      "(19, 363)"
+    ],
+    "answer": 3,
+    "explanation": "12^2=144, 15^2=225, 17^2=289, whereas 19^2 = 361 (not 363).",
+    "hint": "Check whether the second number is the square of the first.",
+    "shortcut": "19^2 = 361 ≠ 363.",
+    "tags": [
+      "ssc-cgl",
+      "classification",
+      "squares"
+    ]
+  },
+  {
+    "code": "LR-MIS-120",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "In a 3x3 grid, Row 1 is (6, 8, 100), Row 2 is (5, 12, 169), and Row 3 is (9, 12, ?). Find the missing number.",
+    "options": [
+      "200",
+      "225",
+      "240",
+      "256"
+    ],
+    "answer": 1,
+    "explanation": "Third column = (first)^2 + (second)^2: 6^2 + 8^2 = 36 + 64 = 100; 5^2 + 12^2 = 25 + 144 = 169. For Row 3: 9^2 + 12^2 = 81 + 144 = 225.",
+    "hint": "Square the first two numbers in each row and add them.",
+    "shortcut": "9^2 + 12^2 = 225.",
+    "tags": [
+      "ssc-cgl",
+      "matrix-puzzle",
+      "squares"
+    ]
+  },
+  {
+    "code": "LR-SYM-121",
+    "topic": "logical-sequence",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "If '+' means '×', '×' means '−', '−' means '÷', and '÷' means '+', evaluate: 18 − 3 + 4 ÷ 6 × 2.",
+    "options": [
+      "24",
+      "28",
+      "30",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "Substitute symbols: 18 ÷ 3 × 4 + 6 − 2 = 6 × 4 + 6 − 2 = 24 + 6 − 2 = 28.",
+    "hint": "Replace all operators first, then apply BODMAS.",
+    "shortcut": "(18/3)*4 + 6 - 2 = 24 + 4 = 28.",
+    "tags": [
+      "ssc-cgl",
+      "operator-substitution",
+      "bodmas"
+    ]
+  },
+  {
+    "code": "LR-MIR-122",
+    "topic": "mirror-and-water-images",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "A clock shows 3:45. What time will appear in a vertical mirror placed beside the clock?",
+    "options": [
+      "8:15",
+      "8:45",
+      "9:15",
+      "9:45"
+    ],
+    "answer": 0,
+    "explanation": "Mirror image time = 11:60 - 3:45 = 8:15.",
+    "hint": "Subtract the given time from 11:60 (or 12:00).",
+    "shortcut": "11:60 - 3:45 = 8:15.",
+    "tags": [
+      "ssc-cgl",
+      "mirror-image",
+      "clocks"
+    ]
+  },
+  {
+    "code": "LR-TRG-123",
+    "topic": "non-verbal-reasoning",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 75,
+    "statement": "A triangle has 4 cevians (straight lines) drawn from the top vertex to the base, dividing the base into 5 equal parts, and 2 horizontal lines parallel to the base cutting across all cevians. How many triangles are there in total?",
+    "options": [
+      "30",
+      "45",
+      "50",
+      "60"
+    ],
+    "answer": 1,
+    "explanation": "With 5 base segments, each horizontal level forms 5*(5+1)/2 = 15 triangles with the top vertex. There are 1 (base) + 2 (horizontal cuts) = 3 levels. Total triangles = 15 * 3 = 45.",
+    "hint": "Count triangles in one level using n(n+1)/2 and multiply by the number of horizontal levels.",
+    "shortcut": "(5*6/2) * 3 = 15 * 3 = 45.",
+    "tags": [
+      "ssc-cgl",
+      "figure-counting",
+      "triangles"
+    ]
+  },
+  {
+    "code": "LR-PUZ-124",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Three boxes labeled 'Apples', 'Oranges', and 'Mixed' all have INCORRECT labels. You are allowed to pick one fruit from a single box without looking inside. Which box should you pick from to correctly label all three boxes?",
+    "options": [
+      "Apples",
+      "Oranges",
+      "Mixed",
+      "Cannot be determined with one pick"
+    ],
+    "answer": 2,
+    "explanation": "Pick from the box labeled 'Mixed'. Since its label is wrong, it must contain either all Apples or all Oranges. Suppose you draw an Apple; then that box is 'Apples'. The box labeled 'Oranges' cannot be Oranges or Apples, so it must be 'Mixed', and the remaining box ('Apples') must be 'Oranges'.",
+    "hint": "Since every label is wrong, pick from the box whose label excludes a mixed state.",
+    "shortcut": "Pick from 'Mixed' — whatever fruit you draw uniquely identifies that box and forces the others.",
+    "tags": [
+      "gate",
+      "logic-puzzle",
+      "deduction"
+    ]
+  },
+  {
+    "code": "LR-PUZ-125",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Five lectures (Math, Physics, Chem, Bio, History) are scheduled Monday to Friday, one per day. Physics is before Chem. Bio is immediately after Math. History is on Friday. Chem is not on Thursday. Which lecture is on Thursday?",
+    "options": [
+      "Math",
+      "Physics",
+      "Chem",
+      "Bio"
+    ],
+    "answer": 3,
+    "explanation": "History = Friday. Chem ≠ Thursday, and Physics is before Chem, so Chem must be Tuesday or Wednesday. Since Math-Bio is a consecutive 2-day block and Physics must be before Chem, Chem = Tuesday, Physics = Monday, Math = Wednesday, Bio = Thursday, History = Friday. So Bio is on Thursday.",
+    "hint": "Place History on Friday, then test possible days for Chem given that Physics precedes Chem.",
+    "shortcut": "Mon: Physics, Tue: Chem, Wed: Math, Thu: Bio, Fri: History.",
+    "tags": [
+      "upsc-csat",
+      "scheduling",
+      "puzzles"
+    ]
+  },
+  {
+    "code": "LR-INQ-126",
+    "topic": "logical-sequence",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Statements: P > Q >= R = S; T <= R < U.\nConclusions: I. P > T. II. U > S.\nWhich conclusion(s) are definitely true?",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither I nor II"
+    ],
+    "answer": 2,
+    "explanation": "P > Q >= R >= T => P > T (I is true). S = R < U => U > S (II is true). Both follow.",
+    "hint": "Trace the chain of inequalities through the common element R.",
+    "shortcut": "P > Q >= R >= T => P > T; U > R = S => U > S.",
+    "tags": [
+      "ssc-cgl",
+      "inequalities",
+      "logic"
+    ]
+  },
+  {
+    "code": "LR-LOG-127",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Which of the following is logically equivalent to the statement: 'If it rains, then the match is cancelled'?",
+    "options": [
+      "If the match is cancelled, then it rains.",
+      "If it does not rain, then the match is not cancelled.",
+      "If the match is not cancelled, then it does not rain.",
+      "It rains and the match is not cancelled."
+    ],
+    "answer": 2,
+    "explanation": "An implication P -> Q is logically equivalent to its contrapositive (~Q -> ~P): 'If the match is not cancelled, then it does not rain.'",
+    "hint": "Recall the contrapositive of 'If P, then Q'.",
+    "shortcut": "P -> Q ≡ ~Q -> ~P.",
+    "tags": [
+      "gate",
+      "propositional-logic",
+      "contrapositive"
+    ]
+  },
+  {
+    "code": "LR-LOG-128",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Statement: 'Only citizens above 18 years of age are eligible to vote.'\nGiven that Arjun is eligible to vote, which of the following MUST be true?",
+    "options": [
+      "Arjun is a citizen above 18 years of age.",
+      "Everyone above 18 years of age is eligible to vote.",
+      "Arjun voted in the last election.",
+      "Non-citizens above 18 can vote."
+    ],
+    "answer": 0,
+    "explanation": "'Only A are B' means B -> A (being eligible to vote implies being a citizen above 18). Since Arjun is eligible, he must be a citizen above 18.",
+    "hint": "Translate 'Only X are Y' as 'All Y are X'.",
+    "shortcut": "Eligible -> Citizen > 18.",
+    "tags": [
+      "upsc-csat",
+      "conditional-logic",
+      "deduction"
+    ]
+  },
+  {
+    "code": "LR-WRD-129",
+    "topic": "logical-sequence",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Arrange the following words in English dictionary order:\n1. Perseverance  2. Perspective  3. Persuade  4. Persecute  5. Personal",
+    "options": [
+      "4, 1, 5, 2, 3",
+      "4, 1, 2, 5, 3",
+      "1, 4, 5, 2, 3",
+      "4, 5, 1, 2, 3"
+    ],
+    "answer": 0,
+    "explanation": "Common prefix 'Pers': 4 (Persec...), 1 (Persev...), 5 (Perso...), 2 (Persp...), 3 (Persu...). Order: 4, 1, 5, 2, 3.",
+    "hint": "Compare the 5th letter after 'Pers'.",
+    "shortcut": "e-c (4) < e-v (1) < o (5) < p (2) < u (3).",
+    "tags": [
+      "ssc-cgl",
+      "dictionary-order",
+      "verbal-reasoning"
+    ]
+  },
+  {
+    "code": "LR-STR-130",
+    "topic": "statement-and-assumption",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Statement: Should plastic single-use bags be completely banned in urban markets?\nArgument I: Yes, they clog urban drainage systems and persist in landfills for centuries.\nArgument II: No, small vendors rely on them because biodegradable alternatives are currently costlier.\nWhich argument(s) are strong?",
+    "options": [
+      "Only I is strong",
+      "Only II is strong",
+      "Both I and II are strong",
+      "Neither I nor II is strong"
+    ],
+    "answer": 2,
+    "explanation": "Argument I presents a concrete environmental/infrastructure harm; Argument II highlights a genuine economic transition cost for small vendors. Both are practical, relevant, and strong.",
+    "hint": "Evaluate whether each argument is factual, relevant, and non-trivial.",
+    "shortcut": "Both environmental harm (I) and economic impact (II) are valid, strong considerations.",
+    "tags": [
+      "upsc-csat",
+      "arguments",
+      "critical-reasoning"
+    ]
+  },
+  {
+    "code": "LR-COA-131",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Problem: Severe waterlogging occurred in several low-lying city wards after just two hours of heavy rain.\nCourse of Action I: Municipal authorities should immediately desilt clogged stormwater drains before the next rainfall.\nCourse of Action II: Residents of those wards should be permanently relocated to other cities.\nWhich course(s) of action logically follow?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 0,
+    "explanation": "Desilting stormwater drains directly addresses the cause proportionally. Permanently relocating entire wards to other cities is extreme and impractical.",
+    "hint": "A valid course of action should be practical, proportional, and directly address the problem.",
+    "shortcut": "Desilting = practical (I); mass relocation = extreme (II).",
+    "tags": [
+      "upsc-csat",
+      "course-of-action",
+      "decision-making"
+    ]
+  },
+  {
+    "code": "LR-GRD-132",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A robot starts at the bottom-left corner (0, 0) of a 4x3 grid and can only move Right (+1, 0) or Up (0, +1). How many distinct shortest paths lead to the top-right corner (4, 3)?",
+    "options": [
+      "21",
+      "28",
+      "35",
+      "42"
+    ],
+    "answer": 2,
+    "explanation": "To reach (4, 3) from (0, 0), the robot must make 4 Right moves and 3 Up moves in any order (7 moves total). Number of paths = C(7, 3) = (7 * 6 * 5) / (3 * 2 * 1) = 35.",
+    "hint": "Count combinations of 4 Rights and 3 Ups in 7 total steps.",
+    "shortcut": "C(4 + 3, 3) = C(7, 3) = 35.",
+    "tags": [
+      "gate",
+      "combinatorics",
+      "grid-paths"
+    ]
+  },
+  {
+    "code": "LR-BIN-133",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "In a 4-bit binary counter starting at 0000, what will be the binary representation after 13 clock pulses?",
+    "options": [
+      "1011",
+      "1100",
+      "1101",
+      "1110"
+    ],
+    "answer": 2,
+    "explanation": "13 in binary = 8 + 4 + 1 = 1101.",
+    "hint": "Convert decimal 13 into base-2 (8-4-2-1 weights).",
+    "shortcut": "13 = 8 + 4 + 0 + 1 = 1101.",
+    "tags": [
+      "gate",
+      "binary",
+      "digital-logic"
+    ]
+  },
+  {
+    "code": "LR-NET-134",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "In a round-robin chess tournament with 8 players, every player plays every other player exactly once. How many total matches are played?",
+    "options": [
+      "24",
+      "28",
+      "32",
+      "56"
+    ],
+    "answer": 1,
+    "explanation": "Total matches = C(8, 2) = 8 * 7 / 2 = 28.",
+    "hint": "Each match pairs 2 distinct players out of 8.",
+    "shortcut": "n(n - 1)/2 = 8 * 7 / 2 = 28.",
+    "tags": [
+      "upsc-csat",
+      "combinatorics",
+      "tournaments"
+    ]
+  },
+  {
+    "code": "LR-CHR-135",
+    "topic": "alphabet-series",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Which letter is 7th to the left of the 16th letter from the left end in the English alphabet?",
+    "options": [
+      "H",
+      "I",
+      "J",
+      "K"
+    ],
+    "answer": 1,
+    "explanation": "16th from left is P. 7th to the left of 16th is 16 - 7 = 9th from left, which is I.",
+    "hint": "When both directions are 'left', subtract the positions.",
+    "shortcut": "16 - 7 = 9 -> I.",
+    "tags": [
+      "ssc-cgl",
+      "alphabet",
+      "positions"
+    ]
+  },
+  {
+    "code": "LR-CYL-136",
+    "topic": "puzzles",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "A frog is at the bottom of a 30 m deep dry well. Each day it jumps up 4 m and slips back 2 m. On which day will it reach the top of the well?",
+    "options": [
+      "13th day",
+      "14th day",
+      "15th day",
+      "16th day"
+    ],
+    "answer": 1,
+    "explanation": "Net gain per day = 4 - 2 = 2 m. After 13 days, the frog is at 13 * 2 = 26 m. On the 14th day, it jumps 4 m to reach 30 m and exits without slipping back.",
+    "hint": "Account for the final jump when the frog reaches 30 m and does not slip back.",
+    "shortcut": "(30 - 4) / (4 - 2) + 1 = 26/2 + 1 = 14th day.",
+    "tags": [
+      "upsc-csat",
+      "logic-puzzle",
+      "arithmetic-reasoning"
+    ]
+  },
+  {
+    "code": "LR-CON-137",
+    "topic": "statement-and-conclusion",
+    "category": "logical",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Event I: The prices of petrol and diesel in the domestic market have remained unchanged for the past six months.\nEvent II: International crude oil prices have risen sharply over the last three months.\nWhich statement correctly describes their relationship?",
+    "options": [
+      "Event I is the cause and Event II is its effect",
+      "Event II is the cause and Event I is its effect",
+      "Both are independent events",
+      "Both are effects of a common cause"
+    ],
+    "answer": 2,
+    "explanation": "Sharp rises in international crude oil prices do not cause domestic prices to remain unchanged, nor do unchanged domestic prices cause global crude oil spikes. They are independent events (or domestic prices are insulated by policy).",
+    "hint": "Check whether either event directly causes the other.",
+    "shortcut": "No direct causal link -> independent events.",
+    "tags": [
+      "ssc-cgl",
+      "cause-effect",
+      "analytical-reasoning"
+    ]
+  },
+  {
+    "code": "LR-LOG-138",
+    "topic": "syllogism",
+    "category": "logical",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Statements: 1. All laptops are computers. 2. Some computers are tablets. 3. No tablet is a phone.\nConclusions: I. All laptops being phones is a possibility. II. Some computers are not phones.\nWhich conclusion(s) logically follow?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 2,
+    "explanation": "No direct restriction links laptops and phones, so all laptops can be inside phones (I follows). Since some computers are tablets and no tablet is a phone, those computers are not phones (II follows).",
+    "hint": "Check if any statement forbids laptops from overlapping with phones.",
+    "shortcut": "No link between L and Phone => possibility holds; Some C are T + No T is Ph => Some C are not Ph.",
+    "tags": [
+      "ssc-cgl",
+      "syllogism",
+      "possibility"
+    ]
+  },
+  {
+    "code": "DI-TBL-101",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Monthly mobile phone sales (in thousands) across 4 stores:\nStore A: Jan=40, Feb=50, Mar=60\nStore B: Jan=35, Feb=45, Mar=55\nStore C: Jan=50, Feb=60, Mar=70\nStore D: Jan=45, Feb=55, Mar=50\nWhat is the percentage increase in total sales of all stores combined from January to March?",
+    "options": [
+      "35.29%",
+      "38.24%",
+      "40.00%",
+      "42.50%"
+    ],
+    "answer": 1,
+    "explanation": "Jan total = 40 + 35 + 50 + 45 = 170. Mar total = 60 + 55 + 70 + 50 = 235. Increase = 65. % increase = (65 / 170) * 100 = 38.235% ≈ 38.24%.",
+    "hint": "Sum all stores for January and March separately, then compute the percentage change.",
+    "shortcut": "(235 - 170) / 170 = 65 / 170 ≈ 38.24%.",
+    "tags": [
+      "ssc-cgl",
+      "data-interpretation",
+      "tables"
+    ]
+  },
+  {
+    "code": "DI-TBL-102",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Electricity consumption (in MWh) of a plant:\nQ1: 240, Q2: 300, Q3: 270, Q4: 390.\nIf the tariff is ₹6/kWh for the first 250 MWh in a quarter and ₹8/kWh for consumption above 250 MWh in that quarter (1 MWh = 1,000 kWh), find the total annual electricity bill (in ₹ lakh).",
+    "options": [
+      "₹74.2 lakh",
+      "₹76.2 lakh",
+      "₹78.2 lakh",
+      "₹80.2 lakh"
+    ],
+    "answer": 1,
+    "explanation": "Q1: 240*6 = 1440k. Q2: 250*6 + 50*8 = 1500 + 400 = 1900k. Q3: 250*6 + 20*8 = 1500 + 160 = 1660k. Q4: 250*6 + 140*8 = 1500 + 1120 = 2620k. Total = 1440 + 1900 + 1660 + 2620 = 7620 thousand = ₹76.2 lakh.",
+    "hint": "Apply the ₹8/kWh slab only to units exceeding 250 MWh in each quarter.",
+    "shortcut": "Base 990 MWh * 6 = 5940k; excess (50+20+140=210 MWh) * 8 = 1680k -> total = 7620k = 76.2L.",
+    "tags": [
+      "gate",
+      "data-interpretation",
+      "slab-billing"
+    ]
+  },
+  {
+    "code": "B12-DI-PIE-103",
+    "topic": "pie-charts",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A university's annual budget of ₹180 crore is distributed as: Research 30%, Salaries 40%, Infrastructure 15%, Scholarships 10%, Admin 5%. By what percentage is the allocation for Salaries greater than that for Infrastructure?",
+    "options": [
+      "150%",
+      "166.67%",
+      "175%",
+      "200%"
+    ],
+    "answer": 1,
+    "explanation": "Percentage comparison depends only on the shares: (40 - 15) / 15 * 100 = (25 / 15) * 100 = 166.67%.",
+    "hint": "Compare the percentage shares directly without converting to rupees.",
+    "shortcut": "(40 - 15) / 15 = 5/3 = 166.67%.",
+    "tags": [
+      "ssc-cgl",
+      "pie-chart",
+      "percentage"
+    ]
+  },
+  {
+    "code": "B12-DI-PIE-104",
+    "topic": "pie-charts",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "In a survey of 1,800 commuters, mode shares are: Bus 120°, Metro 90°, Car 60°, Two-wheeler 54°, Walk 36°. If 25% of Car commuters switch to Metro, what will be the new central angle for Metro?",
+    "options": [
+      "100°",
+      "105°",
+      "110°",
+      "115°"
+    ],
+    "answer": 1,
+    "explanation": "25% of Car's 60° = 15°. Adding 15° to Metro's 90° gives 105°.",
+    "hint": "Shifts in percentage/fraction of a pie chart can be computed directly in degrees.",
+    "shortcut": "90° + 0.25 * 60° = 90° + 15° = 105°.",
+    "tags": [
+      "upsc-csat",
+      "pie-chart",
+      "angles"
+    ]
+  },
+  {
+    "code": "B12-DI-BAR-105",
+    "topic": "bar-graphs",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Number of books issued by a library in 5 months: Jan=320, Feb=400, Mar=360, Apr=480, May=440. In how many months was the number of books issued greater than the 5-month average?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Average = (320 + 400 + 360 + 480 + 440) / 5 = 2000 / 5 = 400. Months strictly greater than 400 are Apr (480) and May (440) -> 2 months.",
+    "hint": "Find the mean first and count values strictly above it.",
+    "shortcut": "Mean = 400; >400: Apr, May (2 months).",
+    "tags": [
+      "ssc-cgl",
+      "bar-chart",
+      "averages"
+    ]
+  },
+  {
+    "code": "DI-LIN-106",
+    "topic": "line-graphs",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A company's annual profit (₹ crore) from 2020 to 2024 was: 2020=40, 2021=50, 2022=45, 2023=60, 2024=75. Which year recorded the highest year-over-year percentage growth in profit?",
+    "options": [
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "answer": 2,
+    "explanation": "YoY growth: 2021 = (50-40)/40 = 25%; 2022 = -10%; 2023 = (60-45)/45 = 15/45 = 33.33%; 2024 = (75-60)/60 = 25%. Highest is 2023.",
+    "hint": "Compute (Current - Previous) / Previous for each positive jump.",
+    "shortcut": "15/45 = 33.33% in 2023 > 25% in 2021 and 2024.",
+    "tags": [
+      "gate",
+      "line-graph",
+      "growth-rate"
+    ]
+  },
+  {
+    "code": "DI-CAS-107",
+    "topic": "caselet-based-questions",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 120,
+    "statement": "In an IT firm of 500 employees, 60% are engineers and the rest are analysts. Among engineers, the ratio of male to female is 3 : 2. Overall, 54% of all employees are male. How many female analysts work in the firm?",
+    "options": [
+      "90",
+      "100",
+      "110",
+      "120"
+    ],
+    "answer": 2,
+    "explanation": "Engineers = 60% of 500 = 300; Analysts = 200. Male engineers = 300 * (3/5) = 180. Total males = 54% of 500 = 270. Male analysts = 270 - 180 = 90. Female analysts = 200 - 90 = 110.",
+    "hint": "Use a 2x2 grid (Engineer/Analyst vs Male/Female).",
+    "shortcut": "Total F = 230; Eng F = 120 => Analyst F = 230 - 120 = 110.",
+    "tags": [
+      "upsc-csat",
+      "caselet",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-CAS-108",
+    "topic": "caselet-based-questions",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "A train travels 600 km in three segments: 200 km at 50 km/h, 250 km at 62.5 km/h, and the remaining 150 km at 75 km/h. What is the average speed of the train for the entire journey?",
+    "options": [
+      "58 km/h",
+      "60 km/h",
+      "62 km/h",
+      "64 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Times: t1 = 200/50 = 4h, t2 = 250/62.5 = 4h, t3 = 150/75 = 2h. Total time = 10h. Average speed = 600 / 10 = 60 km/h.",
+    "hint": "Average speed = Total Distance / Total Time.",
+    "shortcut": "600 / (4 + 4 + 2) = 60 km/h.",
+    "tags": [
+      "gate",
+      "time-speed-distance",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-TBL-109",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Exam pass data across 3 centers:\nCenter X: Appeared=400, Pass%=75%\nCenter Y: Appeared=500, Pass%=64%\nCenter Z: Appeared=600, Pass%=70%\nFind the overall pass percentage across all three centers combined.",
+    "options": [
+      "68.5%",
+      "69.33%",
+      "70.0%",
+      "71.2%"
+    ],
+    "answer": 1,
+    "explanation": "Passed: X = 300, Y = 320, Z = 420. Total passed = 1040. Total appeared = 1500. Pass % = (1040 / 1500) * 100 = 69.33%.",
+    "hint": "Find the total number of passed candidates divided by total appeared.",
+    "shortcut": "(300 + 320 + 420) / 15 = 1040 / 15 = 69.33%.",
+    "tags": [
+      "ssc-cgl",
+      "tables",
+      "weighted-average"
+    ]
+  },
+  {
+    "code": "DI-TBL-110",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Product pricing & discount table:\nItem A: MP = ₹800, Discount = 15%, Profit = 20%\nItem B: MP = ₹1,200, Discount = 25%, Profit = 25%\nFind the sum of the cost prices of Item A and Item B.",
+    "options": [
+      "₹1,250",
+      "₹1,286.67",
+      "₹1,300",
+      "₹1,320"
+    ],
+    "answer": 1,
+    "explanation": "SP(A) = 800 * 0.85 = ₹680; CP(A) = 680 / 1.20 = 566.67. SP(B) = 1200 * 0.75 = ₹900; CP(B) = 900 / 1.25 = ₹720. Sum = 566.67 + 720 = ₹1,286.67.",
+    "hint": "Compute SP = MP * (1 - d) first, then CP = SP / (1 + p).",
+    "shortcut": "680/1.2 + 900/1.25 = 566.67 + 720 = 1286.67.",
+    "tags": [
+      "ssc-cgl",
+      "profit-loss",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-VEN-111",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "In a batch of 250 students, 110 opted for Python, 90 for Java, and 80 for C++. 30 opted for both Python and Java, 25 for both Java and C++, 20 for both Python and C++, and 10 opted for all three. How many students opted for EXACTLY ONE language?",
+    "options": [
+      "140",
+      "150",
+      "160",
+      "170"
+    ],
+    "answer": 2,
+    "explanation": "Only Python = 110 - (20 + 10 + 10) = 70. Only Java = 90 - (20 + 15 + 10) = 45. Only C++ = 80 - (10 + 15 + 10) = 45. Total opting for exactly one = 70 + 45 + 45 = 160.",
+    "hint": "Subtract double-counted intersections twice and add back the triple intersection three times.",
+    "shortcut": "Only P (70) + Only J (45) + Only C (45) = 160.",
+    "tags": [
+      "gate",
+      "venn-diagram",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-RAT-112",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Number of cars sold by Dealer K (Sedan : SUV): 2022 = 3:2 (Total 250), 2023 = 4:3 (Total 350), 2024 = 5:4 (Total 450). Find the total number of SUVs sold across all three years.",
+    "options": [
+      "420",
+      "450",
+      "480",
+      "500"
+    ],
+    "answer": 1,
+    "explanation": "2022 SUVs = 250*(2/5) = 100. 2023 SUVs = 350*(3/7) = 150. 2024 SUVs = 450*(4/9) = 200. Total = 100 + 150 + 200 = 450.",
+    "hint": "Calculate SUVs in each year using the second part of each ratio.",
+    "shortcut": "100 + 150 + 200 = 450.",
+    "tags": [
+      "ssc-cgl",
+      "ratios",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-AGE-113",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Age distribution of 1,000 residents in Town T: Under 18 = 24%, 18–35 = 36%, 36–60 = 28%, Over 60 = 12%. If 75% of the 18–35 group and 50% of the 36–60 group are employed, what percentage of the total town population is employed (assuming no one under 18 or over 60 is employed)?",
+    "options": [
+      "39%",
+      "41%",
+      "43%",
+      "45%"
+    ],
+    "answer": 1,
+    "explanation": "Employed from 18–35 = 75% of 36% = 27%. Employed from 36–60 = 50% of 28% = 14%. Total employed = 27% + 14% = 41%.",
+    "hint": "Multiply each age bracket's population share by its employment rate and sum.",
+    "shortcut": "0.75*36 + 0.50*28 = 27 + 14 = 41%.",
+    "tags": [
+      "upsc-csat",
+      "demographics",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-PRO-114",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Three machines M1, M2, M3 produce 50%, 30%, and 20% of a factory's total output. Their defect rates are 2%, 3%, and 5% respectively. If a randomly selected unit is found to be defective, what is the probability that it was produced by M3?",
+    "options": [
+      "10/29",
+      "9/29",
+      "10/31",
+      "11/29"
+    ],
+    "answer": 0,
+    "explanation": "By Bayes' theorem, P(D) = 0.50*0.02 + 0.30*0.03 + 0.20*0.05 = 0.010 + 0.009 + 0.010 = 0.029. P(M3|D) = 0.010 / 0.029 = 10/29.",
+    "hint": "Use Bayes' theorem: defective from M3 divided by total defective.",
+    "shortcut": "10 / (10 + 9 + 10) = 10/29.",
+    "tags": [
+      "gate",
+      "bayes-theorem",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-FIN-115",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Portfolio allocation of ₹5,00,000: Equities 40% (15% return), Bonds 35% (8% return), Gold 15% (10% return), Cash 10% (4% return). Find the overall annual return percentage on the portfolio.",
+    "options": [
+      "10.3%",
+      "10.7%",
+      "11.1%",
+      "11.5%"
+    ],
+    "answer": 1,
+    "explanation": "Weighted return = 0.40*15 + 0.35*8 + 0.15*10 + 0.10*4 = 6.0 + 2.8 + 1.5 + 0.4 = 10.7%.",
+    "hint": "Compute the weighted average of the returns using the allocation percentages.",
+    "shortcut": "6 + 2.8 + 1.5 + 0.4 = 10.7%.",
+    "tags": [
+      "gate",
+      "weighted-average",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-TRN-116",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Train schedule between City A and City D:\nDeparts A: 06:00 | Arrives B: 08:30, Departs B: 08:45 | Arrives C: 11:15, Departs C: 11:30 | Arrives D: 14:00.\nIf the total distance from A to D is 450 km, find the average running speed (excluding stoppage time at B and C).",
+    "options": [
+      "56.25 km/h",
+      "60.00 km/h",
+      "62.50 km/h",
+      "64.28 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Total elapsed time = 14:00 - 06:00 = 8 hours. Stoppage at B = 15 min, at C = 15 min (total 30 min = 0.5 hours). Running time = 7.5 hours. Average running speed = 450 / 7.5 = 60 km/h.",
+    "hint": "Subtract the 30 minutes of stoppage time from the 8-hour total journey.",
+    "shortcut": "450 / 7.5 = 60 km/h.",
+    "tags": [
+      "upsc-csat",
+      "schedule",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-AGR-117",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Crop yield (tonnes) and cultivated area (hectares):\nWheat: Area=200, Yield=700\nRice: Area=250, Yield=1,000\nMaize: Area=150, Yield=450\nBarley: Area=100, Yield=250\nWhich crop has the highest productivity (tonnes per hectare)?",
+    "options": [
+      "Wheat",
+      "Rice",
+      "Maize",
+      "Barley"
+    ],
+    "answer": 1,
+    "explanation": "Productivity: Wheat = 700/200 = 3.5; Rice = 1000/250 = 4.0; Maize = 450/150 = 3.0; Barley = 250/100 = 2.5. Highest is Rice (4.0 t/ha).",
+    "hint": "Divide Yield by Area for each crop.",
+    "shortcut": "Rice = 1000/250 = 4.0 > Wheat 3.5.",
+    "tags": [
+      "upsc-csat",
+      "ratios",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-ENR-118",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A grid generates 1,000 MW in 2024: Coal 60%, Solar 20%, Wind 15%, Hydro 5%. By 2026, total generation rises by 20% while Coal output remains unchanged in MW and Hydro stays at 50 MW. If Wind doubles its MW output, what is Solar's MW output in 2026?",
+    "options": [
+      "250 MW",
+      "300 MW",
+      "350 MW",
+      "400 MW"
+    ],
+    "answer": 0,
+    "explanation": "2024 MW: Coal=600, Solar=200, Wind=150, Hydro=50. In 2026: Total = 1,200 MW. Coal = 600 MW, Hydro = 50 MW, Wind = 300 MW. Remaining for Solar = 1200 - (600 + 50 + 300) = 250 MW.",
+    "hint": "Convert 2024 percentages to MW first, then apply the 2026 changes.",
+    "shortcut": "1200 - 600 - 50 - 300 = 250 MW.",
+    "tags": [
+      "gate",
+      "energy-data",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-MRK-119",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Scores of 50 students in a test:\n0–20: 5 students | 21–40: 10 students | 41–60: 20 students | 61–80: 10 students | 81–100: 5 students.\nIf the passing mark is 41, what percentage of students passed the test?",
+    "options": [
+      "60%",
+      "65%",
+      "70%",
+      "75%"
+    ],
+    "answer": 2,
+    "explanation": "Students scoring >= 41: 20 + 10 + 5 = 35. Percentage = (35 / 50) * 100 = 70%.",
+    "hint": "Sum the frequencies of the last three intervals.",
+    "shortcut": "35 / 50 = 70%.",
+    "tags": [
+      "ssc-cgl",
+      "frequency-table",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-TAX-120",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "A simplified tax rule: 0% on income up to ₹3 lakh, 5% on ₹3–6 lakh, 10% on ₹6–9 lakh, and 15% on income above ₹9 lakh. What is the effective tax rate for an individual earning ₹12 lakh?",
+    "options": [
+      "6.25%",
+      "7.50%",
+      "8.75%",
+      "10.00%"
+    ],
+    "answer": 1,
+    "explanation": "Tax = 0 + 5% of 3L (0.15L) + 10% of 3L (0.30L) + 15% of 3L (0.45L) = 0.90 lakh. Effective rate = (0.90 / 12) * 100 = 7.50%.",
+    "hint": "Compute marginal tax on each ₹3 lakh slab and divide total tax by ₹12 lakh.",
+    "shortcut": "(0 + 15k + 30k + 45k) / 1200k = 90/1200 = 7.5%.",
+    "tags": [
+      "upsc-csat",
+      "slabs",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-HR-121",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Company H starts 2024 with 400 employees. During the year, 80 new employees join and 40 leave. In 2025, 60 join and 50 leave. What is the net percentage increase in headcount from the start of 2024 to the end of 2025?",
+    "options": [
+      "10.0%",
+      "12.5%",
+      "15.0%",
+      "17.5%"
+    ],
+    "answer": 1,
+    "explanation": "End of 2024 = 400 + 80 - 40 = 440. End of 2025 = 440 + 60 - 50 = 450. Net increase = 50 on 400 = 12.5%.",
+    "hint": "Track net additions (+40 in 2024, +10 in 2025).",
+    "shortcut": "(40 + 10) / 400 = 50/400 = 12.5%.",
+    "tags": [
+      "ssc-cgl",
+      "headcount",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-CUR-122",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Exchange rates: 1 USD = ₹84, 1 EUR = ₹90. A firm exports software worth $50,000 to the US and €40,000 to Europe. What is its total export revenue in ₹ lakh?",
+    "options": [
+      "₹72 lakh",
+      "₹75 lakh",
+      "₹78 lakh",
+      "₹81 lakh"
+    ],
+    "answer": 2,
+    "explanation": "US revenue = 50,000 * 84 = ₹42,00,000 (₹42 lakh). Europe revenue = 40,000 * 90 = ₹36,00,000 (₹36 lakh). Total = ₹78 lakh.",
+    "hint": "Convert each foreign revenue to INR separately and sum.",
+    "shortcut": "42 + 36 = ₹78 lakh.",
+    "tags": [
+      "ssc-cgl",
+      "currency",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-COM-123",
+    "topic": "caselet-based-questions",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "An online store records 20,000 site visits. 30% of visitors add an item to their cart, 40% of cart-adders proceed to checkout, and 75% of checkouts result in a completed order. How many orders were completed?",
+    "options": [
+      "1,600",
+      "1,800",
+      "2,000",
+      "2,400"
+    ],
+    "answer": 1,
+    "explanation": "Orders = 20,000 * 0.30 * 0.40 * 0.75 = 6,000 * 0.30 = 1,800.",
+    "hint": "Multiply the initial visits by all three conversion rates sequentially.",
+    "shortcut": "20000 * 0.3 * 0.4 * 0.75 = 1800.",
+    "tags": [
+      "gate",
+      "conversion-funnel",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-HOS-124",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A hospital has 3 wards: ICU (40 beds, 90% occupied), General (120 beds, 75% occupied), Pediatric (40 beds, 60% occupied). What is the overall bed occupancy rate of the hospital?",
+    "options": [
+      "72%",
+      "75%",
+      "78%",
+      "80%"
+    ],
+    "answer": 1,
+    "explanation": "Occupied beds = 36 + 90 + 24 = 150. Total beds = 40 + 120 + 40 = 200. Occupancy = 150 / 200 = 75%.",
+    "hint": "Sum occupied beds and divide by total beds.",
+    "shortcut": "(36 + 90 + 24) / 200 = 150 / 200 = 75%.",
+    "tags": [
+      "upsc-csat",
+      "weighted-average",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-INV-125",
+    "topic": "caselet-based-questions",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "A warehouse starts Monday with 500 units. Daily demand is 120 units, and every Wednesday morning a restock of 300 units arrives. How many units are in the warehouse at the end of Friday?",
+    "options": [
+      "150",
+      "200",
+      "250",
+      "300"
+    ],
+    "answer": 1,
+    "explanation": "Total demand over 5 days (Mon–Fri) = 5 * 120 = 600 units. Total supply = 500 (initial) + 300 (Wed) = 800 units. Ending stock = 800 - 600 = 200 units.",
+    "hint": "Add initial stock and restocks, then subtract total 5-day demand.",
+    "shortcut": "500 + 300 - (5 * 120) = 200.",
+    "tags": [
+      "gate",
+      "inventory",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-SPL-126",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Department Z has 30 senior staff (avg salary ₹80,000) and 70 junior staff (avg salary ₹40,000). What is the average salary of Department Z?",
+    "options": [
+      "₹50,000",
+      "₹52,000",
+      "₹54,000",
+      "₹56,000"
+    ],
+    "answer": 1,
+    "explanation": "Weighted average = (30 * 80,000 + 70 * 40,000) / 100 = (24,00,000 + 28,00,000) / 100 = ₹52,000.",
+    "hint": "Use weighted average with weights 30% and 70%.",
+    "shortcut": "0.3*80k + 0.7*40k = 24k + 28k = 52k.",
+    "tags": [
+      "ssc-cgl",
+      "weighted-average",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-WAT-127",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Four reservoirs have capacities and current fill levels:\nR1: 200 ML, 60% full | R2: 300 ML, 50% full | R3: 400 ML, 75% full | R4: 100 ML, 80% full.\nHow many megalitres (ML) of water are currently stored across all four reservoirs?",
+    "options": [
+      "630 ML",
+      "650 ML",
+      "670 ML",
+      "690 ML"
+    ],
+    "answer": 1,
+    "explanation": "R1 = 120, R2 = 150, R3 = 300, R4 = 80. Total = 120 + 150 + 300 + 80 = 650 ML.",
+    "hint": "Multiply each reservoir's capacity by its fill percentage and add.",
+    "shortcut": "120 + 150 + 300 + 80 = 650 ML.",
+    "tags": [
+      "upsc-csat",
+      "tables",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-EXP-128",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Country M's Exports and Imports ($ billion):\n2021: Exp=120, Imp=150\n2022: Exp=140, Imp=160\n2023: Exp=180, Imp=170\n2024: Exp=200, Imp=210\nWhat is the net cumulative trade balance (Exports minus Imports) over the 4-year period?",
+    "options": [
+      "-$30 billion",
+      "-$40 billion",
+      "-$50 billion",
+      "+$10 billion"
+    ],
+    "answer": 2,
+    "explanation": "Annual balances: 2021 = -30, 2022 = -20, 2023 = +10, 2024 = -10. Cumulative = -30 - 20 + 10 - 10 = -$50 billion.",
+    "hint": "Sum (Exports - Imports) for each year with signs.",
+    "shortcut": "Total Exp (640) - Total Imp (690) = -$50 billion.",
+    "tags": [
+      "upsc-csat",
+      "trade-balance",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-SPD-129",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A server handles 4 traffic types totaling 800 GB/day: Video 55%, Web 25%, API 15%, Email 5%. If Video traffic is compressed by 20% without changing other traffic, what is the new total daily traffic?",
+    "options": [
+      "700 GB",
+      "712 GB",
+      "720 GB",
+      "740 GB"
+    ],
+    "answer": 1,
+    "explanation": "Video = 55% of 800 = 440 GB. A 20% reduction saves 0.20 * 440 = 88 GB. New total = 800 - 88 = 712 GB.",
+    "hint": "Calculate 20% of Video's GB share and subtract from 800 GB.",
+    "shortcut": "800 - (0.20 * 0.55 * 800) = 800 - 88 = 712 GB.",
+    "tags": [
+      "gate",
+      "percentage",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-PUB-130",
+    "topic": "pie-charts",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Cost breakdown of publishing 2,000 copies of a book: Paper 25%, Printing 30%, Binding 20%, Royalty 15%, Promotion 10%. If Royalty paid is ₹45,000, find the combined cost of Paper and Binding.",
+    "options": [
+      "₹1,20,000",
+      "₹1,35,000",
+      "₹1,50,000",
+      "₹1,65,000"
+    ],
+    "answer": 1,
+    "explanation": "15% = ₹45,000 => 1% = ₹3,000. Paper + Binding = 25% + 20% = 45%. Cost = 45 * 3,000 = ₹1,35,000.",
+    "hint": "Find the rupee value of 1% using the Royalty figure.",
+    "shortcut": "45,000 * (45 / 15) = 45,000 * 3 = ₹1,35,000.",
+    "tags": [
+      "ssc-cgl",
+      "pie-chart",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-SAL-131",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Quarterly sales targets and actuals (in units):\nQ1: Target=500, Actual=450\nQ2: Target=600, Actual=660\nQ3: Target=700, Actual=630\nQ4: Target=800, Actual=860\nBy how many units did total actual sales exceed or fall short of the total annual target?",
+    "options": [
+      "Met target exactly",
+      "Exceeded by 20 units",
+      "Fell short by 20 units",
+      "Exceeded by 40 units"
+    ],
+    "answer": 0,
+    "explanation": "Variances: Q1 = -50, Q2 = +60, Q3 = -70, Q4 = +60. Net variance = -50 + 60 - 70 + 60 = 0. Total actual (2,600) = Total target (2,600).",
+    "hint": "Sum (Actual - Target) for each quarter.",
+    "shortcut": "-50 + 60 - 70 + 60 = 0 -> met exactly.",
+    "tags": [
+      "ssc-cgl",
+      "tables",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-MED-132",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Daily wages (₹) of 25 workers: ₹300 (4 workers), ₹400 (6 workers), ₹500 (7 workers), ₹600 (5 workers), ₹700 (3 workers). Find the median daily wage.",
+    "options": [
+      "₹400",
+      "₹500",
+      "₹550",
+      "₹600"
+    ],
+    "answer": 1,
+    "explanation": "For n = 25, the median is the 13th observation in sorted order. Cumulative frequencies: 4 (₹300), 10 (₹400), 17 (₹500). The 13th observation lies in the ₹500 group.",
+    "hint": "Locate the (n + 1)/2 = 13th value using cumulative frequency.",
+    "shortcut": "Cum freq: 4, 10, 17 -> 13th is ₹500.",
+    "tags": [
+      "gate",
+      "statistics",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-LNS-133",
+    "topic": "pie-charts",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "A bank sanctions loans across 4 sectors (₹ crore): Agriculture=120, MSME=180, Housing=240, Education=60. What angle will the MSME sector subtend in a pie chart of these loans?",
+    "options": [
+      "90°",
+      "108°",
+      "120°",
+      "144°"
+    ],
+    "answer": 1,
+    "explanation": "Total loans = 120 + 180 + 240 + 60 = 600 crore. MSME angle = (180 / 600) * 360° = 0.3 * 360° = 108°.",
+    "hint": "Multiply MSME's fraction of the total by 360°.",
+    "shortcut": "(180 / 600) * 360 = 108°.",
+    "tags": [
+      "ssc-cgl",
+      "pie-chart",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-CMP-134",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "City P's population grew from 2.0 lakh to 2.5 lakh in 5 years, while City Q's population grew from 4.0 lakh to 4.8 lakh in the same 5 years. Which city had a higher percentage growth, and by how many percentage points?",
+    "options": [
+      "City P, by 5 percentage points",
+      "City Q, by 5 percentage points",
+      "City P, by 10 percentage points",
+      "Both had equal growth"
+    ],
+    "answer": 0,
+    "explanation": "City P growth = (0.5 / 2.0) * 100 = 25%. City Q growth = (0.8 / 4.0) * 100 = 20%. City P is higher by 25 - 20 = 5 percentage points.",
+    "hint": "Compute percentage growth for both cities separately before comparing.",
+    "shortcut": "P: 25%, Q: 20% -> P higher by 5 percentage points.",
+    "tags": [
+      "upsc-csat",
+      "percentage",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-FLG-135",
+    "topic": "tables",
+    "category": "data-interpretation",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "An airline operates 4 flights daily with capacities and load factors:\nF1: 180 seats, 80% full | F2: 200 seats, 75% full | F3: 150 seats, 90% full | F4: 220 seats, 85% full.\nHow many empty seats are there across all 4 flights combined?",
+    "options": [
+      "134",
+      "136",
+      "138",
+      "140"
+    ],
+    "answer": 0,
+    "explanation": "Empty seats: F1 = 180*0.20 = 36; F2 = 200*0.25 = 50; F3 = 150*0.10 = 15; F4 = 220*0.15 = 33. Total empty = 36 + 50 + 15 + 33 = 134.",
+    "hint": "Use (100% - load factor) for each flight to find empty seats directly.",
+    "shortcut": "36 + 50 + 15 + 33 = 134.",
+    "tags": [
+      "gate",
+      "tables",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-RTN-136",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "An investor puts ₹1,00,000 in Fund A (grows 10% in Year 1 and 20% in Year 2) and ₹1,00,000 in Fund B (grows 15% in Year 1 and 15% in Year 2). What is the difference in final values of the two funds after 2 years?",
+    "options": [
+      "₹0",
+      "₹250",
+      "₹500",
+      "₹1,000"
+    ],
+    "answer": 1,
+    "explanation": "Fund A = 1,00,000 * 1.10 * 1.20 = ₹1,32,000. Fund B = 1,00,000 * 1.15 * 1.15 = ₹1,32,250. Difference = ₹250.",
+    "hint": "Notice that even though 10+20 = 15+15, compounding favors equal rates.",
+    "shortcut": "(1.15^2 - 1.1*1.2) * 100,000 = (1.3225 - 1.32) * 100,000 = ₹250.",
+    "tags": [
+      "gate",
+      "compound-growth",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "DI-CHM-137",
+    "topic": "data-comparison",
+    "category": "data-interpretation",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Three lab flasks contain acid solutions: Flask 1 (200 mL at 10% acid), Flask 2 (300 mL at 20% acid), Flask 3 (500 mL at 30% acid). If all three are poured into a single beaker, what is the acid concentration of the final mixture?",
+    "options": [
+      "21%",
+      "22%",
+      "23%",
+      "24%"
+    ],
+    "answer": 2,
+    "explanation": "Pure acid = 200*0.10 + 300*0.20 + 500*0.30 = 20 + 60 + 150 = 230 mL. Total volume = 200 + 300 + 500 = 1,000 mL. Concentration = 230 / 1000 = 23%.",
+    "hint": "Sum total pure acid and divide by total volume.",
+    "shortcut": "(20 + 60 + 150) / 1000 = 23%.",
+    "tags": [
+      "ssc-cgl",
+      "mixtures",
+      "data-interpretation"
+    ]
+  },
+  {
+    "code": "B12-VA-RC-101",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Passage: 'While technological automation displaces repetitive manual tasks, historical evidence suggests it rarely eliminates work altogether; instead, it reconfigures skill requirements, creating acute transitional friction for workers whose training cannot keep pace.'\nWhich of the following best summarizes the author's main point?",
+    "options": [
+      "Automation permanently increases structural unemployment across all sectors.",
+      "The primary challenge of automation lies in skill mismatches during transition rather than the total disappearance of jobs.",
+      "Manual workers cannot be retrained for modern technological roles.",
+      "Historical trends prove automation always benefits every worker immediately."
+    ],
+    "answer": 1,
+    "explanation": "The passage states automation 'rarely eliminates work altogether' and instead creates 'acute transitional friction' due to changing skill needs.",
+    "hint": "Focus on the contrast between 'rarely eliminates work' and 'reconfigures skill requirements'.",
+    "shortcut": "Reconfigures skills + transitional friction = skill mismatch challenge.",
+    "tags": [
+      "upsc-csat",
+      "reading-comprehension",
+      "main-idea"
+    ]
+  },
+  {
+    "code": "B12-VA-RC-102",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 90,
+    "statement": "Passage: 'Peer review is often mistaken for an infallible filter of scientific truth. In reality, it is a preliminary check for methodological plausibility; genuine validation occurs only when independent teams replicate the findings.'\nAccording to the passage, what is the true role of peer review?",
+    "options": [
+      "To guarantee that published findings are permanently true",
+      "To replace independent experimental replication",
+      "To serve as an initial screening for methodological soundness",
+      "To prevent novel hypotheses from being published"
+    ],
+    "answer": 2,
+    "explanation": "The passage explicitly defines peer review as 'a preliminary check for methodological plausibility'.",
+    "hint": "Look for the direct definition given after 'In reality'.",
+    "shortcut": "Preliminary check = initial screening.",
+    "tags": [
+      "gate",
+      "reading-comprehension",
+      "detail"
+    ]
+  },
+  {
+    "code": "B12-VA-RC-103",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Passage: 'Urban planners frequently widen highways to relieve traffic congestion, yet within a few years the expanded roads fill up again—a phenomenon known as induced demand, where extra capacity attracts drivers who previously avoided peak-hour travel.'\nWhich policy inference is most consistent with the passage?",
+    "options": [
+      "Highway widening is the fastest way to permanently eliminate traffic.",
+      "Increasing road capacity alone is unlikely to provide lasting congestion relief.",
+      "Peak-hour commuters prefer driving regardless of road width.",
+      "Traffic congestion is caused solely by poor road maintenance."
+    ],
+    "answer": 1,
+    "explanation": "Because extra capacity induces new peak-hour driving, widening highways alone fails to provide lasting relief.",
+    "hint": "Consider what 'induced demand' implies for highway expansion policies.",
+    "shortcut": "Widened roads fill up again -> capacity expansion alone isn't lasting.",
+    "tags": [
+      "upsc-csat",
+      "reading-comprehension",
+      "inference"
+    ]
+  },
+  {
+    "code": "VA-CR-104",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Argument: 'Employees who work in open-plan offices send 20% more instant messages than those in private cubicles. Therefore, open-plan offices foster greater team collaboration.'\nWhich of the following, if true, most WEAKENS the argument?",
+    "options": [
+      "Open-plan offices are cheaper to heat and cool than cubicles.",
+      "Most of the extra messages in open-plan offices are requests for colleagues to lower their noise or move meetings.",
+      "Private cubicles offer more desk space for dual monitors.",
+      "Instant messaging tools are installed on all company laptops."
+    ],
+    "answer": 1,
+    "explanation": "If the extra messages are complaints about noise rather than collaborative work, message volume does not indicate collaboration.",
+    "hint": "Look for evidence that the measured metric (messages) does not represent collaboration.",
+    "shortcut": "Noise complaints ≠ collaboration.",
+    "tags": [
+      "gate",
+      "critical-reasoning",
+      "weaken"
+    ]
+  },
+  {
+    "code": "VA-CR-105",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Argument: 'Switching our delivery fleet from diesel vans to electric vans will cut our company's carbon emissions by 80%.'\nWhich assumption is NECESSARY for this argument to hold?",
+    "options": [
+      "Electric vans have a longer driving range than diesel vans.",
+      "The electricity used to charge the vans is not generated predominantly from high-emission coal plants.",
+      "Customers prefer deliveries made by electric vehicles.",
+      "Diesel fuel prices will rise over the next five years."
+    ],
+    "answer": 1,
+    "explanation": "If the charging electricity comes from high-emission coal plants, total lifecycle carbon emissions might not drop by 80%.",
+    "hint": "Ask what hidden condition about the power source must be true.",
+    "shortcut": "EV emission reduction depends on clean grid electricity.",
+    "tags": [
+      "upsc-csat",
+      "critical-reasoning",
+      "assumption"
+    ]
+  },
+  {
+    "code": "VA-CR-106",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Observation: 'A museum removed its admission fee on Sundays, expecting higher total gift-shop sales; instead, gift-shop revenue on Sundays dropped by 15%.'\nWhich of the following, if true, best explains this outcome?",
+    "options": [
+      "The museum extended its closing time by one hour on Sundays.",
+      "Free-entry Sundays attracted large crowds, causing long queues that deterred visitors from entering the gift shop.",
+      "Museum membership renewals increased during the same month.",
+      "The gift shop introduced a new line of art postcards."
+    ],
+    "answer": 1,
+    "explanation": "Overcrowding and long queues explain why more visitors led to fewer gift-shop purchases.",
+    "hint": "Find a mechanism linking free entry to lower gift-shop spending.",
+    "shortcut": "Free entry -> overcrowding -> queues deter shoppers.",
+    "tags": [
+      "gate",
+      "critical-reasoning",
+      "paradox"
+    ]
+  },
+  {
+    "code": "VA-PJ-107",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Rearrange P, Q, R, S into a coherent paragraph:\nP: This thermal inertia moderates coastal climates compared to inland regions.\nQ: Water has a much higher specific heat capacity than dry land.\nR: Consequently, coastal cities rarely experience the extreme temperature swings seen in deserts.\nS: It therefore absorbs and releases solar heat far more slowly than soil or rock.",
+    "options": [
+      "QSPR",
+      "QPSR",
+      "SQPR",
+      "PQSR"
+    ],
+    "answer": 0,
+    "explanation": "Q introduces water's high specific heat capacity. S ('It therefore...') explains the slow heat exchange. P ('This thermal inertia...') connects it to coastal climate moderation, and R ('Consequently...') gives the final result. Order: QSPR.",
+    "hint": "Track the pronoun 'It' in S (referring to 'Water') and 'This thermal inertia' in P.",
+    "shortcut": "Q (water) -> S (It) -> P (thermal inertia) -> R (Consequently).",
+    "tags": [
+      "ssc-cgl",
+      "para-jumbles",
+      "coherence"
+    ]
+  },
+  {
+    "code": "VA-PJ-108",
+    "topic": "para-jumbles",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Rearrange P, Q, R, S into a coherent paragraph:\nP: By contrast, modern cryptography relies on mathematical problems that remain hard even when the algorithm is public.\nQ: Historically, empires protected secret dispatches by hiding the encryption method itself.\nR: This principle, known as Kerckhoffs's principle, ensures security rests solely on the secrecy of the key.\nS: Such 'security through obscurity' collapsed the moment an adversary captured a cipher device.",
+    "options": [
+      "QSPR",
+      "QPSR",
+      "SQPR",
+      "PQSR"
+    ],
+    "answer": 0,
+    "explanation": "Q sets the historical context. S ('Such security through obscurity...') explains its flaw. P ('By contrast...') introduces modern cryptography, and R ('This principle...') names and elaborates it. Order: QSPR.",
+    "hint": "Pair Q with S ('Such security through obscurity'), then contrast with P and R.",
+    "shortcut": "Q (past) -> S (flaw) -> P (By contrast) -> R (This principle).",
+    "tags": [
+      "gate",
+      "para-jumbles",
+      "discourse-markers"
+    ]
+  },
+  {
+    "code": "VA-ERR-109",
+    "topic": "error-detection",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Identify the segment containing a grammatical error:\n(A) Neither the project manager / (B) nor the senior engineers / (C) was aware of / (D) the revised deadline.",
+    "options": [
+      "Segment (A)",
+      "Segment (B)",
+      "Segment (C)",
+      "Segment (D)"
+    ],
+    "answer": 2,
+    "explanation": "With 'Neither ... nor', the verb agrees with the nearer subject ('the senior engineers', plural). Thus 'was aware' in (C) should be 'were aware'.",
+    "hint": "Check subject-verb agreement with 'Neither ... nor'.",
+    "shortcut": "Nearer subject 'engineers' is plural -> 'were aware'.",
+    "tags": [
+      "ssc-cgl",
+      "grammar",
+      "subject-verb-agreement"
+    ]
+  },
+  {
+    "code": "VA-ERR-110",
+    "topic": "error-detection",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Identify the segment containing a grammatical error:\n(A) Had the auditors inspected / (B) the quarterly ledger carefully, / (C) they would detect / (D) the discrepancy immediately.",
+    "options": [
+      "Segment (A)",
+      "Segment (B)",
+      "Segment (C)",
+      "Segment (D)"
+    ],
+    "answer": 2,
+    "explanation": "This is a third conditional ('Had + subject + V3' = 'If they had inspected'). The main clause requires 'would have + V3', so (C) should be 'they would have detected'.",
+    "hint": "Check the tense sequence in a third-conditional sentence.",
+    "shortcut": "Had + V3 ... would have + V3.",
+    "tags": [
+      "ssc-cgl",
+      "grammar",
+      "conditionals"
+    ]
+  },
+  {
+    "code": "VA-ERR-111",
+    "topic": "error-detection",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Identify the segment containing a grammatical error:\n(A) The board insisted / (B) that the CFO / (C) submits a detailed audit / (D) before Friday.",
+    "options": [
+      "Segment (A)",
+      "Segment (B)",
+      "Segment (C)",
+      "Segment (D)"
+    ],
+    "answer": 2,
+    "explanation": "Verbs of demand/insistence ('insisted that...') take the bare infinitive (subjunctive mood): 'submit', not 'submits'.",
+    "hint": "Check the mandative subjunctive after 'insisted that'.",
+    "shortcut": "insisted that + subject + base verb ('submit').",
+    "tags": [
+      "gate",
+      "grammar",
+      "subjunctive"
+    ]
+  },
+  {
+    "code": "VA-ERR-112",
+    "topic": "error-detection",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Identify the segment containing a grammatical error:\n(A) Despite of the heavy downpour, / (B) the marathon runners / (C) completed the entire course / (D) ahead of schedule.",
+    "options": [
+      "Segment (A)",
+      "Segment (B)",
+      "Segment (C)",
+      "Segment (D)"
+    ],
+    "answer": 0,
+    "explanation": "'Despite' is never followed by 'of' (use either 'Despite' or 'In spite of').",
+    "hint": "Check the preposition used with 'Despite'.",
+    "shortcut": "'Despite' (no 'of') or 'In spite of'.",
+    "tags": [
+      "ssc-cgl",
+      "grammar",
+      "prepositions"
+    ]
+  },
+  {
+    "code": "VA-SEN-113",
+    "topic": "active-and-passive-voice",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Convert into passive voice:\n'Who wrote this comprehensive treatise on constitutional law?'",
+    "options": [
+      "By whom was this comprehensive treatise on constitutional law written?",
+      "By whom is this comprehensive treatise on constitutional law written?",
+      "Who was this comprehensive treatise on constitutional law written by?",
+      "By who was this comprehensive treatise on constitutional law written?"
+    ],
+    "answer": 0,
+    "explanation": "Standard formal passive for 'Who + V2 + object?' is 'By whom + was + object + V3?'.",
+    "hint": "Change 'Who' to 'By whom' and keep the simple past tense ('was written').",
+    "shortcut": "Who wrote -> By whom was ... written?",
+    "tags": [
+      "ssc-cgl",
+      "voice",
+      "grammar"
+    ]
+  },
+  {
+    "code": "VA-SEN-114",
+    "topic": "direct-and-indirect-speech",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Convert into indirect speech:\nThe captain said to the crew, 'Let us not abandon the vessel until the rescue ship arrives.'",
+    "options": [
+      "The captain ordered the crew that they should not abandon the vessel until the rescue ship arrives.",
+      "The captain proposed to the crew that they should not abandon the vessel until the rescue ship arrived.",
+      "The captain asked the crew not to abandon the vessel until the rescue ship will arrive.",
+      "The captain told the crew let them not abandon the vessel until the rescue ship arrived."
+    ],
+    "answer": 1,
+    "explanation": "'Let us...' expresses a proposal/suggestion ('proposed to... that they should...'), and 'arrives' backshifts to 'arrived'.",
+    "hint": "Use 'proposed to / suggested to' for 'Let us' and backshift 'arrives' to past tense.",
+    "shortcut": "Let us -> proposed ... that they should + arrives -> arrived.",
+    "tags": [
+      "ssc-cgl",
+      "narration",
+      "grammar"
+    ]
+  },
+  {
+    "code": "VA-SEN-115",
+    "topic": "sentence-improvement",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Choose the best replacement for the bracketed phrase:\nHe is [as smart, if not smarter than,] his elder brother.",
+    "options": [
+      "as smart as, if not smarter than,",
+      "so smart, if not smarter than,",
+      "as smart than, if not smarter than,",
+      "No improvement"
+    ],
+    "answer": 0,
+    "explanation": "Incomplete comparison: 'as smart' requires its closing 'as' before the parenthetical 'if not smarter than'.",
+    "hint": "Complete both comparative structures ('as ... as' and 'smarter than') independently.",
+    "shortcut": "as smart as, if not smarter than.",
+    "tags": [
+      "ssc-cgl",
+      "sentence-improvement",
+      "parallelism"
+    ]
+  },
+  {
+    "code": "VA-VOC-116",
+    "topic": "sentence-completion",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Fill in the blanks:\nAlthough the witness's testimony sounded ______ at first, a closer cross-examination revealed it to be entirely ______.",
+    "options": [
+      "plausible ... fabricated",
+      "dubious ... authentic",
+      "incoherent ... persuasive",
+      "trivial ... momentous"
+    ],
+    "answer": 0,
+    "explanation": "'Although' contrasts initial believability ('plausible') with later discovery of falsehood ('fabricated').",
+    "hint": "Look for a pair of contrasting words linked by 'Although'.",
+    "shortcut": "Sounded believable (plausible) <-> proved false (fabricated).",
+    "tags": [
+      "gate",
+      "vocabulary",
+      "sentence-completion"
+    ]
+  },
+  {
+    "code": "VA-VOC-117",
+    "topic": "sentence-completion",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Fill in the blanks:\nThe diplomat's ______ remarks during the summit were praised for avoiding partisan extremes and keeping negotiations ______.",
+    "options": [
+      "incendiary ... stalled",
+      "measured ... constructive",
+      "belligerent ... cordial",
+      "equivocal ... derailed"
+    ],
+    "answer": 1,
+    "explanation": "Praised for avoiding extremes implies balanced, restrained ('measured') remarks that kept talks productive ('constructive').",
+    "hint": "Both blanks should have positive connotations consistent with 'praised'.",
+    "shortcut": "Avoided extremes = measured; kept talks going = constructive.",
+    "tags": [
+      "gate",
+      "vocabulary",
+      "sentence-completion"
+    ]
+  },
+  {
+    "code": "VA-SYN-118",
+    "topic": "synonyms",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the closest SYNONYM of the word 'OBFUSCATE':",
+    "options": [
+      "Clarify",
+      "Muddle",
+      "Expedite",
+      "Corroborate"
+    ],
+    "answer": 1,
+    "explanation": "'Obfuscate' means to make obscure, unclear, or unintelligible, which is synonymous with 'Muddle'.",
+    "hint": "Think of deliberately making an explanation confusing.",
+    "shortcut": "Obfuscate = obscure / muddle.",
+    "tags": [
+      "ssc-cgl",
+      "vocabulary",
+      "synonyms"
+    ]
+  },
+  {
+    "code": "VA-SYN-119",
+    "topic": "antonyms",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 45,
+    "statement": "Select the most appropriate ANTONYM of the word 'EPHEMERAL':",
+    "options": [
+      "Transient",
+      "Perpetual",
+      "Fragile",
+      "Fleeting"
+    ],
+    "answer": 1,
+    "explanation": "'Ephemeral' means lasting for a very short time. Its antonym is 'Perpetual' (everlasting). 'Transient' and 'Fleeting' are synonyms.",
+    "hint": "Eliminate words that mean short-lived.",
+    "shortcut": "Ephemeral (short-lived) <-> Perpetual (lasting).",
+    "tags": [
+      "ssc-cgl",
+      "vocabulary",
+      "antonyms"
+    ]
+  },
+  {
+    "code": "VA-SYN-120",
+    "topic": "synonyms",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 45,
+    "statement": "Select the closest SYNONYM of the word 'UBIQUITOUS':",
+    "options": [
+      "Scarce",
+      "Omnipresent",
+      "Elusive",
+      "Provincial"
+    ],
+    "answer": 1,
+    "explanation": "'Ubiquitous' means present, appearing, or found everywhere—synonymous with 'Omnipresent'.",
+    "hint": "Think of smartphones in modern society.",
+    "shortcut": "Ubiquitous = everywhere = Omnipresent.",
+    "tags": [
+      "gate",
+      "vocabulary",
+      "synonyms"
+    ]
+  },
+  {
+    "code": "VA-IDM-121",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "What does the idiom 'to throw down the gauntlet' mean?",
+    "options": [
+      "To surrender unconditionally",
+      "To issue a challenge or provoke a contest",
+      "To abandon an unfinished project",
+      "To mediate between two rivals"
+    ],
+    "answer": 1,
+    "explanation": "Throwing down one's gauntlet (glove) historically signified issuing a challenge to a duel or contest.",
+    "hint": "Recall the medieval custom of tossing a glove before an opponent.",
+    "shortcut": "Throw down the gauntlet = issue a challenge.",
+    "tags": [
+      "ssc-cgl",
+      "idioms",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "VA-IDM-122",
+    "topic": "idioms-and-phrases",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 45,
+    "statement": "What is meant by 'cutting the Gordian knot'?",
+    "options": [
+      "Creating unnecessary bureaucratic delays",
+      "Solving a complex problem through bold, decisive action",
+      "Refusing to compromise in negotiations",
+      "Making a situation worse by overthinking"
+    ],
+    "answer": 1,
+    "explanation": "Referring to Alexander the Great slicing the Gordian knot, it means solving an intricate problem with a bold, unconventional stroke.",
+    "hint": "Think of Alexander the Great's decisive solution.",
+    "shortcut": "Cut the Gordian knot = bold, decisive solution.",
+    "tags": [
+      "ssc-cgl",
+      "idioms",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "VA-OWS-123",
+    "topic": "one-word-substitution",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the single word that best substitutes: 'A person who speaks many languages fluently.'",
+    "options": [
+      "Philologist",
+      "Polyglot",
+      "Lexicographer",
+      "Raconteur"
+    ],
+    "answer": 1,
+    "explanation": "'Polyglot' means knowing or using several languages. (Philologist = studies language history; Lexicographer = compiles dictionaries; Raconteur = skilled storyteller).",
+    "hint": "Break down the Greek roots: 'poly' (many) + 'glot' (tongue/language).",
+    "shortcut": "Poly + glot = many tongues = Polyglot.",
+    "tags": [
+      "ssc-cgl",
+      "one-word-substitution",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "VA-OWS-124",
+    "topic": "one-word-substitution",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 45,
+    "statement": "Choose the single word that best substitutes: 'A remedy believed to cure all diseases or solve all difficulties.'",
+    "options": [
+      "Placebo",
+      "Panacea",
+      "Antidote",
+      "Elixir"
+    ],
+    "answer": 1,
+    "explanation": "'Panacea' denotes a universal cure-all for all ills or problems.",
+    "hint": "Look for the root 'pan-' meaning 'all'.",
+    "shortcut": "Pan (all) + akos (cure) = Panacea.",
+    "tags": [
+      "ssc-cgl",
+      "one-word-substitution",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "VA-CLZ-125",
+    "topic": "sentence-completion",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Complete the paragraph logically:\n'Central banks often raise interest rates to cool inflation, yet higher borrowing costs also dampen private capital investment. When supply-side bottlenecks rather than excess demand drive prices up, aggressive rate hikes risk slowing growth without fixing the root cause. Therefore, ________________________.'",
+    "options": [
+      "interest rates should always be kept at zero regardless of inflation",
+      "monetary tightening must be calibrated alongside supply-side interventions",
+      "central banks should take over private manufacturing firms",
+      "inflation is entirely harmless to long-term economic growth"
+    ],
+    "answer": 1,
+    "explanation": "Since rate hikes alone don't fix supply-side bottlenecks and can hurt growth, the balanced conclusion is calibrating monetary policy with supply-side measures.",
+    "hint": "Avoid extreme options ('always', 'entirely harmless') and synthesize both monetary and supply-side factors.",
+    "shortcut": "Supply-side inflation + rate-hike trade-off -> combine monetary & supply-side tools.",
+    "tags": [
+      "upsc-csat",
+      "paragraph-completion",
+      "economics"
+    ]
+  },
+  {
+    "code": "VA-ANA-126",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the pair that exhibits the same relationship as:\nARCHIPELAGO : ISLANDS ::",
+    "options": [
+      "Constellation : Stars",
+      "Mountain : Valley",
+      "River : Delta",
+      "Forest : Timber"
+    ],
+    "answer": 0,
+    "explanation": "An archipelago is a group/chain of islands, just as a constellation is a group of stars.",
+    "hint": "Identify the collective-noun relationship.",
+    "shortcut": "Group : Individual members -> Constellation : Stars.",
+    "tags": [
+      "gate",
+      "verbal-analogy",
+      "vocabulary"
+    ]
+  },
+  {
+    "code": "VA-MOD-127",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Choose the grammatically correct sentence without a dangling modifier:",
+    "options": [
+      "Walking through the museum, the ancient sculptures amazed the tourists.",
+      "Walking through the museum, the tourists were amazed by the ancient sculptures.",
+      "Having finished the report, the printer jammed before it could be printed.",
+      "To improve fuel efficiency, the car's tires were inflated properly."
+    ],
+    "answer": 1,
+    "explanation": "In (B), the subject immediately following the participial phrase 'Walking through the museum' is 'the tourists', who are the ones doing the walking.",
+    "hint": "Ensure the subject right after the introductory comma is the doer of the introductory action.",
+    "shortcut": "Walking through... -> 'the tourists' (not 'the sculptures').",
+    "tags": [
+      "gate",
+      "grammar",
+      "modifiers"
+    ]
+  },
+  {
+    "code": "VA-PRE-128",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Select the correct phrasal verb to complete the sentence:\nThe committee decided to ______ the proposal until more financial data became available.",
+    "options": [
+      "put off",
+      "put out",
+      "put up with",
+      "put across"
+    ],
+    "answer": 0,
+    "explanation": "'Put off' means to postpone or defer. ('Put out' = extinguish/inconvenience; 'put up with' = tolerate; 'put across' = communicate effectively).",
+    "hint": "Look for the phrasal verb meaning 'postpone'.",
+    "shortcut": "put off = postpone.",
+    "tags": [
+      "ssc-cgl",
+      "phrasal-verbs",
+      "grammar"
+    ]
+  },
+  {
+    "code": "VA-TON-129",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Passage: 'While the new transit app boasts a sleek interface, its arrival predictions are erratic, its fare calculator crashes offline, and customer support remains unreachable—hardly the revolution commuters were promised.'\nWhat is the author's tone in the passage?",
+    "options": [
+      "Laudatory",
+      "Skeptical and critical",
+      "Indifferent",
+      "Nostalgic"
+    ],
+    "answer": 1,
+    "explanation": "The author lists concrete functional failures and ends with 'hardly the revolution commuters were promised', conveying a critical, skeptical tone.",
+    "hint": "Notice the contrast between 'sleek interface' and the list of failures.",
+    "shortcut": "Pointing out flaws + 'hardly the revolution' = skeptical and critical.",
+    "tags": [
+      "upsc-csat",
+      "reading-comprehension",
+      "tone"
+    ]
+  },
+  {
+    "code": "VA-CLZ-130",
+    "topic": "fill-in-the-blanks",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Choose the best word for the blank:\nBecause the evidence was purely ______, the jury hesitated to convict the defendant without corroborating forensic proof.",
+    "options": [
+      "conclusive",
+      "circumstantial",
+      "irrefutable",
+      "empirical"
+    ],
+    "answer": 1,
+    "explanation": "'Circumstantial' evidence relies on inference rather than direct proof, explaining why the jury hesitated without corroborating forensics.",
+    "hint": "Look for a legal adjective describing indirect evidence that makes a jury hesitant.",
+    "shortcut": "Hesitated without forensic proof -> circumstantial evidence.",
+    "tags": [
+      "ssc-cgl",
+      "vocabulary",
+      "cloze-test"
+    ]
+  },
+  {
+    "code": "VA-PAR-131",
+    "topic": "grammar",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 60,
+    "statement": "Select the sentence that maintains proper parallel structure:",
+    "options": [
+      "The role requires analytical rigor, clear communication, and to manage teams effectively.",
+      "The role requires analytical rigor, clear communication, and effective team management.",
+      "The role requires analyzing rigorously, clear communication, and managing teams.",
+      "The role requires analytical rigor, communicating clearly, and team management."
+    ],
+    "answer": 1,
+    "explanation": "Option (B) pairs three parallel noun phrases: 'analytical rigor', 'clear communication', and 'effective team management'.",
+    "hint": "All three items in the list should share the same grammatical form (noun phrases).",
+    "shortcut": "Noun phrase + Noun phrase + Noun phrase.",
+    "tags": [
+      "gate",
+      "grammar",
+      "parallelism"
+    ]
+  },
+  {
+    "code": "VA-HOM-132",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 45,
+    "statement": "Choose the correct pair of words:\nThe new policy will ______ small exporters positively, though its long-term ______ on inflation remains uncertain.",
+    "options": [
+      "effect ... affect",
+      "affect ... effect",
+      "affect ... affect",
+      "effect ... effect"
+    ],
+    "answer": 1,
+    "explanation": "'Affect' is primarily a verb meaning to influence; 'effect' is primarily a noun meaning a result or impact.",
+    "hint": "First blank requires a verb; second blank requires a noun.",
+    "shortcut": "Verb = affect; Noun = effect.",
+    "tags": [
+      "ssc-cgl",
+      "confusable-words",
+      "grammar"
+    ]
+  },
+  {
+    "code": "VA-RC-133",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 105,
+    "statement": "Passage: 'Biodiversity conservation often focuses on charismatic megafauna like tigers and pandas, which attract public donations. Yet ecosystem stability frequently depends far more on obscure pollinators, soil microbes, and decomposers.'\nWhich of the following is the central irony highlighted by the passage?",
+    "options": [
+      "Megafauna are easier to study than soil microbes.",
+      "Conservation funding favors visible species, whereas ecological resilience relies heavily on obscure organisms.",
+      "Pollinators and decomposers do not require habitat protection.",
+      "Public donations have completely failed to protect tigers and pandas."
+    ],
+    "answer": 1,
+    "explanation": "The passage contrasts public attention/funding toward charismatic megafauna with the crucial ecological role of obscure organisms.",
+    "hint": "Compare what attracts donations with what sustains ecosystem stability.",
+    "shortcut": "Funding -> charismatic species; stability -> obscure organisms.",
+    "tags": [
+      "upsc-csat",
+      "reading-comprehension",
+      "inference"
+    ]
+  },
+  {
+    "code": "VA-CR-134",
+    "topic": "reading-comprehension",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 90,
+    "statement": "Argument: 'In a recent survey, 85% of respondents who took Vitamin X daily reported fewer colds than the previous year. Thus, Vitamin X prevents the common cold.'\nWhich flaw is most evident in this reasoning?",
+    "options": [
+      "It relies on outdated medical terminology.",
+      "It lacks a control group to compare against people who did not take Vitamin X.",
+      "It assumes colds are caused by bacteria rather than viruses.",
+      "It surveys too many people from the same age group."
+    ],
+    "answer": 1,
+    "explanation": "Without a control group (who didn't take Vitamin X), the drop in colds could be due to a milder flu season, regression to the mean, or placebo effect.",
+    "hint": "Check what experimental baseline is missing.",
+    "shortcut": "No control group -> cannot attribute effect to Vitamin X.",
+    "tags": [
+      "gate",
+      "critical-reasoning",
+      "flaw"
+    ]
+  },
+  {
+    "code": "VA-VOC-135",
+    "topic": "vocabulary",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "In the sentence 'The editor pruned the verbose manuscript into a crisp, cogent essay', the word 'COGENT' most nearly means:",
+    "options": [
+      "Lengthy",
+      "Convincing and logical",
+      "Ambiguous",
+      "Emotional"
+    ],
+    "answer": 1,
+    "explanation": "'Cogent' means clear, logical, and convincing.",
+    "hint": "It is paired with 'crisp' in contrast to 'verbose'.",
+    "shortcut": "Cogent = clear, logical, convincing.",
+    "tags": [
+      "ssc-cgl",
+      "vocabulary",
+      "context-clues"
+    ]
+  },
+  {
+    "code": "VA-ERR-136",
+    "topic": "error-detection",
+    "category": "verbal",
+    "difficulty": "hard",
+    "estimatedSeconds": 60,
+    "statement": "Identify the segment containing a grammatical error:\n(A) No sooner did the siren sound / (B) when the workers / (C) evacuated the assembly floor / (D) in an orderly manner.",
+    "options": [
+      "Segment (A)",
+      "Segment (B)",
+      "Segment (C)",
+      "Segment (D)"
+    ],
+    "answer": 1,
+    "explanation": "'No sooner' must be paired with 'than', not 'when'. Segment (B) should be 'than the workers'.",
+    "hint": "Check the correlative conjunction required by 'No sooner'.",
+    "shortcut": "No sooner ... than (not 'when').",
+    "tags": [
+      "ssc-cgl",
+      "grammar",
+      "correlative-conjunctions"
+    ]
+  },
+  {
+    "code": "VA-CLZ-137",
+    "topic": "sentence-completion",
+    "category": "verbal",
+    "difficulty": "medium",
+    "estimatedSeconds": 75,
+    "statement": "Complete the paragraph logically:\n'Open-source software thrives because thousands of contributors inspect code, report bugs, and submit patches voluntarily. However, critical foundational libraries are sometimes maintained by a single unpaid developer in their spare time. When such a library suffers a security vulnerability, ________________________.'",
+    "options": [
+      "every open-source project immediately switches to proprietary licensing",
+      "the entire digital ecosystem relying on it can be exposed to systemic risk",
+      "developers stop using programming languages altogether",
+      "volunteer contributors refuse to inspect any public code"
+    ],
+    "answer": 1,
+    "explanation": "A vulnerability in a critical foundational library maintained by a single unpaid developer creates widespread systemic risk for all systems depending on it.",
+    "hint": "Connect 'critical foundational libraries' with 'single unpaid developer'.",
+    "shortcut": "Critical dependency + single maintainer -> systemic ecosystem risk.",
+    "tags": [
+      "gate",
+      "paragraph-completion",
+      "technology"
+    ]
+  }
+]

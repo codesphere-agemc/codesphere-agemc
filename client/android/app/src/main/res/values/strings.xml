@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CodeSphere</string>
+    <string name="title_activity_main">CodeSphere</string>
+    <string name="package_name">club.codesphere.agemc</string>
+    <string name="custom_url_scheme">club.codesphere.agemc</string>
+</resources>

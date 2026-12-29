@@ -1,16 +1,20 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import { apiRequest } from '../lib/api';
 import Navbar from '../components/Navbar';
 import DashboardProfileSidebar from '../components/DashboardProfileSidebar';
 import BadgeLeaderboard from '../components/BadgeLeaderboard';
+import EmailPreferences from '../components/EmailPreferences';
+import PortfolioSettings from '../components/PortfolioSettings';
 import ProjectCard from '../components/ProjectCard';
 import MyProjectsSection from '../components/MyProjectsSection';
 import '../css/Profile.css';
 import { calculateProfileCompletion } from '../lib/profileCompletion';
+import { DEPARTMENTS, birthDateLimits } from '../lib/memberDetails';
+import BirthdayVisibility from '../components/BirthdayVisibility';
 
 import ProfileBadges from '../components/ProfileBadges';
 import { parseResumeText as parseResume, itemsToLines } from '../lib/resumeParser';
@@ -38,17 +42,6 @@ const previewUser = {
   department: 'Artificial Intelligence',
   yearOfStudy: '2nd Year',
 };
-
-const departments = [
-  'Artificial Intelligence',
-  'Computer Science and Engineering',
-  'Information Technology',
-  'Electronics and Communication Engineering',
-  'Electrical Engineering',
-  'Mechanical Engineering',
-  'Civil Engineering',
-  'Other',
-];
 
 const skillOptions = [
   'Java', 'C', 'C++', 'Python', 'JavaScript', 'TypeScript',
@@ -169,7 +162,7 @@ const sectionConfig = [
     fields: [
       { name: 'collegeName', label: 'College / University', placeholder: 'Enter your college name', required: true, full: true },
       { name: 'degree', label: 'Degree', type: 'select', options: ['B.Tech', 'B.E.', 'BCA', 'B.Sc', 'M.Tech', 'MCA', 'M.Sc', 'Diploma', 'Other'] },
-      { name: 'department', label: 'Department / Branch', type: 'select', options: departments },
+      { name: 'department', label: 'Department / Branch', type: 'select', options: DEPARTMENTS, required: true },
       { name: 'yearOfStudy', label: 'Current year', type: 'select', options: ['1st Year', '2nd Year', '3rd Year', '4th Year'] },
       { name: 'graduationYear', label: 'Expected graduation year', type: 'select', options: Array.from({ length: 9 }, (_, i) => String(new Date().getFullYear() + i)) },
     ],
@@ -405,20 +398,6 @@ function ResumeUpload({ profile, onApply, preview = false }) {
       });
     }
   };
-  const [resumeOpen, setResumeOpen] = useState(() => {
-    try {
-      return localStorage.getItem('cs_profile_resume_open') === '1';
-    } catch {
-      return false;
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem('cs_profile_resume_open', resumeOpen ? '1' : '0');
-    } catch {
-      /* ignore */
-    }
-  }, [resumeOpen]);
 
   const [fileName, setFileName] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
@@ -491,7 +470,7 @@ function ResumeUpload({ profile, onApply, preview = false }) {
         throw new Error('No readable text was found in this resume.');
       }
 
-      const extracted = parseResume(text, { departments, skillOptions });
+      const extracted = parseResume(text, { departments: DEPARTMENTS, skillOptions });
 
       if (Object.keys(extracted).length === 0) {
         throw new Error(
@@ -617,20 +596,8 @@ function ResumeUpload({ profile, onApply, preview = false }) {
   };
 
   return (
-    <section className={`profile-section-card resume-upload-card ${resumeOpen ? '' : 'is-collapsed'}`}>
-      <button type="button" className="profile-section-heading profile-collapse-head" onClick={() => setResumeOpen(!resumeOpen)} aria-expanded={resumeOpen}>
-        <div>
-          <h2>Resume & CV</h2>
-          <p>{savedResume ? `Saved: ${savedResume.name}` : 'Upload your resume and let us help complete your profile.'}</p>
-        </div>
-        <span className="profile-section-icon">
-          <i className={`bi ${resumeOpen ? 'bi-chevron-up' : 'bi-chevron-down'}`} />
-        </span>
-      </button>
-
-      {resumeOpen && (
-        <>
-          {savedResume && (
+    <section className="profile-section-card resume-upload-card">
+      {savedResume && (
             <div className="resume-saved">
               <span className="resume-file-icon">
                 <i className={`bi ${savedResume.type === 'application/pdf' ? 'bi-file-earmark-pdf' : 'bi-file-earmark-image'}`} />
@@ -763,7 +730,7 @@ function ResumeUpload({ profile, onApply, preview = false }) {
                           onChange={(event) => updateDraft(field, event.target.value)}
                         >
                           <option value="">Select department</option>
-                          {departments.map((department) => (
+                          {DEPARTMENTS.map((department) => (
                             <option key={department} value={department}>{department}</option>
                           ))}
                         </select>
@@ -880,15 +847,6 @@ function ResumeUpload({ profile, onApply, preview = false }) {
             </div>
           )}
 
-          <div className="resume-privacy-note">
-            <i className="bi bi-shield-lock" />
-            <span>
-              Your resume is read in your browser and saved to your account so you
-              can view it any time. Only you can see it here; delete it whenever you like.
-            </span>
-          </div>
-        </>
-      )}
     </section>
   );
 }
@@ -954,7 +912,8 @@ function Field({ field, value, onChange }) {
           {field.type === 'select' ? (
             <select {...common}>
               <option value="">Select {field.label}</option>
-              {field.options.map((option) => (
+              {/* A choice that isn't offered any more stays selected. */}
+              {(value && !field.options.includes(value) ? [value, ...field.options] : field.options).map((option) => (
                 <option key={option} value={option}>
                   {field.optionLabels?.[option] || option}
                 </option>
@@ -966,8 +925,13 @@ function Field({ field, value, onChange }) {
             <input
               {...common}
               type={['url', 'date'].includes(field.type) ? field.type : 'text'}
+              min={field.min}
+              max={field.max}
+              disabled={field.disabled}
+              aria-describedby={field.hint ? `${field.name}-hint` : undefined}
             />
           )}
+          {field.hint && <small id={`${field.name}-hint`}>{field.hint}</small>}
         </>
       )}
     </div>
@@ -1322,6 +1286,7 @@ function ProfileSection({ section, profile, onSave, onAdd, onDelete, onReorder, 
                       </div>
                     </div>
                   )}
+                  {section.id === 'personal' && Boolean(profile.dateOfBirth) && <BirthdayVisibility />}
 
                   {!isCollection && hasEducation && (
                     <div className="profile-information-grid">
@@ -1395,7 +1360,7 @@ export default function Profile({
   view = 'profile',
 }) {
   const isMilestoneView = view === 'milestone';
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, replaceToken } = useAuth();
   const { showNotice } = useNotice();
 
   const [profile, setProfile] = useState(() => {
@@ -1413,7 +1378,9 @@ export default function Profile({
   const [loading, setLoading] = useState(!preview);
   const [skillSearch, setSkillSearch] = useState('');
   const [skillLevel, setSkillLevel] = useState('Intermediate');
-  const [openSection, setOpenSection] = useState('');
+  // /user/me?open=portfolio, from the portfolio page, opens those settings.
+  const wantsPortfolio = new URLSearchParams(useLocation().search).get('open') === 'portfolio';
+  const [openSection, setOpenSection] = useState(wantsPortfolio ? 'portfolio' : '');
 
   const [passwordForm, setPasswordForm] = useState({
     current: '',
@@ -1981,6 +1948,8 @@ export default function Profile({
         }),
       });
 
+      // The change signed out every device; the new token keeps this one in.
+      if (response.token) replaceToken(response.token);
       setPasswordForm({ current: '', next: '', confirm: '' });
       setPasswordVisible({ current: false, next: false, confirm: false });
       showNotice({
@@ -2007,7 +1976,17 @@ export default function Profile({
       { name: 'phone', label: 'Phone number', placeholder: 'Enter phone number' },
       { name: 'city', label: 'City', placeholder: 'Enter your city' },
       { name: 'gender', label: 'Gender', type: 'select', options: ['Male', 'Female', 'Prefer not to say', 'Other'] },
-      { name: 'dateOfBirth', label: 'Date of birth', type: 'date' },
+      {
+        name: 'dateOfBirth',
+        label: 'Date of birth',
+        type: 'date',
+        required: true,
+        ...birthDateLimits(),
+        disabled: Boolean(profile.birthDateFixed),
+        hint: profile.birthDateFixed
+          ? 'You’ve corrected this once. Ask an admin to change it.'
+          : 'Members see the day and month, never the year. You can correct it once.',
+      },
       { name: 'bio', label: 'About me', type: 'textarea', full: true, placeholder: 'Tell the community about yourself...' },
     ],
   };
@@ -2046,14 +2025,7 @@ export default function Profile({
               </p>
             </div>
 
-            {!isMilestoneView && currentUser?.username ? (
-              <Link
-                to={`/user/${encodeURIComponent(currentUser.username)}`}
-                className="profile-back-link profile-public-link"
-              >
-                <i className="bi bi-box-arrow-up-right" /> View Public Profile
-              </Link>
-            ) : !embedded && !isMilestoneView ? (
+            {!embedded && !isMilestoneView ? (
               <Link to="/" className="profile-back-link">
                 <i className="bi bi-arrow-left" /> Back to website
               </Link>
@@ -2086,7 +2058,8 @@ export default function Profile({
                   onPhotoChange={(event) => handleImageChange(event, 'Profile photo')}
                   onPhotoUpload={(file) => uploadProfilePhotoFile(file, 'Profile photo')}
                   onPhotoDelete={handlePhotoDelete}
-                  showBadges={!preview}
+                  showBadges={preview}
+                  meLayout={!preview}
                 />
 
                 <div className="student-profile-main">
@@ -2247,6 +2220,18 @@ export default function Profile({
 
                   {!preview && currentUser?.role !== 'admin' && (
                     <div className="profile-settings-grid">
+                      <PortfolioSettings
+                        open={openSection === 'portfolio'}
+                        onToggle={() => toggleSection('portfolio')}
+                        focus={wantsPortfolio}
+                      />
+
+                      <EmailPreferences
+                        email={currentUser?.email || ''}
+                        open={openSection === 'email'}
+                        onToggle={() => toggleSection('email')}
+                      />
+
                       <section className={`profile-section-card profile-password-card ${openSection === 'password' ? 'is-expanded' : ''}`}>
                         <button
                           type="button"

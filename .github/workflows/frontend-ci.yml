@@ -1,11 +1,10 @@
 name: Frontend CI
 
 on:
+  # Every push to main, not only client/ changes: Vercel's Deployment Checks
+  # wait for this check before a build goes live, so it must always report.
   push:
     branches: [main]
-    paths:
-      - "client/**"
-      - ".github/workflows/frontend-ci.yml"
   # Run on every PR so required branch-protection checks are always reported,
   # including documentation-only changes.
   pull_request:

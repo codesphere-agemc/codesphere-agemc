@@ -63,7 +63,10 @@ export default function AptitudeLeaderboard() {
           {current?.me && !meShown && (
             <div className="apt-lb-me">You&apos;re <b>#{current.me.rank}</b> with <b>{current.me.xp} XP</b>. Keep going!</div>
           )}
-          {user && current && !current.me && (
+          {current?.onTeam && (
+            <div className="apt-lb-me">You&apos;re on the CodeSphere team, so you aren&apos;t ranked. You still earn XP and badges.</div>
+          )}
+          {user && current && !current.me && !current.onTeam && (
             <div className="apt-lb-me">You&apos;re not on the board {period === 'week' ? 'this week' : 'yet'}. <Link to="/aptitude/daily">Do today&apos;s challenge</Link> to get started.</div>
           )}
 

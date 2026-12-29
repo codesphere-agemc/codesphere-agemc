@@ -8,8 +8,10 @@ const {
 const User = require('../models/User');
 const { protect, optionalAuth } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate } = require('../utils/progress');
+const { addMistakes } = require('../utils/revision');
 const { aptitudeSummary } = require('../utils/activity');
-const { afterAnswer, liveStreak, newBadgesFor } = require('./aptitudeRoutes');
+const { teamMemberIds } = require('../utils/teamMembers');
+const { afterAnswer, liveStreak, reconcileAptitudeStreak, newBadgesFor } = require('./aptitudeRoutes');
 
 const router = express.Router();
 
@@ -96,17 +98,31 @@ router.get('/daily', optionalAuth, async (req, res) => {
   const base = { day, available: true, count: daily.questions.length, seconds: daily.seconds, xpMax: daily.xp };
   if (!req.user) return res.json(base);
 
-  const [attempt, history, progress] = await Promise.all([
+  const [attempt, history, rawProgress] = await Promise.all([
     AptitudeDailyAttempt.findOne({ day, user: req.user._id }).lean(),
     AptitudeDailyAttempt.find({ user: req.user._id, day: { $gte: shiftDate(day, -6) }, submittedAt: { $ne: null } }).select('day correctCount answers').lean(),
-    AptitudeProgress.findOne({ user: req.user._id }).select('streak lastActiveDay bestStreak').lean(),
+    AptitudeProgress.findOne({ user: req.user._id }),
+  ]);
+  const progress = rawProgress ? await reconcileAptitudeStreak(rawProgress, day) : null;
+  const frozenSet = new Set([
+    ...(progress?.frozenDates || []),
+    ...(progress?.lastFreezerUsedDate ? [progress.lastFreezerUsedDate] : []),
   ]);
   const week = Array.from({ length: 7 }, (_, i) => {
     const d = shiftDate(day, i - 6);
     const h = history.find((x) => x.day === d);
-    return { day: d, done: Boolean(h), correct: h?.correctCount || 0, total: h?.answers.length || 0 };
+    return { day: d, done: Boolean(h), frozen: !h && frozenSet.has(d), correct: h?.correctCount || 0, total: h?.answers.length || 0 };
   });
-  const out = { ...base, week, streak: liveStreak(progress, day), bestStreak: progress?.bestStreak || 0, state: 'new' };
+  const streak = liveStreak(progress, day);
+  const out = {
+    ...base,
+    week,
+    streak,
+    bestStreak: progress?.bestStreak || 0,
+    streakFreezers: streak > 0 ? (progress?.streakFreezers || 0) : 0,
+    freezerSavedYesterday: progress?.lastFreezerUsedDate === shiftDate(day, -1),
+    state: 'new',
+  };
   if (attempt?.submittedAt) {
     Object.assign(out, { state: 'done', result: resultOf(attempt), questions: await questionsOf(daily, true) });
   } else if (attempt) {
@@ -178,20 +194,17 @@ router.post('/daily/submit', protect, async (req, res) => {
     }));
   }
   const wrong = answered.filter((a) => !a.correct).map((a) => String(a.question));
-  const progress = await AptitudeProgress.findOne({ user: userId }).select('mistakes').lean();
-  const have = new Set((progress?.mistakes || []).map((m) => String(m.question)));
-  const update = {};
-  if (xp) update.$inc = { bonusXp: xp };
-  const fresh = wrong.filter((id) => !have.has(id)).map((id) => ({ question: id, at: now }));
-  if (fresh.length) update.$push = { mistakes: { $each: fresh } };
-  if (Object.keys(update).length) await AptitudeProgress.updateOne({ user: userId }, update, { upsert: true });
+  if (xp) await AptitudeProgress.updateOne({ user: userId }, { $inc: { bonusXp: xp } }, { upsert: true });
+  await addMistakes(userId, wrong, now);
 
-  const after = answered.length ? await afterAnswer(userId, day) : { rewards: [], streak: 0 };
+  const after = answered.length ? await afterAnswer(userId, day) : { rewards: [], streak: 0, bestStreak: 0, streakFreezers: 0 };
   res.json({
     result: resultOf(done),
     questions: await questionsOf(daily, true),
     rewards: after.rewards,
     streak: after.streak,
+    bestStreak: after.bestStreak,
+    streakFreezers: after.streakFreezers,
     badges: await newBadgesFor(userId),
   });
 });
@@ -199,7 +212,10 @@ router.post('/daily/submit', protect, async (req, res) => {
 // GET /api/aptitude/leaderboard?period=week|all
 router.get('/leaderboard', optionalAuth, async (req, res) => {
   const period = req.query.period === 'all' ? 'all' : 'week';
-  const users = await User.find({ role: 'user' }).select('name yearOfStudy profileImage').lean();
+  const [users, team] = await Promise.all([
+    User.find({ role: 'user' }).select('name yearOfStudy profileImage').lean(),
+    teamMemberIds(), // the CodeSphere team isn't ranked
+  ]);
   const scores = new Map();
   if (period === 'all') {
     (await aptitudeSummary()).forEach((v, k) => scores.set(k, { xp: v.xp, solved: v.solved }));
@@ -226,6 +242,7 @@ router.get('/leaderboard', optionalAuth, async (req, res) => {
     dailies.forEach((r) => add({ _id: r._id, xp: r.xp }));
   }
   const rows = users
+    .filter((u) => !team.has(String(u._id)))
     .map((u) => ({ id: String(u._id), name: u.name, avatar: u.profileImage?.url || '', year: u.yearOfStudy || '', ...(scores.get(String(u._id)) || { xp: 0, solved: 0 }) }))
     .filter((r) => r.xp > 0)
     .sort((a, b) => b.xp - a.xp || b.solved - a.solved || a.name.localeCompare(b.name));
@@ -235,7 +252,8 @@ router.get('/leaderboard', optionalAuth, async (req, res) => {
     r.rank = rank;
   });
   const me = req.user ? rows.find((r) => r.id === String(req.user._id)) || null : null;
-  res.json({ period, total: rows.length, rows: rows.slice(0, 50), me });
+  res.json({ period, total: rows.length, rows: rows.slice(0, 50), me, onTeam: Boolean(req.user && team.has(String(req.user._id))) });
 });
 
 module.exports = router;
+module.exports.ensureDaily = ensureDaily;

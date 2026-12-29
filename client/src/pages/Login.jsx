@@ -1,9 +1,15 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { returnPath } from '../lib/returnTo';
 import { useNotice } from '../context/NoticeContext';
 import { useSeo } from '../lib/seo';
+import SnowLedge from '../components/SnowLedge';
+import { isApp } from '../lib/platform';
+import '../css/Register.css';
+
+// Android app only; never loaded on the website.
+const FingerprintSignIn = isApp() ? lazy(() => import('../mobile/FingerprintSignIn')) : null;
 
 export default function Login() {
   useSeo({ title: 'Sign In', path: '/login', noindex: true });
@@ -54,6 +60,7 @@ export default function Login() {
   return (
     <main className="auth-page">
       <form className="auth-card" onSubmit={handleSubmit}>
+        <SnowLedge />
         <Link to="/" className="auth-brand">
           Code<span>Sphere</span>
         </Link>
@@ -69,7 +76,7 @@ export default function Login() {
         <input
           id="login-email"
           type="email"
-          autoComplete="email"
+          autoComplete="username"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="Enter your registered email"
@@ -114,6 +121,12 @@ export default function Login() {
         >
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
+
+        {FingerprintSignIn && (
+          <Suspense fallback={null}>
+            <FingerprintSignIn />
+          </Suspense>
+        )}
 
         <p className="auth-switch">
           New to CodeSphere? <Link to="/register" state={from ? { from } : undefined}>Create an account</Link>

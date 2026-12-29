@@ -44,7 +44,7 @@ Each file starts a throwaway in-memory MongoDB (`mongodb-memory-server`, a dev d
 | Path | Who | What |
 |---|---|---|
 | `/aptitude` | Everyone | Dashboard: level, stats, quick links, categories, placement tracks |
-| `/aptitude/topics/:slug` | Everyone | One topic: question counts by difficulty, practise buttons |
+| `/aptitude/topics/:slug` | Everyone | One topic: question counts by difficulty, practice buttons |
 | `/aptitude/practice` | Signed in | Filtered practice with hints, solutions, bookmarks and XP |
 | `/aptitude/tests` | Everyone (start needs sign-in) | Mock test list and previous attempts |
 | `/aptitude/exam/:attemptId` | Owner | Exam screen: timer, palette, autosave |

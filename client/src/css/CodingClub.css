@@ -1,0 +1,66 @@
+/* Public club page (/coding-club). Page background and heading come from Contact.css. */
+.club-page section { margin-top: 56px; }
+
+.club-page h2 {
+  margin: 0 0 20px;
+  color: var(--navy);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.club-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 26px; }
+
+.club-join {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.club-join:hover { background: var(--navy-deep); color: #fff; }
+
+.club-link { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.club-link:hover { color: var(--navy); }
+
+.club-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.club-card,
+.club-profiles a {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-card);
+}
+.club-card { padding: 26px; }
+.club-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.1rem; font-weight: 750; }
+.club-card p { margin: 0; color: var(--text-muted); line-height: 1.7; }
+.club-card .club-link { display: inline-block; margin-top: 12px; }
+
+.club-profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.club-profiles a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; color: var(--navy); text-decoration: none; }
+.club-profiles a:hover { border-color: var(--blue); }
+.club-profiles i { color: var(--blue); font-size: 1.4rem; }
+.club-profiles strong,
+.club-profiles small { display: block; font-size: .92rem; }
+.club-profiles small { color: var(--text-muted); font-size: .82rem; }
+
+.club-faq { max-width: 760px; margin: 0; }
+.club-faq > div { padding: 18px 0; border-top: 1px solid var(--line); }
+.club-faq dt { color: var(--navy); font-size: 1.02rem; font-weight: 750; }
+.club-faq dd { margin: 6px 0 0; color: var(--text-muted); line-height: 1.7; }
+
+@media (max-width: 767px) {
+  .club-grid { grid-template-columns: 1fr; }
+  .club-page section { margin-top: 42px; }
+}

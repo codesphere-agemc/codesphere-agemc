@@ -6,7 +6,7 @@
   padding: 120px 0 80px;
   background:
     radial-gradient(ellipse at 85% 10%, rgba(215, 236, 249, .9), transparent 40%),
-    radial-gradient(ellipse at 10% 60%, rgba(240, 90, 54, .07), transparent 40%),
+    radial-gradient(ellipse at 10% 60%, color-mix(in srgb, var(--gold) 7%, transparent), transparent 40%),
     linear-gradient(180deg, #f7fbfe, #fff 70%);
 }
 
@@ -184,7 +184,7 @@
 
 .playground-example.active {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(240, 90, 54, .12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
 .playground-example-top {
@@ -622,7 +622,7 @@
 
 @keyframes playground-pulse {
   0%, 100% { box-shadow: var(--shadow-sm); }
-  50% { box-shadow: 0 0 0 6px rgba(240, 90, 54, .35); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 35%, transparent); }
 }
 
 /* Responsive */
@@ -804,7 +804,7 @@
 .playground-check {
   padding: 12px 14px;
   border-bottom: 1px solid rgba(255, 255, 255, .08);
-  background: linear-gradient(90deg, rgba(240, 90, 54, .18), rgba(240, 90, 54, .04));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 18%, transparent), color-mix(in srgb, var(--gold) 4%, transparent));
   color: #E6EDF3;
 }
 

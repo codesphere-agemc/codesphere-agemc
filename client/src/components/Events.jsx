@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../lib/api';
 import '../css/Events.css';
-import brand from '../assets/logo.png';
+import brand from '../assets/logo.webp';
 import { EVENT_PHASES, eventPhase, groupEvents } from '../utils/eventPhase';
 
 export default function Events() {

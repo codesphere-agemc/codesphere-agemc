@@ -1,5 +1,3 @@
- @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
   color-scheme: light;
 
@@ -22,20 +20,53 @@
   --bg-card: #FFFFFF;
 
   --line: rgba(16, 36, 58, 0.12);
-  --gold-border: rgba(240, 90, 54, 0.28);
+  --gold-border: color-mix(in srgb, var(--gold) 28%, transparent);
 
   --shadow-sm: 0 5px 18px rgba(9, 24, 39, 0.08);
   --shadow-md: 0 14px 38px rgba(9, 24, 39, 0.12);
   --shadow-lg: 0 24px 70px rgba(9, 24, 39, 0.15);
+
+
+  /* Warm tints and extra oranges used across pages. Each holds the colour it
+     replaced; css/winter.css maps them to icy tones for the Winter theme. */
+  --warm-e03f0f: #E03F0F;
+  --warm-e34d30: #E34D30;
+  --warm-e94b2c: #E94B2C;
+  --warm-f2551d: #F2551D;
+  --warm-f82f06: #F82F06;
+  --warm-fd3806: #FD3806;
+  --warm-ff512e: #FF512E;
+  --warm-ff684b: #FF684B;
+  --warm-ff6c42: #FF6C42;
+  --warm-ff7a3d: #FF7A3D;
+  --warm-ff7a52: #FF7A52;
+  --warm-ff8a65: #FF8A65;
+  --warm-ff9a7e: #FF9A7E;
+  --warm-ffb08a: #FFB08A;
+  --warm-ffd2c4: #FFD2C4;
+  --warm-ffd9cc: #FFD9CC;
+  --warm-fff0e9: #FFF0E9;
+  --warm-fff0ea: #FFF0EA;
+  --warm-fff0eb: #FFF0EB;
+  --warm-fff0ed: #FFF0ED;
+  --warm-fff1ec: #FFF1EC;
+  --warm-fff3ef: #FFF3EF;
+  --warm-fff4ef: #FFF4EF;
+  --warm-fff5f1: #FFF5F1;
+  --warm-fff6f2: #FFF6F2;
+  --warm-fff8f4: #FFF8F4;
+  --warm-fff8f5: #FFF8F5;
+  --warm-fffaf7: #FFFAF7;
+  --warm-fffaf8: #FFFAF8;
 
   --radius-md: 14px;
   --radius-lg: 22px;
 
   --gold-gradient: linear-gradient(
     135deg,
-    #FF8568 0%,
-    #F05A36 55%,
-    #D94324 100%
+    var(--gold-light) 0%,
+    var(--gold) 55%,
+    var(--gold-deep) 100%
   );
 
   font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -69,6 +100,82 @@ input,
 textarea,
 select {
   font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: base-select;
+  padding: 0.55rem 2.25rem 0.55rem 0.85rem !important;
+  border: 1px solid #d7e1ec;
+  border-radius: 10px;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2312293f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.7rem center !important;
+  background-size: 14px 14px !important;
+  color: var(--navy, #12293f);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 40px;
+  align-items: center;
+  vertical-align: middle;
+  box-shadow: 0 2px 6px rgba(18, 41, 63, 0.05);
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+select::picker-icon {
+  display: none;
+}
+
+select:hover:not(:disabled) {
+  border-color: #b7c7d8;
+  background-color: #fbfdff;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--gold-deep, #e8552f);
+  box-shadow: 0 0 0 3px rgba(232, 85, 47, 0.14);
+}
+
+select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+select::picker(select) {
+  appearance: base-select;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid #dfe8f1;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 14px 34px rgba(18, 41, 63, 0.14);
+}
+
+select option {
+  background-color: #ffffff;
+  color: #12293f;
+  padding: 9px 12px;
+  margin: 2px 0;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+select option:hover {
+  background-color: #f4f8fc;
+}
+
+select option:checked {
+  background-color: #fff0ea;
+  color: #d9431f;
+  font-weight: 700;
 }
 
 img {
@@ -131,14 +238,14 @@ p {
   color: #FFFFFF !important;
   font-size: 0.9rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(217, 67, 36, 0.22);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--gold-deep) 22%, transparent);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-gold:hover {
   color: #FFFFFF !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(217, 67, 36, 0.3);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--gold-deep) 30%, transparent);
   filter: saturate(1.08);
 }
 
@@ -231,7 +338,7 @@ p {
 
 .auth-card input:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(240, 90, 54, 0.14);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 14%, transparent);
 }
 
 .auth-card input::placeholder {
@@ -253,7 +360,7 @@ p {
 
 .auth-submit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(217, 67, 36, 0.25);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--gold-deep) 25%, transparent);
 }
 
 .auth-submit:disabled {
@@ -363,4 +470,11 @@ p {
 
 .auth-card .password-input-wrap {
   margin-bottom: 16px;
+}
+
+/* Sections scrolled out of view rest (lib/offscreen.js). */
+:is([data-offscreen], [data-offscreen] *),
+:is([data-offscreen], [data-offscreen] *)::before,
+:is([data-offscreen], [data-offscreen] *)::after {
+  animation-play-state: paused !important;
 }

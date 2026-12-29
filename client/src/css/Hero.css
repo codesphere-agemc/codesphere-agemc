@@ -57,8 +57,8 @@
   padding-bottom: 8px;
   background: linear-gradient(
     110deg,
-    #fd3806 0%,
-    #f82f06 100%
+    var(--warm-fd3806) 0%,
+    var(--warm-f82f06) 100%
   );
   background-clip: text;
   -webkit-background-clip: text;
@@ -166,13 +166,13 @@
 
 .hero-social-link:hover {
   transform: translateY(-3px);
-  border-color: #D94324;
-  background: #D94324;
+  border-color: var(--gold-deep);
+  background: var(--gold-deep);
   color: #FFFFFF;
 }
 
 .hero-social-link:focus-visible {
-  outline: 2px solid #D94324;
+  outline: 2px solid var(--gold-deep);
   outline-offset: 4px;
 }
 
@@ -209,13 +209,13 @@
   border: 1px solid rgba(255, 253, 253, 0.418);
   border-radius: 50%;
   color: white;
-  background-color: #F05A36;
+  background-color: var(--gold);
   font-size: 1rem;
   transition: transform .2s ease, background .2s ease;
 }
 
 .hero-scroll-indicator:hover {
-  color: #F05A36;
+  color: var(--gold);
   transform: translateY(3px);
 }
 

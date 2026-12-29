@@ -1,5 +1,49 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=31536000"
+        }
+      ]
+    },
+    {
+      "source": "/app-bundle/latest.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/app-bundle/(.*).zip",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
@@ -17,7 +61,7 @@
       "destination": "/api/meta?path=/"
     },
     {
-      "source": "/((?:events|projects|hackathons|user|admin|forum|materials|reverse-coding|news|updates)(?:/.*)?)",
+      "source": "/((?:p|events|projects|hackathons|user|admin|forum|materials|reverse-coding|news|updates|leaderboard|app|certificate|2027)(?:/.*)?)",
       "has": [
         {
           "type": "header",
@@ -28,7 +72,11 @@
       "destination": "/api/meta?path=/$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/coding-club",
+      "destination": "/coding-club/index.html"
+    },
+    {
+      "source": "/((?!assets/).*)",
       "destination": "/index.html"
     }
   ]

@@ -73,7 +73,7 @@ const jwt = req('jsonwebtoken');
   r = await call('POST', '/aptitude/daily/submit', { answers: right }, B.tok);
   check('late submit: no answers counted, no XP', r.data.result.xp === 0 && r.data.result.correctCount === 0 && r.data.result.late);
 
-  // C: practise a hard question for more XP than A this week
+  // C: practice a hard question for more XP than A this week
   const hard = await M.AptitudeQuestion.find({ difficulty: 'hard' }).limit(4).lean();
   for (const q of hard) await call('POST', `/aptitude/questions/${q._id}/answer`, { selected: q.answer }, C.tok);
   r = await call('GET', '/aptitude/leaderboard?period=week', null, C.tok);

@@ -176,6 +176,10 @@ router.post('/:kind/:id', protect, adminOnly, async (req, res) => {
     lastPush.delete(key);
     return res.status(503).json({ message: 'Email isn\'t set up on this server (Brevo keys are missing).' });
   }
+  if (emails.blocked) {
+    lastPush.delete(key);
+    return res.status(409).json({ message: emails.message });
+  }
   res.json({
     sent: emails.sent || 0,
     attempted: emails.attempted || 0,

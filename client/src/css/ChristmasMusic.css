@@ -1,0 +1,47 @@
+/* Christmas music: one round pause/resume button in the same place and size
+   as the Winter version's (.winter-music-btn), in the Christmas palette. */
+.xm-music-btn {
+  position: fixed;
+  left: 18px;
+  bottom: 54px;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(207, 228, 242, 0.3);
+  border-radius: 50%;
+  background: rgba(7, 11, 24, 0.8);
+  color: #EAF6FF;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* Gold note while carols play, like the stars on the trees. */
+.xm-music-btn.is-playing {
+  border-color: rgba(242, 193, 78, 0.6);
+  color: #F2C14E;
+}
+
+.xm-music-btn:hover {
+  background: rgba(20, 30, 54, 0.92);
+  transform: translateY(-1px);
+}
+
+.xm-music-btn:focus-visible {
+  outline: 2px solid #2BE6C8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-music-btn,
+  .xm-music-btn:hover {
+    transition: none;
+    transform: none;
+  }
+}

@@ -137,3 +137,20 @@ async function projectSummary(userIds) {
 }
 
 module.exports.projectSummary = projectSummary;
+
+// The Lost Commit treasure hunt (utils/hunt.js): XP for finishing it.
+const HUNT_XP = 50;
+
+/** Map userId -> XP. since/until (exclusive) limit it to a period. */
+async function huntXp({ userIds = null, since = null, until = null } = {}) {
+  const { HuntProgress } = require('../models/Hunt');
+  const ids = toIds(userIds);
+  const rows = await HuntProgress.find({
+    finishedAt: { $ne: null, ...(since ? { $gte: since } : {}), ...(until ? { $lt: until } : {}) },
+    ...(ids ? { user: { $in: ids } } : {}),
+  }).select('user').lean();
+  return new Map(rows.map((r) => [String(r.user), HUNT_XP]));
+}
+
+module.exports.HUNT_XP = HUNT_XP;
+module.exports.huntXp = huntXp;

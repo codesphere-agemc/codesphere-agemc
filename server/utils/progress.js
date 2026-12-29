@@ -12,6 +12,18 @@ const BUG_XP = { Beginner: 10, Easy: 15, Medium: 20, Hard: 30 };
 // Bonus per streak day for the daily bug, capped.
 const STREAK_BONUS_PER_DAY = 2;
 const STREAK_BONUS_CAP = 20;
+const FREEZER_MILESTONES = [11, 50, 100, 175, 250, 365];
+
+function highestFreezerMilestone(streak) {
+  let reached = 0;
+  for (const m of FREEZER_MILESTONES) {
+    if (streak >= m) reached = m;
+  }
+  if (streak >= 500) {
+    reached = Math.max(reached, Math.floor(streak / 100) * 100);
+  }
+  return reached;
+}
 
 const challengeXpById = new Map(CHALLENGES.map((c) => [c.id, c.xp]));
 
@@ -36,11 +48,39 @@ function bugXp(level, streak) {
   return base + Math.min(streak * STREAK_BONUS_PER_DAY, STREAK_BONUS_CAP);
 }
 
-// A streak survives only if the last fixed bug was today or yesterday.
+// A streak counts while the last active day is today or yesterday, or 2 days ago
+// when the student has a streak freezer to cover the missed day (which adds +1
+// for the frozen day). Also accounts for a recent uncredited freezer day.
+function hasUncreditedRecentFreeze(progress, today, completedDates) {
+  const used = progress?.lastFreezerUsedDate;
+  if (!used || (progress?.streak || 0) <= 0) return false;
+  const yesterday = shiftDate(today, -1);
+  const twoDaysAgo = shiftDate(today, -2);
+  if (used !== yesterday && used !== twoDaysAgo) return false;
+  if ((progress.creditedFrozenDates || []).includes(used)) return false;
+  if (completedDates && completedDates.includes(used)) return false;
+  return true;
+}
+
+function recordFrozenDay(progress, day) {
+  const frozen = new Set(progress.frozenDates || []);
+  frozen.add(day);
+  progress.frozenDates = [...frozen];
+  const credited = new Set(progress.creditedFrozenDates || []);
+  credited.add(day);
+  progress.creditedFrozenDates = [...credited];
+}
+
 function liveStreak(debugProgress, today = dateInIndia()) {
   if (!debugProgress) return 0;
   const last = debugProgress.lastCompletedDate;
-  if (last === today || last === shiftDate(today, -1)) return debugProgress.streak || 0;
+  const completedDates = (debugProgress.completed || []).map((e) => e.date);
+  if (last === today || last === shiftDate(today, -1)) {
+    return (debugProgress.streak || 0) + (hasUncreditedRecentFreeze(debugProgress, today, completedDates) ? 1 : 0);
+  }
+  if (last === shiftDate(today, -2) && (debugProgress.streakFreezers || 0) > 0) {
+    return (debugProgress.streak || 0) + 1;
+  }
   return 0;
 }
 
@@ -65,10 +105,14 @@ function challengeXpTotal(challengeProgress) {
 
 module.exports = {
   BUG_XP,
+  FREEZER_MILESTONES,
   dateInIndia,
   shiftDate,
   nextUnlockAt,
   bugXp,
+  highestFreezerMilestone,
+  hasUncreditedRecentFreeze,
+  recordFrozenDay,
   liveStreak,
   debugXpTotal,
   challengeXpTotal,

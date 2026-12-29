@@ -68,12 +68,23 @@ const progressSchema = new Schema(
       question: { type: ObjectId, ref: 'AptitudeQuestion' },
       at: { type: Date, default: Date.now },
       understood: { type: Boolean, default: false },
+      // Smart revision (utils/revision.js); days are YYYY-MM-DD, India time.
+      step: { type: Number, default: 0 }, // right answers in a row
+      due: { type: String, default: '' }, // comes back on this day
+      revised: { type: String, default: '' }, // last revised on this day
     }],
     // Solutions opened before answering: those questions earn no XP.
     revealed: [{ type: ObjectId, ref: 'AptitudeQuestion' }],
     streak: { type: Number, default: 0 },
     bestStreak: { type: Number, default: 0 },
     lastActiveDay: { type: String, default: null },
+    // Earned at >10 days (11) and subsequent milestones; each covers one missed day.
+    streakFreezers: { type: Number, default: 0 },
+    freezerGranted: { type: Boolean, default: false },
+    freezerMilestone: { type: Number, default: 0 },
+    lastFreezerUsedDate: { type: String, default: null },
+    frozenDates: { type: [String], default: [] },
+    creditedFrozenDates: { type: [String], default: [] },
     // Daily goals already rewarded, as "YYYY-MM-DD:goal" keys (no double claims).
     goalsClaimed: [{ type: String }],
     bonusXp: { type: Number, default: 0 }, // goals, streak and test bonuses

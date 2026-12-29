@@ -30,7 +30,7 @@ export default function AptitudeTopic() {
   const t = data?.topic;
   useSeo({
     title: t ? `${t.name} Aptitude Questions` : 'Aptitude Topic',
-    description: t ? `Practise ${t.name} aptitude questions (${t.categoryName}) with hints, step-by-step solutions and shortcuts. Free placement preparation on CodeSphere.` : undefined,
+    description: t ? `Practice ${t.name} aptitude questions (${t.categoryName}) with hints, step-by-step solutions and shortcuts. Free placement preparation on CodeSphere.` : undefined,
     path: `/aptitude/topics/${slug}`,
   });
 
@@ -66,7 +66,7 @@ export default function AptitudeTopic() {
               </div>
               {t.questions > 0 ? (
                 <div className="apt-topic-cta">
-                  <Link to={`/aptitude/practice?topic=${t.slug}`} className="apt-btn apt-btn-primary"><i className="bi bi-play-fill" aria-hidden="true" /> Practise {t.name}</Link>
+                  <Link to={`/aptitude/practice?topic=${t.slug}`} className="apt-btn apt-btn-primary"><i className="bi bi-play-fill" aria-hidden="true" /> Practice {t.name}</Link>
                   {Object.entries(DIFFICULTY).filter(([key]) => t.byDifficulty[key]).map(([key, d]) => (
                     <Link key={key} to={`/aptitude/practice?topic=${t.slug}&difficulty=${key}`} className="apt-btn">{d.label} only</Link>
                   ))}
@@ -76,6 +76,20 @@ export default function AptitudeTopic() {
                   <i className="bi bi-info-circle" aria-hidden="true" />
                   <span>Questions for this topic are being written. Each comes with a hint, a step-by-step solution and a shortcut.</span>
                 </div>
+              )}
+              {data.test ? (
+                <div className="apt-topic-test">
+                  <span className="apt-topic-test-icon" aria-hidden="true"><i className="bi bi-stopwatch" /></span>
+                  <div>
+                    <strong>Test yourself on {t.name}</strong>
+                    <span>{data.test.questionCount} random questions in {data.test.durationMinutes} minutes, with negative marking. New questions every attempt.</span>
+                  </div>
+                  <Link to={`/aptitude/tests?view=topics&test=${encodeURIComponent(data.test.slug)}`} className="apt-btn apt-btn-primary">
+                    <i className="bi bi-play-fill" aria-hidden="true" /> Take the {data.test.questionCount}-question test
+                  </Link>
+                </div>
+              ) : t.questions > 0 && t.category !== 'gate-pyqs' && (
+                <p className="apt-muted small apt-topic-test-soon">A 10-question topic test unlocks once this topic has 10 questions.</p>
               )}
               {data.resources?.length > 0 && (
                 <div className="apt-res-block">

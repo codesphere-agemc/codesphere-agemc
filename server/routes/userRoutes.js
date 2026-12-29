@@ -2,10 +2,14 @@ const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
+const { DailyActivity } = require('../models/Insight');
 const { Project: ShowcaseProject, ProjectUpdate, GuidedProgress } = require('../models/Project');
+const { createToken } = require('../utils/tokens');
 const { protect, adminOnly, STAFF_ROLES } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
 const { createLimiter } = require('../utils/rateLimit');
+const { DATE_MESSAGE, changeProblem, isBirthDate, needsDetails } = require('../utils/memberDetails');
+const { publicBirthday } = require('../utils/birthday');
 const { deleteImages } = require('../utils/forumMedia');
 const { saveProfileImage, removeProfileImage } = require('../utils/profileImages');
 const handleProfileUpload = require('../middleware/profileUpload');
@@ -263,30 +267,68 @@ router.get('/admin/all', protect, adminOnly, async (req, res) => {
 });
 
 // PUT /api/users/admin/:id/staff-roles { staffRoles: [] }: admins grant or
-// revoke staff roles (moderator, news-editor, challenge-editor).
+// revoke staff roles. Staff admins (students with the Admin role) may change
+// every role except Admin itself; nobody may change their own roles.
+const ROLE_NAMES = {
+  moderator: 'moderator',
+  'news-editor': 'news editor',
+  'challenge-editor': 'challenge editor',
+  'hackathon-organizer': 'hackathon organizer',
+  'project-reviewer': 'project reviewer',
+  'aptitude-editor': 'aptitude editor',
+  admin: 'admin',
+};
+
 router.put('/admin/:id/staff-roles', protect, adminOnly, async (req, res) => {
   try {
     const roles = [...new Set(Array.isArray(req.body.staffRoles) ? req.body.staffRoles : [])]
       .filter((r) => STAFF_ROLES.includes(r));
+    if (String(req.params.id) === String(req.user._id)) {
+      return res.status(403).json({ message: 'You can\'t change your own staff roles.' });
+    }
     const user = await User.findOne({ _id: req.params.id, role: 'user' });
     if (!user) return res.status(404).json({ message: 'Student not found.' });
+
+    const hadAdmin = user.staffRoles.includes('admin');
+    if (req.user.role !== 'admin' && hadAdmin !== roles.includes('admin')) {
+      return res.status(403).json({ message: 'Only an admin account can give or remove the Admin role.' });
+    }
 
     const added = roles.filter((r) => !user.staffRoles.includes(r));
     user.staffRoles = roles;
     await user.save();
 
     if (added.length) {
+      const names = added.map((r) => ROLE_NAMES[r] || r).join(' & ');
       await notify(user._id, {
         type: 'system',
-        title: `You're now a CodeSphere ${added.join(' & ')}. Thank you for helping!`,
-        body: 'Your staff tools are in the menu under your name.',
-        link: '/',
+        title: `You're now a CodeSphere ${names}. Thank you for helping!`,
+        body: added.includes('admin')
+          ? 'Open the Admin Dashboard from the menu under your name.'
+          : 'Your staff tools are in the menu under your name.',
+        link: added.includes('admin') ? '/admin' : '/',
       });
     }
     return res.json({ staffRoles: user.staffRoles });
   } catch (error) {
     console.error('Staff roles error:', error);
     return res.status(500).json({ message: 'Could not update staff roles.' });
+  }
+});
+
+// PUT /api/users/admin/:id/date-of-birth { dateOfBirth }: for members who have
+// used their one correction.
+router.put('/admin/:id/date-of-birth', protect, adminOnly, async (req, res) => {
+  const { dateOfBirth } = req.body || {};
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) return res.status(400).json({ message: 'Invalid member.' });
+  if (!isBirthDate(dateOfBirth)) return res.status(400).json({ message: DATE_MESSAGE });
+  try {
+    const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'user' }, { $set: { dateOfBirth } }, { new: true }).select('dateOfBirth');
+    if (!user) return res.status(404).json({ message: 'Member not found.' });
+    return res.json({ dateOfBirth: user.dateOfBirth });
+  } catch (error) {
+    console.error('Change date of birth error:', error.message);
+    return res.status(500).json({ message: 'Could not change the date of birth.' });
   }
 });
 
@@ -340,14 +382,9 @@ router.get('/search', protect, async (req, res) => {
 // GET /api/users/profile
 router.get('/profile', protect, async (req, res) => {
   try {
-    const user = await User.findById(req.user._id).select('-password');
-
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'User not found.',
-      });
-    }
+    // Admins live in their own collection and have no developer profile:
+    // return the signed-in admin (loaded by protect, password excluded).
+    const user = await User.findById(req.user._id).select('-password') || req.user;
 
     return res.json({
       success: true,
@@ -655,6 +692,11 @@ router.patch('/profile', protect, async (req, res) => {
       );
     }
 
+    const detailsProblem = changeProblem(req.user, updates);
+    if (detailsProblem) {
+      return res.status(detailsProblem.status).json({ success: false, message: detailsProblem.message });
+    }
+
     const user = await User.findByIdAndUpdate(
       req.user._id,
       { $set: updates },
@@ -675,6 +717,7 @@ router.patch('/profile', protect, async (req, res) => {
       success: true,
       message: 'Profile updated successfully.',
       user,
+      needsDetails: needsDetails(user),
     });
   } catch (error) {
     console.error('Update profile error:', error.message);
@@ -774,7 +817,7 @@ router.get('/profile/:username', protect, async (req, res) => {
 
     const member = await User.findOne(filter)
       .select(
-      'name username collegeName degree department yearOfStudy graduationYear profileImage bio github linkedin portfolio skills skillDetails codingProfiles achievements createdAt'
+      'name username collegeName degree department yearOfStudy graduationYear profileImage bio github linkedin portfolio skills skillDetails codingProfiles achievements createdAt dateOfBirth birthdayHidden'
       )
       .lean();
 
@@ -784,6 +827,11 @@ router.get('/profile/:username', protect, async (req, res) => {
         message: 'Member profile not found.',
       });
     }
+
+    // Day and month only: the year never leaves the server.
+    member.birthday = publicBirthday(member);
+    delete member.dateOfBirth;
+    delete member.birthdayHidden;
 
     const showcaseProjects = await ShowcaseProject.find({
       $or: [
@@ -911,6 +959,7 @@ router.put('/me/password', protect, limitPasswordChange, async (req, res) => {
     }
 
     user.password = await bcrypt.hash(newPassword, 12);
+    user.passwordChangedAt = new Date(); // signs out every other device
     await user.save();
 
     await notify(user._id, {
@@ -923,6 +972,7 @@ router.put('/me/password', protect, limitPasswordChange, async (req, res) => {
     return res.json({
       success: true,
       message: 'Password updated successfully.',
+      token: createToken(user, { app: Boolean(req.auth?.app) }), // keeps this device signed in
     });
   } catch (error) {
     console.error('Change password error:', error.message);
@@ -1000,6 +1050,13 @@ const deleteSelfAccount = async (req, res) => {
       await Promise.allSettled([
         Project.deleteMany({ user: userId }), // PortfolioProject (models/PortfolioProject.js)
         UserBadge.deleteMany({ user: userId }),
+        require('../utils/capsule').forget(userId),
+        require('../utils/snow').forget(userId),
+        require('../utils/birthday').forget(userId),
+        require('../utils/portfolio').forget(userId),
+        require('../utils/interviews').forget(userId),
+        require('../utils/teammates').forget(userId),
+        require('../utils/friendChallenges').forget(userId),
         Notification.deleteMany({ user: userId }),
         ChallengeProgress.deleteMany({ user: userId }),
         DebugProgress.deleteMany({ user: userId }),
@@ -1008,6 +1065,7 @@ const deleteSelfAccount = async (req, res) => {
         ReverseAttempt.deleteMany({ user: userId }),
         ReverseBookmark.deleteMany({ user: userId }),
         GuidedProgress.deleteMany({ user: userId }),
+        DailyActivity.deleteMany({ user: userId }),
         ForumBookmark.deleteMany({ user: userId }),
         ForumFollow.deleteMany({ user: userId }),
         ForumReaction.deleteMany({ user: userId }),

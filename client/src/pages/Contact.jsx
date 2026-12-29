@@ -9,7 +9,7 @@ import '../css/Contact.css'
 
 // Replace these with your actual CodeSphere contact details.
 const CONTACT_EMAIL = 'codesphere@agemc.ac.in';
-const CONTACT_LOCATION = 'Alipurduar Government Engineering and Management College, West Bengal, 736202';
+const CONTACT_LOCATION = 'Alipurduar Government Engineering and Management College, West Bengal, 736206';
 
 const initialForm = {
   name: '',

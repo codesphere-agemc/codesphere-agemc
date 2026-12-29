@@ -9,10 +9,13 @@ const Result = require('../models/Result');
 const User = require('../models/User');
 const { Hackathon, HackathonTeam, HackathonSubmission } = require('../models/Hackathon');
 const { Recruitment, RecruitmentApplication } = require('../models/Recruitment');
-const { protect, requireStaff } = require('../middleware/authMiddleware');
+const { protect, requireStaff, hasStaffRole } = require('../middleware/authMiddleware');
 const { notify } = require('../utils/notify');
 const multer = require('multer');
 const { storeImage, deleteImages } = require('../utils/forumMedia');
+const { handle } = require('../utils/handle');
+const certificates = require('../utils/eventCertificates');
+const sanitizeDescription = require('../utils/sanitizeDescription');
 
 // Banner upload: one JPEG/PNG/WebP image, up to 5 MB (contents are checked too).
 const bannerUpload = multer({
@@ -421,6 +424,16 @@ router.delete('/admin/:id', organizer, async (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- Certificates (utils/eventCertificates.js) ----------
+
+const boardId = (req, res, next) => (isId(req.params.id) ? next() : res.status(404).json({ message: 'Not found.' }));
+router.get('/admin/:id/certificates', organizer, boardId, handle('Could not load certificates.', (req) => certificates.adminList('result', req.params.id)));
+// { winnersOnly? }
+router.post('/admin/:id/certificates', organizer, boardId, handle('Could not issue the certificates. Try again.', (req) => certificates.issue('result', req.params.id, req.user._id, req.body || {})));
+router.put('/admin/:id/certificates/design', organizer, boardId, handle('Could not save the design.', (req) => certificates.saveDesign('result', req.params.id, req.body || {}, req.user._id)));
+// { name?, award?, withdrawn? }
+router.patch('/admin/certificates/:code', organizer, handle('Could not change the certificate.', (req) => certificates.change('result', req.params.code, req.body || {}, req.user._id)));
+
 // ---------- Member routes ----------
 
 // GET /api/results?category=hackathon
@@ -455,7 +468,7 @@ router.get('/mine', protect, async (req, res) => {
 // GET /api/results/:slug
 router.get('/:slug', protect, async (req, res) => {
   const r = await Result.findOne({ slug: String(req.params.slug).toLowerCase() }).lean();
-  const staff = req.user.role === 'admin' || req.user.staffRoles?.includes('hackathon-organizer');
+  const staff = hasStaffRole(req.user, 'hackathon-organizer');
   if (!r || (r.status !== 'published' && !staff)) return res.status(404).json({ message: 'This result isn\'t available.' });
 
   const mine = mineIn(r, req.user._id);

@@ -1,0 +1,182 @@
+/* =========================================================
+   Admin: Site versions (pages/AdminSiteVersions.jsx)
+   ========================================================= */
+
+.sv-page {
+  min-height: 70vh;
+  padding: 100px 0 70px;
+  color: var(--text-main, #10243A);
+}
+
+.sv-body { max-width: 900px; }
+
+.sv-head h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+}
+
+.sv-head h1 .bi { color: var(--gold); }
+.sv-muted { margin: 0; color: var(--text-muted, #536579); }
+.sv-head .sv-muted { max-width: 62ch; }
+
+.sv-msg {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #E8F6EE;
+  color: #16794A;
+  font-weight: 600;
+}
+
+.sv-msg.is-error { background: #FDECEC; color: #B42318; }
+
+.sv-list {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sv-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: start;
+  padding: 20px;
+  border: 1px solid var(--line, rgba(16, 36, 58, .12));
+  border-radius: 16px;
+  background: var(--bg-card, #fff);
+  box-shadow: var(--shadow-sm, 0 5px 18px rgba(9, 24, 39, .08));
+}
+
+.sv-card.is-live { border-color: color-mix(in srgb, var(--gold) 35%, transparent); }
+
+.sv-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 1.35rem;
+}
+
+.sv-icon-default { background: #FFF1EC; color: #D94324; }
+.sv-icon-christmas { background: linear-gradient(135deg, #0F2238, #123A5B); color: #2BE6C8; }
+.sv-icon-winter { background: linear-gradient(135deg, #E6F4FE, #CBE7FC); color: #0369A1; }
+
+.sv-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sv-title h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+
+.sv-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 36, 58, .07);
+  color: #536579;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.sv-pill.on { background: #E8F6EE; color: #16794A; }
+.sv-pill-default { background: #FFF6E0; color: #8A5A00; }
+.sv-pill-viewing { background: #EAF5FC; color: #2875A8; }
+
+.sv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line, rgba(16, 36, 58, .14));
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.sv-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-deep); }
+.sv-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--gold) 40%, transparent); outline-offset: 2px; }
+.sv-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.sv-toggle {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  min-width: 110px;
+  text-align: right;
+}
+
+.sv-toggle label { font-size: .8rem; font-weight: 700; color: var(--text-muted, #536579); }
+.sv-toggle small { max-width: 140px; font-size: .72rem; }
+
+/* On/off switch */
+.sv-switch {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  margin: 0;
+  border-radius: 999px;
+  background: #C9D3DD;
+  cursor: pointer;
+  appearance: none;
+  transition: background .2s ease;
+}
+
+.sv-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(9, 24, 39, .25);
+  transition: transform .2s ease;
+}
+
+.sv-switch:checked { background: #16A34A; }
+.sv-switch:checked::after { transform: translateX(22px); }
+.sv-switch:focus-visible { outline: 3px solid color-mix(in srgb, var(--gold) 45%, transparent); outline-offset: 2px; }
+.sv-switch:disabled { opacity: .55; cursor: not-allowed; }
+
+.sv-foot { margin-top: 20px; font-size: .85rem; }
+
+@media (max-width: 640px) {
+  .sv-page { padding-top: 90px; }
+  .sv-card { grid-template-columns: auto 1fr; }
+  .sv-toggle {
+    grid-column: 1 / -1;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+    justify-items: start;
+    min-width: 0;
+    text-align: left;
+  }
+  .sv-toggle small { grid-column: 1 / -1; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-switch,
+  .sv-switch::after { transition: none; }
+}

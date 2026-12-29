@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { apiRequest } from '../lib/api';
 import { useNotice } from '../context/NoticeContext';
+import { useAuth } from '../context/AuthContext';
 
 const ROLES = [
   { id: 'moderator', label: 'Moderator', icon: 'bi-shield-lock', help: 'Forum reports and moderation' },
@@ -10,11 +11,21 @@ const ROLES = [
   { id: 'project-reviewer', label: 'Project reviewer', icon: 'bi-kanban', help: 'Review Project Hub submissions' },
   { id: 'hackathon-organizer', label: 'Hackathon organizer', icon: 'bi-trophy', help: 'Run club hackathons and judge submissions' },
   { id: 'aptitude-editor', label: 'Aptitude editor', icon: 'bi-calculator', help: 'Aptitude questions, tests and imports' },
+  { id: 'admin', label: 'Admin', icon: 'bi-shield-lock', help: 'Full admin dashboard: every admin tool and action. Give it only to people you trust.' },
 ];
 
 // Admin: grant or revoke a student's staff roles.
+// Only admin accounts may give or remove the Admin role, and nobody changes
+// their own roles (the server enforces both).
 export default function AdminStaffRoles({ userId, userName, initial = [] }) {
   const { showNotice } = useNotice();
+  const { user } = useAuth();
+  const isSelf = Boolean(user) && String(user._id || user.id) === String(userId);
+  const lockedReason = (roleId) => {
+    if (isSelf) return 'You can\'t change your own roles.';
+    if (roleId === 'admin' && user?.role !== 'admin') return 'Only admin accounts can change this.';
+    return '';
+  };
   const [roles, setRoles] = useState(initial);
   const [prevInitial, setPrevInitial] = useState(initial);
   const [saving, setSaving] = useState('');
@@ -107,14 +118,16 @@ export default function AdminStaffRoles({ userId, userName, initial = [] }) {
                 {ROLES.map((role) => {
                   const isOn = roles.includes(role.id);
                   const isSaving = saving === role.id;
+                  const locked = lockedReason(role.id);
                   return (
                     <button
                       key={role.id}
                       type="button"
-                      className={`adm-staff-modal-item ${isOn ? 'is-active' : ''}`}
+                      className={`adm-staff-modal-item ${isOn ? 'is-active' : ''} ${role.id === 'admin' ? 'is-admin-role' : ''} ${locked ? 'is-locked' : ''}`}
                       onClick={() => toggle(role.id)}
-                      disabled={isSaving}
+                      disabled={isSaving || Boolean(locked)}
                       aria-pressed={isOn}
+                      title={locked || undefined}
                     >
                       <div className="adm-staff-item-icon">
                         <i className={`bi ${isSaving ? 'bi-hourglass-split' : isOn ? 'bi-check2-circle' : role.icon}`} aria-hidden="true" />
@@ -126,7 +139,7 @@ export default function AdminStaffRoles({ userId, userName, initial = [] }) {
                             {isOn ? 'Active' : 'Not granted'}
                           </span>
                         </div>
-                        <small>{role.help}</small>
+                        <small>{locked ? <><i className="bi bi-lock-fill" aria-hidden="true" /> {locked}</> : role.help}</small>
                       </div>
                     </button>
                   );

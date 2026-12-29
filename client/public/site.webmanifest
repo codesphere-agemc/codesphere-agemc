@@ -1,0 +1,11 @@
+{
+  "name": "CodeSphere",
+  "short_name": "CodeSphere",
+  "description": "The student coding club at AGEMC",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F8FC",
+  "theme_color": "#10243A",
+  "icons": [{ "src": "/favicon1.png", "sizes": "500x500", "type": "image/png" }]
+}

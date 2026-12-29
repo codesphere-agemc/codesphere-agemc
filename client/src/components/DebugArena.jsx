@@ -222,8 +222,8 @@ const DebugArena = () => {
           Find the Bug! <span aria-hidden="true">🐞</span>
         </h2>
         <p className="playground-muted">
-          One new bug every day. Fix it correctly to earn XP and keep your
-          streak alive. Solved bugs move to your completed list.
+          One new bug every day. Attempt it to keep your streak alive, and fix
+          it correctly to earn XP. Reach 11+ days to earn a Streak Freezer.
         </p>
       </div>
 
@@ -233,6 +233,12 @@ const DebugArena = () => {
             <strong>{data.stats.streak} 🔥</strong>
             <span>day streak</span>
           </div>
+          {data.stats.streakFreezers > 0 && (
+            <div>
+              <strong>{data.stats.streakFreezers} ❄️</strong>
+              <span>freezer</span>
+            </div>
+          )}
           <div>
             <strong>{data.stats.xp}</strong>
             <span>bug XP</span>
@@ -277,6 +283,7 @@ const DebugArena = () => {
   }
 
   const active = new Set(data?.stats.activeDates || []);
+  const frozen = new Set(data?.stats.frozenDates || []);
 
   return (
     <section className="container debug-arena" id="debugging-arena">
@@ -284,18 +291,35 @@ const DebugArena = () => {
 
       {data && (
         <div className="debug-arena-week" aria-label="Last 7 days">
-          {lastSevenDays().map((day) => (
-            <div
-              key={day.key}
-              className={`debug-arena-day ${active.has(day.key) ? 'done' : ''} ${
-                day.key === data.today ? 'today' : ''
-              }`}
-              title={`${formatDate(day.key)}${active.has(day.key) ? ': solved' : ''}`}
-            >
-              <span className="dot">{active.has(day.key) ? '🔥' : ''}</span>
-              <span className="label">{day.label}</span>
-            </div>
-          ))}
+          {lastSevenDays().map((day) => {
+            const isDone = active.has(day.key);
+            const isFrozen = !isDone && frozen.has(day.key);
+            return (
+              <div
+                key={day.key}
+                className={`debug-arena-day ${isDone ? 'done' : isFrozen ? 'frozen' : ''} ${
+                  day.key === data.today ? 'today' : ''
+                }`}
+                title={`${formatDate(day.key)}${
+                  isDone ? ': attempted' : isFrozen ? ': frozen with Streak Freezer ❄️' : ''
+                }`}
+              >
+                <span className="dot">
+                  {isDone ? (
+                    '🔥'
+                  ) : isFrozen ? (
+                    <span className="frozen-flame" aria-label="Streak frozen">
+                      <span className="flame" aria-hidden="true">🔥</span>
+                      <span className="ice-coat" aria-hidden="true">❄️</span>
+                    </span>
+                  ) : (
+                    ''
+                  )}
+                </span>
+                <span className="label">{day.label}</span>
+              </div>
+            );
+          })}
         </div>
       )}
 
@@ -337,7 +361,7 @@ const DebugArena = () => {
                 <i className="bi bi-send" aria-hidden="true" />
               </button>
               <p className="debug-arena-keys playground-muted">
-                One attempt per day. A correct fix earns XP and extends your streak. Press <kbd>A</kbd>–<kbd>D</kbd> to pick, <kbd>Enter</kbd> to submit.
+                One attempt per day. Any attempt keeps your streak alive; a correct fix earns XP. Press <kbd>A</kbd>–<kbd>D</kbd> to pick, <kbd>Enter</kbd> to submit.
               </p>
             </div>
           </div>

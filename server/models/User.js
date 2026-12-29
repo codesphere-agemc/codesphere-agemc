@@ -36,6 +36,9 @@ const userSchema = new mongoose.Schema(
       select: false,
     },
 
+    // Sign-ins from before this time no longer work (utils/tokens.js).
+    passwordChangedAt: { type: Date },
+
     role: {
       type: String,
       enum: ['user', 'admin'],
@@ -97,11 +100,17 @@ const userSchema = new mongoose.Schema(
       default: '',
     },
 
+    // YYYY-MM-DD. The full date is for the member and admins (utils/memberDetails.js);
+    // others see the day and month (publicBirthday in utils/birthday.js).
     dateOfBirth: {
       type: String,
       trim: true,
       default: '',
     },
+    // The member has used their one correction of it.
+    birthDateFixed: { type: Boolean, default: false },
+    // The club doesn't see their birthday, on the day or before.
+    birthdayHidden: { type: Boolean, default: false },
 
     degree: {
       type: String,
@@ -182,10 +191,11 @@ const userSchema = new mongoose.Schema(
       default: [],
     },
     // Extra staff permissions an admin can grant to a student:
-    // moderator (forum), news-editor (Tech News), challenge-editor (Reverse Coding).
+    // moderator (forum), news-editor (Tech News), challenge-editor (Reverse Coding),
+    // and admin: the full admin dashboard (see isAdmin in middleware/authMiddleware.js).
     staffRoles: {
       type: [String],
-      enum: ['moderator', 'news-editor', 'challenge-editor', 'hackathon-organizer', 'project-reviewer', 'aptitude-editor'],
+      enum: ['moderator', 'news-editor', 'challenge-editor', 'hackathon-organizer', 'project-reviewer', 'aptitude-editor', 'admin'],
       default: [],
     },
     // GitHub OAuth identity for Project Hub verification; separate from the profile URL.
@@ -210,6 +220,15 @@ const userSchema = new mongoose.Schema(
       default: false,
     },
     updateEmailsOptOut: { type: Boolean, default: false },
+    // Half-year race emails (admin announcements and the winners email): on
+    // unless the member turns them off.
+    raceEmailsOptOut: { type: Boolean, default: false },
+    // Daily practice email (utils/dailyPractice.js): on unless turned off.
+    practiceEmailsOptOut: { type: Boolean, default: false },
+    // Birthday email (utils/birthdayJob.js): on unless turned off.
+    birthdayEmailsOptOut: { type: Boolean, default: false },
+    // Last time the Android app was used or checked for notifications (kept to about 12 hours).
+    appSeenAt: Date,
     // Notification types the student has muted (see utils/notify.js).
     mutedNotifications: {
       type: [String],

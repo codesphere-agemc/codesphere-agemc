@@ -4,7 +4,12 @@
 //   auto        earned automatically from tracked activity
 //   self        auto, but based on data the student reports (shown as such)
 //   admin       given by an admin from the Admin dashboard
+//   award       given automatically for a result, such as a top-3 finish in
+//               a half-year race (routes/leaderboardRoutes.js)
 //   coming-soon shown locked until the feature exists
+//
+// limited: true   could be earned only at one event, so members see it only if
+//                 they have it
 //
 // For auto/self badges, `metric` names a value in the stats object built by
 // utils/badges.js and `target` is the value needed. Never change an existing
@@ -23,6 +28,8 @@ const BADGE_GROUPS = [
   { id: 'projects', label: 'Projects', icon: 'bi-kanban' },
   { id: 'opensource', label: 'Open source', icon: 'bi-github' },
   { id: 'community', label: 'Community', icon: 'bi-people' },
+  { id: 'race', label: 'Half-year race', icon: 'bi-trophy' },
+  { id: 'limited', label: 'One-time events', icon: 'bi-hourglass-split' },
 ];
 
 const BADGES = [
@@ -88,7 +95,7 @@ const BADGES = [
   { id: 'mock-warrior', group: 'aptitude', emoji: '⏱️', name: 'Mock Warrior', tier: 'bronze', type: 'auto', metric: 'aptitudeTests', target: 5, how: 'Complete 5 aptitude mock tests.' },
   { id: 'daily-solver', group: 'aptitude', emoji: '☀️', name: 'Daily Solver', tier: 'bronze', type: 'auto', metric: 'aptitudeDailies', target: 7, how: 'Finish 7 daily aptitude challenges.' },
   { id: 'perfect-day', group: 'aptitude', emoji: '💯', name: 'Perfect Day', tier: 'silver', type: 'auto', metric: 'aptitudePerfectDailies', target: 1, how: 'Get every question right in a daily aptitude challenge.' },
-  { id: 'aptitude-streak', group: 'aptitude', emoji: '🔥', name: 'Aptitude Streak', tier: 'gold', type: 'auto', metric: 'aptitudeBestStreak', target: 14, how: 'Practise aptitude 14 days in a row.' },
+  { id: 'aptitude-streak', group: 'aptitude', emoji: '🔥', name: 'Aptitude Streak', tier: 'gold', type: 'auto', metric: 'aptitudeBestStreak', target: 14, how: 'Practice aptitude 14 days in a row.' },
 
   // Project Hub: Build Challenges (reviewer-passed) and approved guided projects
   { id: 'first-build', group: 'projects', emoji: '🧱', name: 'First Build', tier: 'bronze', type: 'auto', metric: 'buildsPassed', target: 1, how: 'Pass your first Build Challenge.' },
@@ -97,9 +104,9 @@ const BADGES = [
   { id: 'serial-builder', group: 'projects', emoji: '🚀', name: 'Serial Builder', tier: 'gold', type: 'auto', metric: 'buildsPassed', target: 10, how: 'Pass 10 Build Challenges.' },
   { id: 'guided-graduate', group: 'projects', emoji: '🎓', name: 'Guided Graduate', tier: 'bronze', type: 'auto', metric: 'guidedApproved', target: 1, how: 'Finish a guided project and get it approved for the Showcase.' },
 
-  // Open source (not tracked yet)
-  { id: 'first-merge', group: 'opensource', emoji: '🌟', name: 'First Merge', type: 'coming-soon', how: 'Get your first pull request merged into CodeSphere.' },
-  { id: 'maintainers-friend', group: 'opensource', emoji: '🔧', name: "Maintainer's Friend", type: 'coming-soon', how: 'Get 5 pull requests merged into CodeSphere.' },
+  // Open source (merged PRs are read from GitHub; the last two aren't tracked yet)
+  { id: 'first-merge', group: 'opensource', emoji: '🌟', name: 'First Merge', type: 'auto', metric: 'mergedPRs', target: 1, how: 'Get your first pull request merged into CodeSphere.' },
+  { id: 'maintainers-friend', group: 'opensource', emoji: '🔧', name: "Maintainer's Friend", type: 'auto', metric: 'mergedPRs', target: 5, how: 'Get 5 pull requests merged into CodeSphere.' },
   { id: 'docs-hero', group: 'opensource', emoji: '📚', name: 'Docs Hero', type: 'coming-soon', how: 'Get a documentation pull request merged.' },
   { id: 'git-master', group: 'opensource', emoji: '🐙', name: 'Git Master', type: 'coming-soon', how: 'Complete the Git & GitHub learning path.' },
 
@@ -108,12 +115,24 @@ const BADGES = [
   { id: 'helpful-hand', group: 'community', emoji: '🤲', name: 'Helpful Hand', type: 'auto', metric: 'acceptedAnswers', target: 1, how: 'Have one of your forum replies accepted as the answer to someone else\'s question.' },
   { id: 'go-to-helper', group: 'community', emoji: '🌟', name: 'Go-To Helper', tier: 'gold', type: 'auto', metric: 'acceptedAnswers', target: 5, how: 'Have 5 of your forum replies accepted as answers.' },
 
+  // One for the first birthday; the text then counts them (utils/badges.js).
+  { id: 'birthday', group: 'community', emoji: '🎂', name: 'Birthday Star', type: 'auto', metric: 'birthdays', target: 1, how: 'Celebrate your birthday with CodeSphere.' },
+
   // Community (given by admins)
   { id: 'community-mentor', group: 'community', emoji: '🧑‍🏫', name: 'Community Mentor', type: 'admin', how: 'Help other students learn. Given by an admin.' },
   { id: 'builder', group: 'community', emoji: '🛠️', name: 'Builder', type: 'admin', how: 'Complete and showcase your first project. Given by an admin.' },
   { id: 'collaborator', group: 'community', emoji: '🤝', name: 'Collaborator', type: 'admin', how: 'Take part in a team project. Given by an admin.' },
   { id: 'speaker', group: 'community', emoji: '🎤', name: 'Speaker', type: 'admin', how: 'Run a session or talk for the club. Given by an admin.' },
   { id: 'designer', group: 'community', emoji: '🎨', name: 'Designer', type: 'admin', how: 'Contribute UI or design work. Given by an admin.' },
+
+  // Half-year race (top 3 of Jan–Jun and Jul–Dec)
+  { id: 'season-champion', group: 'race', emoji: '🥇', name: 'Half-year Champion', tier: 'legend', type: 'award', how: 'Finish 1st in a half-year race (Jan–Jun or Jul–Dec).' },
+  { id: 'season-runner-up', group: 'race', emoji: '🥈', name: 'Half-year Runner-up', tier: 'gold', type: 'award', how: 'Finish 2nd in a half-year race.' },
+  { id: 'season-third', group: 'race', emoji: '🥉', name: 'Half-year Third Place', tier: 'silver', type: 'award', how: 'Finish 3rd in a half-year race.' },
+
+  // The Lost Commit treasure hunt, 1 to 10 January 2027 (utils/hunt.js)
+  { id: 'first-commit-2027', group: 'limited', emoji: '🎆', name: 'First Commit 2027', tier: 'silver', type: 'award', limited: true, how: 'Restored the lost commit in the New Year treasure hunt.' },
+  { id: 'first-commit-2027-gold', group: 'limited', emoji: '✨', name: 'First Commit 2027: First Ten', tier: 'gold', type: 'award', limited: true, how: 'Among the first ten to restore the lost commit.' },
 ];
 
 // Developer levels by total XP. Levels never go down (XP never decreases).

@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { toInputValue } from '../lib/recruitments';
 import '../css/Recruitments.css';
+import { isAdminUser } from '../lib/roles';
 
 const EMPTY = {
   title: '', organization: '', type: 'recruitment', summary: '', description: '', eligibility: '',
@@ -23,7 +24,7 @@ export default function RecruitmentEditor() {
   const { id } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = isAdminUser(user);
   const [form, setForm] = useState(id ? null : EMPTY);
   const [banner, setBanner] = useState(null);
   const [bannerPreview, setBannerPreview] = useState('');

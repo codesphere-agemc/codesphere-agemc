@@ -65,3 +65,31 @@ export function openThreadStream(threadId, onReply) {
   });
   return () => source.close();
 }
+
+/** The New Year launch's public stream. handlers: { watching, fireworks, config }. Returns a closer. */
+export function openLaunchStream(query, handlers) {
+  if (!supported) return () => {};
+  let source = null;
+  let timer = null;
+  const connect = () => {
+    source = new EventSource(`${API_URL}/realtime/launch${query}`);
+    Object.entries(handlers).forEach(([name, handler]) => source.addEventListener(name, (e) => {
+      try {
+        handler(JSON.parse(e.data));
+      } catch {
+        /* ignore malformed events */
+      }
+    }));
+    // The browser reconnects a dropped stream by itself, but gives up when the
+    // server answers with an error (restarting, full): try again a bit later.
+    source.addEventListener('error', () => {
+      if (source.readyState !== EventSource.CLOSED) return;
+      timer = window.setTimeout(connect, 10000 + Math.random() * 15000);
+    });
+  };
+  connect();
+  return () => {
+    window.clearTimeout(timer);
+    source.close();
+  };
+}

@@ -5,8 +5,8 @@
 .ru-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .ru-eyebrow {
   display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px;
-  border: 1px solid rgba(240, 90, 54, .3); border-radius: 999px; background: #fff;
-  color: var(--gold-deep, #d94324); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); border-radius: 999px; background: #fff;
+  color: var(--gold-deep); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
 }
 .ru-live { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, .6); animation: ru-pulse 1.8s infinite; }
 @keyframes ru-pulse { 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
@@ -30,14 +30,14 @@
   box-shadow: 0 6px 20px rgba(9, 24, 39, .06); transition: transform .25s, box-shadow .25s;
 }
 .ru-card:hover { color: var(--navy, #10243a); transform: translateY(-5px); box-shadow: 0 18px 38px rgba(9, 24, 39, .13); }
-.ru-card:focus-visible { outline: 3px solid rgba(240, 90, 54, .45); outline-offset: 2px; }
+.ru-card:focus-visible { outline: 3px solid color-mix(in srgb, var(--gold) 45%, transparent); outline-offset: 2px; }
 
 .ru-banner { position: relative; display: grid; height: 150px; place-items: center; overflow: hidden; color: #fff; font-size: 2.6rem; }
 .ru-banner img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .ru-card:hover .ru-banner img { transform: scale(1.05); }
 .ru-tone-blue .ru-banner { background: linear-gradient(135deg, #1e4f7a, #4fb3ff); }
 .ru-tone-purple .ru-banner { background: linear-gradient(135deg, #3b2a7a, #b69cff); }
-.ru-tone-orange .ru-banner { background: linear-gradient(135deg, #b8381c, #ff8568); }
+.ru-tone-orange .ru-banner { background: linear-gradient(135deg, #b8381c, var(--gold-light)); }
 .ru-tone-green .ru-banner { background: linear-gradient(135deg, #0f6b45, #3ddc97); }
 .ru-tone-navy .ru-banner { background: linear-gradient(135deg, #10243a, #2875a8); }
 
@@ -60,7 +60,7 @@
   -webkit-line-clamp: 2; -webkit-box-orient: vertical;
 }
 .ru-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; color: var(--text-muted, #536579); font-size: .78rem; font-weight: 600; }
-.ru-go { color: var(--gold-deep, #d94324); font-weight: 800; }
+.ru-go { color: var(--gold-deep); font-weight: 800; }
 .ru-go i { transition: transform .2s; }
 .ru-card:hover .ru-go i { transform: translateX(3px); }
 
@@ -86,7 +86,7 @@
   border-radius: 999px; background: rgba(16, 36, 58, .88); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em;
   text-transform: uppercase; box-shadow: 0 4px 12px rgba(9, 24, 39, .25);
 }
-.ru-ended i { color: #ff8568; font-size: .7rem; }
+.ru-ended i { color: var(--gold-light); font-size: .7rem; }
 .ru-card.is-ended .ru-banner img { filter: grayscale(.55) brightness(.85); }
 .ru-card.is-ended:hover .ru-banner img { filter: grayscale(.2) brightness(.95); }
 

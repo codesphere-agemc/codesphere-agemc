@@ -89,9 +89,17 @@ export default function TeamCarousel() {
       animationFrame = requestAnimationFrame(animate);
     };
 
-    animationFrame = requestAnimationFrame(animate);
+    // Only glide while the carousel is on screen.
+    const visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(animationFrame);
+      if (!entry.isIntersecting) return;
+      previousTime = 0;
+      animationFrame = requestAnimationFrame(animate);
+    });
+    visibility.observe(track);
 
     return () => {
+      visibility.disconnect();
       cancelAnimationFrame(animationFrame);
     };
   }, [members.length, isAutoScrolling]);

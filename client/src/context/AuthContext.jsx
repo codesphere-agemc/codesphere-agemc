@@ -9,6 +9,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { AUTH_EXPIRED_EVENT, apiRequest } from '../lib/api';
 import SessionExpiredModal from '../components/SessionExpiredModal';
+import { isApp } from '../lib/platform';
+import { forgetBrowser, refreshSubscription } from '../lib/webPush';
 
 const AuthContext = createContext(null);
 
@@ -31,12 +33,25 @@ export function AuthProvider({ children }) {
   const [sessionNotice, setSessionNotice] = useState(null);
 
   const logout = useCallback(() => {
+    // Android app: stop push notifications to this phone for this member.
+    if (isApp()) {
+      const previous = localStorage.getItem('codesphere_token');
+      import('../mobile/push').then((m) => m.forgetDevice(previous)).catch(() => {});
+    } else {
+      forgetBrowser(localStorage.getItem('codesphere_token'));
+    }
     localStorage.removeItem('codesphere_token');
     localStorage.removeItem('codesphere_user');
 
     setToken(null);
     setUser(null);
     setSessionNotice(null);
+  }, []);
+
+  // A newer sign-in token for the same member.
+  const replaceToken = useCallback((next) => {
+    localStorage.setItem('codesphere_token', next);
+    setToken(next);
   }, []);
 
   const closeSessionNotice = useCallback(() => {
@@ -74,6 +89,7 @@ export function AuthProvider({ children }) {
     let cancelled = false;
     const merge = (data) => {
       if (cancelled || !data?.user) return;
+      if (data.token) replaceToken(data.token); // app sign-in renewed
       setUser((current) => {
         if (!current) return current;
         const next = { ...current, ...data.user };
@@ -88,6 +104,11 @@ export function AuthProvider({ children }) {
     return () => {
       cancelled = true;
     };
+  }, [token, replaceToken]);
+
+  // Notifications already allowed on this device: send them to this member.
+  useEffect(() => {
+    if (token) refreshSubscription();
   }, [token]);
 
   async function sendOtp(email) {
@@ -128,7 +149,7 @@ export function AuthProvider({ children }) {
   async function login(email, password) {
     const data = await apiRequest('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, app: isApp() }),
     });
 
     localStorage.setItem('codesphere_token', data.token);
@@ -141,13 +162,32 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
+  // Android app: sign in with a token saved behind the phone's fingerprint.
+  async function loginWithToken(savedToken) {
+    const data = await apiRequest('/auth/me', {
+      headers: { Authorization: `Bearer ${savedToken}` },
+    });
+    const next = data.token || savedToken; // renewed if it was a day old
+
+    localStorage.setItem('codesphere_token', next);
+    localStorage.setItem('codesphere_user', JSON.stringify(data.user));
+
+    setToken(next);
+    setUser(data.user);
+    setSessionNotice(null);
+
+    return data.user;
+  }
+
   async function register(
     name,
     email,
     password,
     collegeName,
     yearOfStudy,
-    graduationYear
+    graduationYear,
+    department,
+    dateOfBirth
   ) {
     const data = await apiRequest('/auth/register', {
       method: 'POST',
@@ -158,6 +198,9 @@ export function AuthProvider({ children }) {
         collegeName,
         yearOfStudy,
         graduationYear,
+        department,
+        dateOfBirth,
+        app: isApp(),
       }),
     });
 
@@ -187,6 +230,7 @@ export function AuthProvider({ children }) {
         user,
         token,
         login,
+        loginWithToken,
         register,
         sendOtp,
         verifyOtp,
@@ -194,6 +238,7 @@ export function AuthProvider({ children }) {
         verifyResetOtp,
         resetPassword,
         updateUser,
+        replaceToken,
         logout,
       }}
     >

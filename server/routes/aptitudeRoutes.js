@@ -3,11 +3,13 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const { CATEGORIES, PLACEMENT_TRACKS, DIFFICULTIES, topicIndex } = require('../data/aptitudeTopics');
-const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress } = require('../models/Aptitude');
+const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress, AptitudeTest } = require('../models/Aptitude');
+const { topicTestSlug } = require('../data/aptitudeTopicTests');
 const { protect } = require('../middleware/authMiddleware');
-const { dateInIndia, shiftDate } = require('../utils/progress');
+const { dateInIndia, shiftDate, highestFreezerMilestone, hasUncreditedRecentFreeze, recordFrozenDay } = require('../utils/progress');
 const resources = require('../data/aptitudeResources');
 const { syncBadges } = require('../utils/badges');
+const { addMistakes, countsFor } = require('../utils/revision');
 
 // Badges newly earned by a student; never fails the request that triggered it.
 async function newBadgesFor(userId) {
@@ -33,10 +35,57 @@ const levelFor = (correct) => {
   return { name: LEVELS[index].name, next: LEVELS[index + 1] || null, index };
 };
 
-// A streak counts only while the last practice day is today or yesterday.
-const liveStreak = (progress, today = dateInIndia()) => (
-  progress && [today, shiftDate(today, -1)].includes(progress.lastActiveDay) ? progress.streak : 0
-);
+// A streak counts while the last active day is today or yesterday, or 2 days ago
+// when the student has a streak freezer to cover the missed day (+1 for the frozen day).
+const liveStreak = (progress, today = dateInIndia()) => {
+  if (!progress) return 0;
+  const last = progress.lastActiveDay;
+  if (last === today || last === shiftDate(today, -1)) {
+    return (progress.streak || 0) + (hasUncreditedRecentFreeze(progress, today) ? 1 : 0);
+  }
+  if (last === shiftDate(today, -2) && (progress.streakFreezers || 0) > 0) {
+    return (progress.streak || 0) + 1;
+  }
+  return 0;
+};
+
+async function reconcileAptitudeStreak(progress, today = dateInIndia()) {
+  if (!progress) return progress;
+  const yesterday = shiftDate(today, -1);
+  const twoDaysAgo = shiftDate(today, -2);
+  const last = progress.lastActiveDay;
+  if (!last) return progress;
+
+  if (last === today || last === yesterday) {
+    if (hasUncreditedRecentFreeze(progress, today)) {
+      progress.streak = (progress.streak || 0) + 1;
+      progress.bestStreak = Math.max(progress.bestStreak || 0, progress.streak);
+      recordFrozenDay(progress, progress.lastFreezerUsedDate);
+      await progress.save();
+    }
+    return progress;
+  }
+
+  if (last === twoDaysAgo && (progress.streakFreezers || 0) > 0) {
+    progress.streakFreezers -= 1;
+    progress.streak = (progress.streak || 0) + 1;
+    progress.bestStreak = Math.max(progress.bestStreak || 0, progress.streak);
+    progress.lastActiveDay = yesterday;
+    progress.lastFreezerUsedDate = yesterday;
+    recordFrozenDay(progress, yesterday);
+    await progress.save();
+    return progress;
+  }
+
+  if (progress.streak > 0 || progress.streakFreezers > 0 || progress.freezerGranted || progress.freezerMilestone > 0) {
+    progress.streak = 0;
+    progress.streakFreezers = 0;
+    progress.freezerGranted = false;
+    progress.freezerMilestone = 0;
+    await progress.save();
+  }
+  return progress;
+}
 
 // Totals for one student (or null for a guest).
 async function summaryFor(userId) {
@@ -55,9 +104,11 @@ async function summaryFor(userId) {
     },
   ]);
   const solved = await AptitudeAttempt.distinct('question', { user: uid, correct: true });
-  const progress = await AptitudeProgress.findOne({ user: uid }).lean();
+  const rawProgress = await AptitudeProgress.findOne({ user: uid });
+  const progress = rawProgress ? await reconcileAptitudeStreak(rawProgress) : null;
   const attempts = totals?.attempts || 0;
   const correctAnswers = totals?.correctAnswers || 0;
+  const streak = liveStreak(progress);
   return {
     questionsAttempted: totals?.questions.length || 0,
     questionsSolved: solved.length,
@@ -65,10 +116,12 @@ async function summaryFor(userId) {
     accuracy: attempts ? Math.round((correctAnswers / attempts) * 100) : 0,
     practiceSeconds: totals?.seconds || 0,
     xp: (totals?.xp || 0) + (progress?.bonusXp || 0),
-    streak: liveStreak(progress),
+    streak,
     bestStreak: progress?.bestStreak || 0,
+    streakFreezers: streak > 0 ? (progress?.streakFreezers || 0) : 0,
     bookmarks: progress?.bookmarks?.length || 0,
     mistakes: (progress?.mistakes || []).filter((m) => !m.understood).length,
+    toRevise: progress ? [...(await countsFor([progress])).values()][0] : 0,
     level: levelFor(solved.length),
   };
 }
@@ -108,6 +161,9 @@ router.get('/topics/:slug', async (req, res) => {
   ]);
   const byDifficulty = Object.fromEntries(rows.map((r) => [r._id, r.n]));
   const category = CATEGORIES.find((c) => c.slug === topic.category);
+  // The topic's 10-question mini-test, if it has one.
+  const miniTest = await AptitudeTest.findOne({ slug: topicTestSlug(topic.slug), kind: 'topic', status: 'published' })
+    .select('slug title durationMinutes sections').lean();
   res.json({
     topic: {
       ...topic,
@@ -119,6 +175,7 @@ router.get('/topics/:slug', async (req, res) => {
     },
     siblings: category.topics.map((t) => ({ slug: t.slug, name: t.name })),
     resources: resources.topicLinks(topic.slug),
+    test: miniTest ? { slug: miniTest.slug, title: miniTest.title, durationMinutes: miniTest.durationMinutes, questionCount: miniTest.sections.reduce((s, x) => s + x.count, 0) } : null,
   });
 });
 
@@ -213,12 +270,13 @@ router.get('/practice', protect, async (req, res) => {
   const all = await AptitudeQuestion.find(filter)
     .select('code title statement options category topic difficulty estimatedSeconds marks hint')
     .lean();
-  // Topic order, then easiest first, then code.
+  // Unsolved first, then topic order, easiest first, then code.
+  const isSolved = (q) => Number(mine.solved.has(String(q._id)));
   const topicOrder = (q) => {
     const t = topicIndex.get(q.topic);
     return (CATEGORIES.findIndex((c) => c.slug === q.category) * 100) + (t?.order ?? 99);
   };
-  all.sort((a, b) => topicOrder(a) - topicOrder(b) || DIFF_ORDER[a.difficulty] - DIFF_ORDER[b.difficulty] || a.code.localeCompare(b.code));
+  all.sort((a, b) => isSolved(a) - isSolved(b) || topicOrder(a) - topicOrder(b) || DIFF_ORDER[a.difficulty] - DIFF_ORDER[b.difficulty] || a.code.localeCompare(b.code));
 
   const page = Math.max(1, Math.floor(Number(req.query.page) || 1));
   const pages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
@@ -267,18 +325,42 @@ router.post('/questions/:id/bookmark', protect, async (req, res) => {
 // Update the practice streak and pay any daily goals / streak bonus once.
 async function afterAnswer(userId, today) {
   const yesterday = shiftDate(today, -1);
-  const progress = await AptitudeProgress.findOneAndUpdate(
-    { user: userId },
-    { $setOnInsert: { user: userId } },
-    { upsert: true, returnDocument: 'after' },
+  const progress = await reconcileAptitudeStreak(
+    await AptitudeProgress.findOneAndUpdate(
+      { user: userId },
+      { $setOnInsert: { user: userId } },
+      { upsert: true, returnDocument: 'after' },
+    ),
+    today,
   );
   if (progress.lastActiveDay !== today) {
-    progress.streak = progress.lastActiveDay === yesterday ? progress.streak + 1 : 1;
-    progress.bestStreak = Math.max(progress.bestStreak, progress.streak);
+    const continued = progress.lastActiveDay === yesterday;
+    progress.streak = continued ? (progress.streak || 0) + 1 : 1;
+    progress.bestStreak = Math.max(progress.bestStreak || 0, progress.streak);
     progress.lastActiveDay = today;
+    let streakFreezers = continued ? (progress.streakFreezers || 0) : 0;
+    let freezerMilestone = continued ? (progress.freezerMilestone || (progress.freezerGranted ? 11 : 0)) : 0;
+    const reachedMilestone = highestFreezerMilestone(progress.streak);
+    if (reachedMilestone > freezerMilestone) {
+      streakFreezers += 1;
+      freezerMilestone = reachedMilestone;
+    }
+    const freezerGranted = freezerMilestone > 0;
+    progress.streakFreezers = streakFreezers;
+    progress.freezerMilestone = freezerMilestone;
+    progress.freezerGranted = freezerGranted;
     await AptitudeProgress.updateOne(
       { _id: progress._id, lastActiveDay: { $ne: today } },
-      { $set: { streak: progress.streak, bestStreak: progress.bestStreak, lastActiveDay: today } },
+      {
+        $set: {
+          streak: progress.streak,
+          bestStreak: progress.bestStreak,
+          lastActiveDay: today,
+          streakFreezers,
+          freezerGranted,
+          freezerMilestone,
+        },
+      },
     );
   }
 
@@ -298,21 +380,21 @@ async function afterAnswer(userId, today) {
   if (progress.streak > 0 && progress.streak % STREAK_BONUS.every === 0) {
     await claim(`${today}:streak${progress.streak}`, STREAK_BONUS.xp, `${progress.streak}-day streak`);
   }
-  return { rewards, streak: progress.streak, answeredToday };
+  return {
+    rewards,
+    streak: progress.streak,
+    bestStreak: progress.bestStreak || progress.streak,
+    streakFreezers: progress.streakFreezers || 0,
+    answeredToday,
+  };
 }
 
-// POST /api/aptitude/questions/:id/answer { selected, seconds }
-router.post('/questions/:id/answer', protect, async (req, res) => {
-  const q = await findPublished(req.params.id);
-  if (!q) return res.status(404).json({ message: 'Question not found.' });
-  const selected = Number(req.body?.selected);
-  if (!Number.isInteger(selected) || selected < 0 || selected >= q.options.length) {
-    return res.status(400).json({ message: 'Choose one of the options.' });
-  }
-  const seconds = Math.min(7200, Math.max(0, Math.round(Number(req.body?.seconds) || 0)));
+// Saves one practice answer: XP, notebook, streak and goals. Returns what the page shows.
+// selected is null for "I don't know" (smart revision only).
+async function recordAnswer(userId, q, selected, time) {
+  const seconds = Math.min(7200, Math.max(0, Math.round(Number(time) || 0)));
   const correct = selected === q.answer;
   const today = dateInIndia();
-  const userId = req.user._id;
 
   // XP only for the first correct answer, and not after peeking at the solution.
   let xp = 0;
@@ -323,7 +405,7 @@ router.post('/questions/:id/answer', protect, async (req, res) => {
     ]);
     if (!alreadySolved && !progress) xp = XP_BY_DIFFICULTY[q.difficulty] || 0;
   }
-  const record = { user: userId, question: q._id, category: q.category, topic: q.topic, difficulty: q.difficulty, selected, correct, seconds, mode: 'practice', day: today };
+  const record = { user: userId, question: q._id, category: q.category, topic: q.topic, difficulty: q.difficulty, ...(selected === null ? {} : { selected }), correct, seconds, mode: 'practice', day: today };
   try {
     await AptitudeAttempt.create({ ...record, xp });
   } catch (error) {
@@ -333,24 +415,10 @@ router.post('/questions/:id/answer', protect, async (req, res) => {
     await AptitudeAttempt.create({ ...record, xp: 0 });
   }
 
-  // Wrong answers go to the mistake notebook (once); a later correct answer
-  // leaves the entry for the student to mark as understood.
-  if (!correct) {
-    await AptitudeProgress.updateOne(
-      { user: userId, 'mistakes.question': { $ne: q._id } },
-      { $push: { mistakes: { question: q._id, at: new Date() } } },
-      { upsert: false },
-    ).then(async (r) => {
-      if (!r.matchedCount) {
-        // No progress document yet, or already in the notebook.
-        const exists = await AptitudeProgress.exists({ user: userId });
-        if (!exists) await AptitudeProgress.create({ user: userId, mistakes: [{ question: q._id }] }).catch(() => {});
-      }
-    });
-  }
+  if (!correct) await addMistakes(userId, [q._id]);
 
   const after = await afterAnswer(userId, today);
-  res.json({
+  return {
     correct,
     ...solutionOf(q),
     selected,
@@ -361,13 +429,27 @@ router.post('/questions/:id/answer', protect, async (req, res) => {
     answeredToday: after.answeredToday,
     goals: DAILY_GOALS.map((g) => ({ ...g, done: after.answeredToday >= g.count })),
     badges: correct ? await newBadgesFor(userId) : [],
-  });
+  };
+}
+
+// POST /api/aptitude/questions/:id/answer { selected, seconds }
+router.post('/questions/:id/answer', protect, async (req, res) => {
+  const q = await findPublished(req.params.id);
+  if (!q) return res.status(404).json({ message: 'Question not found.' });
+  const selected = Number(req.body?.selected);
+  if (!Number.isInteger(selected) || selected < 0 || selected >= q.options.length) {
+    return res.status(400).json({ message: 'Choose one of the options.' });
+  }
+  res.json(await recordAnswer(req.user._id, q, selected, req.body?.seconds));
 });
 
 module.exports = router;
 module.exports.summaryFor = summaryFor;
 module.exports.liveStreak = liveStreak;
+module.exports.reconcileAptitudeStreak = reconcileAptitudeStreak;
 module.exports.afterAnswer = afterAnswer;
+module.exports.recordAnswer = recordAnswer;
+module.exports.publicQuestion = publicQuestion;
 module.exports.newBadgesFor = newBadgesFor;
 module.exports.DAILY_GOALS = DAILY_GOALS;
 module.exports.STREAK_BONUS = STREAK_BONUS;

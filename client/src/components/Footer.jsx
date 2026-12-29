@@ -1,8 +1,9 @@
 
 
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo-dark.png';
+import logo from '../assets/logo-dark.webp';
 import '../css/Footer.css';
+import { FestiveGreeting } from './Festive';
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -15,6 +16,8 @@ const navLinks = [
   { label: 'Materials', path: '/materials' },
   { label: 'Open Source', path: '/open-source' },
   { label: 'Team', path: '/team' },
+  { label: 'AGEMC Coding Club', path: '/coding-club' },
+  { label: 'Android App', path: '/app' },
   { label: 'Contact Us', path: '/contact' },
 ];
 
@@ -42,7 +45,7 @@ const socialLinks = [
 ];
 
 const WHATSAPP_LINK = 'https://chat.whatsapp.com/FDGLH2yMpFuDJJBx448afz';
-const CONTACT_LOCATION = 'Alipurduar Government Engineering and Management College, West Bengal, 736202';
+const CONTACT_LOCATION = 'Alipurduar Government Engineering and Management College, West Bengal, 736206';
 
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   CONTACT_LOCATION
@@ -218,6 +221,8 @@ const Footer = () => {
             ))}
           </ul>
         </div>
+
+        <FestiveGreeting />
 
         {/* Bottom Bar */}
         <div className="footer-bottom">

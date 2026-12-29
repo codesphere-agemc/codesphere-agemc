@@ -14,6 +14,8 @@ const Attendance = require('../models/Attendance');
 const Registration = require('../models/Registration');
 const { protect, adminOnly } = require('../middleware/authMiddleware');
 const { syncBadgesQuietly } = require('../utils/badges');
+const EventFeedback = require('../models/EventFeedback');
+const { waitingFor } = require('../utils/eventFeedback');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
 
 const router = express.Router();
@@ -307,6 +309,7 @@ router.post('/:id/register', protect, memberOnly, async (req, res) => {
     if (registration) {
       registration.status = 'registered';
       registration.registeredAt = new Date();
+      registration.walkIn = false;
       registration.cancelledAt = null;
 
       await registration.save();
@@ -360,6 +363,12 @@ router.delete('/:id/register', protect, memberOnly, async (req, res) => {
       });
     }
 
+    if (await Attendance.exists({ event: id, user: req.user._id, status: 'present' })) {
+      return res.status(409).json({
+        message: 'You already checked in to this event, so your registration stays.',
+      });
+    }
+
     registration.status = 'cancelled';
     registration.cancelledAt = new Date();
 
@@ -396,6 +405,7 @@ router.get('/my-registrations', protect, memberOnly, async (req, res) => {
         .lean()
       : [];
 
+    const feedbackFor = await waitingFor(req.user._id, events);
     const eventsById = new Map(events.map((event) => [String(event._id), event]));
 
     return registrations
@@ -403,6 +413,7 @@ router.get('/my-registrations', protect, memberOnly, async (req, res) => {
       .map((registration) => ({
         ...registration,
         event: eventsById.get(String(registration.event)),
+        feedbackOpen: feedbackFor.has(String(registration.event)),
       }));
   };
 
@@ -572,6 +583,8 @@ router.patch('/:id', protect, adminOnly, handleBannerUpload, async (req, res) =>
       });
     }
 
+    const wasPublished = existing.status === 'published';
+
     const candidate = {
       title: req.body.title ?? existing.title,
       category: req.body.category ?? existing.category,
@@ -618,8 +631,6 @@ router.patch('/:id', protect, adminOnly, handleBannerUpload, async (req, res) =>
       publicId: existing.bannerImage?.publicId,
     };
 
-    // Read before the new status is applied, or publishing a draft never emails.
-    const wasPublished = existing.status === 'published';
     Object.assign(existing, {
       title: candidate.title.trim(),
       category: candidate.category,
@@ -656,9 +667,16 @@ router.patch('/:id', protect, adminOnly, handleBannerUpload, async (req, res) =>
 
     await existing.save();
 
-    if (!wasPublished && existing.status === 'published') {
+    const isExplicitlyRequested = (value) => value === true || value === 'true';
+    const shouldBroadcastOnEdit =
+      existing.status === 'published' &&
+      (!wasPublished ||
+        isExplicitlyRequested(req.body.sendNotification) ||
+        isExplicitlyRequested(req.body.sendEmail));
+
+    if (shouldBroadcastOnEdit) {
       await broadcastUpdate({
-        title: `New event: ${existing.title}`,
+        title: `${wasPublished ? 'Updated event' : 'New event'}: ${existing.title}`,
         // Date, time and place first: the key facts of the event.
         body: `${eventFactsText(existing)}
 
@@ -725,6 +743,7 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
     await Promise.all([
       Registration.deleteMany({ event: event._id }),
       Attendance.deleteMany({ event: event._id }),
+      EventFeedback.deleteMany({ event: event._id }),
     ]);
 
     if (event.bannerImage?.publicId) {
@@ -927,6 +946,8 @@ router.get(
             status: record?.status || 'absent',
             attendanceId: record?._id || null,
             markedAt: record?.markedAt || null,
+            via: record?.via || null,
+            walkIn: Boolean(registration.walkIn),
           };
         });
 
@@ -996,6 +1017,7 @@ router.patch(
         {
           $set: {
             status,
+            via: 'admin',
             markedBy: req.user._id,
             markedAt: new Date(),
           },

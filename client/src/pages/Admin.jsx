@@ -10,18 +10,24 @@ import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { useNotice } from '../context/NoticeContext';
 import Navbar from '../components/Navbar';
+import AdminInsightCards from '../components/AdminInsightCards';
 import { AdminSidebar, AdminMobileNav } from '../components/AdminNav';
 import { WORKSPACE } from '../lib/adminNav';
+import { afterEventPath, checkInScreenPath } from '../lib/eventDay';
 import '../css/Admin.css';
 import { sortCoreMembers } from '../utils/coreMemberRoleOrder';
 import RichTextEditor from '../components/RichTextEditor';
 import AdminBadgeAwards from '../components/AdminBadgeAwards';
+import AdminBirthDate from '../components/AdminBirthDate';
 import AdminStaffRoles from '../components/AdminStaffRoles';
 import MemberProfile from './MemberProfile';
 import BroadcastOptions from '../components/BroadcastOptions';
 import MemberLink from '../components/MemberLink';
 import PushEmailButton from '../components/PushEmailButton';
+import AdminRaceAnnounce from '../components/AdminRaceAnnounce';
 import ProfileAvatar from '../components/ProfileAvatar';
+import { isStaffAdmin } from '../lib/roles';
+import { saveFile } from '../lib/saveFile';
 
 const initialForm = {
   title: '',
@@ -976,17 +982,7 @@ export default function Admin() {
       const exportUsersList = Array.isArray(data.users) ? data.users : [];
       const csv = `\uFEFF${createUsersCsv(exportUsersList)}`;
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const downloadLink = document.createElement('a');
-
-      downloadLink.href = url;
-      downloadLink.download = `codesphere-registered-users-${new Date()
-        .toISOString()
-        .slice(0, 10)}.csv`;
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      downloadLink.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      await saveFile(blob, `codesphere-registered-users-${new Date().toISOString().slice(0, 10)}.csv`);
 
       showNotice({
         tone: 'success',
@@ -1251,7 +1247,14 @@ export default function Admin() {
                       CODESPHERE ADMIN
                     </p>
 
-                    <h2>Welcome back, {user?.name?.split(' ')[0] || 'Admin'}!</h2>
+                    <h2>
+                      Welcome back, {user?.name?.split(' ')[0] || 'Admin'}!
+                      {isStaffAdmin(user) && (
+                        <span className="admin-staff-tag" title="A student with the Admin staff role">
+                          <i className="bi bi-person-badge" aria-hidden="true" /> Staff admin
+                        </span>
+                      )}
+                    </h2>
 
                     <p>
                       Manage your events, members and community activity
@@ -1259,6 +1262,12 @@ export default function Admin() {
                     </p>
                   </div>
                 </div>
+
+                {/* RIGHT NOW */}
+                <AdminInsightCards />
+
+                {/* HALF-YEAR RACE EMAIL */}
+                <AdminRaceAnnounce />
 
                 {/* OVERVIEW */}
                 <div className="admin-dashboard-heading">
@@ -2146,6 +2155,11 @@ export default function Admin() {
                                 userId={registeredUser._id}
                                 userName={registeredUser.name}
                               />
+                              <AdminBirthDate
+                                userId={registeredUser._id}
+                                userName={registeredUser.name}
+                                initial={registeredUser.dateOfBirth || ''}
+                              />
                             </>
                           )}
 
@@ -2183,19 +2197,34 @@ export default function Admin() {
                     <h2>Manage Attendance</h2>
 
                     <p className="admin-panel-subtitle">
-                      Only people registered for the event are listed. Mark who attended.
+                      Let people check in with a QR code at the door, or mark who attended here.
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    className="admin-secondary-button"
-                    onClick={() => loadAttendance()}
-                    disabled={!selectedAttendanceEvent || attendanceLoading}
-                  >
-                    <i className="bi bi-arrow-clockwise" />
-                    Refresh
-                  </button>
+                  <div className="admin-heading-actions">
+                    {selectedAttendanceEvent && (
+                      <>
+                        <Link className="admin-secondary-button" to={checkInScreenPath(selectedAttendanceEvent)}>
+                          <i className="bi bi-qr-code" aria-hidden="true" />
+                          Check-in screen
+                        </Link>
+                        <Link className="admin-secondary-button" to={afterEventPath(selectedAttendanceEvent)}>
+                          <i className="bi bi-patch-check" aria-hidden="true" />
+                          Certificates and feedback
+                        </Link>
+                      </>
+                    )}
+
+                    <button
+                      type="button"
+                      className="admin-secondary-button"
+                      onClick={() => loadAttendance()}
+                      disabled={!selectedAttendanceEvent || attendanceLoading}
+                    >
+                      <i className="bi bi-arrow-clockwise" />
+                      Refresh
+                    </button>
+                  </div>
                 </div>
 
                 <div className="admin-members-toolbar">
@@ -2326,7 +2355,8 @@ export default function Admin() {
                                   {member.registeredAt && (
                                     <span>
                                       {member.college || member.year ? ' · ' : ''}
-                                      Registered {formatDate(member.registeredAt)}
+                                      {member.walkIn ? 'Walked in' : 'Registered'} {formatDate(member.registeredAt)}
+                                      {member.via === 'qr' && status === 'present' && ' · Checked in by QR code'}
                                     </span>
                                   )}
                                 </p>

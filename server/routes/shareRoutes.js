@@ -8,13 +8,16 @@ const { NewsDigest } = require('../models/News');
 const { DailyNews } = require('../models/DailyNews');
 const { ForumThread } = require('../models/Forum');
 const StudyGuide = require('../models/StudyGuide');
+const eventCertificates = require('../utils/eventCertificates');
+const hunt = require('../utils/hunt');
+const portfolio = require('../utils/portfolio');
 
 const router = express.Router();
 
 const SITE_NAME = 'CodeSphere';
-const DEFAULT_TITLE = 'CodeSphere - AGEMC';
+const DEFAULT_TITLE = 'CodeSphere | AGEMC Coding Club, Alipurduar';
 const DEFAULT_DESCRIPTION =
-  'CodeSphere is the AGEMC student developer community for events, hackathons, projects, study materials, and more.';
+  'CodeSphere is the student coding club at Alipurduar Government Engineering and Management College (AGEMC): events, hackathons, projects and placement practice.';
 const DEFAULT_IMAGE = '/email-logo.png';
 
 const clientUrl = () =>
@@ -89,7 +92,7 @@ const metaForPath = async (rawPath) => {
 
   if (section === 'projects') {
     if (slug === 'guided' && segments[2]) {
-      const guided = await GuidedProject.findOne({ slug: segments[2] })
+      const guided = await GuidedProject.findOne({ slug: segments[2], status: 'published' })
         .select('title summary')
         .lean();
       if (guided) {
@@ -132,6 +135,18 @@ const metaForPath = async (rawPath) => {
     }
   }
 
+  if (section === 'p' && slug) {
+    // One that is off gets the site's own preview, like a page that isn't there.
+    const page = await portfolio.read(slug);
+    if (!page.status) {
+      return buildMeta(path, {
+        title: page.name,
+        description: page.bio || `${page.name}'s portfolio${page.college ? `, ${page.college}` : ''}.`,
+        image: page.photo,
+      });
+    }
+  }
+
   if (section === 'forum' && slug && mongoose.isValidObjectId(slug)) {
     const thread = await ForumThread.findOne({ _id: slug, status: 'visible' })
       .select('title body attachments')
@@ -153,6 +168,19 @@ const metaForPath = async (rawPath) => {
       return buildMeta(path, {
         title: guide.title,
         description: guide.summary,
+      });
+    }
+  }
+
+  if (section === 'certificate' && slug) {
+    const isEvent = /^ev-/i.test(slug);
+    const cert = await (isEvent ? eventCertificates.read(slug) : hunt.certificate(slug));
+    if (!cert.status) {
+      const what = isEvent ? cert.title : 'The Lost Commit';
+      return buildMeta(path, {
+        title: `${cert.name}: ${what}`,
+        description: `${cert.place ? `Number ${cert.place} to restore the first commit of 2027` : cert.award || 'Attended'}. A certificate from ${SITE_NAME}. Open the link to check it.`,
+        image: '/share/certificate.jpg',
       });
     }
   }

@@ -1,0 +1,36 @@
+.page-loading {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5000;
+  height: 3px;
+  background: var(--gold);
+  transform-origin: left;
+  animation: page-loading 8s cubic-bezier(.1, .7, .2, 1) .2s both;
+  pointer-events: none;
+}
+
+@keyframes page-loading {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(.94); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading { animation-duration: .01s; }
+}
+
+.page-error {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text-main);
+  text-align: center;
+}
+
+.page-error h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 800; }
+.page-error p { max-width: 420px; margin: 0; color: var(--text-muted); line-height: 1.6; }
+.page-error div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin-top: 8px; }
+.page-error a { padding: 10px 4px; color: var(--blue); font-weight: 700; }

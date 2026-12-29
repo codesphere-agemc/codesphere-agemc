@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { CATEGORIES, CATEGORY, fmt, formatDay, ordinal } from '../lib/results';
 import '../css/Results.css';
+import { isAdminUser } from '../lib/roles';
 
 // Community: every published result board (hackathons, interviews, contests…).
 const stripHtml = (html = '') => String(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -17,7 +18,7 @@ export default function Results() {
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
   const [error, setError] = useState('');
-  const isStaff = user?.role === 'admin' || user?.staffRoles?.includes('hackathon-organizer');
+  const isStaff = isAdminUser(user) || user?.staffRoles?.includes('hackathon-organizer');
 
   useEffect(() => {
     let cancelled = false;

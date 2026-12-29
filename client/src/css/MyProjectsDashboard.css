@@ -141,7 +141,7 @@
 
 /* Invites banner */
 .my-projects-invites-banner {
-  background: linear-gradient(135deg, #fff8f4, #fff1e9);
+  background: linear-gradient(135deg, var(--warm-fff8f4), #fff1e9);
   border: 1px solid #ffd8c7;
   border-radius: 14px;
   padding: 16px 20px;

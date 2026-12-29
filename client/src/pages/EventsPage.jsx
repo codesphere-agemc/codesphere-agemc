@@ -10,6 +10,7 @@ import { groupEvents } from '../utils/eventPhase';
 import { useAuth } from '../context/AuthContext';
 import '../css/EventsPage.css';
 import '../css/Host.css';
+import { isAdminUser } from '../lib/roles';
 
 export default function EventsPage() {
   const { user } = useAuth();
@@ -82,7 +83,7 @@ export default function EventsPage() {
 
   return (
     <>
-      <VideoBackground src="/VID_20261105_010923.mp4" rotate="left" />
+      <VideoBackground src="/media/events-campus.mp4" rotate="left" />
       <Navbar />
 
       <main className="events-page">
@@ -104,7 +105,7 @@ export default function EventsPage() {
               </p>
             </header>
 
-            {user?.role === 'admin' ? (
+            {isAdminUser(user) ? (
               <div className="host-cta events-host-cta events-admin-cta">
                 <div>
                   <strong>Managing events?</strong>

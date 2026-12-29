@@ -5,7 +5,7 @@
 .hx {
   --hx-ink: #10243A;
   --hx-muted: #4b5c6e;
-  --hx-accent: #f2551d;
+  --hx-accent: var(--warm-f2551d);
   --hx-card: rgba(255, 255, 255, .86);
   --hx-line: rgba(21, 54, 83, .12);
   --hx-dark: rgba(16, 28, 44, .38);
@@ -80,16 +80,15 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   padding: 16px;
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 18px;
-  background: rgba(16, 28, 44, .66);
+  background: rgba(16, 28, 44, .78);
+  isolation: isolate;
   text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   color: #e8eef5;
   box-shadow: 0 18px 40px rgba(10, 20, 35, .12);
   scroll-snap-align: start;
   transition: background .2s ease, border-color .2s ease;
 }
-.hx-card:hover { background: rgba(16, 28, 44, .74); border-color: rgba(255, 176, 138, .4); }
+.hx-card:hover { background: rgba(16, 28, 44, .86); border-color: color-mix(in srgb, var(--warm-ffb08a) 40%, transparent); }
 .hx-card h2 {
   display: flex;
   align-items: center;
@@ -158,9 +157,8 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   padding: 16px;
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 18px;
-  background: var(--hx-dark);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(16, 28, 44, .8);
+  isolation: isolate;
   color: #e8eef5;
   box-shadow: 0 18px 40px rgba(10, 20, 35, .12);
 }
@@ -170,7 +168,7 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: #ffb08a;
+  color: var(--warm-ffb08a);
   font-size: .74rem;
   font-weight: 800;
   letter-spacing: 1.4px;
@@ -232,7 +230,7 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   gap: 6px;
   min-height: 40px;
   margin-top: 10px;
-  color: #ffb08a;
+  color: var(--warm-ffb08a);
   font-size: .8rem;
   font-weight: 700;
 }
@@ -264,7 +262,7 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   font-weight: 700;
 }
 .hx-board-name { overflow: hidden; font-size: .9rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.hx-board-xp { color: #ffb08a; font-size: .82rem; font-weight: 800; }
+.hx-board-xp { color: var(--warm-ffb08a); font-size: .82rem; font-weight: 800; }
 .hx-board-empty, .hx-board-me { margin: 10px 0 0; color: #cfd9e4; font-size: .84rem; }
 .hx-board-me strong { color: #fff; }
 .hx-board-tabs { display: flex; gap: 8px; margin-top: 12px; }
@@ -339,8 +337,8 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   transition: transform .22s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease, color .22s ease;
 }
 .hx-card-cta, .hx-today-go {
-  background: linear-gradient(135deg, #ff7a3d 0%, #f2551d 55%, #e03f0f 100%);
-  box-shadow: 0 0 0 1px rgba(255, 170, 120, .35) inset, 0 6px 18px rgba(242, 85, 29, .35);
+  background: linear-gradient(135deg, var(--warm-ff7a3d) 0%, var(--warm-f2551d) 55%, var(--warm-e03f0f) 100%);
+  box-shadow: 0 0 0 1px rgba(255, 170, 120, .35) inset, 0 6px 18px color-mix(in srgb, var(--warm-f2551d) 35%, transparent);
 }
 .hx-card-cta::after, .hx-today-go::after, .hx-whatsapp::after, .hx-board-tabs a::after {
   content: "";
@@ -356,15 +354,16 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
 .hx-today-go::after { animation-delay: .8s; }
 .hx-board-tabs a::after { animation-delay: 1.6s; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .18), transparent); }
 .hx-whatsapp::after { animation-delay: 2.2s; background: linear-gradient(100deg, transparent, rgba(37, 211, 102, .25), transparent); }
+/* Moves with transform, not left: left re-lays out the page every frame. */
 @keyframes hx-shine {
-  0%, 55% { left: -60%; }
-  100% { left: 130%; }
+  0%, 55% { transform: translateX(0) skewX(-20deg); }
+  100% { transform: translateX(422%) skewX(-20deg); }
 }
 
 .hx-card-cta:hover, .hx-card-cta:focus-visible {
   transform: translateY(-2px);
   filter: none;
-  box-shadow: 0 0 0 1px rgba(255, 190, 150, .6) inset, 0 10px 28px rgba(242, 85, 29, .55), 0 0 22px rgba(255, 122, 61, .45);
+  box-shadow: 0 0 0 1px rgba(255, 190, 150, .6) inset, 0 10px 28px color-mix(in srgb, var(--warm-f2551d) 55%, transparent), 0 0 22px color-mix(in srgb, var(--warm-ff7a3d) 45%, transparent);
 }
 .hx-card-cta i { transition: transform .22s ease; }
 .hx-card-cta:hover i { transform: translateX(4px); }
@@ -372,16 +371,16 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
 
 .hx-today-item:hover .hx-today-go {
   transform: scale(1.06);
-  box-shadow: 0 0 0 1px rgba(255, 190, 150, .6) inset, 0 6px 20px rgba(242, 85, 29, .55), 0 0 16px rgba(255, 122, 61, .45);
+  box-shadow: 0 0 0 1px rgba(255, 190, 150, .6) inset, 0 6px 20px color-mix(in srgb, var(--warm-f2551d) 55%, transparent), 0 0 16px color-mix(in srgb, var(--warm-ff7a3d) 45%, transparent);
 }
 .hx-today-item:hover .hx-today-icon { transform: rotate(-8deg) scale(1.08); }
 .hx-today-icon { transition: transform .22s ease; }
 
 .hx-board-tabs a:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 176, 138, .7);
-  background: rgba(242, 85, 29, .18);
-  box-shadow: 0 0 18px rgba(255, 122, 61, .3);
+  border-color: color-mix(in srgb, var(--warm-ffb08a) 70%, transparent);
+  background: color-mix(in srgb, var(--warm-f2551d) 18%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-ff7a3d) 30%, transparent);
 }
 .hx-board-list li { transition: transform .2s ease, background .2s ease; }
 .hx-board-list li:hover { transform: translateX(4px); background: rgba(255, 255, 255, .12); }
@@ -391,7 +390,7 @@ a.hx-progress-item:hover { border-color: var(--hx-accent); color: var(--hx-ink);
   box-shadow: 0 8px 22px rgba(31, 174, 85, .3), 0 0 16px rgba(37, 211, 102, .3);
 }
 
-.hx-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(10, 20, 35, .3), 0 0 0 1px rgba(255, 176, 138, .25); }
+.hx-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(10, 20, 35, .3), 0 0 0 1px color-mix(in srgb, var(--warm-ffb08a) 25%, transparent); }
 .hx-card { transition: transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease; }
 
 @media (hover: none) {

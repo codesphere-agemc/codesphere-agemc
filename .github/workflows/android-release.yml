@@ -1,0 +1,191 @@
+name: Android release
+
+# Publish a new APK: in client/app-native.json set versionCode (+1), versionName
+# and releaseNotes, then merge to main. If that version has no release yet, this
+# builds it and creates the app-v<versionName> tag. Pushing an annotated app-v*
+# tag by hand still works (its message is then the release notes).
+# The APK is signed with the release key from secrets, attached to a GitHub
+# release, and the server is told so every phone gets an update notification.
+# Full steps: docs/mobile.md.
+on:
+  push:
+    branches: [main]
+    tags: ['app-v*']
+    paths: ['client/app-native.json'] # not used for tags
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+env:
+  VITE_API_URL: ${{ vars.VITE_API_URL || 'https://codesphere-server-pn2l.onrender.com/api' }}
+
+jobs:
+  check:
+    name: Is there a new version to release?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME=$(jq -r .versionName client/app-native.json)
+          CODE=$(jq -r .versionCode client/app-native.json)
+          TAGS=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
+          if grep -qxF "app-v$NAME" <<< "$TAGS"; then
+            echo "app-v$NAME is already released: nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Phones only take an update whose versionCode is higher.
+          if grep -q '^app-v' <<< "$TAGS"; then
+            LAST=$(gh release download --pattern android.json --output - | jq -r .versionCode)
+            if ! [[ "$LAST" =~ ^[0-9]+$ ]]; then
+              echo "::error::Could not read the last released versionCode. Run this workflow again."
+              exit 1
+            fi
+            if [ "$CODE" -le "$LAST" ]; then
+              echo "::error::versionCode $CODE must be higher than the released $LAST (client/app-native.json)."
+              exit 1
+            fi
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+
+  release:
+    name: Build, sign and publish the APK
+    needs: check
+    if: needs.check.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read the version (a tag must match it)
+        id: version
+        run: |
+          NAME=$(node -p "require('./app-native.json').versionName")
+          CODE=$(node -p "require('./app-native.json').versionCode")
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "app-v$NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $NAME in client/app-native.json (expected app-v$NAME)."
+            exit 1
+          fi
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+
+      - name: Check the release secrets are set
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          missing=""
+          for v in KEYSTORE STORE_PASS KEY_ALIAS KEY_PASS; do [ -z "${!v}" ] && missing="$missing $v"; done
+          if [ -n "$missing" ]; then echo "::error::Missing release secrets:$missing (see docs/mobile.md)"; exit 1; fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      # The runner already has the Android SDK (ANDROID_HOME); setup-android@v3
+      # breaks because it asks for the removed "tools" package.
+      - name: Check the Android SDK
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms"
+
+      - name: Build the website and the app copy
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+
+      # Firebase is optional: without it the app checks for notifications itself.
+      - name: Add the signing key, and Firebase config if there is one
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+          if [ -z "$GOOGLE_SERVICES" ]; then echo "GOOGLE_SERVICES_JSON not set: building without Firebase."; exit 0; fi
+          case "$GOOGLE_SERVICES" in
+            \{*) printf '%s' "$GOOGLE_SERVICES" > android/app/google-services.json ;;
+            *) printf '%s' "$GOOGLE_SERVICES" | base64 -d > android/app/google-services.json ;;
+          esac
+          node -e "JSON.parse(require('fs').readFileSync('android/app/google-services.json','utf8'))"
+
+      - name: Build the signed APK
+        working-directory: client/android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Check the signature and write android.json
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs "$APK" | tee "$RUNNER_TEMP/certs.txt"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$APK" "$RUNNER_TEMP/out/CodeSphere.apk"
+          SIZE=$(stat -c %s "$RUNNER_TEMP/out/CodeSphere.apk")
+          SHA=$(sha256sum "$RUNNER_TEMP/out/CodeSphere.apk" | cut -d' ' -f1)
+          printf '{"versionCode":%s,"versionName":"%s","sizeBytes":%s,"sha256":"%s"}\n' \
+            "${{ steps.version.outputs.code }}" "${{ steps.version.outputs.name }}" "$SIZE" "$SHA" > "$RUNNER_TEMP/out/android.json"
+          cat "$RUNNER_TEMP/out/android.json"
+          rm -f "$RUNNER_TEMP/release.jks" android/app/google-services.json
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: app-v${{ steps.version.outputs.name }}
+        run: |
+          # Members read these notes in the app: the tag's message, or releaseNotes.
+          NOTES=""
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            # checkout replaces the annotated tag with a plain one, whose message
+            # is the commit's. Fetch the real tag.
+            git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+            if [ "$(git cat-file -t "$TAG")" = "tag" ]; then
+              NOTES=$(git tag -l --format='%(contents)' "$TAG")
+            fi
+          fi
+          [ -z "$NOTES" ] && NOTES=$(jq -r '.releaseNotes // ""' app-native.json)
+          [ -z "$NOTES" ] && NOTES="Bug fixes and improvements."
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" \
+            "$RUNNER_TEMP/out/CodeSphere.apk" "$RUNNER_TEMP/out/android.json" \
+            --title "CodeSphere app ${{ steps.version.outputs.name }}" \
+            --notes-file "$RUNNER_TEMP/notes.md" --latest
+
+      - name: Tell the server (update notification to every phone)
+        env:
+          SECRET: ${{ secrets.APP_RELEASE_SECRET }}
+        run: |
+          if [ -z "$SECRET" ]; then echo "APP_RELEASE_SECRET not set: skipping the update notification."; exit 0; fi
+          # Render may be asleep: retry for up to ~3 minutes.
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS -m 60 -X POST -H "X-Release-Secret: $SECRET" "$VITE_API_URL/app/released"; then echo; exit 0; fi
+            sleep 30
+          done
+          echo "::warning::Could not reach the server; members will still see Update available when they open the app."

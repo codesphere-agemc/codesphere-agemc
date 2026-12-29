@@ -1,0 +1,72 @@
+/* Android app only (see MobileApp.jsx). */
+.cs-offline {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10050;
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: #10243a; color: #fff; font-size: .88rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+.cs-offline span { flex: 1; }
+.cs-offline button {
+  border: 1px solid rgba(255, 255, 255, .4); border-radius: 9px; background: transparent;
+  color: #fff; font-weight: 700; padding: 5px 12px;
+}
+.cs-toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 10050; transform: translateX(-50%);
+  padding: 10px 16px; border-radius: 999px; background: rgba(16, 36, 58, .92); color: #fff; font-size: .9rem;
+}
+.cs-update {
+  position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 10040;
+  display: grid; gap: 8px; padding: 16px; border-radius: 18px;
+  background: #fff; color: #10243a; box-shadow: 0 18px 50px rgba(9, 24, 39, .35);
+}
+.cs-update h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.05rem; font-weight: 800; }
+.cs-update h2 i { color: #f05a36; }
+.cs-update p { margin: 0; color: #4e6478; font-size: .9rem; }
+.cs-update-notes { max-height: 30vh; overflow: auto; white-space: pre-line; }
+.cs-update-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.cs-update-actions button { border-radius: 11px; padding: 9px 16px; font-weight: 700; font-size: .92rem; }
+.cs-update-later { border: 1px solid #d9e3ee; background: #fff; color: #10243a; }
+.cs-update-go { border: 0; background: linear-gradient(135deg, #ff7a52, #f05a36); color: #fff; }
+.cs-update.is-required { inset: 0; border-radius: 0; align-content: center; padding: 28px; }
+
+/* App lock: above everything, including the update card. */
+.cs-lock {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 28px; background: #0a1628; color: #fff; text-align: center; outline: none;
+}
+.cs-lock p { margin: 0; max-width: 300px; color: #c5d3e0; }
+.cs-lock .cs-lock-brand { color: #fff; font-size: 1.7rem; font-weight: 800; }
+.cs-lock-brand span { color: #ff7a52; }
+.cs-lock > i { font-size: 3.4rem; color: #ff7a52; }
+.cs-lock .cs-lock-error { color: #ffb4a0; font-size: .9rem; }
+.cs-lock button { min-width: 200px; min-height: 48px; border-radius: 12px; font-weight: 700; }
+.cs-lock .cs-lock-out { border: 1px solid rgba(255, 255, 255, .35); background: transparent; color: #fff; }
+.cs-lock button:disabled { opacity: .6; }
+
+.cs-security-backdrop {
+  position: fixed; inset: 0; z-index: 10045; display: flex; align-items: flex-end;
+  background: rgba(9, 24, 39, .55);
+}
+.cs-security {
+  display: grid; gap: 12px; width: 100%; max-height: 85vh; overflow: auto; padding: 18px 18px 26px;
+  border-radius: 20px 20px 0 0; background: #fff; color: #10243a;
+}
+.cs-security header { display: flex; align-items: center; justify-content: space-between; }
+.cs-security h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: #10243a; }
+.cs-security header button { width: 44px; height: 44px; border: 0; background: transparent; color: #10243a; }
+.cs-security p { margin: 0; color: #4e6478; }
+.cs-security-row {
+  display: flex; align-items: center; gap: 13px; padding: 14px; border: 1px solid #d9e3ee; border-radius: 14px;
+}
+.cs-security-row > i { font-size: 1.4rem; color: #f05a36; }
+.cs-security-row span { flex: 1; }
+.cs-security-row strong, .cs-security-row small { display: block; }
+.cs-security-row small { margin-top: 2px; color: #4e6478; line-height: 1.45; }
+.cs-security-row input { flex: none; width: 24px; height: 24px; accent-color: #f05a36; }
+.cs-security-error, .cs-security .cs-security-error { margin: 10px 0 0; color: #b3261e; font-size: .9rem; }
+.cs-fingerprint {
+  display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin-top: 12px;
+  padding: 10px 16px; border: 1px solid #f05a36; border-radius: 10px; background: #fff; color: #b93a1a; font-weight: 700;
+}
+.cs-fingerprint i { font-size: 1.3rem; }
+.cs-fingerprint:disabled { opacity: .65; }

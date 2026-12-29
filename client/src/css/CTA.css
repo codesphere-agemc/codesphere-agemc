@@ -47,7 +47,7 @@
 }
 
 .contact-cta h2 span {
-  color: #ff512e;
+  color: var(--warm-ff512e);
 }
 
 .contact-cta p {

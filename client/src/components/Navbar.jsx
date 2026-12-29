@@ -1,11 +1,25 @@
 
-import { useState, useEffect, useRef } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import logo from '../assets/logo.png';
+import { useTheme } from '../context/ThemeContext';
+import logo from '../assets/logo.webp';
+import winterLogo from '../assets/winter-logo.webp';
 import NotificationBell from './NotificationBell';
+import ThemeToggle from './ThemeToggle';
+import { FairyLights } from './Festive';
+import Bunting from './Bunting';
+import { useBirthday } from '../context/BirthdayContext';
+import { isBusyPage } from '../lib/birthday';
 import ProfileAvatar from './ProfileAvatar';
+import { lazyPage } from '../lib/lazyPage';
 import '../css/Navbar.css';
+import { isStaffAdmin } from '../lib/roles';
+import { APP_COMING_SOON } from '../lib/appStatus';
+import { APP_SECURITY_EVENT, isApp } from '../lib/platform';
+
+// Loaded the first time someone searches.
+const SearchDialog = lazyPage(() => import('./SearchDialog'));
 
 // Top-level links and grouped sections (Learn / Discover / Community).
 const navItems = [
@@ -17,6 +31,7 @@ const navItems = [
       { label: 'Reverse Coding', path: '/reverse-coding', icon: 'bi-arrow-repeat', description: 'See the output, rebuild the code' },
       { label: 'Materials', path: '/materials', icon: 'bi-journal-bookmark', description: 'Study guides and resources' },
       { label: 'Aptitude', path: '/aptitude', icon: 'bi-calculator', description: 'Placement aptitude: practice, mock tests, progress' },
+      { label: 'Interview Experiences', path: '/interviews', icon: 'bi-chat-square-quote', description: 'What students were asked, round by round' },
     ],
   },
   {
@@ -27,6 +42,7 @@ const navItems = [
       { label: 'Events', path: '/events', icon: 'bi-calendar-event', description: 'Workshops, talks and meetups' },
       { label: 'Tech News', path: '/news', icon: 'bi-newspaper', description: 'The weekly CodeSphere Tech Brief' },
       { label: 'Open Source', path: '/open-source', icon: 'bi-github', description: 'Contribute and find programs' },
+      { label: 'Android App', path: '/app', icon: 'bi-phone', description: APP_COMING_SOON ? 'Coming soon' : 'Get CodeSphere on your phone' },
     ],
   },
   {
@@ -46,6 +62,16 @@ const navItems = [
 const mobileEntries = navItems.flatMap((item) => (item.children
   ? [{ heading: item.label }, ...item.children]
   : [item]));
+
+const searchPages = mobileEntries.filter((entry) => entry.path);
+
+function SearchButton({ onClick, compact = false }) {
+  return (
+    <button type="button" className={`nav-search ${compact ? 'is-compact' : ''}`} onClick={onClick} aria-label="Search" title={compact ? undefined : 'Search (Ctrl+K)'}>
+      <i className="bi bi-search" aria-hidden="true" />
+    </button>
+  );
+}
 
 // Desktop dropdown for a group of links.
 function NavGroup({ item, pathname }) {
@@ -119,6 +145,7 @@ function isDarkAt(x, y, nav) {
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { birthday } = useBirthday();
 
   const isAdminPage = location.pathname.startsWith('/admin') || location.pathname.startsWith('/user');
 
@@ -126,18 +153,27 @@ const Navbar = () => {
   const [isHidden, setIsHidden] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const desktopDropdownRef = useRef(null);
   const mobileDropdownRef = useRef(null);
   const menuToggleRef = useRef(null);
 
   const { user, logout } = useAuth();
+  // Winter and Christmas use the winter logo (snow and a Santa hat are drawn in it).
+  const { snowfall, christmas } = useTheme();
+  const activeLogo = snowfall || christmas ? winterLogo : logo;
 
   const isAuthenticated = Boolean(user);
   const isAdmin = user?.role?.toLowerCase() === 'admin';
 
   // Staff tools for students who hold a staff role (admins use the dashboard).
-  const staffLinks = isAdmin ? [] : [
+  // A student with the Admin staff role gets the dashboard itself, which
+  // holds every tool.
+  const staffLinks = isAdmin ? [] : isStaffAdmin(user) ? [
+    { role: 'admin', path: '/admin', icon: 'bi-shield-lock', label: 'Admin Dashboard' },
+    { role: 'admin', path: '/admin/review', icon: 'bi-inbox', label: 'Review hosted listings' },
+  ] : [
     { role: 'moderator', path: '/admin/forum', icon: 'bi-shield-lock', label: 'Forum moderation' },
     { role: 'news-editor', path: '/admin/news', icon: 'bi-newspaper', label: 'Tech News editor' },
     { role: 'challenge-editor', path: '/admin/reverse-coding', icon: 'bi-arrow-repeat', label: 'Reverse Coding editor' },
@@ -180,9 +216,9 @@ const Navbar = () => {
   const navRef = useRef(null);
   const [onDark, setOnDark] = useState(false);
   useEffect(() => {
-    let frame = 0;
+    let timer = 0;
     const check = () => {
-      frame = 0;
+      timer = 0;
       const nav = navRef.current;
       if (!nav) return;
       const y = Math.round(nav.getBoundingClientRect().height / 2);
@@ -192,14 +228,15 @@ const Navbar = () => {
       setOnDark(votes.length > 0 && votes.filter(Boolean).length * 2 > votes.length);
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(check);
+      // Looking up what is under the header is slow: a few times a second is enough.
+      if (!timer) timer = setTimeout(check, 120);
     };
-    schedule();
+    check();
     const late = setTimeout(schedule, 400); // after page content renders
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
-      cancelAnimationFrame(frame);
+      clearTimeout(timer);
       clearTimeout(late);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
@@ -242,6 +279,20 @@ const Navbar = () => {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  // Ctrl+K (or ⌘K) searches, except in the code editor, which has its own use for it.
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    const onKey = (event) => {
+      if (event.key?.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || event.target.closest?.('.monaco-editor')) return;
+      event.preventDefault();
+      setIsMenuOpen(false);
+      setIsSearchOpen(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -379,6 +430,20 @@ const Navbar = () => {
               </Link>
             ))}
 
+            {isApp() && (
+              <button
+                type="button"
+                className="navbar-dropdown-item"
+                onClick={() => {
+                  closeMenu();
+                  window.dispatchEvent(new Event(APP_SECURITY_EVENT));
+                }}
+              >
+                <i className="bi bi-fingerprint" aria-hidden="true" />
+                <span>App security</span>
+              </button>
+            )}
+
             <button
               type="button"
               className="navbar-dropdown-item navbar-dropdown-logout"
@@ -422,17 +487,17 @@ const Navbar = () => {
             }}
           >
             <img
-              src={logo}
+              src={activeLogo}
               alt="CodeSphere Logo"
               className="navbar-logo-img"
             />
           </Link>
 
-          {isAuthenticated && (
-            <div className="d-lg-none ms-auto me-2">
-              <NotificationBell compact />
-            </div>
-          )}
+          {/* Phones and tablets: the site-version switch lives in the slide-out menu, not here. */}
+          <div className="d-lg-none ms-auto me-2 d-flex align-items-center gap-2">
+            {isAuthenticated && <SearchButton compact onClick={() => setIsSearchOpen(true)} />}
+            {isAuthenticated && <NotificationBell compact />}
+          </div>
 
           <button
             ref={menuToggleRef}
@@ -465,7 +530,15 @@ const Navbar = () => {
           </div>
 
           <div className="desktop-navigation d-none d-lg-flex">
-            <ul className="navbar-nav align-items-center">
+            <ul className="navbar-nav align-items-center gap-2">
+              {isAuthenticated && (
+                <li className="nav-item">
+                  <SearchButton onClick={() => setIsSearchOpen(true)} />
+                </li>
+              )}
+              <li className="nav-item">
+                <ThemeToggle />
+              </li>
               {isAuthenticated && (
                 <li className="nav-item">
                   <NotificationBell />
@@ -477,7 +550,14 @@ const Navbar = () => {
             </ul>
           </div>
         </div>
+        {birthday && !isBusyPage(location.pathname) ? <Bunting /> : <FairyLights />}
       </nav>
+
+      {isSearchOpen && isAuthenticated && (
+        <Suspense fallback={null}>
+          <SearchDialog pages={searchPages} onClose={() => setIsSearchOpen(false)} />
+        </Suspense>
+      )}
 
       <div
         className={`codesphere-menu-overlay ${
@@ -508,7 +588,7 @@ const Navbar = () => {
               });
             }}
           >
-            <img src={logo} alt="CodeSphere Logo" />
+            <img src={activeLogo} alt="CodeSphere Logo" />
           </Link>
 
           <button
@@ -519,6 +599,11 @@ const Navbar = () => {
           >
             <i className="bi bi-x-lg" aria-hidden="true" />
           </button>
+        </div>
+
+        {/* Site versions, right under the logo. */}
+        <div className="mobile-menu-versions">
+          <ThemeToggle withLabel />
         </div>
 
         <p className="mobile-menu-caption">EXPLORE CODESPHERE</p>

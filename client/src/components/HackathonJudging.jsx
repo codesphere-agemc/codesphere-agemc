@@ -4,6 +4,7 @@ import { apiRequest, notifyAuthExpired } from '../lib/api';
 import BroadcastOptions from './BroadcastOptions';
 import { SubmissionDetails, SubmissionLinks } from './HackathonSubmission';
 import '../css/Hackathons.css';
+import { saveFile } from '../lib/saveFile';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 const fmt = (d) => (d ? new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '');
@@ -189,12 +190,7 @@ export default function HackathonJudging({ id, onChanged = () => {}, showEmails 
         if (response.status === 401) notifyAuthExpired(data.message, token);
         throw new Error(data.message || 'Could not download the spreadsheet.');
       }
-      const url = URL.createObjectURL(await response.blob());
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `${h.slug || 'hackathon'}-submissions.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
+      await saveFile(await response.blob(), `${h.slug || 'hackathon'}-submissions.csv`);
     } catch (e) {
       showNotice({
         tone: 'error',

@@ -6,6 +6,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const { topicIndex } = require('../data/aptitudeTopics');
 const { AptitudeQuestion, AptitudeTest, AptitudeTestAttempt, AptitudeProgress } = require('../models/Aptitude');
+const { addMistakes } = require('../utils/revision');
 const { protect, optionalAuth } = require('../middleware/authMiddleware');
 const { newBadgesFor } = require('./aptitudeRoutes');
 
@@ -22,6 +23,13 @@ const shuffle = (list) => {
   }
   return a;
 };
+
+// Where a previous-year question came from, e.g. "GATE CSE 2026 · Set 1".
+function pyqSource(q) {
+  if (q.category !== 'gate-pyqs' || !q.title) return '';
+  const m = q.title.match(/GATE\s+(\w+)\s*[-–]\s*((?:19|20)\d\d)(?:.*?SET\s*[-–]?\s*(\d))?/i);
+  return m ? `GATE ${m[1].toUpperCase()} ${m[2]}${m[3] ? ` · Set ${m[3]}` : ''}` : q.title;
+}
 
 const isOpen = (t, now = new Date()) => (!t.opensAt || t.opensAt <= now) && (!t.closesAt || t.closesAt > now);
 
@@ -119,13 +127,8 @@ async function finalize(attempt, status) {
   if (!done) return AptitudeTestAttempt.findById(attempt._id); // another request finished it first
   // Wrong answers go into the mistake notebook (once each); XP is added once.
   const wrong = result.items.filter((it) => it.selected != null && !it.correct).map((it) => String(it.question));
-  const progress = await AptitudeProgress.findOne({ user: attempt.user }).select('mistakes').lean();
-  const have = new Set((progress?.mistakes || []).map((m) => String(m.question)));
-  const fresh = [...new Set(wrong)].filter((id) => !have.has(id)).map((id) => ({ question: id, at: new Date() }));
-  const update = {};
-  if (xp) update.$inc = { bonusXp: xp };
-  if (fresh.length) update.$push = { mistakes: { $each: fresh } };
-  if (Object.keys(update).length) await AptitudeProgress.updateOne({ user: attempt.user }, update, { upsert: true });
+  if (xp) await AptitudeProgress.updateOne({ user: attempt.user }, { $inc: { bonusXp: xp } }, { upsert: true });
+  await addMistakes(attempt.user, wrong);
   return done;
 }
 
@@ -155,7 +158,7 @@ async function ownAttempt(req, res) {
 async function examView(attempt) {
   const test = await AptitudeTest.findById(attempt.test).select('title slug durationMinutes').lean();
   const qs = await AptitudeQuestion.find({ _id: { $in: attempt.items.map((i) => i.question) } })
-    .select('code statement options category topic difficulty').lean();
+    .select('code title statement options category topic difficulty').lean();
   const byId = new Map(qs.map((q) => [String(q._id), q]));
   return {
     id: String(attempt._id),
@@ -174,6 +177,7 @@ async function examView(attempt) {
         options: it.order.map((o) => q.options[o]),
         category: q.category,
         topicName: topicIndex.get(q.topic)?.name || q.topic,
+        source: pyqSource(q),
         selected: it.selected == null ? null : it.order.indexOf(it.selected),
         review: it.review,
         visited: it.visited,
@@ -187,7 +191,7 @@ async function examView(attempt) {
 async function resultView(attempt) {
   const test = await AptitudeTest.findById(attempt.test).select('title slug maxAttempts').lean();
   const qs = await AptitudeQuestion.find({ _id: { $in: attempt.items.map((i) => i.question) } })
-    .select('code statement options answer explanation shortcut category topic difficulty').lean();
+    .select('code title statement options answer explanation shortcut category topic difficulty').lean();
   const byId = new Map(qs.map((q) => [String(q._id), q]));
   const topics = new Map();
   const items = attempt.items.map((it) => {
@@ -204,6 +208,7 @@ async function resultView(attempt) {
       statement: q.statement,
       options: it.order.map((o) => q.options[o]),
       topicName: name,
+      source: pyqSource(q),
       difficulty: q.difficulty,
       selected: shown(it.selected),
       answer: shown(q.answer),
@@ -238,8 +243,13 @@ async function resultView(attempt) {
 
 // ---------- Routes ----------
 
+// GET /api/aptitude/tests: mock tests. Topic mini-tests are a separate list
+// (?kind=topic) so they don't bury the full mocks.
 router.get('/', optionalAuth, async (req, res) => {
-  const tests = await AptitudeTest.find({ status: 'published' }).sort({ createdAt: -1 }).lean();
+  const kind = req.query.kind === 'topic' ? 'topic' : { $ne: 'topic' };
+  const tests = await AptitudeTest.find({ status: 'published', kind }).sort({ createdAt: -1 }).lean();
+  // Natural order by title, so "Set 2" comes before "Set 10".
+  tests.sort((x, y) => x.title.localeCompare(y.title, 'en', { numeric: true }));
   let mine = [];
   if (req.user) {
     await closeOverdue(req.user._id);
@@ -370,3 +380,4 @@ router.post('/:slug/start', protect, async (req, res) => {
 });
 
 module.exports = router;
+module.exports.pyqSource = pyqSource;

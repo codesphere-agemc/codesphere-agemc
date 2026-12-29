@@ -381,7 +381,7 @@ export default function ProfileBadges({
         <button type="button" role="tab" aria-selected={group === 'all'} className={group === 'all' ? 'active' : ''} onClick={() => setGroup('all')}>
           <i className="bi bi-grid" aria-hidden="true" /> All <small>{data.earnedCount}/{badges.length}</small>
         </button>
-        {catalog.groups.map((g) => (
+        {catalog.groups.filter((g) => !groupCounts[g.id].endsWith('/0')).map((g) => (
           <button key={g.id} type="button" role="tab" aria-selected={group === g.id} className={group === g.id ? 'active' : ''} onClick={() => setGroup(g.id)}>
             <i className={`bi ${g.icon}`} aria-hidden="true" /> {g.label} <small>{groupCounts[g.id]}</small>
           </button>
