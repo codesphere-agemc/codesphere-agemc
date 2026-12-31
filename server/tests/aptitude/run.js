@@ -9,7 +9,9 @@ let failed = 0;
 for (const file of files) {
   const run = spawnSync(process.execPath, [path.join(__dirname, file)], { encoding: 'utf8', env: { ...process.env, JWT_SECRET: 'test-secret', OPEN_SOURCE_OFFLINE: '1' } });
   const out = `${run.stdout || ''}${run.stderr || ''}`;
-  const ok = run.status === 0 && /ALL PASS|All checks passed/.test(out);
+  // Some files exit with 0 even when a check fails, so their last line has to say it went well.
+  // "All passed" comes from tests/events/helpers.js.
+  const ok = run.status === 0 && /^(ALL PASS|All checks passed\.|All passed)$/m.test(out);
   const checks = (out.match(/^PASS /gm) || []).length;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${file}  (${checks} checks)`);
   if (!ok) {
