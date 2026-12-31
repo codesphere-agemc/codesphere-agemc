@@ -114,6 +114,9 @@ canvas.snow-cap.is-button { height: 16px; }
 
 /* ---------- What builds turn into (snowArt.js) ---------- */
 .snow-ball.is-hidden { opacity: 0; }
+/* Someone else's build that is over a button right now (keepClear in snowPlay.js). */
+:is(.snow-ball, .snow-fig).is-aside { opacity: 0; pointer-events: none; }
+:is(.snow-ball, .snow-fig) { transition: opacity .2s; }
 
 .snow-fig, .snow-says { position: absolute; z-index: 200; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
 .snow-fig svg { position: absolute; top: -150px; left: -100px; width: 200px; height: 160px; overflow: visible; transform-origin: 100px 150px; animation: sf-rise .5s cubic-bezier(.3, 1.5, .5, 1) backwards; }
