@@ -1,5 +1,6 @@
 // Sounds for the New Year launch, made in the browser (nothing to download).
-// Off until the visitor turns them on.
+// Browsers allow them only after a tap. Every deep sound has a brighter one on
+// top, because phone speakers hardly play anything below 300 Hz.
 
 const MAX_BOOMS = 7;
 
@@ -9,7 +10,7 @@ export class LaunchSound {
     if (!Context) throw new Error('No Web Audio');
     this.ctx = new Context();
     this.out = this.ctx.createGain();
-    this.out.gain.value = 0.7;
+    this.out.gain.value = 1;
     const limiter = this.ctx.createDynamicsCompressor();
     limiter.threshold.value = -16;
     limiter.ratio.value = 8;
@@ -22,7 +23,13 @@ export class LaunchSound {
     for (let i = 0; i < length; i += 1) data[i] = Math.random() * 2 - 1;
   }
 
-  resume() { return this.ctx.resume(); }
+  // Also after a call or another app has stopped it.
+  resume() { return this.ctx.state === 'running' ? Promise.resolve() : this.ctx.resume(); }
+
+  // iPhones: play even when the ring switch is on silent, like a video does.
+  evenOnSilent() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* stays quiet on silent */ }
+  }
 
   close() { this.ctx.close().catch(() => {}); }
 
@@ -78,11 +85,12 @@ export class LaunchSound {
   pulse(left) {
     const lift = 1 + (10 - left) * 0.045;
     this.shape(this.tone('sine', 92 * lift, 46 * lift, 0.22), { volume: 0.75, length: 0.28 });
+    this.shape(this.tone('triangle', 440 * lift, 330 * lift, 0.16), { volume: 0.3, length: 0.2 });
     this.shape(this.hiss(), { filter: this.filter('bandpass', 900 * lift, 0, 0, 2), volume: 0.12, length: 0.05 });
   }
 
   rise() {
-    this.shape(this.hiss(), { filter: this.filter('bandpass', 500, 2600, 0.8, 5), volume: 0.05, attack: 0.25, length: 0.85 });
+    this.shape(this.hiss(), { filter: this.filter('bandpass', 500, 2600, 0.8, 5), volume: 0.12, attack: 0.25, length: 0.85 });
   }
 
   boom({ size = 1, x = 0.5, style = 'peony' } = {}) {
@@ -93,6 +101,7 @@ export class LaunchSound {
     const at = 0.06 + Math.random() * 0.08; // light first, then sound
     this.shape(this.tone('sine', 88, 32, 0.5, at), { volume: Math.min(0.8, 0.5 * size), length: 0.7, at, pan });
     this.shape(this.hiss(), { filter: this.filter('lowpass', 1700, 130, 0.8, 0.6, at), volume: Math.min(0.6, 0.38 * size), length: 1.1, at, pan });
+    this.shape(this.hiss(), { filter: this.filter('bandpass', 1500, 500, 0.3, 0.7, at), volume: Math.min(0.7, 0.5 * size), attack: 0.002, length: 0.4, at, pan });
     if (style === 'willow' || style === 'code') {
       for (let i = 0; i < 14; i += 1) {
         this.shape(this.hiss(), { filter: this.filter('highpass', 3200), volume: 0.02 + Math.random() * 0.05, attack: 0.001, length: 0.03, at: at + 0.5 + Math.random() * 1.3, pan });

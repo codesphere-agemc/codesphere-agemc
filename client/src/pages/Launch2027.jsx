@@ -25,6 +25,16 @@ const STYLES = [
   { id: 'willow', label: 'Golden', icon: 'bi-tree' },
   { id: 'code', label: 'Code', icon: 'bi-braces' },
 ];
+// Someone who turned the sound off keeps it off on their next visit.
+const SOUND_KEY = 'codesphere_launch_sound';
+const soundOff = (value) => {
+  try {
+    if (value !== undefined) localStorage.setItem(SOUND_KEY, value ? 'off' : 'on');
+    return localStorage.getItem(SOUND_KEY) === 'off';
+  } catch {
+    return Boolean(value);
+  }
+};
 const MARKS = { cmd: '$', ok: 'ok', info: 'info', warn: 'warn' };
 
 const newId = () => Math.random().toString(36).slice(2, 12);
@@ -256,12 +266,14 @@ function Stage({ show, watching, total, setTotal, now, rehearsal, preview, user,
     };
   }, [awake]);
 
-  const toggleSound = () => {
-    if (soundOn) {
-      soundWanted.current = false;
-      setSoundOn(false);
-      return;
-    }
+  // Phones stop the sound when another app is opened.
+  useEffect(() => {
+    const back = () => { if (!document.hidden && soundWanted.current) sound.current?.resume().catch(() => {}); };
+    document.addEventListener('visibilitychange', back);
+    return () => document.removeEventListener('visibilitychange', back);
+  }, []);
+
+  const startSound = () => {
     try {
       sound.current ??= new LaunchSound();
       sound.current.resume().catch(() => {});
@@ -271,6 +283,21 @@ function Stage({ show, watching, total, setTotal, now, rehearsal, preview, user,
     } catch {
       say('This browser can’t play the sounds.');
     }
+  };
+  const toggleSound = () => {
+    soundOff(soundOn);
+    if (soundOn) {
+      soundWanted.current = false;
+      setSoundOn(false);
+      return;
+    }
+    startSound();
+    sound.current?.evenOnSilent();
+  };
+  // Browsers wait for a tap before any sound: the first one anywhere will do.
+  const onFirstTap = (e) => {
+    if (soundWanted.current) sound.current?.resume().catch(() => {});
+    else if (!soundOff() && !e.target.closest('a, .ln-round')) startSound();
   };
 
   const canLaunch = live && !replaying && -left >= DOCK_AFTER_S && show.fireworks && (preview || now() < show.endsAt);
@@ -337,7 +364,7 @@ function Stage({ show, watching, total, setTotal, now, rehearsal, preview, user,
       : left <= CLOSING_S && left > CLOSING_S - 3 ? 'One minute left.' : '';
 
   return (
-    <main className={`ln-stage is-${phase} ${still ? 'is-still' : ''} ${live && -left >= DOCK_AFTER_S ? 'is-open' : ''}`} onPointerDown={onSkyTap}>
+    <main className={`ln-stage is-${phase} ${still ? 'is-still' : ''} ${live && -left >= DOCK_AFTER_S ? 'is-open' : ''}`} onPointerDown={onSkyTap} onClick={onFirstTap}>
       <div className="ln-stars" aria-hidden="true" />
       <canvas ref={skyCanvas} className="ln-canvas ln-sky" aria-hidden="true" />
       <div className="ln-campus" role="img" aria-label="The college campus at night, with lights on in the windows" />
@@ -350,8 +377,8 @@ function Stage({ show, watching, total, setTotal, now, rehearsal, preview, user,
         <div className="ln-head-right">
           {tag && <span className="ln-tag">{tag}</span>}
           {watching > 0 && !preview && <span className="ln-here"><i aria-hidden="true" /> {watching.toLocaleString('en-IN')} here</span>}
-          <button type="button" className="ln-round" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Sound off' : 'Sound on'}>
-            <i className={`bi ${soundOn ? 'bi-volume-up-fill' : 'bi-volume-mute'}`} aria-hidden="true" />
+          <button type="button" className={`ln-round ${soundOn ? '' : 'is-off'}`} onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Sound off' : 'Sound on'}>
+            <i className={`bi ${soundOn ? 'bi-volume-up-fill' : 'bi-volume-mute'}`} aria-hidden="true" />{!soundOn && <span aria-hidden="true">Tap for sound</span>}
           </button>
         </div>
       </header>
