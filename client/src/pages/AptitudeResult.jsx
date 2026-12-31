@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { DIFFICULTY, formatDuration } from '../lib/aptitude';
+import { DAILY_LIMIT } from '../lib/xp';
 import '../css/Aptitude.css';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -99,6 +100,7 @@ export default function AptitudeResult() {
                   <div className="apt-stat"><i className="bi bi-gem" aria-hidden="true" /><div><strong>+{result.xp}</strong><span>{result.number > 1 ? 'XP (first attempt only)' : 'XP earned'}</span></div></div>
                 </div>
               </section>
+              {result.limited && <p className="apt-muted small">You earned more than {DAILY_LIMIT} XP that day, so part of it counted for less.</p>}
 
               <section className="apt-section apt-panel">
                 <h2>By topic</h2>

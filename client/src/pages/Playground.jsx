@@ -9,6 +9,7 @@ import { apiRequest } from '../lib/api';
 import { celebrateBadges } from '../lib/badges';
 import { makeZip } from '../lib/zip';
 import { LANGUAGES, EXAMPLES, STARTERS, CHALLENGES, TIPS } from '../data/playground';
+import { addedXp, limitNote } from '../lib/xp';
 import '../css/Playground.css';
 import { saveFile } from '../lib/saveFile';
 
@@ -65,7 +66,7 @@ function resultHeadline(result) {
   if (result.passed) {
     return result.alreadySolved
       ? '✅ Correct! You already solved this one.'
-      : `✅ Correct! +${result.xp} XP earned.`;
+      : `✅ Correct! +${addedXp(result.xp, result.gain)} XP earned.`;
   }
   return FAIL_HEADLINES[result.status] || '❌ Not quite. The output doesn\'t match yet.';
 }
@@ -454,7 +455,7 @@ const Playground = () => {
           tone: 'success',
           kicker: 'Challenge solved',
           title: result.alreadySolved ? 'Correct again!' : 'Correct answer!',
-          message: result.alreadySolved ? 'You had already solved this one.' : `+${result.xp} XP added to your account.`,
+          message: result.alreadySolved ? 'You had already solved this one.' : `+${addedXp(result.xp, result.gain)} XP added to your account. ${limitNote(result.gain)}`.trim(),
         });
       }
     } catch (err) {
@@ -492,7 +493,7 @@ const Playground = () => {
           tone: 'success',
           kicker: 'Challenge solved',
           title: 'Challenge marked as done',
-          message: `+${xp} XP added to your account.`,
+          message: `+${addedXp(xp, data.gain)} XP added to your account. ${limitNote(data.gain)}`.trim(),
         });
       }
     } catch (err) {

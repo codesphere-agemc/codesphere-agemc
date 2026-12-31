@@ -7,6 +7,8 @@ import { loadBadgeCatalog } from '../lib/badges';
 import OpenSourceContributors from '../components/OpenSourceContributors';
 import SeasonBoard, { SeasonBanner } from '../components/SeasonBoard';
 import ProfileAvatar from '../components/ProfileAvatar';
+import TodayXp from '../components/TodayXp';
+import { DAILY_LIMIT, DAILY_MOST } from '../lib/xp';
 import '../css/MemberLink.css';
 import '../css/Leaderboard.css';
 
@@ -23,6 +25,8 @@ const BUG_XP = [
 ];
 const STREAK_BONUS_PER_DAY = 2;
 const STREAK_BONUS_CAP = 20;
+// From the formula in server/utils/xpLimit.js.
+const DAY_EXAMPLES = [[250, 250], [300, 270], [500, 279], [1000, 282], [5000, 283]];
 
 function avatarColor(text) {
   let hash = 0;
@@ -175,6 +179,7 @@ function ProfileModal({ row, onClose, catalog }) {
     { key: 'reverse', label: 'Reverse Coding', icon: 'bi-terminal', xp: row.reverseXp || 0, color: '#8B5CF6', always: true },
     { key: 'aptitude', label: 'Aptitude', icon: 'bi-calculator', xp: row.aptitudeXp || 0, color: '#10B981', always: false },
     { key: 'project', label: 'Projects', icon: 'bi-kanban', xp: row.projectXp || 0, color: '#F59E0B', always: false },
+    { key: 'hunt', label: 'Treasure hunt', icon: 'bi-compass', xp: row.huntXp || 0, color: '#0891B2', always: false },
     { key: 'github', label: 'GitHub', icon: 'bi-github', xp: row.githubXp || 0, color: '#24292F', always: false },
     { key: 'birthday', label: 'Birthday bonus', icon: 'bi-cake2', xp: row.birthdayXp || 0, color: '#DB2777', always: false },
   ];
@@ -404,8 +409,25 @@ function Rules({ catalog }) {
         <summary><span>2</span> How XP is calculated</summary>
         <p>
           <strong>Total XP = Daily bug XP + Coding challenge XP + Reverse Coding points + Aptitude XP
-          + Project XP + GitHub XP</strong>
+          + Project XP + Treasure hunt XP + GitHub XP</strong>
         </p>
+        <h4>Daily XP limit</h4>
+        <p>
+          The first <strong>{DAILY_LIMIT} XP</strong> you earn each day count in full, from all sections together. After
+          that, extra XP counts for less and less, so one day never counts for more than <strong>{DAILY_MOST} XP</strong>.
+          It starts again at midnight India time. This keeps the board fair: steady practice beats one huge day.
+        </p>
+        <table className="lb-table">
+          <thead>
+            <tr><th>XP earned in a day</th><th>XP that counts</th></tr>
+          </thead>
+          <tbody>
+            {DAY_EXAMPLES.map(([earned, counts]) => (
+              <tr key={earned}><td>{earned.toLocaleString('en-IN')}</td><td>{counts}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p>GitHub XP isn&apos;t limited and doesn&apos;t use up your {DAILY_LIMIT}.</p>
         <h4>GitHub contributions (2× XP)</h4>
         <p>
           Every pull request merged into the <Link to="/leaderboard#open-source">CodeSphere repository</Link> earns
@@ -452,7 +474,7 @@ function Rules({ catalog }) {
         <summary><span>3</span> Half-year race &amp; rewards</summary>
         <ul>
           <li>Two races every year: <strong>January – June</strong> and <strong>July – December</strong> (India time). The first starts on 1 January 2027.</li>
-          <li>Each race ranks only the XP you earn during those six months, from every section, including 60 XP per merged GitHub pull request.</li>
+          <li>Each race ranks only the XP you earn during those six months, from every section, including 60 XP per merged GitHub pull request. The daily XP limit applies.</li>
           <li>The <strong>top 3</strong> of each half win a <strong>certificate, a badge and exciting prizes</strong>. Rewards go by performance.</li>
           <li>Winners are locked in when the half ends; players with equal XP share a rank.</li>
         </ul>
@@ -585,6 +607,7 @@ const Leaderboard = () => {
         <li><i className="bi bi-bug-fill" aria-hidden="true" /><span><strong>Daily bug</strong> +10–30 XP, plus a streak bonus</span></li>
         <li><i className="bi bi-code-square" aria-hidden="true" /><span><strong>Coding challenges</strong> +10–50 XP each</span></li>
         <li><i className="bi bi-arrow-repeat" aria-hidden="true" /><span><strong>Reverse Coding</strong> points (best score counts)</span></li>
+        <li><i className="bi bi-speedometer2" aria-hidden="true" /><span><strong>First {DAILY_LIMIT} XP a day</strong> count in full, extra XP counts for less</span></li>
         <li><i className="bi bi-fire" aria-hidden="true" /><span><strong>Streak</strong> = days in a row you fixed the daily bug</span></li>
         <li className="lb-rule-2x"><i className="bi bi-github" aria-hidden="true" /><span><strong>GitHub = 2× XP</strong> +60 XP for every merged pull request</span></li>
         <li className="lb-rule-2x"><i className="bi bi-trophy-fill" aria-hidden="true" /><span><strong>Half-year race</strong> top 3 win a certificate, badge &amp; prizes</span></li>
@@ -667,6 +690,9 @@ const Leaderboard = () => {
             <SeasonBanner onOpenRace={board === 'race' ? null : () => switchBoard('race')} />
 
           </header>
+
+          {/* GitHub XP has no daily limit. */}
+          {data?.signedIn && board !== 'opensource' && <TodayXp className="on-leaderboard" />}
 
           {board === 'opensource' && <OpenSourceContributors />}
 

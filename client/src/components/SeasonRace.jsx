@@ -76,7 +76,7 @@ export default function SeasonRace() {
 
             <p className="sr-note">
               <i className="bi bi-graph-up-arrow" aria-hidden="true" />
-              Rewards go by performance: every XP you earn in the half counts. Fix bugs, solve challenges,
+              Rewards go by performance: the XP you earn all through the half counts. Fix bugs, solve challenges,
               practise   aptitude, build projects and contribute on GitHub.
             </p>
 
@@ -126,7 +126,7 @@ export default function SeasonRace() {
               {data && (upcoming || top.length === 0) && (
                 <p className="sr-top-empty">
                   {upcoming
-                    ? `The ${season.label} race opens on ${formatDay(season.start)}. Every XP from day one counts.`
+                    ? `The ${season.label} race opens on ${formatDay(season.start)}. Your XP counts from day one.`
                     : 'No one has scored yet this half. Earn XP today and take first place.'}
                 </p>
               )}
