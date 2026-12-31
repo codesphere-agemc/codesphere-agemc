@@ -72,6 +72,11 @@ const jwt = req('jsonwebtoken');
   await M.AptitudeDailyAttempt.updateOne({ user: B.id }, { startedAt: new Date(Date.now() - 400000) });
   r = await call('POST', '/aptitude/daily/submit', { answers: right }, B.tok);
   check('late submit: no answers counted, no XP', r.data.result.xp === 0 && r.data.result.correctCount === 0 && r.data.result.late);
+  // Its questions were all skipped, but the result showed their solutions, so there is no practice XP left to give up.
+  r = await call('POST', `/aptitude/questions/${daily.questions[0]}/reveal`, null, B.tok);
+  check('skipped daily questions count as seen', r.data.xpForfeited === false);
+  r = await call('POST', `/aptitude/questions/${daily.questions[0]}/reveal`, null, C.tok);
+  check('but not for someone who didn’t take it', r.data.xpForfeited === true);
 
   // C: practice a hard question for more XP than A this week
   const hard = await M.AptitudeQuestion.find({ difficulty: 'hard' }).limit(4).lean();

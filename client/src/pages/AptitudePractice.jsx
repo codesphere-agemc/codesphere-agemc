@@ -310,7 +310,7 @@ export default function AptitudePractice() {
                       </span>
                     </div>
                     {limitNote(result.gain) && <p className="apt-muted small">{limitNote(result.gain)}</p>}
-                    {result.correct && result.seen && <p className="apt-muted small">You had already seen this solution, so no XP this time. It still counts toward your daily goals.</p>}
+                    {result.correct && result.seen && <p className="apt-muted small">You had already seen this solution, here or in a test or challenge, so no XP this time. It still counts toward your daily goals.</p>}
                     {result.correct === false && !result.seen && <p className="apt-muted small">You can retry, but a question only earns XP when you get it right the first time.</p>}
                     <h3>Explanation</h3>
                     <p className="apt-explain">{result.explanation}</p>

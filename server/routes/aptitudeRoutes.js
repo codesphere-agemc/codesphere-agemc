@@ -3,7 +3,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const { CATEGORIES, PLACEMENT_TRACKS, DIFFICULTIES, topicIndex } = require('../data/aptitudeTopics');
-const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress, AptitudeTest } = require('../models/Aptitude');
+const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress, AptitudeTest, AptitudeTestAttempt, AptitudeDailyAttempt } = require('../models/Aptitude');
 const { topicTestSlug } = require('../data/aptitudeTopicTests');
 const { protect } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate, highestFreezerMilestone, hasUncreditedRecentFreeze, recordFrozenDay } = require('../utils/progress');
@@ -297,16 +297,29 @@ router.get('/questions/:id/hint', protect, async (req, res) => {
   res.json({ hint: q.hint || 'No hint for this one. Try working it out step by step.' });
 });
 
+// Whether a student has been shown a question's solution: by answering it, by opening it
+// ("Show solution", friend challenges), or in the result of a finished mock test or daily
+// challenge, which show every solution, skipped questions included.
+async function solutionSeen(userId, questionId) {
+  const seen = await Promise.all([
+    AptitudeAttempt.exists({ user: userId, question: questionId }),
+    AptitudeProgress.exists({ user: userId, revealed: questionId }),
+    AptitudeTestAttempt.exists({ user: userId, status: { $ne: 'in-progress' }, 'items.question': questionId }),
+    AptitudeDailyAttempt.exists({ user: userId, submittedAt: { $ne: null }, 'answers.question': questionId }),
+  ]);
+  return seen.some(Boolean);
+}
+
 // POST /api/aptitude/questions/:id/reveal: show the solution without answering.
-// Revealing before the first answer means that question earns no XP later.
+// Revealing it for the first time means that question earns no XP later.
 router.post('/questions/:id/reveal', protect, async (req, res) => {
   const q = await findPublished(req.params.id);
   if (!q) return res.status(404).json({ message: 'Question not found.' });
-  const answered = await AptitudeAttempt.exists({ user: req.user._id, question: q._id });
-  if (!answered) {
+  const seen = await solutionSeen(req.user._id, q._id);
+  if (!seen) {
     await AptitudeProgress.updateOne({ user: req.user._id }, { $addToSet: { revealed: q._id } }, { upsert: true });
   }
-  res.json({ ...solutionOf(q), xpForfeited: !answered });
+  res.json({ ...solutionOf(q), xpForfeited: !seen });
 });
 
 // POST /api/aptitude/questions/:id/bookmark: toggle.
@@ -397,13 +410,9 @@ async function recordAnswer(userId, q, selected, time) {
   const correct = selected === q.answer;
   const today = dateInIndia();
 
-  // XP only for getting it right the first time: every answer, right or wrong, shows the
-  // solution, and so does "Show solution". XP already earned by a retry is kept.
-  const [answered, opened] = await Promise.all([
-    AptitudeAttempt.exists({ user: userId, question: q._id }),
-    AptitudeProgress.exists({ user: userId, revealed: q._id }),
-  ]);
-  const seen = Boolean(answered || opened);
+  // XP only for getting it right before seeing the solution, which every answer shows.
+  // XP already earned under earlier rules is kept.
+  const seen = await solutionSeen(userId, q._id);
   let xp = correct && !seen ? XP_BY_DIFFICULTY[q.difficulty] || 0 : 0;
   const record = { user: userId, question: q._id, category: q.category, topic: q.topic, difficulty: q.difficulty, ...(selected === null ? {} : { selected }), correct, seconds, mode: 'practice', day: today };
   try {
