@@ -499,6 +499,8 @@ All three use your normal CodeSphere account, send in-app notifications (bell ic
 
 Students earn **XP** from the daily Debugging Arena bug, the coding challenges and Reverse Coding, which decides their **level** (🥚 Newbie to 👑 CodeSphere Legend) and their place on the Leaderboard.
 
+The first 250 XP of each day (India time, all sections together) count in full. After that extra XP counts for less, so a day never counts for more than 283 XP. XP from merged GitHub pull requests isn't limited. The formula is in `server/utils/xpLimit.js`; totals are worked out from the records each time, so changing it changes past days too.
+
 **Badges** (46 in 10 groups) reward progress. They are saved the moment they're earned and are never taken away, so missing a day never costs a student anything.
 
 | Type | How it's earned |

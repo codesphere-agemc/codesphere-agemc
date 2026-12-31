@@ -9,6 +9,7 @@ const { protect } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate, highestFreezerMilestone, hasUncreditedRecentFreeze, recordFrozenDay } = require('../utils/progress');
 const resources = require('../data/aptitudeResources');
 const { syncBadges } = require('../utils/badges');
+const { xpOf, xpGain } = require('../utils/periodXp');
 const { addMistakes, countsFor } = require('../utils/revision');
 
 // Badges newly earned by a student; never fails the request that triggered it.
@@ -98,7 +99,6 @@ async function summaryFor(userId) {
         attempts: { $sum: 1 },
         correctAnswers: { $sum: { $cond: ['$correct', 1, 0] } },
         seconds: { $sum: '$seconds' },
-        xp: { $sum: '$xp' },
         questions: { $addToSet: '$question' },
       },
     },
@@ -109,13 +109,14 @@ async function summaryFor(userId) {
   const attempts = totals?.attempts || 0;
   const correctAnswers = totals?.correctAnswers || 0;
   const streak = liveStreak(progress);
+  const { sections } = await xpOf(userId); // after the daily limit, as on the leaderboard
   return {
     questionsAttempted: totals?.questions.length || 0,
     questionsSolved: solved.length,
     answers: attempts,
     accuracy: attempts ? Math.round((correctAnswers / attempts) * 100) : 0,
     practiceSeconds: totals?.seconds || 0,
-    xp: (totals?.xp || 0) + (progress?.bonusXp || 0),
+    xp: sections.aptitude,
     streak,
     bestStreak: progress?.bestStreak || 0,
     streakFreezers: streak > 0 ? (progress?.streakFreezers || 0) : 0,
@@ -426,6 +427,7 @@ async function recordAnswer(userId, q, selected, time) {
     xp,
     rewards: after.rewards,
     streak: after.streak,
+    gain: await xpGain(userId, xp + after.rewards.reduce((sum, r) => sum + r.xp, 0)),
     answeredToday: after.answeredToday,
     goals: DAILY_GOALS.map((g) => ({ ...g, done: after.answeredToday >= g.count })),
     badges: correct ? await newBadgesFor(userId) : [],

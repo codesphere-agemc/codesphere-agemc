@@ -73,7 +73,8 @@ Guests can browse the dashboard, topics, test list, daily challenge summary and 
 | `routes/aptitudeDailyRoutes.js` | Daily challenge and the aptitude leaderboard. |
 | `routes/aptitudeAdminRoutes.js` | Admin API: questions, import, tests, stats. Guarded by `requireStaff('aptitude-editor')`. |
 | `utils/aptitudeValidate.js` | Shared validation for the editor and bulk import, and automatic question codes. |
-| `utils/activity.js` → `aptitudeSummary()` | Per-student aptitude XP, solved count, streak, tests and dailies, used by badges and both leaderboards. |
+| `utils/periodXp.js` → `memberXp()` | Per-student XP by section, after the daily limit, used by every board, level and badge. |
+| `utils/activity.js` → `aptitudeSummary()` | Per-student solved count, streak, tests and dailies, used by badges and both leaderboards. |
 | `scripts/seedAptitude.js`, `scripts/checkAptitude.js` | Seed and check the bank. |
 
 Mount order in `server.js` matters: `/api/aptitude/admin` and `/api/aptitude/tests` come before the general `/api/aptitude` routers.
@@ -124,7 +125,9 @@ Aptitude levels go by questions solved: Beginner (0), Learner (25), Practitioner
 
 Badges: Number Cruncher (25 solved), Aptitude Ace (100), Aptitude Pro (250), Mock Warrior (5 tests), Daily Solver (7 dailies), Perfect Day (a perfect daily), Aptitude Streak (14 days).
 
-Aptitude XP counts toward the main CodeSphere leaderboard and site level as well as the aptitude leaderboard. The weekly aptitude board counts XP earned in the last 7 days, not including goal and streak bonuses.
+Aptitude XP counts toward the main CodeSphere leaderboard and site level as well as the aptitude leaderboard. The weekly aptitude board counts the XP of today and the 6 days before, bonuses included.
+
+All of it goes through the daily XP limit (`server/utils/xpLimit.js`): the first 250 XP of a day, from every section together, count in full and extra XP counts for less. The aptitude boards show aptitude's share of what counted.
 
 ## Adding questions
 

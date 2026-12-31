@@ -17,7 +17,7 @@
     "test:portfolio": "node tests/site/portfolio.test.js",
     "test:birthday": "node tests/birthday/details.test.js && node tests/birthday/xp.test.js && node tests/birthday/day.test.js && node tests/birthday/gifts.test.js",
     "test:insights": "node tests/site/insights.test.js",
-    "test:leaderboard": "node tests/leaderboard/season.test.js",
+    "test:leaderboard": "node tests/leaderboard/season.test.js && node tests/leaderboard/xpLimit.test.js",
     "test:staff": "node tests/staff/staff.test.js",
     "test:auth": "node tests/auth/session.test.js",
     "test:app": "node tests/app/app.test.js && node tests/app/fcm.test.js && node tests/app/webPush.test.js"

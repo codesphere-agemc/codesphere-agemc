@@ -8,6 +8,7 @@ const { createLimiter } = require('../utils/rateLimit');
 const { notify } = require('../utils/notify');
 const { broadcastUpdate, getBroadcastOptions } = require('../utils/broadcast');
 const { syncBadges } = require('../utils/badges');
+const { xpGain } = require('../utils/periodXp');
 
 const router = express.Router();
 const submitLimiter = createLimiter({ windowMs: 60 * 60 * 1000, max: 20, message: 'Too many submissions this hour. Try again later.' });
@@ -135,10 +136,11 @@ router.post('/admin/submissions/:id/review', protect, reviewerOnly, async (req, 
   if (!done) return res.status(409).json({ message: 'This submission has already been reviewed.' });
 
   if (decision === 'pass') await syncBadges(sub.user).catch(() => {});
+  const xp = decision === 'pass' ? (await xpGain(sub.user, done.xp))?.xp ?? done.xp : 0; // after the daily limit
   await notify(sub.user, {
     type: 'project',
     title: decision === 'pass'
-      ? `Passed: "${challenge.title}" (${score}/${maxScore})${done.xp ? ` · +${done.xp} XP` : ''} 🎉`
+      ? `Passed: "${challenge.title}" (${score}/${maxScore})${xp ? ` · +${xp} XP` : ''} 🎉`
       : `Returned with feedback: "${challenge.title}"`,
     body: feedback,
     link: `/projects/challenges/${challenge.slug}`,

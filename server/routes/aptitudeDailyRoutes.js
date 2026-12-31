@@ -7,9 +7,10 @@ const {
 } = require('../models/Aptitude');
 const User = require('../models/User');
 const { protect, optionalAuth } = require('../middleware/authMiddleware');
-const { dateInIndia, shiftDate } = require('../utils/progress');
+const { dateInIndia, midnight, shiftDate } = require('../utils/progress');
 const { addMistakes } = require('../utils/revision');
 const { aptitudeSummary } = require('../utils/activity');
+const { memberXp, xpGain } = require('../utils/periodXp');
 const { teamMemberIds } = require('../utils/teamMembers');
 const { afterAnswer, liveStreak, reconcileAptitudeStreak, newBadgesFor } = require('./aptitudeRoutes');
 
@@ -205,6 +206,7 @@ router.post('/daily/submit', protect, async (req, res) => {
     streak: after.streak,
     bestStreak: after.bestStreak,
     streakFreezers: after.streakFreezers,
+    gain: await xpGain(userId, xp + after.rewards.reduce((sum, r) => sum + r.xp, 0)),
     badges: await newBadgesFor(userId),
   });
 });
@@ -216,34 +218,24 @@ router.get('/leaderboard', optionalAuth, async (req, res) => {
     User.find({ role: 'user' }).select('name yearOfStudy profileImage').lean(),
     teamMemberIds(), // the CodeSphere team isn't ranked
   ]);
-  const scores = new Map();
-  if (period === 'all') {
-    (await aptitudeSummary()).forEach((v, k) => scores.set(k, { xp: v.xp, solved: v.solved }));
-  } else {
-    const since = new Date(Date.now() - 7 * 86400000);
-    const [practice, tests, dailies] = await Promise.all([
-      AptitudeAttempt.aggregate([
-        { $match: { createdAt: { $gte: since } } },
-        { $group: { _id: '$user', xp: { $sum: '$xp' }, solved: { $sum: { $cond: ['$correct', 1, 0] } } } },
-      ]),
-      AptitudeTestAttempt.aggregate([{ $match: { submittedAt: { $gte: since } } }, { $group: { _id: '$user', xp: { $sum: '$xp' }, solved: { $sum: '$correctCount' } } }]),
-      AptitudeDailyAttempt.aggregate([{ $match: { submittedAt: { $gte: since } } }, { $group: { _id: '$user', xp: { $sum: '$xp' } } }]),
-    ]);
-    const add = (r) => {
-      const k = String(r._id);
-      const s = scores.get(k) || { xp: 0, solved: 0 };
-      s.xp += r.xp || 0;
-      s.solved += r.solved || 0;
-      scores.set(k, s);
-    };
-    // Daily answers are already in the practice rows, so only their XP is added.
-    practice.forEach(add);
-    tests.forEach(add);
-    dailies.forEach((r) => add({ _id: r._id, xp: r.xp }));
-  }
+  // Today and the 6 days before, or everything. XP is aptitude's share of what
+  // counts each day, the same as on the main leaderboard.
+  const since = period === 'all' ? null : midnight(shiftDate(dateInIndia(), -6));
+  const solved = new Map();
+  const [xpByUser] = await Promise.all([
+    memberXp({ since }),
+    period === 'all'
+      ? aptitudeSummary().then((all) => all.forEach((v, k) => solved.set(k, v.solved)))
+      : Promise.all([
+        // Daily answers are in the practice rows too.
+        AptitudeAttempt.aggregate([{ $match: { createdAt: { $gte: since } } }, { $group: { _id: '$user', n: { $sum: { $cond: ['$correct', 1, 0] } } } }]),
+        AptitudeTestAttempt.aggregate([{ $match: { submittedAt: { $gte: since } } }, { $group: { _id: '$user', n: { $sum: '$correctCount' } } }]),
+      ]).then((lists) => lists.flat().forEach((r) => solved.set(String(r._id), (solved.get(String(r._id)) || 0) + r.n))),
+  ]);
+  const scoreOf = (id) => ({ xp: xpByUser.get(id)?.sections.aptitude || 0, solved: solved.get(id) || 0 });
   const rows = users
     .filter((u) => !team.has(String(u._id)))
-    .map((u) => ({ id: String(u._id), name: u.name, avatar: u.profileImage?.url || '', year: u.yearOfStudy || '', ...(scores.get(String(u._id)) || { xp: 0, solved: 0 }) }))
+    .map((u) => ({ id: String(u._id), name: u.name, avatar: u.profileImage?.url || '', year: u.yearOfStudy || '', ...scoreOf(String(u._id)) }))
     .filter((r) => r.xp > 0)
     .sort((a, b) => b.xp - a.xp || b.solved - a.solved || a.name.localeCompare(b.name));
   let rank = 0;

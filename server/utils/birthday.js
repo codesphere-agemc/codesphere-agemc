@@ -1,10 +1,10 @@
 // Birthdays: triple XP from midnight to midnight, India time, at most once a year.
 //
-// The XP itself isn't changed where it's earned. The extra (twice what the member
-// earned that day, in every section) is added on top as a birthday bonus, in the
-// total, the level, the weekly board and the half-year race.
+// The XP itself isn't changed where it's earned. The extra (twice what counted that
+// day, in every section, after the daily limit) is added on top as a birthday bonus,
+// in the total, the level, the weekly board and the half-year race.
 const Birthday = require('../models/Birthday');
-const { dateInIndia, shiftDate } = require('./progress');
+const { dateInIndia, shiftDate, midnight } = require('./progress');
 
 const EXTRA = 2; // on top of the normal XP, which makes three times
 const ONCE_IN_DAYS = 300; // so that correcting a date can't bring a second one soon after
@@ -12,7 +12,6 @@ const SETTLE_AFTER_DAYS = 2; // late reviews and GitHub's list have arrived by t
 
 const now = () => new Date(Date.now());
 const todayInIndia = () => dateInIndia(now());
-const midnight = (day) => new Date(`${day}T00:00:00+05:30`);
 const isLeap = (year) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 
 /** The month and day that have their birthday on a date: usually one, but 29 February moves to the 28th in other years. */
@@ -41,6 +40,9 @@ async function birthdayToday(user, today = todayInIndia()) {
 
 // ---------- XP ----------
 
+// Counted for good, and with the daily limit: birthdays saved before it are counted again.
+const isSettled = (row) => row.bonusXp !== null && row.limited === true;
+
 /** Map userId -> extra XP earned on one day by the members given. */
 async function extraOn(day, userIds, options) {
   const { periodScores } = require('./periodXp');
@@ -53,14 +55,14 @@ async function birthdayXp({ userIds = null, since = null, until = null } = {}) {
   const rows = await Birthday.find({
     ...(userIds ? { user: { $in: userIds } } : {}),
     ...(since || until ? { day: { ...(since ? { $gte: dateInIndia(since) } : {}), ...(until ? { $lt: dateInIndia(until) } : {}) } } : {}),
-  }).select('user day bonusXp gift.xp').lean();
+  }).select('user day bonusXp limited gift.xp').lean();
   const live = new Map(); // day -> user ids
-  for (const row of rows) if (row.bonusXp === null) live.set(row.day, [...(live.get(row.day) || []), row.user]);
+  for (const row of rows) if (!isSettled(row)) live.set(row.day, [...(live.get(row.day) || []), row.user]);
   const extra = new Map(await Promise.all([...live].map(async ([day, ids]) => [day, await extraOn(day, ids)])));
   const result = new Map();
   for (const row of rows) {
     const id = String(row.user);
-    const xp = (row.bonusXp ?? extra.get(row.day).get(id) ?? 0) + (row.gift?.xp || 0);
+    const xp = (isSettled(row) ? row.bonusXp : extra.get(row.day).get(id) || 0) + (row.gift?.xp || 0);
     if (xp) result.set(id, (result.get(id) || 0) + xp);
   }
   return result;
@@ -70,7 +72,7 @@ const birthdayCount = (userId) => Birthday.countDocuments({ user: userId });
 
 // Counts finished birthdays for good, so they needn't be worked out again.
 async function settle(today = todayInIndia()) {
-  const rows = await Birthday.find({ bonusXp: null, day: { $lte: shiftDate(today, -SETTLE_AFTER_DAYS) } }).select('user day').lean();
+  const rows = await Birthday.find({ $or: [{ bonusXp: null }, { limited: { $ne: true } }], day: { $lte: shiftDate(today, -SETTLE_AFTER_DAYS) } }).select('user day').lean();
   if (!rows.length) return 0;
   // Without GitHub's list, merged pull requests would be missing.
   if (!(await require('./openSource').mergedPulls()).ready) return 0;
@@ -78,7 +80,7 @@ async function settle(today = todayInIndia()) {
   for (const row of rows) days.set(row.day, [...(days.get(row.day) || []), row]);
   for (const [day, list] of days) {
     const extra = await extraOn(day, list.map((r) => r.user), { strict: true });
-    await Birthday.bulkWrite(list.map((r) => ({ updateOne: { filter: { _id: r._id, bonusXp: null }, update: { $set: { bonusXp: extra.get(String(r.user)) || 0 } } } })));
+    await Birthday.bulkWrite(list.map((r) => ({ updateOne: { filter: { _id: r._id }, update: { $set: { bonusXp: extra.get(String(r.user)) || 0, limited: true } } } })));
   }
   return rows.length;
 }

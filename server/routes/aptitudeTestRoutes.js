@@ -7,6 +7,8 @@ const mongoose = require('mongoose');
 const { topicIndex } = require('../data/aptitudeTopics');
 const { AptitudeQuestion, AptitudeTest, AptitudeTestAttempt, AptitudeProgress } = require('../models/Aptitude');
 const { addMistakes } = require('../utils/revision');
+const { dayXp } = require('../utils/periodXp');
+const { dateInIndia } = require('../utils/progress');
 const { protect, optionalAuth } = require('../middleware/authMiddleware');
 const { newBadgesFor } = require('./aptitudeRoutes');
 
@@ -187,6 +189,11 @@ async function examView(attempt) {
   };
 }
 
+const overLimitOn = async (userId, date) => {
+  const day = await dayXp(userId, dateInIndia(date)).catch(() => null);
+  return Boolean(day && day.earned > day.limit);
+};
+
 // The result: score, per-topic breakdown and full solutions.
 async function resultView(attempt) {
   const test = await AptitudeTest.findById(attempt.test).select('title slug maxAttempts').lean();
@@ -236,6 +243,8 @@ async function resultView(attempt) {
     skippedCount: attempt.skippedCount,
     accuracy: attempt.correctCount + attempt.wrongCount ? Math.round((attempt.correctCount / (attempt.correctCount + attempt.wrongCount)) * 100) : 0,
     xp: attempt.xp,
+    // That day passed the daily XP limit, so not all of it counted.
+    limited: attempt.xp > 0 && await overLimitOn(attempt.user, attempt.submittedAt),
     topics: [...topics.values()],
     items,
   };
