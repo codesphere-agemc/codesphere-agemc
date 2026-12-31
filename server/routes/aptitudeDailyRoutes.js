@@ -206,7 +206,7 @@ router.post('/daily/submit', protect, async (req, res) => {
     streak: after.streak,
     bestStreak: after.bestStreak,
     streakFreezers: after.streakFreezers,
-    gain: await xpGain(userId, xp + after.rewards.reduce((sum, r) => sum + r.xp, 0)),
+    gain: await xpGain(userId, 'aptitude', xp + after.rewards.reduce((sum, r) => sum + r.xp, 0)),
     badges: await newBadgesFor(userId),
   });
 });

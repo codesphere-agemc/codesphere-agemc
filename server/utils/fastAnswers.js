@@ -1,6 +1,7 @@
 // Right answers that came in faster than anyone could read the question, grouped by
 // member and day for an admin to look at (/admin/fast-answers). A flag is a reason to
-// look, not proof: nothing is blocked, no XP changes and the member isn't told.
+// look, not proof: nothing is blocked. If the admin marks the day as suspicious, the
+// flagged section's XP from that day stops counting (utils/periodXp.js) until it's undone.
 //
 // Only the server's own times are used. The seconds a browser sends can be made up, but
 // nobody can have spent longer on a question than the time since their previous answer.
@@ -14,6 +15,7 @@ const { AptitudeQuestion, AptitudeAttempt, AptitudeTest, AptitudeTestAttempt, Ap
 const { ReverseAttempt, ReverseChallenge } = require('../models/Reverse');
 const { dateInIndia, shiftDate, midnight } = require('./progress');
 const { adminIds } = require('./accounts');
+const { recountBirthday } = require('./birthday');
 const { notify } = require('./notify');
 const { teamMemberIds } = require('./teamMembers');
 
@@ -27,6 +29,10 @@ const RULES = {
   code: { share: 0.1, answers: 3 }, // 3 Reverse Coding puzzles, each in 10% of it
 };
 const SAMPLES = 8;
+
+// The leaderboard section each kind of flag belongs to.
+const SECTION = { quick: 'aptitude', pace: 'aptitude', test: 'aptitude', daily: 'aptitude', code: 'reverse' };
+const sectionsOf = (flags) => [...new Set(flags.map((f) => SECTION[f.kind]))];
 
 const sum = (list, value) => list.reduce((total, x) => total + value(x), 0);
 const mostlyRight = (list) => list.length > 0 && list.filter((x) => x.correct).length / list.length >= RULES.right;
@@ -182,15 +188,18 @@ async function findFlags(sinceDay, untilDay, userId = null) {
 
 const flagged = (flags) => sum(flags, (f) => f.answers);
 
-/** The admin list, newest first: { items, waiting }. The CodeSphere team isn't ranked, so it's left out. */
+/**
+ * The admin list, newest first: { items, waiting }. The CodeSphere team isn't ranked, so it's left out.
+ * Suspicious days are always listed, however old, because their XP can still be given back.
+ */
 async function fastAnswers({ days = 30, today = dateInIndia() } = {}) {
   const since = shiftDate(today, 1 - days);
   const [found, team] = await Promise.all([findFlags(since, today), teamMemberIds()]);
   const rows = found.filter((r) => !team.has(r.user));
-  const [users, reviews] = await Promise.all([
-    User.find({ _id: { $in: rows.map((r) => r.user) }, role: 'user' }).select('name username profileImage yearOfStudy').lean(),
-    AnswerReview.find({ day: { $gte: since, $lte: today }, user: { $in: rows.map((r) => r.user) } }).lean(),
-  ]);
+  const reviews = await AnswerReview.find({ $or: [{ outcome: 'suspicious' }, { day: { $gte: since, $lte: today }, user: { $in: rows.map((r) => r.user) } }] }).lean();
+  const listed = new Set(rows.map((r) => `${r.user} ${r.day}`));
+  reviews.forEach((r) => { if (r.outcome === 'suspicious' && !listed.has(`${r.user} ${r.day}`)) rows.push({ user: String(r.user), day: r.day, flags: r.flags }); });
+  const users = await User.find({ _id: { $in: rows.map((r) => r.user) }, role: 'user' }).select('name username profileImage yearOfStudy').lean();
   const userById = new Map(users.map((u) => [String(u._id), u]));
   const reviewOf = new Map(reviews.map((r) => [`${r.user} ${r.day}`, r]));
   const items = rows.filter((r) => userById.has(r.user)).map(({ user, day, flags }) => {
@@ -201,8 +210,9 @@ async function fastAnswers({ days = 30, today = dateInIndia() } = {}) {
       user: { id: user, name: u.name, username: u.username || '', profileImage: u.profileImage?.url || '', year: u.yearOfStudy || '' },
       day,
       flags,
+      sections: sectionsOf(flags), // whose XP would be removed
       status: current ? review.outcome : 'waiting',
-      review: review ? { outcome: review.outcome, note: review.note, by: review.byName, at: review.updatedAt } : null,
+      review: review ? { outcome: review.outcome, removed: review.removed || [], note: review.note, by: review.byName, at: review.updatedAt } : null,
     };
   }).sort((a, b) => b.day.localeCompare(a.day) || flagged(b.flags) - flagged(a.flags) || a.user.name.localeCompare(b.user.name));
   return { items, waiting: items.filter((x) => x.status === 'waiting').length };
@@ -214,15 +224,17 @@ async function review({ userId, day, outcome, note = '', admin }) {
   if (String(userId) === String(admin._id)) return { status: 403, message: 'Another admin has to check your own answers.' };
   if (!outcome) {
     await AnswerReview.deleteOne({ user: userId, day });
+    await recountBirthday(userId, midnight(day));
     return {};
   }
   const [found] = await findFlags(day, day, userId);
   if (!found) return { status: 404, message: 'Nothing is flagged for this member on that day.' };
   await AnswerReview.updateOne(
     { user: userId, day },
-    { $set: { outcome, note: String(note).trim().slice(0, 300), seen: flagged(found.flags), by: admin._id, byName: admin.name || '' } },
+    { $set: { outcome, removed: outcome === 'suspicious' ? sectionsOf(found.flags) : [], flags: found.flags, note: String(note).trim().slice(0, 300), seen: flagged(found.flags), by: admin._id, byName: admin.name || '' } },
     { upsert: true },
   );
+  await recountBirthday(userId, midnight(day)); // a birthday's triple XP follows the day's XP
   return {};
 }
 

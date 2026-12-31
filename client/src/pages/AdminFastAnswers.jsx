@@ -6,6 +6,8 @@ import { formatDay } from '../lib/recruitments';
 import '../css/Recruitments.css';
 
 const TABS = [['waiting', 'Waiting'], ['suspicious', 'Suspicious'], ['fine', 'Fine']];
+const SECTIONS = { aptitude: 'Aptitude', reverse: 'Reverse Coding' };
+const names = (sections) => sections.map((key) => SECTIONS[key]).join(' and ');
 const EMPTY = { waiting: 'Nothing is waiting', suspicious: 'No suspicious days', fine: 'Nothing here yet' };
 
 const time = (seconds) => {
@@ -60,6 +62,7 @@ function Item({ x, onDecide }) {
         {x.review && (
           <p className="rec-muted m-0">
             {x.review.by || 'An admin'} marked this day as {x.review.outcome} on {formatDay(x.review.at)}.
+            {x.review.removed.length > 0 && ` Their ${names(x.review.removed)} XP from this day doesn’t count.`}
             {waiting && ' More fast answers came in after that.'}
             {x.review.note && ` Note: ${x.review.note}`}
           </p>
@@ -69,9 +72,9 @@ function Item({ x, onDecide }) {
             <label htmlFor={noteId} className="rec-label">Note for other admins (optional)</label>
             <textarea id={noteId} rows={2} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
             <button type="button" className="rec-btn" disabled={busy} onClick={() => decide('fine')}>Looks fine</button>
-            <button type="button" className="rec-btn danger" disabled={busy} onClick={() => decide('suspicious')}>Mark as suspicious</button>
+            <button type="button" className="rec-btn danger" disabled={busy} onClick={() => decide('suspicious')}>Suspicious, remove the day’s {names(x.sections)} XP</button>
           </>
-        ) : <button type="button" className="rec-btn" disabled={busy} onClick={() => decide('')}>Undo, check it again</button>}
+        ) : <button type="button" className="rec-btn" disabled={busy} onClick={() => decide('')}>{x.review?.removed.length ? 'Undo and give the XP back' : 'Undo, check it again'}</button>}
       </div>
     </article>
   );
@@ -93,7 +96,7 @@ export default function AdminFastAnswers() {
   const decide = async (x, outcome, note) => {
     try {
       await apiRequest(`/fast-answers/${x.user.id}/${x.day}`, { method: 'PUT', body: JSON.stringify({ outcome, note }) });
-      setMsg({ text: outcome ? `${x.user.name}, ${formatDay(x.day)}: marked as ${outcome}.` : `${x.user.name}, ${formatDay(x.day)}: waiting again.`, error: false });
+      setMsg({ text: outcome ? `${x.user.name}, ${formatDay(x.day)}: marked as ${outcome}.${outcome === 'suspicious' ? ` The day’s ${names(x.sections)} XP no longer counts. The weekly board and the race can take 2 minutes to change.` : ''}` : `${x.user.name}, ${formatDay(x.day)}: undone.${x.review?.removed.length ? ' The XP counts again.' : ''}`, error: false });
     } catch (e) {
       setMsg({ text: e.message, error: true });
     }
@@ -111,7 +114,7 @@ export default function AdminFastAnswers() {
           <header className="rec-admin-head">
             <div>
               <h1>Fast answers</h1>
-              <p className="rec-muted">Members whose right answers came in much faster than expected. This is a reason to look, not proof: someone who solves a few questions first and submits them together can show up here too. Your decision doesn’t change their XP, and they aren’t told.</p>
+              <p className="rec-muted">Members whose right answers came in much faster than expected. This is a reason to look, not proof: someone who solves a few questions first and submits them together can show up here too. Marking a day as suspicious removes that day’s XP in the flagged section only, and undo gives it back. No message is sent to the member.</p>
             </div>
             <label className="rec-label">Show{' '}
               <select className="form-select" value={days} onChange={(e) => setDays(Number(e.target.value))}>
@@ -127,6 +130,7 @@ export default function AdminFastAnswers() {
             ))}
           </div>
           {msg.text && <p className={msg.error ? 'rec-error' : 'rec-ok'} role={msg.error ? 'alert' : 'status'}>{msg.text}</p>}
+          {tab === 'suspicious' && shown?.length > 0 && <p className="rec-muted mt-3 mb-0">Every suspicious day is listed, however old.</p>}
           {!shown && !msg.error && <p className="rec-muted mt-3">Loading…</p>}
           {shown?.length === 0 && <div className="rec-empty mt-3"><h2>{EMPTY[tab]}</h2></div>}
           {shown?.map((x) => <Item key={`${x.user.id}-${x.day}`} x={x} onDecide={decide} />)}

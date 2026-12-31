@@ -185,7 +185,7 @@ run(async () => {
   console.error = () => {};
   AptitudeAttempt.aggregate = () => Promise.reject(new Error('database is away'));
   check('a total is never shown short', await memberXp().then(() => false, () => true));
-  check('an answer still goes through', await xpGain(ids.now, 10) === null);
+  check('an answer still goes through', await xpGain(ids.now, 'debug', 10) === null);
   AptitudeAttempt.aggregate = real;
   console.error = log;
   await finish();

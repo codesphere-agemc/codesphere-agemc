@@ -141,7 +141,7 @@ router.post('/admin/submissions/:id/review', protect, reviewerOnly, async (req, 
   const earnedAt = done.submittedAt || done.reviewedAt;
   if (done.xp) await recountBirthday(sub.user, earnedAt).catch((error) => console.error('Birthday recount error:', error.message));
   if (decision === 'pass') await syncBadges(sub.user).catch(() => {});
-  const xp = decision === 'pass' ? (await xpGain(sub.user, done.xp, dateInIndia(earnedAt)))?.xp ?? done.xp : 0; // after the daily limit
+  const xp = decision === 'pass' ? (await xpGain(sub.user, 'project', done.xp, dateInIndia(earnedAt)))?.xp ?? done.xp : 0; // after the daily limit
   await notify(sub.user, {
     type: 'project',
     title: decision === 'pass'

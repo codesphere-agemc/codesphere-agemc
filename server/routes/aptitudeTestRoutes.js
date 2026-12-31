@@ -7,7 +7,7 @@ const mongoose = require('mongoose');
 const { topicIndex } = require('../data/aptitudeTopics');
 const { AptitudeQuestion, AptitudeTest, AptitudeTestAttempt, AptitudeProgress } = require('../models/Aptitude');
 const { addMistakes } = require('../utils/revision');
-const { dayXp } = require('../utils/periodXp');
+const { dayXp, isRemoved } = require('../utils/periodXp');
 const { dateInIndia } = require('../utils/progress');
 const { protect, optionalAuth } = require('../middleware/authMiddleware');
 const { newBadgesFor } = require('./aptitudeRoutes');
@@ -245,6 +245,7 @@ async function resultView(attempt) {
     xp: attempt.xp,
     // That day passed the daily XP limit, so not all of it counted.
     limited: attempt.xp > 0 && await overLimitOn(attempt.user, attempt.submittedAt),
+    removed: attempt.xp > 0 && await isRemoved(attempt.user, 'aptitude', dateInIndia(attempt.submittedAt)), // an admin removed that day's XP
     topics: [...topics.values()],
     items,
   };

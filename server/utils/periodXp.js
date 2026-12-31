@@ -4,7 +4,12 @@
 // XP is added up per day (midnight to midnight, India time) across every section,
 // and each day goes through the daily limit (utils/xpLimit.js). GitHub XP is
 // kept apart: it isn't limited and doesn't use up the limit.
+//
+// When an admin marks a day of too fast answers as suspicious (utils/fastAnswers.js),
+// that section's XP from that day is left out before the limit, so the member's other
+// sections then count as if it had never been earned.
 const mongoose = require('mongoose');
+const AnswerReview = require('../models/AnswerReview');
 const DebugProgress = require('../models/DebugProgress');
 const ChallengeProgress = require('../models/ChallengeProgress');
 const { GUIDED_XP, HUNT_XP } = require('./activity');
@@ -62,7 +67,7 @@ async function memberXp({ since = null, until = null, userIds = null, strict = f
     { $group: { _id: { user: '$user', day: dayField(field) }, xp: { $sum: '$xp' } } },
   ]).catch(none);
 
-  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, aptitude, builds, guided, hunts, github] = await Promise.all([
+  const [debugDocs, challengeDocs, reverse, practice, tests, dailies, aptitude, builds, guided, hunts, reviews, github] = await Promise.all([
     DebugProgress.find({ ...mine, ...when('completed.completedAt') }).select('user completed').lean().catch(none),
     ChallengeProgress.find({ ...mine, ...when('solved.solvedAt') }).select('user solved').lean().catch(none),
     // The best score of each day. Days before the period are needed too, to know
@@ -92,13 +97,16 @@ async function memberXp({ since = null, until = null, userIds = null, strict = f
       { $unwind: '$g' },
     ]).catch(none),
     HuntProgress.find({ ...mine, finishedAt: allTime ? { $ne: null } : window }).select('user finishedAt').lean().catch(none),
+    AnswerReview.find({ ...mine, 'removed.0': { $exists: true } }).select('user day removed').lean().catch(none),
     openSourceXp({ since: since && midnight(sinceDay), until: until && midnight(untilDay), userIds }).catch((error) => { if (strict) throw error; return new Map(); }),
   ]);
 
+  const removed = new Set(reviews.flatMap((r) => r.removed.map((section) => `${r.user} ${r.day} ${section}`)));
   const days = new Map(); // user -> day -> section -> XP
   const add = (userId, section, day, xp) => {
     if (!xp || !inPeriod(day)) return;
     const id = String(userId);
+    if (removed.has(`${id} ${day} ${section}`)) return;
     if (!days.has(id)) days.set(id, new Map());
     const mineByDay = days.get(id);
     if (!mineByDay.has(day)) mineByDay.set(day, {});
@@ -181,15 +189,20 @@ async function dayXp(userId, day = dateInIndia()) {
   return { earned, counted: countedXp(earned), limit: DAILY_LIMIT };
 }
 
+/** Whether an admin removed a section's XP for a day. */
+const isRemoved = async (userId, section, day) => Boolean(await AnswerReview.exists({ user: userId, day, removed: section }));
+
 /**
- * What XP just earned today really added: { earned, xp, day }. Call it once the XP
+ * What XP just earned today in a section really added: { earned, xp, day }, with
+ * removed: true if an admin removed that section's XP for the day. Call it once the XP
  * is saved. For XP that counts on an earlier day, pass that day. null if it can't be worked out, or for nothing earned; it never throws,
  * so it can't break the answer it's sent with.
  */
-async function xpGain(userId, earned, onDay) {
+async function xpGain(userId, section, earned, onDay = dateInIndia()) {
   if (!earned) return null;
   try {
-    const day = await dayXp(userId, onDay);
+    const [day, removed] = await Promise.all([dayXp(userId, onDay), isRemoved(userId, section, onDay)]);
+    if (removed) return { earned, xp: 0, removed, day };
     return { earned, xp: day.counted - countedXp(Math.max(0, day.earned - earned)), day };
   } catch (error) {
     console.error('XP gain error:', error.message);
@@ -197,4 +210,4 @@ async function xpGain(userId, earned, onDay) {
   }
 }
 
-module.exports = { NO_XP, memberXp, xpOf, periodScores, dayXp, xpGain };
+module.exports = { NO_XP, memberXp, xpOf, periodScores, dayXp, isRemoved, xpGain };

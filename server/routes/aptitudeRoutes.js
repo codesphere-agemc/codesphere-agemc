@@ -427,7 +427,7 @@ async function recordAnswer(userId, q, selected, time) {
     xp,
     rewards: after.rewards,
     streak: after.streak,
-    gain: await xpGain(userId, xp + after.rewards.reduce((sum, r) => sum + r.xp, 0)),
+    gain: await xpGain(userId, 'aptitude', xp + after.rewards.reduce((sum, r) => sum + r.xp, 0)),
     answeredToday: after.answeredToday,
     goals: DAILY_GOALS.map((g) => ({ ...g, done: after.answeredToday >= g.count })),
     badges: correct ? await newBadgesFor(userId) : [],

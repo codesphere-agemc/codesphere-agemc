@@ -255,7 +255,7 @@ router.post('/:slug/submit', protect, limitSubmits, async (req, res) => {
       score,
       bestScore: Math.max(score, previous.bestScore || 0),
       xpGained,
-      gain: await xpGain(req.user._id, xpGained),
+      gain: await xpGain(req.user._id, 'reverse', xpGained),
       firstSolve,
       editorial: result.verdict === 'accepted' ? challenge.editorial : null,
       newBadges,

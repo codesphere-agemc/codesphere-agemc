@@ -242,7 +242,7 @@ router.post('/submit', protect, async (req, res) => {
       nextUnlockAt: nextUnlockAt(today),
       result: revealedBug(bug, entry),
       stats: await stats(updated, today),
-      gain: await xpGain(req.user._id, entry.xp),
+      gain: await xpGain(req.user._id, 'debug', entry.xp),
       history: history(updated),
       newBadges,
     });

@@ -1,11 +1,11 @@
 // Answers that came in too fast, for admins to check: what is flagged, what isn't,
-// the admin's decision and the morning message.
+// the admin's decision, the XP it removes and the morning message.
 // Usage (from server/): npm run test:leaderboard
 process.env.OPEN_SOURCE_OFFLINE = '1';
 const { run, start } = require('../events/helpers');
 
 run(async () => {
-  const { add, call, check, finish, ids, load } = await start([['/api/fast-answers', 'routes/fastAnswerRoutes']]);
+  const { add, call, check, finish, ids, load } = await start([['/api/fast-answers', 'routes/fastAnswerRoutes'], ['/api/leaderboard', 'routes/leaderboardRoutes'], ['/api/aptitude/tests', 'routes/aptitudeTestRoutes']]);
   const mongoose = require('mongoose');
   const O = (id) => new mongoose.Types.ObjectId(id);
   const { fastAnswers, tellAdmins, forget } = load('utils/fastAnswers');
@@ -23,7 +23,7 @@ run(async () => {
   const person = (key, extra) => add('User', key, { name: `${key} Sen`, username: key, email: `${key}@x.test`, role: 'user', yearOfStudy: '2nd Year', ...extra });
   await add('Admin', 'boss', { name: 'Boss', email: 'boss@x.test', role: 'admin' });
 
-  const questions = Array.from({ length: 60 }, (_, i) => ({ _id: O(), code: `QA-${i}`, estimatedSeconds: 60 }));
+  const questions = Array.from({ length: 60 }, (_, i) => ({ _id: O(), code: `QA-${i}`, options: ['a', 'b'], answer: 0, estimatedSeconds: 60 }));
   await insert(AptitudeQuestion, questions);
   // count answers, `every` seconds apart. Any field can be a function of the position.
   const practice = async (key, count, every, extra = {}, day = yesterday) => insert(AptitudeAttempt, Array.from({ length: count }, (_, i) => {
@@ -63,7 +63,7 @@ run(async () => {
   // ---------- tests, the daily challenge and Reverse Coding ----------
   const test = O();
   await insert(AptitudeTest, [{ _id: test, slug: 't', title: 'Percentages' }]);
-  const sat = (key, seconds, extra, right = 10) => insert(AptitudeTestAttempt, [{ user: O(ids[key]), test, number: 1, status: 'submitted', xp: 80, startedAt: at(0), submittedAt: at(seconds), items: questions.slice(0, 12).map((q, i) => ({ question: q._id, selected: i < 10 ? 1 : null, correct: i < right })), ...extra }]);
+  const sat = (key, seconds, extra, right = 10) => insert(AptitudeTestAttempt, [{ user: O(ids[key]), test, number: 1, status: 'submitted', xp: 80, startedAt: at(0), submittedAt: at(seconds), items: questions.slice(0, 12).map((q, i) => ({ question: q._id, selected: i < 10 ? 1 : null, correct: i < right, order: [0, 1] })), ...extra }]);
   await person('tester'); await sat('tester', 60);
   const tested = await of('tester');
   check('a mock test done in a tenth of the time: flagged by name, unanswered questions left out', tested?.flags[0].kind === 'test' && tested.flags[0].title === 'Percentages' && tested.flags[0].answers === 10 && tested.flags[0].took === 60 && tested.flags[0].expected === 600, tested);
@@ -102,7 +102,75 @@ run(async () => {
   check('undo puts it back in the list', (await decide('bot', { outcome: '' })).status === 200 && (await of('bot')).status === 'waiting' && !(await of('bot')).review);
   check('bad requests are refused', (await decide('bot', { outcome: 'ban' })).status === 400 && (await decide('bot', {})).status === 400 && (await decide('bot', { outcome: 'fine' }, 'boss', 'someday')).status === 400 && (await decide('honest', { outcome: 'fine' })).status === 404);
   check('nobody checks their own answers', (await decide('helper', { outcome: 'fine' }, 'helper')).status === 403);
-  check('XP is left alone', (await AptitudeAttempt.find({ user: ids.bot }).lean()).every((a) => a.xp === 10));
+
+  // ---------- the XP it removes ----------
+  const { xpOf, xpGain, periodScores } = load('utils/periodXp');
+  const { birthdayXp } = load('utils/birthday');
+  const { AptitudeProgress } = load('models/Aptitude');
+  const DebugProgress = load('models/DebugProgress');
+  const Birthday = load('models/Birthday');
+  const { midnight } = load('utils/progress');
+  const xp = (key, options) => xpOf(ids[key], options);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // Yesterday: 60 debug XP, and 12 fast answers worth 40 each plus a 10 XP goal. Before that, 20 honest XP.
+  const before = shiftDate(yesterday, -1);
+  await person('cheat'); await practice('cheat', 12, 4, { xp: 40 });
+  await insert(AptitudeAttempt, [{ user: O(ids.cheat), question: questions[40]._id, mode: 'practice', correct: true, xp: 20, createdAt: at(0, before) }]);
+  await insert(AptitudeProgress, [{ user: O(ids.cheat), bonusXp: 17, goalsClaimed: [`${yesterday}:answered5`] }]); // 7 of it has no date
+  await insert(DebugProgress, [{ user: O(ids.cheat), completed: [{ bugId: 'x', correct: true, xp: 60, date: yesterday, completedAt: at(0) }] }]);
+  await insert(Birthday, [{ user: O(ids.cheat), day: yesterday, year: 2026, bonusXp: null, limited: false, wishes: [], gift: { xp: 0 } }]);
+  const full = await xp('cheat');
+  const birthday = async () => (await birthdayXp({ userIds: [O(ids.cheat)] })).get(ids.cheat) || 0;
+  const fullBirthday = await birthday();
+  check('while it waits, everything still counts', full.earned === 60 + 490 + 27 && full.sections.debug < 60 && fullBirthday > 500, [full, fullBirthday]);
+  check('the page says which section would lose its XP', same((await of('cheat')).sections, ['aptitude']) && same((await of('coder')).sections, ['reverse']));
+  await decide('cheat', { outcome: 'fine' });
+  check('fine removes nothing', same(await xp('cheat'), full));
+  await decide('cheat', { outcome: 'suspicious' });
+  const cut = await xp('cheat');
+  check('suspicious removes that day’s aptitude XP, goals included, and no other day’s', cut.sections.aptitude === 27, cut);
+  check('the other sections of the day then count in full', cut.sections.debug === 60 && cut.xp === 87, cut);
+  check('a period agrees', (await periodScores(midnight(yesterday), midnight(today))).scores.get(ids.cheat) === 60);
+  check('so does the birthday’s triple XP', await birthday() === 120);
+  const board = (await call('GET', '/leaderboard', null, 'boss')).data.rows.find((r) => r.username === 'cheat');
+  check('and the leaderboard', board?.xp === 87 + 120 && board.aptitudeXp === 27, board);
+  check('the answers keep their own XP', (await AptitudeAttempt.find({ user: ids.cheat, createdAt: { $gte: midnight(yesterday) } }).lean()).every((a) => a.xp === 40));
+  const more = await xpGain(ids.cheat, 'aptitude', 10, yesterday);
+  const other = await xpGain(ids.cheat, 'debug', 60, yesterday);
+  check('another answer that day adds nothing and says so; other sections still add', more.xp === 0 && more.removed === true && other.xp === 60 && !other.removed, [more, other]);
+  const cutCard = await of('cheat');
+  check('the page shows what was removed', cutCard.status === 'suspicious' && same(cutCard.review.removed, ['aptitude']));
+  await insert(AptitudeAttempt, [{ user: O(ids.cheat), question: questions[30]._id, mode: 'practice', correct: true, xp: 40, createdAt: at(48) }]);
+  check('waiting again after more fast answers: the XP stays removed until someone decides', (await of('cheat')).status === 'waiting' && (await xp('cheat')).xp === 87);
+  await AptitudeAttempt.deleteOne({ user: ids.cheat, question: questions[30]._id });
+  await Birthday.updateOne({ user: ids.cheat }, { $set: { bonusXp: 120, limited: true } }); // counted for good meanwhile
+  await decide('cheat', { outcome: '' });
+  check('undo gives back exactly what was there, the birthday too', same(await xp('cheat'), full) && await birthday() === fullBirthday, await birthday());
+
+  await insert(AptitudeAttempt, [{ user: O(ids.coder), question: questions[0]._id, mode: 'practice', correct: true, xp: 10, createdAt: at(0) }]);
+  await decide('coder', { outcome: 'suspicious' });
+  const coder = await xp('coder');
+  check('Reverse Coding only loses Reverse Coding XP', coder.sections.reverse === 0 && coder.sections.aptitude === 10, coder);
+  await insert(ReverseAttempt, [{ user: O(ids.coder), challenge: puzzles[0]._id, kind: 'submit', verdict: 'accepted', score: 50, createdAt: at(0, today) }]);
+  check('and solving the same puzzle again doesn’t bring it back', (await xp('coder')).sections.reverse === 0);
+  await ReverseAttempt.deleteOne({ user: ids.coder, createdAt: at(0, today) });
+
+  await decide('tester', { outcome: 'suspicious' });
+  const attempt = await AptitudeTestAttempt.findOne({ user: ids.tester }).lean();
+  const testPage = await call('GET', `/aptitude/tests/attempts/${attempt._id}`, null, 'tester');
+  check('the test result says its XP doesn’t count', JSON.stringify(testPage.data).includes('"removed":true'), testPage);
+  await decide('tester', { outcome: '' });
+
+  // A suspicious day can always be undone, even when it's old or no longer flagged.
+  const old = shiftDate(today, -200);
+  await person('oldie'); await practice('oldie', 12, 4, {}, old);
+  await decide('oldie', { outcome: 'suspicious' }, 'boss', old);
+  check('an old suspicious day stays in the list, with what was flagged', (await of('oldie', { days: 7 }))?.flags[0]?.kind === 'quick' && (await xp('oldie')).xp === 0);
+  await AptitudeAttempt.updateMany({ user: ids.oldie }, { $set: { correct: false } });
+  check('so does one that would no longer be flagged', (await of('oldie'))?.status === 'suspicious');
+  await decide('oldie', { outcome: '' }, 'boss', old);
+  check('and both can be undone', (await xp('oldie')).xp === 120 && !(await of('oldie')));
+  await decide('cheat', { outcome: 'fine' });
 
   // ---------- the morning message ----------
   await person('older'); await practice('older', 12, 3, {}, shiftDate(today, -5));
