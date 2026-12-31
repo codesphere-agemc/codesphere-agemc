@@ -1,0 +1,158 @@
+/* "How your score is calculated" on the leaderboard (components/XpGuide.jsx).
+   One colour means "counts" in every graph; XP that doesn't count is grey stripes. */
+.xg {
+  --xg-lost: repeating-linear-gradient(135deg, #c3ced9 0 3px, #eef2f6 3px 7px);
+  --xg-range: color-mix(in srgb, var(--gold) 35%, #fff);
+  max-width: 860px;
+  margin: 56px auto 0;
+}
+
+.xg > h2 { margin-bottom: 12px; font-size: clamp(1.4rem, 3.5vw, 1.9rem); font-weight: 800; }
+.xg > h2 i { color: var(--gold); }
+.xg p, .xg li { color: #34465a; }
+.xg-short { font-size: 1.05rem; }
+
+.xg-steps { margin: 20px 0 0; padding: 0; list-style: none; }
+.xg-step {
+  margin-bottom: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.xg-step > h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 1.15rem; font-weight: 800; }
+.xg-step > h3 > span {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: .9rem;
+}
+.xg-step > :last-child { margin-bottom: 0; }
+
+.xg-figure { margin: 16px 0; }
+.xg-figure figcaption { color: var(--navy); font-weight: 700; }
+
+/* Colour keys */
+.xg-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 12px; font-size: .85rem; }
+.xg-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.xg-key i { width: 14px; height: 10px; border-radius: 3px; }
+.xg .is-counted { background: var(--gold); }
+.xg .is-range { background: var(--xg-range); }
+.xg .is-lost { background: var(--xg-lost); }
+.xg-key .is-dashed { width: 18px; height: 0; border-top: 2px dashed #536579; border-radius: 0; }
+
+/* Step 1: points for one solve */
+.xg-points { margin: 0; padding: 0; list-style: none; }
+.xg-points li { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 0 14px; padding: 7px 0; }
+.xg-points-name { color: var(--navy); font-size: .92rem; font-weight: 600; }
+.xg-points-name i { color: #536579; }
+.xg-points-bar { display: flex; align-items: center; gap: 2px; }
+.xg-points-bar > span { height: 14px; }
+.xg-points-bar > span:nth-last-child(2) { border-radius: 0 4px 4px 0; }
+.xg-points-bar b { margin-left: 6px; color: var(--navy); font-size: .85rem; white-space: nowrap; }
+.xg-points small { grid-column: 2; color: #536579; }
+
+/* Step 2: one day added up */
+.xg-sum { width: 100%; margin-bottom: 14px; color: #34465a; font-size: .95rem; }
+.xg-sum th, .xg-sum td { padding: 9px 8px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.xg-sum td { text-align: right; white-space: nowrap; }
+.xg-sum td:last-child { color: var(--navy); font-weight: 700; }
+.xg-sum tfoot th, .xg-sum tfoot td { border: 0; color: var(--navy); font-weight: 800; }
+
+/* Step 3: the limit */
+.xg-curve { overflow: hidden; }
+.xg-curve svg { display: block; cursor: crosshair; touch-action: pan-y; }
+.xg-curve text { fill: #536579; font-size: 12px; }
+.xg-curve .xg-value { fill: var(--navy); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.xg-grid { stroke: #e3eaf2; }
+.xg-lost { fill: #e9eef3; }
+.xg-all { stroke: #536579; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.xg-line { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.xg-cursor { stroke: #8a9bac; }
+.xg-dot { fill: var(--gold); stroke: #fff; stroke-width: 2; }
+.xg-curve-key .is-lost { background: #dbe3ea; }
+.xg-slider { display: block; margin-top: 10px; color: var(--navy); }
+.xg-slider input { display: block; width: 100%; height: 32px; accent-color: var(--gold); cursor: pointer; }
+
+.xg-equation { margin: 16px 0; padding: 16px; border-radius: 12px; background: var(--bg-soft); }
+.xg-equation h4 { font-size: 1rem; font-weight: 800; }
+.xg-formula {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--navy);
+  font-weight: 700;
+  text-align: center;
+}
+.xg p.xg-formula { color: #fff; }
+.xg-formula span { white-space: nowrap; }
+.xg-work { margin: 0; }
+ol.xg-work { padding-left: 20px; }
+.xg-work li { padding: 4px 0; }
+.xg-work li > span { display: block; font-size: .85rem; }
+.xg-work strong { color: var(--navy); }
+
+/* Step 4 */
+.xg-split { margin-bottom: 16px; }
+.xg-split p { margin: 0 0 6px; }
+.xg-split-bar { display: flex; gap: 2px; height: 22px; }
+.xg-split-bar span { flex-basis: 0; }
+.xg-split-bar span:last-child { border-radius: 0 4px 4px 0; }
+.xg p.xg-split-value { margin: 4px 0 0; font-size: .9rem; }
+
+/* Step 5 */
+.xg-total { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 26px 0 0; list-style: none; }
+.xg-total li { font-size: .82rem; text-align: center; }
+.xg-total li > div { position: relative; height: 180px; margin-bottom: 6px; border-bottom: 1px solid #b9c6d2; }
+.xg-total li > div > span { position: absolute; left: 50%; width: min(48px, 70%); border-radius: 4px 4px 0 0; background: var(--gold); transform: translateX(-50%); }
+.xg-total li > div > .is-total { background: var(--navy); }
+.xg-total b { position: absolute; bottom: 100%; left: 50%; padding-bottom: 2px; color: var(--navy); font-size: .9rem; transform: translateX(-50%); }
+
+/* Step 6 */
+.xg-try { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+.xg-try ul { margin: 0; padding: 0; list-style: none; }
+.xg-try li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.xg-try label { color: var(--navy); font-size: .92rem; font-weight: 600; }
+.xg-try label small { display: block; color: #536579; font-weight: 400; }
+.xg-stepper { display: flex; flex-shrink: 0; gap: 4px; }
+.xg-stepper button, .xg-stepper input { height: 40px; border: 1px solid #b9c6d2; border-radius: 8px; background: #fff; color: var(--navy); font-weight: 700; text-align: center; }
+.xg-stepper button { width: 40px; font-size: 1.1rem; }
+.xg-stepper button:disabled { opacity: .4; }
+.xg-stepper input { width: 52px; appearance: textfield; }
+.xg-stepper input::-webkit-inner-spin-button { appearance: none; }
+.xg-try dl { align-self: start; margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--bg-soft); }
+.xg-try dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.xg-try dt { color: #34465a; font-weight: 400; }
+.xg-try dd { margin: 0; color: var(--navy); font-weight: 700; text-align: right; }
+.xg-try .is-total { margin-top: 6px; padding-top: 12px; border-top: 1px solid #b9c6d2; }
+.xg-try .is-total dt { color: var(--navy); font-weight: 800; }
+.xg-try .is-total dd { font-size: 1.25rem; }
+
+.xg details summary { padding: 8px 0; color: var(--navy); font-weight: 700; cursor: pointer; }
+.xg details a { color: var(--gold); font-weight: 700; }
+.xg-note { font-size: .92rem; }
+
+/* The link under the page title */
+.lb-score-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--gold-deep);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .xg-step { padding: 16px 14px; }
+  .xg-points li { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .xg-points small { grid-column: 1; }
+  .xg-try { grid-template-columns: minmax(0, 1fr); }
+  .xg-sum td:nth-child(2) { white-space: normal; }
+}

@@ -5,6 +5,14 @@
 
 export const DAILY_LIMIT = 250;
 export const DAILY_MOST = 283; // the most one day can count for
+export const SLOWDOWN = 0.03;
+
+/** How much of a day's XP counts. Keep in sync with countedXp in server/utils/xpLimit.js. */
+export function countedXp(earned) {
+  if (!(earned > DAILY_LIMIT)) return Math.max(0, earned || 0);
+  const extra = earned - DAILY_LIMIT;
+  return Math.round(DAILY_LIMIT + extra / (1 + SLOWDOWN * extra));
+}
 
 export const REMOVED_NOTE = 'An admin removed this section’s XP for this day because answers came in too fast. If that’s a mistake, contact the CodeSphere team.';
 
