@@ -166,9 +166,10 @@ run(async () => {
   const dayNow = async () => (await call('GET', '/leaderboard/today', null, 'now')).data;
   check('it starts at nothing', JSON.stringify(await dayNow()) === JSON.stringify({ earned: 0, counted: 0, limit: DAILY_LIMIT }), await dayNow());
   const question = async (code) => { const _id = O(); await insert(AptitudeQuestion, { _id, code, statement: 's', options: ['a', 'b'], answer: 0, difficulty: 'hard', category: 'c', topic: 't', status: 'published', explanation: 'e' }); return _id; };
-  const [q1, q2] = [await question('A-1'), await question('A-2')];
+  const [q0, q1, q2] = [await question('A-0'), await question('A-1'), await question('A-2')];
   const answer = async (q, selected = 0) => (await call('POST', `/aptitude/questions/${q}/answer`, { selected, seconds: 5 }, 'now')).data;
-  check('a wrong answer adds nothing', (await answer(q1, 1)).gain === null);
+  check('a wrong answer adds nothing', (await answer(q0, 1)).gain === null);
+  check('neither does a retry, once the solution was shown', (await answer(q0)).gain === null);
   const first = await answer(q1);
   check('under the limit, all of it', first.xp === 10 && first.gain.xp === 10 && first.gain.day.earned === 10, first.gain);
   await aptitude('now', 290, new Date());

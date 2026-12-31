@@ -52,9 +52,18 @@ const jwt = req('jsonwebtoken');
   const prog = await AptitudeProgress.findOne({ user: u.insertedId }).lean();
   check('wrong answer added to mistake notebook', prog.mistakes.some((m) => String(m.question) === String(pct1._id)));
   r = await call('POST', `/questions/${pct1._id}/answer`, { selected: pct1.answer, seconds: 20 });
-  check('retry correct → XP awarded (easy = 4)', r.data.correct && r.data.xp === 4, `xp ${r.data.xp}`);
-  r = await call('POST', `/questions/${pct1._id}/answer`, { selected: pct1.answer, seconds: 10 });
-  check('answering again earns no more XP', r.data.correct && r.data.xp === 0);
+  check('retry after the solution was shown → no XP, but it counts for the daily goals', r.data.correct && r.data.xp === 0 && r.data.seen === true && r.data.answeredToday === 2, `xp ${r.data.xp}`);
+  r = await call('POST', `/questions/${pct1._id}/reveal`);
+  check('opening the solution after answering gives up nothing', r.data.xpForfeited === false);
+
+  // A retry that earned XP before this rule keeps it.
+  const kept = await byCode('QA-PCT-002');
+  const earlier = { user: u.insertedId, question: kept._id, category: kept.category, topic: kept.topic, difficulty: kept.difficulty, mode: 'practice', day: '2026-06-01' };
+  await AptitudeAttempt.insertMany([{ ...earlier, correct: false, xp: 0 }, { ...earlier, correct: true, xp: 4 }]);
+  r = await call('POST', `/questions/${kept._id}/answer`, { selected: kept.answer, seconds: 20 });
+  const keptXp = (await AptitudeAttempt.find({ question: kept._id }).lean()).reduce((sum, a) => sum + a.xp, 0);
+  check('XP from an earlier retry is kept, and isn’t paid again', r.data.xp === 0 && keptXp === 4, `${keptXp}`);
+  await AptitudeAttempt.deleteMany({ question: kept._id });
 
   const hard = await byCode('QA-NUM-003');
   const [a1, a2] = await Promise.all([

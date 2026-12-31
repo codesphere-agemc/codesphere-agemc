@@ -115,7 +115,7 @@ Pages are in `client/src/pages/Aptitude*.jsx` and `AdminAptitude.jsx`. Shared bi
 
 | Source | XP |
 |---|---|
-| Practice, first correct answer | very easy 2, easy 4, medium 6, hard 10 (none if the solution was revealed first) |
+| Practice, right on the first try | very easy 2, easy 4, medium 6, hard 10 (none on a retry or if the solution was opened first, because the solution has been shown; retries still count toward the daily goals and the streak) |
 | Daily goals | +10 for 5 answers, +20 for 10 answers (once a day each) |
 | Streak | +25 every 7 days in a row |
 | Mock test | +2 per correct answer, first attempt of each test only |

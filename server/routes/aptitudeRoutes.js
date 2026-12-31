@@ -298,15 +298,15 @@ router.get('/questions/:id/hint', protect, async (req, res) => {
 });
 
 // POST /api/aptitude/questions/:id/reveal: show the solution without answering.
-// Revealing before a correct answer means that question earns no XP later.
+// Revealing before the first answer means that question earns no XP later.
 router.post('/questions/:id/reveal', protect, async (req, res) => {
   const q = await findPublished(req.params.id);
   if (!q) return res.status(404).json({ message: 'Question not found.' });
-  const solved = await AptitudeAttempt.exists({ user: req.user._id, question: q._id, correct: true });
-  if (!solved) {
+  const answered = await AptitudeAttempt.exists({ user: req.user._id, question: q._id });
+  if (!answered) {
     await AptitudeProgress.updateOne({ user: req.user._id }, { $addToSet: { revealed: q._id } }, { upsert: true });
   }
-  res.json({ ...solutionOf(q), xpForfeited: !solved });
+  res.json({ ...solutionOf(q), xpForfeited: !answered });
 });
 
 // POST /api/aptitude/questions/:id/bookmark: toggle.
@@ -397,15 +397,14 @@ async function recordAnswer(userId, q, selected, time) {
   const correct = selected === q.answer;
   const today = dateInIndia();
 
-  // XP only for the first correct answer, and not after peeking at the solution.
-  let xp = 0;
-  if (correct) {
-    const [alreadySolved, progress] = await Promise.all([
-      AptitudeAttempt.exists({ user: userId, question: q._id, correct: true }),
-      AptitudeProgress.findOne({ user: userId, revealed: q._id }).select('_id').lean(),
-    ]);
-    if (!alreadySolved && !progress) xp = XP_BY_DIFFICULTY[q.difficulty] || 0;
-  }
+  // XP only for getting it right the first time: every answer, right or wrong, shows the
+  // solution, and so does "Show solution". XP already earned by a retry is kept.
+  const [answered, opened] = await Promise.all([
+    AptitudeAttempt.exists({ user: userId, question: q._id }),
+    AptitudeProgress.exists({ user: userId, revealed: q._id }),
+  ]);
+  const seen = Boolean(answered || opened);
+  let xp = correct && !seen ? XP_BY_DIFFICULTY[q.difficulty] || 0 : 0;
   const record = { user: userId, question: q._id, category: q.category, topic: q.topic, difficulty: q.difficulty, ...(selected === null ? {} : { selected }), correct, seconds, mode: 'practice', day: today };
   try {
     await AptitudeAttempt.create({ ...record, xp });
@@ -425,6 +424,7 @@ async function recordAnswer(userId, q, selected, time) {
     selected,
     seconds,
     xp,
+    seen, // the solution had been shown before, so no XP
     rewards: after.rewards,
     streak: after.streak,
     gain: await xpGain(userId, 'aptitude', xp + after.rewards.reduce((sum, r) => sum + r.xp, 0)),

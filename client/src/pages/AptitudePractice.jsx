@@ -142,7 +142,7 @@ export default function AptitudePractice() {
   };
 
   const reveal = async () => {
-    if (question.state !== 'correct' && !window.confirm('Show the solution? You won\'t earn XP for this question afterwards.')) return;
+    if (question.state === 'new' && !window.confirm('Show the solution? You won\'t earn XP for this question afterwards.')) return;
     try {
       const r = await apiRequest(`/aptitude/questions/${question.id}/reveal`, { method: 'POST' });
       patch(question.id, { result: { ...r, revealedOnly: true, correct: null, seconds: takeElapsed(), xp: 0 } });
@@ -310,6 +310,8 @@ export default function AptitudePractice() {
                       </span>
                     </div>
                     {limitNote(result.gain) && <p className="apt-muted small">{limitNote(result.gain)}</p>}
+                    {result.correct && result.seen && <p className="apt-muted small">You had already seen this solution, so no XP this time. It still counts toward your daily goals.</p>}
+                    {result.correct === false && !result.seen && <p className="apt-muted small">You can retry, but a question only earns XP when you get it right the first time.</p>}
                     <h3>Explanation</h3>
                     <p className="apt-explain">{result.explanation}</p>
                     {result.shortcut && (
