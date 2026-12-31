@@ -18,6 +18,10 @@
   pointer-events: none;
 }
 
+/* Bars at the bottom of the screen sit above the village, not behind it. */
+html body:has(.winter-snow-land) :is(.ln-invite, .hu-carry, .getapp-banner) { bottom: calc(74px + env(safe-area-inset-bottom)); }
+html body:has(.winter-snow-land):has(.getapp-banner) :is(.ln-invite, .hu-carry) { bottom: calc(150px + env(safe-area-inset-bottom)); }
+
 /* ---------- Sky glow, by time of day ---------- */
 .wsl-sky {
   position: absolute;

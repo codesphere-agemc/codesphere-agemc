@@ -49,8 +49,9 @@ canvas.snow-cap.is-button { height: 16px; }
   z-index: 900; /* under the navbar and pop-ups */
   top: 0;
   left: 0;
-  width: 0;
+  width: 100%;
   height: 0;
+  overflow-x: clip; /* a build near the right edge would make phones lay the whole page out wider */
 }
 
 .snow-ball {
