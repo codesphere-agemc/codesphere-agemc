@@ -26,6 +26,7 @@ const jwt = req('jsonwebtoken');
   const app = express();
   app.use(express.json());
   app.use('/api/aptitude/tests', require(path.join(SERVER, 'routes/aptitudeTestRoutes')));
+  app.use('/api/aptitude', require(path.join(SERVER, 'routes/aptitudeRoutes')));
   const server = app.listen(0);
   const base = `http://localhost:${server.address().port}/api/aptitude/tests`;
   const call = async (method, url, body, token = tokA) => {
@@ -77,13 +78,25 @@ const jwt = req('jsonwebtoken');
   const it = r.data.exam.items;
   check('autosave survives a refresh', it[0].selected === right(0) && it[3].review === true && it[4].selected === null && it[0].seconds === 30);
 
+  // Practice pays for a question until the test's result has shown its solution.
+  const practise = async (i, token = tokA) => (await call('POST', `/../questions/${att.items[i].question}/answer`, { selected: ans.get(String(att.items[i].question)), seconds: 30 }, token)).data;
+  const during = await practise(10);
+  check('practice still pays while the test is running', during.correct && during.xp > 0 && during.seen === false, during.xp);
+  const goalXp = (await M.AptitudeProgress.findOne({ user: att.user }).lean())?.bonusXp || 0;
+
   const [a, b] = await Promise.all([call('POST', `/attempts/${id}/submit`), call('POST', `/attempts/${id}/submit`)]);
   const res = a.data.result;
   check('score with negative marking', res.score === 2.75 && res.correctCount === 3 && res.wrongCount === 1 && res.skippedCount === 16, `${res.score} ${res.correctCount}/${res.wrongCount}/${res.skippedCount}`);
   check('double submit scores once', b.data.result.score === 2.75);
   check('xp 2 per correct on first attempt', res.xp === 6);
   const prog = await M.AptitudeProgress.findOne({ user: att.user }).lean();
-  check('xp added once', prog.bonusXp === 6, prog?.bonusXp);
+  check('xp added once', prog.bonusXp === goalXp + 6, prog?.bonusXp);
+  const [wasRight, wasWrong, wasSkipped, other] = [await practise(0), await practise(3), await practise(11), await practise(11, tokB)];
+  check('after the result, its questions pay nothing in practice: right, wrong or skipped', [wasRight, wasWrong, wasSkipped].every((x) => x.correct && x.xp === 0 && x.seen === true), [wasRight.xp, wasWrong.xp, wasSkipped.xp]);
+  check('someone who didn’t take the test still earns it', other.correct && other.xp > 0 && other.seen === false, other.xp);
+  check('XP earned before the result is kept', (await M.AptitudeAttempt.findOne({ user: att.user, question: att.items[10].question }).lean()).xp === during.xp);
+  const opened = await call('POST', `/../questions/${att.items[12].question}/reveal`);
+  check('opening a solution the test already showed gives up nothing', opened.data.xpForfeited === false);
   check('result has solutions and topic breakdown', res.items[0].answer === right(0) && res.items[0].explanation && res.topics.length > 0);
   r = await call('PATCH', `/attempts/${id}/items/6`, { selected: 0 });
   check('no saving after submit', r.status === 409);

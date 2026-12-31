@@ -296,4 +296,4 @@ async function forget(userId) {
   await TeammatePost.updateMany({ 'requests.user': userId }, { $pull: { requests: { user: userId } } });
 }
 
-module.exports = { answer, ask, forget, list, post, remove, takeBack };
+module.exports = { answer, ask, forget, hasContact, list, NO_CONTACT, post, remove, takeBack };

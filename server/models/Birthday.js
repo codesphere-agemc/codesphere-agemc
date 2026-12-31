@@ -9,6 +9,9 @@ const birthdaySchema = new mongoose.Schema(
     // The extra XP for that day. null until the day is over and counted for good;
     // before that it's worked out each time.
     bonusXp: { type: Number, default: null },
+    // bonusXp is up to date: worked out with the daily XP limit (utils/xpLimit.js), and
+    // no project from that day was approved since. false has it worked out again.
+    limited: { type: Boolean, default: false },
     notifiedAt: { type: Date, default: null },
     emailedAt: { type: Date, default: null },
     emailTries: { type: Number, default: 0 },

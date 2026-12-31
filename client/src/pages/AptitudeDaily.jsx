@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { DIFFICULTY, formatDuration } from '../lib/aptitude';
+import { isLimited, limitNote } from '../lib/xp';
 import '../css/Aptitude.css';
 import { useSeo } from '../lib/seo';
 
@@ -230,13 +231,14 @@ export default function AptitudeDaily() {
                 <div>
                   <b>{outcome.result.correctCount === outcome.result.total ? 'Perfect day!' : outcome.result.late ? 'Time ran out' : 'Challenge done'}</b>
                   <span>
-                    {outcome.result.xp ? `+${outcome.result.xp} XP` : 'No XP this time'}
+                    {isLimited(outcome.gain) ? `+${outcome.gain.xp} XP` : outcome.result.xp ? `+${outcome.result.xp} XP` : 'No XP this time'}
                     {outcome.result.seconds ? ` · ${formatDuration(outcome.result.seconds)}` : ''}
                     {' · '}Come back tomorrow for a new set.
                   </span>
+                  {limitNote(outcome.gain) && <span>{limitNote(outcome.gain)}</span>}
                   {(outcome.rewards?.length > 0 || outcome.badges?.length > 0) && (
                     <span className="apt-daily-rewards">
-                      {outcome.rewards?.map((w) => <em key={w.label}>🎉 {w.label} +{w.xp} XP</em>)}
+                      {outcome.rewards?.map((w) => <em key={w.label}>🎉 {w.label}{!isLimited(outcome.gain) && ` +${w.xp} XP`}</em>)}
                       {outcome.badges?.map((b) => <em key={b.id}>{b.emoji} New badge: {b.name}</em>)}
                     </span>
                   )}

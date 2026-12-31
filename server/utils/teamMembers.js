@@ -1,5 +1,5 @@
-// Who runs CodeSphere, so they are left out of the rankings (leaderboards and
-// the half-year race are for students). A member is on the team if they are on
+// Who is left out of the rankings (leaderboards and the half-year race are for
+// students): confirmed alumni (utils/alumni.js) and the people who run CodeSphere. A member is on the team if they are on
 // the Team page, or have the Admin staff role. The Team page isn't linked to
 // accounts, so people are matched by full name, GitHub or LinkedIn. Their XP,
 // badges and profile are not affected. RANKED_ANYWAY lists the exceptions.
@@ -33,13 +33,13 @@ function accountMatcher(team) {
 async function teamMemberIds() {
   const [team, users] = await Promise.all([
     CoreMember.find().select('name githubLink linkedinLink').lean(),
-    User.find().select('name github linkedin githubConnection.login staffRoles').lean(),
+    User.find().select('name github linkedin githubConnection.login staffRoles yearOfStudy').lean(),
   ]);
   const isRanked = (m) => RANKED_ANYWAY.has(nameKey(m.name));
   const onTeam = accountMatcher(team.filter((m) => !isRanked(m)));
   const rankedAnyway = accountMatcher(team.filter(isRanked));
   return new Set(users
-    .filter((u) => !rankedAnyway(u) && ((u.staffRoles || []).includes('admin') || onTeam(u)))
+    .filter((u) => u.yearOfStudy === 'Alumni' || (!rankedAnyway(u) && ((u.staffRoles || []).includes('admin') || onTeam(u))))
     .map((u) => String(u._id)));
 }
 

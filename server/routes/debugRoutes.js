@@ -11,14 +11,13 @@ const {
   hasUncreditedRecentFreeze,
   recordFrozenDay,
   liveStreak,
-  debugXpTotal,
 } = require('../utils/progress');
 const { syncBadgesQuietly } = require('../utils/badges');
+const { xpOf, xpGain } = require('../utils/periodXp');
 
 const router = express.Router();
 
 const bugsById = new Map(BUGS.map((bug) => [bug.id, bug]));
-const levelOf = (bugId) => bugsById.get(bugId)?.level;
 
 function categoryLabel(id) {
   return BUG_CATEGORIES.find((c) => c.id === id)?.label || id;
@@ -50,7 +49,7 @@ function revealedBug(bug, entry) {
   };
 }
 
-function stats(progress, today) {
+async function stats(progress, today) {
   const completed = progress.completed.filter((entry) => bugsById.has(entry.bugId));
   const activeDates = [...new Set(completed.map((e) => e.date))];
   const activeSet = new Set(activeDates);
@@ -68,7 +67,7 @@ function stats(progress, today) {
     completedCount: completed.length,
     correctCount: completed.filter((entry) => entry.correct).length,
     totalBugs: BUGS.length,
-    xp: debugXpTotal(progress, levelOf),
+    xp: (await xpOf(progress.user)).sections.debug, // after the daily limit, as on the leaderboard
     // Days a bug was attempted (these build the streak).
     activeDates,
     // Days preserved by a streak freezer.
@@ -137,7 +136,7 @@ router.get('/today', protect, async (req, res) => {
     const base = {
       today,
       nextUnlockAt: nextUnlockAt(today),
-      stats: stats(progress, today),
+      stats: await stats(progress, today),
       history: history(progress),
     };
 
@@ -242,7 +241,8 @@ router.post('/submit', protect, async (req, res) => {
       today,
       nextUnlockAt: nextUnlockAt(today),
       result: revealedBug(bug, entry),
-      stats: stats(updated, today),
+      stats: await stats(updated, today),
+      gain: await xpGain(req.user._id, 'debug', entry.xp),
       history: history(updated),
       newBadges,
     });

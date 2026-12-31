@@ -201,6 +201,7 @@ cp client/.env.example client/.env
 | `GITHUB_TOKEN` | Optional server-side token for a higher GitHub API rate limit |
 | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` | Optional GitHub OAuth app credentials |
 | `PROJECT_SYNC` | Set to `off` to disable daily Project Hub GitHub refresh |
+| `FAST_ANSWERS` | Set to `off` to stop the morning notification about answers that came in too fast |
 | `DAILY_NEWS` | Set to `off` to disable daily tech-news ingestion |
 | `DAILY_NEWS_SYNC_HOURS` | Daily-news refresh interval in hours |
 | `DAILY_BRIEF_HOUR` | Hour (IST) for the daily tech briefing |
@@ -484,12 +485,14 @@ CodeSphere/
 | **Discussion Forum** (`/forum`) | Ask, share and discuss in 8 categories; replies, reactions, accepted answers, follow, save, report | `/admin/forum`: report queue, hide/remove/lock/pin/move, pause posting, audit trail |
 | **Reverse Coding** (`/reverse-coding`) | Read a program's behaviour, write code that reproduces it, Run on samples, Submit against hidden tests | `/admin/reverse-coding`: author challenges, validate the reference solution, publish or schedule |
 | **Weekly Tech News** (`/news`) | A curated weekly digest with original summaries and links to sources; search, archive, save | `/admin/news`: sources, review queue, approve stories, build and publish digests |
+| **Alumni** (`/alumni`) | See where past members work now, read their advice and shared answers, and ask up to 3 questions a week each to those who are open to them | `/admin/alumni`: confirm or decline each request, take someone off the page |
 
-All three use your normal CodeSphere account, send in-app notifications (bell icon; students can mute types) and feed XP and badges.
+All of them use your normal CodeSphere account, and send in-app notifications (bell icon). The first three also feed XP and badges, and students can mute their notifications.
 
 **Good to know**
 - **Reverse Coding needs Judge0.** Student code only ever runs in the Judge0 sandbox, never on the web server. Until `JUDGE0_API_KEY` (or a self-hosted `JUDGE0_URL`) is set, students can read challenges and draft code, but Run, Submit and Validate are disabled.
 - **Tech News is human-reviewed.** Feeds only create candidates; a story is published only after an editor writes a summary and approves it inside a digest. Test each suggested source and check the publisher's terms before enabling it.
+- **Alumni are confirmed by an admin.** Past members choose "I've graduated" when they sign up, and current members ask on the alumni page. Once confirmed, they're labelled Alumni and leave the student leaderboards, but keep their points and badges. Members whose graduation year has passed get one message asking if they've graduated (from 1 July for that year's batch); set `GRADUATION_CHECK=off` on the server to stop it.
 - **Forum content is plain text.** Posts are stored as text and shown with a small safe formatting set (code blocks, inline code, bold, links), so user content can never inject HTML.
 - **Staff roles:** for now, admins act as moderators, news editors and challenge editors.
 
@@ -498,6 +501,10 @@ All three use your normal CodeSphere account, send in-app notifications (bell ic
 ## XP, Badges & Levels
 
 Students earn **XP** from the daily Debugging Arena bug, the coding challenges and Reverse Coding, which decides their **level** (🥚 Newbie to 👑 CodeSphere Legend) and their place on the Leaderboard.
+
+The first 250 XP of each day (India time, all sections together) count in full. After that extra XP counts for less, so a day never counts for more than 283 XP. XP from merged GitHub pull requests isn't limited. The formula is in `server/utils/xpLimit.js`; totals are worked out from the records each time, so changing it changes past days too.
+
+Right answers that come in much faster than expected are listed at `/admin/fast-answers` for an admin to check, and admins get a notification at 9 AM IST if there were any the day before. It covers aptitude practice, mock tests, the daily challenge and Reverse Coding. A flag is a reason to look, not proof, so nothing happens until an admin decides. Marking a day as suspicious removes that day's XP in the flagged section (Aptitude or Reverse Coding) from every total; undo gives it back. The member is notified both times. Results of a finished half-year race and badges already earned stay as they are. The limits are `RULES` in `server/utils/fastAnswers.js`.
 
 **Badges** (46 in 10 groups) reward progress. They are saved the moment they're earned and are never taken away, so missing a day never costs a student anything.
 

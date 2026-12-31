@@ -11,6 +11,7 @@ import { apiRequest } from '../lib/api';
 import { celebrateBadges } from '../lib/badges';
 import { LANGUAGES, STARTERS } from '../data/playground';
 import { timeAgo } from '../lib/time';
+import { addedXp, limitNote } from '../lib/xp';
 import '../css/Reverse.css';
 
 const LANG_LABEL = Object.fromEntries(LANGUAGES.map((l) => [l.id, l.label]));
@@ -60,7 +61,8 @@ function Block({ label, value }) {
         {kind === 'submit' && result.verdict !== 'accepted' && result.score > 0 && (
           <p className="rc-muted">Partial credit: {result.score} points for the tests you passed. Your best score counts.</p>
         )}
-        {kind === 'submit' && result.xpGained > 0 && <p className="rc-xp">+{result.xpGained} XP {result.firstSolve ? '· first solve! 🎉' : ''}</p>}
+        {kind === 'submit' && result.xpGained > 0 && <p className="rc-xp">+{addedXp(result.xpGained, result.gain)} XP {result.firstSolve ? '· first solve! 🎉' : ''}</p>}
+        {limitNote(result.gain) && <p className="rc-muted">{limitNote(result.gain)}</p>}
         {firstError && <pre className="rc-error-output">{firstError}</pre>}
 
         <ol className="rc-tests">

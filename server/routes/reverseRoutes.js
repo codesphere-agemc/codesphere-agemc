@@ -9,6 +9,7 @@ const { createLimiter } = require('../utils/rateLimit');
 const { isConfigured, activeRunner, SUPPORTED_LANGUAGES } = require('../config/codeRunner');
 const { evaluate } = require('../utils/reverseJudge');
 const { syncBadgesQuietly } = require('../utils/badges');
+const { xpGain } = require('../utils/periodXp');
 const { getBroadcastOptions } = require('../utils/broadcast');
 const { notifyLiveChallenges } = require('../utils/reverseNotifications');
 const StudyGuide = require('../models/StudyGuide');
@@ -245,6 +246,7 @@ router.post('/:slug/submit', protect, limitSubmits, async (req, res) => {
       runtimeMs: result.runtimeMs,
     });
 
+    const xpGained = Math.max(0, score - (previous.bestScore || 0));
     const firstSolve = result.verdict === 'accepted' && !previous.solved;
     const newBadges = result.verdict === 'accepted' ? await syncBadgesQuietly(req.user._id) : [];
 
@@ -252,7 +254,8 @@ router.post('/:slug/submit', protect, limitSubmits, async (req, res) => {
       ...result,
       score,
       bestScore: Math.max(score, previous.bestScore || 0),
-      xpGained: Math.max(0, score - (previous.bestScore || 0)),
+      xpGained,
+      gain: await xpGain(req.user._id, 'reverse', xpGained),
       firstSolve,
       editorial: result.verdict === 'accepted' ? challenge.editorial : null,
       newBadges,

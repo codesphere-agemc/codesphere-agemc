@@ -4,11 +4,11 @@ const DebugProgress = require('../models/DebugProgress');
 const ChallengeProgress = require('../models/ChallengeProgress');
 const UserBadge = require('../models/UserBadge');
 const { badgesById, levelFor } = require('../utils/badges');
-const { reverseSummary, forumSummary, aptitudeSummary, projectSummary, huntXp } = require('../utils/activity');
-const { openSourceXp, openSourceBoard, OS_REPO, XP_PER_MERGED_PR } = require('../utils/openSource');
+const { reverseSummary, forumSummary } = require('../utils/activity');
+const { openSourceBoard, OS_REPO, XP_PER_MERGED_PR } = require('../utils/openSource');
 const { REWARDS, currentSeason, seasonRange, finishedSeasonIds } = require('../utils/seasons');
 const { teamMemberIds } = require('../utils/teamMembers');
-const { periodScores } = require('../utils/periodXp');
+const { NO_XP, dayXp, memberXp, periodScores } = require('../utils/periodXp');
 const { birthdayXp } = require('../utils/birthday');
 const SeasonResult = require('../models/SeasonResult');
 const RaceAnnouncement = require('../models/RaceAnnouncement');
@@ -17,21 +17,12 @@ const {
   raceAudienceCount, draftAnnouncement, previewEmail, sendRaceAnnouncement, sendWinnersEmail,
 } = require('../utils/raceEmails');
 const { isEmailConfigured } = require('../utils/newsletter');
-const { BUGS } = require('../data/debugBugs');
-const {
-  dateInIndia,
-  liveStreak,
-  debugXpTotal,
-  challengeXpTotal,
-} = require('../utils/progress');
+const { dateInIndia, shiftDate, midnight, liveStreak } = require('../utils/progress');
 
 const router = express.Router();
 
 const MAX_ROWS = 100;
 const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year'];
-
-const bugLevels = new Map(BUGS.map((bug) => [bug.id, bug.level]));
-const levelOf = (bugId) => bugLevels.get(bugId);
 
 // Sort orders. The first value decides the rank; the rest break ties in
 // display order only.
@@ -88,11 +79,8 @@ router.get('/', optionalAuth, async (req, res) => {
       UserBadge.find().select('user badgeId').lean(),
     ]);
     const users = allUsers.filter((u) => !team.has(String(u._id)));
-    const [reverseByUser, forumByUser, aptitudeByUser, projectsByUser, githubByUser, huntByUser, birthdayByUser] = await Promise.all([
-      reverseSummary(), forumSummary(), aptitudeSummary(), projectSummary(),
-      openSourceXp().catch(() => new Map()),
-      huntXp(),
-      birthdayXp(),
+    const [reverseByUser, forumByUser, xpByUser, birthdayByUser] = await Promise.all([
+      reverseSummary(), forumSummary(), memberXp(), birthdayXp(),
     ]);
 
     // Earned badge ids per student (only badges that still exist).
@@ -111,8 +99,7 @@ router.get('/', optionalAuth, async (req, res) => {
         const id = String(user._id);
         const debug = debugByUser.get(id);
         const challenge = challengeByUser.get(id);
-        const debugXp = debugXpTotal(debug, levelOf);
-        const challengeXp = challengeXpTotal(challenge);
+        const earned = xpByUser.get(id) || NO_XP;
 
         const answered = debug ? debug.completed.length : 0;
         const fixed = debug ? debug.completed.filter((e) => e.correct).length : 0;
@@ -130,18 +117,18 @@ router.get('/', optionalAuth, async (req, res) => {
           year: user.yearOfStudy,
           college: user.collegeName,
           memberSince: user.createdAt,
-          xp: debugXp + challengeXp + (reverseByUser.get(id)?.xp || 0) + (aptitudeByUser.get(id)?.xp || 0) + (projectsByUser.get(id)?.xp || 0)
-            + (githubByUser.get(id)?.xp || 0) + (huntByUser.get(id) || 0) + (birthdayByUser.get(id) || 0),
+          xp: earned.xp + earned.github + (birthdayByUser.get(id) || 0),
           birthdayXp: user.birthdayHidden ? 0 : birthdayByUser.get(id) || 0,
-          githubXp: githubByUser.get(id)?.xp || 0,
-          mergedPRs: githubByUser.get(id)?.mergedPRs || 0,
-          projectXp: projectsByUser.get(id)?.xp || 0,
-          aptitudeXp: aptitudeByUser.get(id)?.xp || 0,
-          reverseXp: reverseByUser.get(id)?.xp || 0,
+          githubXp: earned.github,
+          mergedPRs: earned.mergedPRs,
+          projectXp: earned.sections.project,
+          aptitudeXp: earned.sections.aptitude,
+          reverseXp: earned.sections.reverse,
           reverseSolved: reverseByUser.get(id)?.solved || 0,
           acceptedAnswers: forumByUser.get(id)?.acceptedAnswers || 0,
-          debugXp,
-          challengeXp,
+          debugXp: earned.sections.debug,
+          challengeXp: earned.sections.challenge,
+          huntXp: earned.sections.hunt,
           streak: liveStreak(debug, today),
           bestStreak: debug?.bestStreak || 0,
           bugsFixed: fixed,
@@ -240,15 +227,25 @@ const publicRowFor = (req) => {
   return (r) => ({ ...r, id: undefined, name: displayName(r.name, isGuest), initials: initials(r.name), isMe: r.id === myId });
 };
 
-// GET /api/leaderboard/weekly: XP earned in the last 7 days. Cached for 2 minutes.
-const WEEK_MS = 7 * 86400000;
+// GET /api/leaderboard/today: how much XP I have earned today, and how much of it counts.
+router.get('/today', protect, async (req, res) => {
+  try {
+    return res.json(await dayXp(req.user._id));
+  } catch (error) {
+    console.error('Today\'s XP error:', error);
+    return res.status(500).json({ message: 'Could not load today\'s XP.' });
+  }
+});
+
+// GET /api/leaderboard/weekly: XP earned today and in the 6 days before (whole
+// days, because the daily limit is per day). Cached for 2 minutes.
 const WEEKLY_CACHE_MS = 2 * 60 * 1000;
 let weeklyCache = null;
 
 router.get('/weekly', optionalAuth, async (req, res) => {
   try {
     if (!weeklyCache || Date.now() - weeklyCache.at > WEEKLY_CACHE_MS) {
-      const since = new Date(Date.now() - WEEK_MS);
+      const since = midnight(shiftDate(dateInIndia(new Date(Date.now())), -6));
       weeklyCache = { at: Date.now(), since, rows: await rankedPeriod(since) };
     }
     const pub = publicRowFor(req);

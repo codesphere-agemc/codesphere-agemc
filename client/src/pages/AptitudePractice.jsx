@@ -5,6 +5,8 @@ import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { DIFFICULTY, formatDuration } from '../lib/aptitude';
+import TodayXp from '../components/TodayXp';
+import { addedXp, isLimited, limitNote } from '../lib/xp';
 import '../css/Aptitude.css';
 import { useSeo } from '../lib/seo';
 
@@ -46,6 +48,7 @@ export default function AptitudePractice() {
   const [states, setStates] = useState({}); // per question: { selected, result, hint, busy }
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
+  const [day, setDay] = useState(null); // today's XP, after the latest answer
 
   const category = params.get('category') || '';
   const topic = params.get('topic') || '';
@@ -118,8 +121,9 @@ export default function AptitudePractice() {
         body: JSON.stringify({ selected: st.selected, seconds: takeElapsed() }),
       });
       patch(question.id, { result: r, busy: false });
+      if (r.gain) setDay(r.gain.day);
       setList((l) => ({ ...l, questions: l.questions.map((x) => (x.id === question.id ? { ...x, state: r.correct || x.state === 'correct' ? 'correct' : 'wrong' } : x)) }));
-      const notes = [...(r.rewards || []).map((w) => `🎉 ${w.label}: +${w.xp} XP`), ...(r.badges || []).map((b) => `${b.emoji} New badge: ${b.name}`)];
+      const notes = [...(r.rewards || []).map((w) => (isLimited(r.gain) ? `🎉 ${w.label}` : `🎉 ${w.label}: +${w.xp} XP`)), ...(r.badges || []).map((b) => `${b.emoji} New badge: ${b.name}`)];
       if (notes.length) flash(notes.join('  ·  '));
     } catch (e) {
       patch(question.id, { busy: false });
@@ -138,7 +142,7 @@ export default function AptitudePractice() {
   };
 
   const reveal = async () => {
-    if (question.state !== 'correct' && !window.confirm('Show the solution? You won\'t earn XP for this question afterwards.')) return;
+    if (question.state === 'new' && !window.confirm('Show the solution? You won\'t earn XP for this question afterwards.')) return;
     try {
       const r = await apiRequest(`/aptitude/questions/${question.id}/reveal`, { method: 'POST' });
       patch(question.id, { result: { ...r, revealedOnly: true, correct: null, seconds: takeElapsed(), xp: 0 } });
@@ -229,6 +233,7 @@ export default function AptitudePractice() {
             {(category || topic || difficulty || status) && (
               <button type="button" className="apt-link" onClick={() => { setParams({}, { replace: true }); setIndex(0); setList(null); }}>Clear filters</button>
             )}
+            <TodayXp latest={day} />
           </aside>
 
           <section className="apt-qpanel" aria-live="polite">
@@ -301,9 +306,12 @@ export default function AptitudePractice() {
                       <span>
                         Answer: <b>{LETTERS[result.answer]}. {question.options[result.answer]}</b>
                         {' · '}Time {formatDuration(result.seconds)}
-                        {result.xp > 0 && <> · <b className="apt-xp">+{result.xp} XP</b></>}
+                        {result.xp > 0 && <> · <b className="apt-xp">+{isLimited(result.gain) ? addedXp(result.xp, result.gain) : result.xp} XP</b></>}
                       </span>
                     </div>
+                    {limitNote(result.gain) && <p className="apt-muted small">{limitNote(result.gain)}</p>}
+                    {result.correct && result.seen && <p className="apt-muted small">You had already seen this solution, here or in a test or challenge, so no XP this time. It still counts toward your daily goals.</p>}
+                    {result.correct === false && !result.seen && <p className="apt-muted small">You can retry, but a question only earns XP when you get it right the first time.</p>}
                     <h3>Explanation</h3>
                     <p className="apt-explain">{result.explanation}</p>
                     {result.shortcut && (

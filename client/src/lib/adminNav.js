@@ -18,9 +18,11 @@ export const TOOLS = [
   { to: '/admin/materials', icon: 'bi-journal-bookmark', label: 'Study Guide', hint: 'Write learning materials' },
   { to: '/admin/reverse-coding', icon: 'bi-arrow-repeat', label: 'Reverse Coding', hint: 'Author and publish challenges' },
   { to: '/admin/aptitude', icon: 'bi-calculator', label: 'Aptitude', hint: 'Questions, imports and mock tests' },
+  { to: '/admin/fast-answers', icon: 'bi-stopwatch', label: 'Fast answers', hint: 'Check answers that came in too fast' },
   { to: '/admin/results', icon: 'bi-clipboard-data', label: 'Results', hint: 'Publish scores with marking schemes' },
   { to: '/admin/recruitments', icon: 'bi-person-badge', label: 'Recruitment', hint: 'Approve and post recruitments & interviews' },
   { to: '/admin/interviews', icon: 'bi-chat-square-quote', label: 'Interview experiences', hint: 'Read and approve what members write' },
+  { to: '/admin/alumni', icon: 'bi-mortarboard', label: 'Alumni', hint: 'Confirm members who have graduated' },
   { to: '/admin/site-versions', icon: 'bi-palette2', label: 'Site versions', hint: 'Turn Default, Christmas and Winter on or off for members' },
   { to: '/admin/new-year', icon: 'bi-stars', label: 'New Year launch', hint: 'Countdown, midnight fireworks and rehearsal' },
 ];

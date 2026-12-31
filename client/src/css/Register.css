@@ -140,7 +140,8 @@
 ========================================= */
 
 .auth-card input,
-.auth-card select {
+.auth-card select,
+.auth-card textarea {
   box-sizing: border-box;
   width: 100%;
   min-height: 49px;
@@ -163,7 +164,8 @@
 }
 
 .auth-card input:focus,
-.auth-card select:focus {
+.auth-card select:focus,
+.auth-card textarea:focus {
   border-color: var(--gold);
   background: #FFFFFF;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 14%, transparent);

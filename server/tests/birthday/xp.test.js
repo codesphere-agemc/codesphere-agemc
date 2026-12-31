@@ -11,6 +11,7 @@ run(async () => {
   const { birthDaysOn, isBirthday, birthdayToday, birthdayXp, settle, midnight } = load('utils/birthday');
   const { periodScores } = load('utils/periodXp');
   const { syncBadges } = load('utils/badges');
+  const { countedXp } = load('utils/xpLimit');
   const { setGithubDataForTests } = load('utils/openSource');
   const Birthday = load('models/Birthday');
   const User = load('models/User');
@@ -54,7 +55,8 @@ run(async () => {
   }
   setGithubDataForTests({ pulls: ['bday', 'other'].map((login) => ({ merged_at: at.toISOString(), user: { login, type: 'User' } })), contributors: [] });
 
-  const normal = 10 + CHALLENGES[0].xp + 60 + 6 + 20 + 15 + DAILY_GOALS[0].xp + 80 + 50 + 50 + 60;
+  // Everything but GitHub goes through the daily limit.
+  const normal = countedXp(10 + CHALLENGES[0].xp + 60 + 6 + 20 + 15 + DAILY_GOALS[0].xp + 80 + 50 + 50) + 60;
   const day = [midnight(today), midnight(shiftDate(today, 1))];
   const plain = (await periodScores(...day)).scores;
   check('the same XP for both that day', plain.get(ids.bday) === normal && plain.get(ids.other) === normal, [normal, [...plain]]);

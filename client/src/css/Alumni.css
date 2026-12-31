@@ -1,0 +1,27 @@
+/* Alumni page (pages/Alumni.jsx). Most of the look comes from Recruitments.css. */
+.al-grid { align-items: start; }
+.al-card:hover { transform: none; box-shadow: none; }
+.al-card a, .al-person h2 a { color: #2875a8; font-weight: 700; }
+.al-person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.al-person > div { min-width: 0; overflow-wrap: anywhere; }
+.al-person h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+.al-person h2 a { color: inherit; text-decoration: none; }
+.al-person h2 a:hover { text-decoration: underline; }
+.al-card p, .al-card blockquote, .al-text, .al-answer { overflow-wrap: anywhere; }
+.rec-card-body .al-work { color: var(--rec-navy); font-weight: 700; }
+.al-card blockquote { margin: 0; padding-left: 12px; border-left: 3px solid var(--rec-orange); font-size: .92rem; line-height: 1.5; }
+.al-card details { font-size: .9rem; }
+.al-card summary { cursor: pointer; font-weight: 700; }
+.al-answer { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #f3f7fb; font-size: .9rem; }
+.al-answer p { margin: 0; white-space: pre-wrap; }
+.al-text { margin: 10px 0 0; white-space: pre-wrap; }
+.al-heading { margin: 22px 0 6px; font-size: 1.15rem; font-weight: 800; }
+.al-filters { margin-top: 18px; }
+.al-filter { max-width: 100%; padding: 9px 12px; border: 1px solid var(--rec-line); border-radius: 12px; background: #fff; color: var(--rec-navy); font: inherit; font-size: .88rem; font-weight: 700; }
+.al-mine { margin-top: 0; }
+.al-mine-text { flex: 1 1 320px; min-width: 0; }
+.al-mine-text h2 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 800; }
+.al-mine-text p { margin: 0; }
+.al-form { display: grid; flex: 1 1 100%; gap: 8px; min-width: 0; }
+.al-form :is(input:not([type='checkbox']), select, textarea) { width: 100%; padding: 9px 11px; border: 1px solid var(--rec-line); border-radius: 10px; background: #fff; color: var(--rec-navy); font: inherit; font-size: .92rem; }
+.rec-page :is(.al-form, .al-card, .al-filters) :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid #2875a8; outline-offset: 2px; }
