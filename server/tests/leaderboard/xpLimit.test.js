@@ -8,14 +8,14 @@ const { run, start } = require('../events/helpers');
 run(async () => {
   const { add, call, check, finish, ids, load } = await start([
     ['/api/leaderboard', 'routes/leaderboardRoutes'], ['/api/badges', 'routes/badgeRoutes'],
-    ['/api/aptitude', 'routes/aptitudeDailyRoutes'], ['/api/aptitude', 'routes/aptitudeRoutes'], ['/api/challenges', 'routes/challengeRoutes'],
+    ['/api/aptitude', 'routes/aptitudeDailyRoutes'], ['/api/aptitude', 'routes/aptitudeRoutes'], ['/api/challenges', 'routes/challengeRoutes'], ['/api/projects', 'routes/projectRoutes'],
   ]);
   const mongoose = require('mongoose');
   const O = (id) => new mongoose.Types.ObjectId(id);
   const { DAILY_LIMIT, countedXp, countedSections } = load('utils/xpLimit');
   const { memberXp, xpOf, periodScores, xpGain } = load('utils/periodXp');
   const { dateInIndia, shiftDate, midnight } = load('utils/progress');
-  const { birthdayXp, settle } = load('utils/birthday');
+  const { birthdayXp, settle, recountBirthday } = load('utils/birthday');
   const { setGithubDataForTests } = load('utils/openSource');
   const Birthday = load('models/Birthday');
   const DebugProgress = load('models/DebugProgress');
@@ -95,20 +95,56 @@ run(async () => {
   await insert(Project, { owner: O(ids.bare), guided, status: 'published', slug: 'b', title: 'b' });
   check('even without a date', (await of('bare')).xp === 150);
 
+  // ---------- projects count on the day they were submitted ----------
+  await person('proj');
+  const proj = O(ids.proj);
+  const reviewed = noon('2026-11-18');
+  for (const d of ['2026-11-05', '2026-11-06']) await insert(BuildSubmission, { user: proj, challenge: O(), status: 'passed', xp: 200, submittedAt: noon(d), reviewedAt: reviewed });
+  await insert(Project, { owner: proj, guided, status: 'published', submittedAt: noon('2026-11-07'), publishedAt: reviewed, slug: 'p', title: 'p' });
+  const projOn = async (d) => (await of('proj', { since: midnight(d), until: midnight(shiftDate(d, 1)) })).xp;
+  check('three approved on one day keep their own days', (await of('proj')).xp === 550 && (await Promise.all(['2026-11-05', '2026-11-06', '2026-11-07', '2026-11-18'].map(projOn))).join() === '200,200,150,0', await of('proj'));
+  await insert(BuildSubmission, { user: proj, challenge: O(), status: 'submitted', xp: 0, submittedAt: noon('2026-11-05') });
+  check('one still in review counts for nothing', await projOn('2026-11-05') === 200);
+  // Through the real pages: submitted on the 8th, approved on the 18th, then edited and approved again.
+  await person('rev2', { staffRoles: ['project-reviewer'] });
+  await insert(GuidedProject, { _id: O(), level: 'Beginner', slug: 'g2', title: 'g2' });
+  const g2 = (await GuidedProject.findOne({ slug: 'g2' }).lean())._id;
+  await insert(Project, { owner: proj, guided: g2, sourceType: 'guided', status: 'pending_review', submittedAt: noon('2026-11-08'), slug: 'p2', title: 'p2', summary: 's', techStack: [], tags: [], members: [], tasks: [] });
+  const p2 = async () => Project.findOne({ slug: 'p2' }).lean();
+  const id = (await p2())._id;
+  const approve = () => call('POST', `/projects/admin/${id}/review`, { decision: 'approve' }, 'rev2');
+  check('no XP before it’s approved', await projOn('2026-11-08') === 0);
+  const approved = await approve();
+  check('approved: XP on the day it was submitted', approved.status === 200 && await projOn('2026-11-08') === 50, [approved, await p2()]);
+  const edit = await call('PUT', `/projects/${id}`, { title: 'p2 better', summary: 'A better summary' }, 'proj');
+  check('an edit sends it back to review with a new date', edit.status === 200 && (await p2()).status === 'pending_review' && (await p2()).submittedAt > noon('2026-11-08'), edit);
+  await approve();
+  check('and its XP stays on the first day', (await p2()).status === 'published' && await projOn('2026-11-08') === 50, await p2());
+  // One approved before XP dates were kept, edited now.
+  const old = (await Project.findOne({ slug: 'p' }).lean())._id;
+  await Project.updateOne({ _id: old }, { $set: { sourceType: 'guided' } });
+  await call('PUT', `/projects/${old}`, { title: 'p better', summary: 'A better summary' }, 'proj');
+  await call('POST', `/projects/admin/${old}/review`, { decision: 'approve' }, 'rev2');
+  check('the same for one approved before this', (await Project.findById(old).lean()).submittedAt > reviewed && await projOn('2026-11-07') === 150);
+
   // ---------- all time is the sum of its days ----------
   const total = await memberXp();
   const sum = new Map();
   for (let d = '2026-10-31'; d <= '2026-11-21'; d = shiftDate(d, 1)) {
     (await periodScores(midnight(d), midnight(shiftDate(d, 1)))).scores.forEach((xp, id) => sum.set(id, (sum.get(id) || 0) + xp));
   }
-  check('days add up to all time', ['all', 'night', 'grind', 'rev', 'twice'].every((k) => sum.get(ids[k]) === total.get(ids[k]).xp + total.get(ids[k]).github), [...sum]);
+  check('days add up to all time', ['all', 'night', 'grind', 'rev', 'twice', 'proj'].every((k) => sum.get(ids[k]) === total.get(ids[k]).xp + total.get(ids[k]).github), [...sum]);
   const race = (await periodScores(midnight('2026-10-31'), midnight('2026-11-22'))).scores;
-  check('and to the period they are in', ['all', 'night', 'grind', 'rev', 'twice'].every((k) => race.get(ids[k]) === sum.get(ids[k])));
+  check('and to the period they are in', ['all', 'night', 'grind', 'rev', 'twice', 'proj'].every((k) => race.get(ids[k]) === sum.get(ids[k])));
 
   // ---------- birthdays ----------
   await Birthday.collection.insertOne({ user: O(ids.grind), day, year: 2026, bonusXp: 10000, wishes: [] });
   check('a birthday triples what counts, even one saved before the limit', (await birthdayXp()).get(ids.grind) === 566);
   check('which is then saved again', await settle() === 1 && (await Birthday.findOne({ user: ids.grind }).lean()).bonusXp === 566 && await settle() === 0);
+
+  await Birthday.collection.insertOne({ user: O(ids.proj), day: '2026-11-07', year: 2026, bonusXp: 0, limited: true, wishes: [] });
+  await recountBirthday(ids.proj, noon('2026-11-07'));
+  check('a project approved after the birthday still triples', (await birthdayXp()).get(ids.proj) === 300 && await settle() === 1);
 
   // ---------- every board agrees ----------
   const today = dateInIndia();

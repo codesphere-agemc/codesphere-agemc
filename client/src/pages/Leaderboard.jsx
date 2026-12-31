@@ -415,7 +415,7 @@ function Rules({ catalog }) {
         <p>
           The first <strong>{DAILY_LIMIT} XP</strong> you earn each day count in full, from all sections together. After
           that, extra XP counts for less and less, so one day never counts for more than <strong>{DAILY_MOST} XP</strong>.
-          It starts again at midnight India time. This keeps the board fair: steady practice beats one huge day.
+          It starts again at midnight India time. Projects count on the day you submitted them, once they&apos;re approved. This keeps the board fair: steady practice beats one huge day.
         </p>
         <table className="lb-table">
           <thead>

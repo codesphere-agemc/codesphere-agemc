@@ -76,11 +76,18 @@ async function memberXp({ since = null, until = null, userIds = null, strict = f
     perDay(AptitudeTestAttempt, 'submittedAt'),
     perDay(AptitudeDailyAttempt, 'submittedAt'),
     AptitudeProgress.find({ ...mine, ...(allTime ? {} : { 'goalsClaimed.0': { $exists: true } }) }).select('user goalsClaimed bonusXp').lean().catch(none),
-    perDay(BuildSubmission, 'reviewedAt', { status: 'passed' }),
-    // Each guided project counts once, on the day it was first published.
+    // Projects count on the day they were submitted, however long the review takes.
+    BuildSubmission.aggregate([
+      { $match: { ...mine, status: 'passed', xp: { $gt: 0 } } },
+      { $project: { user: 1, xp: 1, at: { $ifNull: ['$submittedAt', '$reviewedAt'] } } },
+      { $match: when('at') },
+      { $group: { _id: { user: '$user', day: dayField('at') }, xp: { $sum: '$xp' } } },
+    ]).catch(none),
+    // Each guided project counts once, on its first such day. xpAt is that day, fixed
+    // at the first approval; projects approved before xpAt existed are worked out the same way.
     Project.aggregate([
       { $match: { ...(ids ? { owner: { $in: ids } } : {}), status: 'published', guided: { $ne: null } } },
-      { $group: { _id: { owner: '$owner', guided: '$guided' }, at: { $min: '$publishedAt' } } },
+      { $group: { _id: { owner: '$owner', guided: '$guided' }, at: { $min: { $ifNull: ['$xpAt', { $min: ['$submittedAt', '$publishedAt'] }] } } } },
       { $lookup: { from: 'guidedprojects', localField: '_id.guided', foreignField: '_id', as: 'g', pipeline: [{ $project: { level: 1 } }] } },
       { $unwind: '$g' },
     ]).catch(none),
@@ -176,13 +183,13 @@ async function dayXp(userId, day = dateInIndia()) {
 
 /**
  * What XP just earned today really added: { earned, xp, day }. Call it once the XP
- * is saved. null if it can't be worked out, or for nothing earned; it never throws,
+ * is saved. For XP that counts on an earlier day, pass that day. null if it can't be worked out, or for nothing earned; it never throws,
  * so it can't break the answer it's sent with.
  */
-async function xpGain(userId, earned) {
+async function xpGain(userId, earned, onDay) {
   if (!earned) return null;
   try {
-    const day = await dayXp(userId);
+    const day = await dayXp(userId, onDay);
     return { earned, xp: day.counted - countedXp(Math.max(0, day.earned - earned)), day };
   } catch (error) {
     console.error('XP gain error:', error.message);

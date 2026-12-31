@@ -107,9 +107,19 @@ const projectSchema = new Schema({
   featured: { type: Boolean, default: false, index: true },
   submittedAt: Date,
   publishedAt: Date,
+  xpAt: Date, // the day its XP counts on (see fixXpDate)
   lastSyncedAt: Date,
   views: { type: Number, default: 0 },
 }, { timestamps: true });
+
+// XP counts on the day the project was submitted, not the day it was reviewed. That
+// date is fixed at the first approval: submittedAt moves on every edit, and an edit
+// must not move XP to another day or race. Call it once publishedAt is set, and
+// before changing submittedAt.
+projectSchema.methods.fixXpDate = function fixXpDate() {
+  if (this.xpAt || !this.publishedAt) return;
+  this.xpAt = this.submittedAt && this.submittedAt < this.publishedAt ? this.submittedAt : this.publishedAt;
+};
 
 projectSchema.index({ githubNodeId: 1 }, { unique: true, partialFilterExpression: { githubNodeId: { $type: 'string' } } });
 projectSchema.index({ title: 'text', summary: 'text', techStack: 'text', tags: 'text' });

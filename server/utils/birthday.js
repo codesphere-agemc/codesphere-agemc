@@ -85,9 +85,12 @@ async function settle(today = todayInIndia()) {
   return rows.length;
 }
 
+/** A project approved late can add XP to a birthday already counted for good: have it counted again. */
+const recountBirthday = (userId, date) => Birthday.updateOne({ user: userId, day: dateInIndia(date) }, { $set: { limited: false } });
+
 const forget = (userId) => Promise.all([
   Birthday.deleteMany({ user: userId }),
   Birthday.updateMany({ 'wishes.from': userId }, { $pull: { wishes: { from: userId } } }),
 ]);
 
-module.exports = { EXTRA, todayInIndia, midnight, birthDaysOn, isBirthday, publicBirthday, birthdayToday, birthdayXp, birthdayCount, settle, forget };
+module.exports = { EXTRA, todayInIndia, midnight, birthDaysOn, isBirthday, publicBirthday, birthdayToday, birthdayXp, birthdayCount, settle, recountBirthday, forget };
