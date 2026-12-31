@@ -8,6 +8,7 @@ import OpenSourceContributors from '../components/OpenSourceContributors';
 import SeasonBoard, { SeasonBanner } from '../components/SeasonBoard';
 import ProfileAvatar from '../components/ProfileAvatar';
 import TodayXp from '../components/TodayXp';
+import XpGuide from '../components/XpGuide';
 import { DAILY_LIMIT, DAILY_MOST } from '../lib/xp';
 import '../css/MemberLink.css';
 import '../css/Leaderboard.css';
@@ -15,18 +16,6 @@ import '../css/Leaderboard.css';
 const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year'];
 const AVATAR_COLORS = ['#F05A36', '#2875A8', '#16A34A', '#7C3AED', '#D97706', '#0891B2', '#DB2777', '#4F46E5'];
 const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
-
-// Keep in sync with server/utils/progress.js.
-const BUG_XP = [
-  ['Beginner', 10],
-  ['Easy', 15],
-  ['Medium', 20],
-  ['Hard', 30],
-];
-const STREAK_BONUS_PER_DAY = 2;
-const STREAK_BONUS_CAP = 20;
-// From the formula in server/utils/xpLimit.js.
-const DAY_EXAMPLES = [[250, 250], [300, 270], [500, 279], [1000, 282], [5000, 283]];
 
 function avatarColor(text) {
   let hash = 0;
@@ -408,66 +397,10 @@ function Rules({ catalog }) {
       <details>
         <summary><span>2</span> How XP is calculated</summary>
         <p>
-          <strong>Total XP = Daily bug XP + Coding challenge XP + Reverse Coding points + Aptitude XP
-          + Project XP + Treasure hunt XP + GitHub XP</strong>
+          Every problem you solve earns XP. The first <strong>{DAILY_LIMIT} XP</strong> of a day count in full, and one day
+          never counts for more than <strong>{DAILY_MOST} XP</strong>. Your score is all your days added together, plus GitHub XP.
         </p>
-        <h4>Daily XP limit</h4>
-        <p>
-          The first <strong>{DAILY_LIMIT} XP</strong> you earn each day count in full, from all sections together. After
-          that, extra XP counts for less and less, so one day never counts for more than <strong>{DAILY_MOST} XP</strong>.
-          It starts again at midnight India time. Projects count on the day you submitted them, once they&apos;re approved. This keeps the board fair: steady practice beats one huge day.
-        </p>
-        <table className="lb-table">
-          <thead>
-            <tr><th>XP earned in a day</th><th>XP that counts</th></tr>
-          </thead>
-          <tbody>
-            {DAY_EXAMPLES.map(([earned, counts]) => (
-              <tr key={earned}><td>{earned.toLocaleString('en-IN')}</td><td>{counts}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <p>GitHub XP isn&apos;t limited and doesn&apos;t use up your {DAILY_LIMIT}.</p>
-        <h4>GitHub contributions (2× XP)</h4>
-        <p>
-          Every pull request merged into the <Link to="/leaderboard#open-source">CodeSphere repository</Link> earns
-          <strong> 60 XP</strong>, double the biggest reward for solving a problem (a Hard bug gives 30). Connect
-          GitHub or add your GitHub URL on your profile so your pull requests are linked to you.
-        </p>
-        <h4>Daily bug</h4>
-        <p>
-          A <strong>correct</strong> fix earns XP for the bug&apos;s difficulty <strong>plus a streak bonus</strong> of
-          +{STREAK_BONUS_PER_DAY} XP for each day of your streak (counting today), up to +{STREAK_BONUS_CAP} XP.
-          A wrong answer earns 0 XP.
-        </p>
-        <table className="lb-table">
-          <thead>
-            <tr><th>Difficulty</th><th>Base XP</th><th>Day 1 of streak</th><th>Day 10+ of streak</th></tr>
-          </thead>
-          <tbody>
-            {BUG_XP.map(([level, xp]) => (
-              <tr key={level}>
-                <td>{level}</td>
-                <td>{xp}</td>
-                <td>{xp + STREAK_BONUS_PER_DAY}</td>
-                <td>{xp + STREAK_BONUS_CAP}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="lb-example">
-          Example: on day 4 of your streak you fix a Medium bug → 20 + (4 × {STREAK_BONUS_PER_DAY}) = <strong>28 XP</strong>.
-        </p>
-        <h4>Reverse Coding</h4>
-        <p>
-          Solving a <Link to="/reverse-coding">Reverse Coding</Link> challenge earns its points (10–30). Passing only some
-          hidden tests earns up to half. Only your best score for each challenge counts, and hints never cost points.
-        </p>
-        <h4>Coding challenges</h4>
-        <p>
-          Each challenge gives its XP once: Beginner 10, Easy 20, Medium 30, Hard 50 (170 XP for all 8).
-          Solving the same challenge again doesn&apos;t add more.
-        </p>
+        <p><a href="#xp">See it step by step, with graphs and examples</a></p>
       </details>
 
       <details>
@@ -594,6 +527,12 @@ const Leaderboard = () => {
   }, [sort, year]);
 
   const loading = !data && !error;
+
+  // /leaderboard#xp opens at the score guide, once the rows above it have their height.
+  useEffect(() => {
+    if (!loading && window.location.hash === '#xp') document.getElementById('xp')?.scrollIntoView({ behavior: 'instant' });
+  }, [loading]);
+
   const rows = data?.rows || [];
   const podium = rows.filter((row) => row.rank <= 3).slice(0, 3);
   const rest = rows.slice(podium.length);
@@ -687,6 +626,12 @@ const Leaderboard = () => {
               </button>
             </div>
 
+            {board !== 'opensource' && (
+              <a href="#xp" className="lb-score-link">
+                <i className="bi bi-calculator" aria-hidden="true" /> How is my score calculated?
+              </a>
+            )}
+
             <SeasonBanner onOpenRace={board === 'race' ? null : () => switchBoard('race')} />
 
           </header>
@@ -700,6 +645,7 @@ const Leaderboard = () => {
             <>
               <SeasonBoard />
               {howToEarn}
+              <XpGuide />
             </>
           )}
 
@@ -809,6 +755,7 @@ const Leaderboard = () => {
                 </section>
               </div>
 
+              <XpGuide />
               <div id="rules">
                 <Rules catalog={catalog} />
               </div>
@@ -955,6 +902,7 @@ const Leaderboard = () => {
 
           {howToEarn}
 
+          <XpGuide />
           <div id="rules">
             <Rules catalog={catalog} />
           </div>
