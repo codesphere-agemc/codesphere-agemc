@@ -142,7 +142,7 @@ export default function SeasonBoard() {
         <div className="lb-empty">
           <div className="lb-empty-emoji" aria-hidden="true">🏁</div>
           <h2>The race opens on {formatDay(season.start)}</h2>
-          <p>Every XP you earn from that day counts. This year the top 3 win prizes, so grab your spot!</p>
+          <p>The XP you earn from that day on counts. This year the top 3 win prizes, so grab your spot!</p>
         </div>
       )}
 

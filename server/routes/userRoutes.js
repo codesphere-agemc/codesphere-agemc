@@ -1065,6 +1065,7 @@ const deleteSelfAccount = async (req, res) => {
         require('../utils/capsule').forget(userId),
         require('../utils/snow').forget(userId),
         require('../utils/birthday').forget(userId),
+        require('../utils/fastAnswers').forget(userId),
         require('../utils/portfolio').forget(userId),
         require('../utils/alumni').forget(userId),
         require('../utils/interviews').forget(userId),

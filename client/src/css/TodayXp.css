@@ -1,0 +1,51 @@
+/* "Today's XP" bar (components/TodayXp.jsx) */
+.today-xp {
+  padding: 14px 16px;
+  border: 1px solid #e3eaf2;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy, #10243a);
+}
+
+.today-xp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.today-xp-head strong { font-size: 1.1rem; }
+.today-xp-head small { color: #5b7083; font-size: .8rem; font-weight: 700; }
+
+.today-xp-bar {
+  height: 8px;
+  margin: 8px 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e8eef5;
+}
+
+.today-xp-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gold, #f05a36);
+  transition: width .4s ease;
+}
+
+.today-xp.is-full .today-xp-bar span { background: #16a34a; }
+
+.today-xp p {
+  margin: 0;
+  color: #5b7083;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.today-xp.on-leaderboard { margin: 0 0 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .today-xp-bar span { transition: none; }
+}

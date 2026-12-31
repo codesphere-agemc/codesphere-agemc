@@ -3,12 +3,13 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const { CATEGORIES, PLACEMENT_TRACKS, DIFFICULTIES, topicIndex } = require('../data/aptitudeTopics');
-const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress, AptitudeTest } = require('../models/Aptitude');
+const { AptitudeQuestion, AptitudeAttempt, AptitudeProgress, AptitudeTest, AptitudeTestAttempt, AptitudeDailyAttempt } = require('../models/Aptitude');
 const { topicTestSlug } = require('../data/aptitudeTopicTests');
 const { protect } = require('../middleware/authMiddleware');
 const { dateInIndia, shiftDate, highestFreezerMilestone, hasUncreditedRecentFreeze, recordFrozenDay } = require('../utils/progress');
 const resources = require('../data/aptitudeResources');
 const { syncBadges } = require('../utils/badges');
+const { xpOf, xpGain } = require('../utils/periodXp');
 const { addMistakes, countsFor } = require('../utils/revision');
 
 // Badges newly earned by a student; never fails the request that triggered it.
@@ -98,7 +99,6 @@ async function summaryFor(userId) {
         attempts: { $sum: 1 },
         correctAnswers: { $sum: { $cond: ['$correct', 1, 0] } },
         seconds: { $sum: '$seconds' },
-        xp: { $sum: '$xp' },
         questions: { $addToSet: '$question' },
       },
     },
@@ -109,13 +109,14 @@ async function summaryFor(userId) {
   const attempts = totals?.attempts || 0;
   const correctAnswers = totals?.correctAnswers || 0;
   const streak = liveStreak(progress);
+  const { sections } = await xpOf(userId); // after the daily limit, as on the leaderboard
   return {
     questionsAttempted: totals?.questions.length || 0,
     questionsSolved: solved.length,
     answers: attempts,
     accuracy: attempts ? Math.round((correctAnswers / attempts) * 100) : 0,
     practiceSeconds: totals?.seconds || 0,
-    xp: (totals?.xp || 0) + (progress?.bonusXp || 0),
+    xp: sections.aptitude,
     streak,
     bestStreak: progress?.bestStreak || 0,
     streakFreezers: streak > 0 ? (progress?.streakFreezers || 0) : 0,
@@ -296,16 +297,29 @@ router.get('/questions/:id/hint', protect, async (req, res) => {
   res.json({ hint: q.hint || 'No hint for this one. Try working it out step by step.' });
 });
 
+// Whether a student has been shown a question's solution: by answering it, by opening it
+// ("Show solution", friend challenges), or in the result of a finished mock test or daily
+// challenge, which show every solution, skipped questions included.
+async function solutionSeen(userId, questionId) {
+  const seen = await Promise.all([
+    AptitudeAttempt.exists({ user: userId, question: questionId }),
+    AptitudeProgress.exists({ user: userId, revealed: questionId }),
+    AptitudeTestAttempt.exists({ user: userId, status: { $ne: 'in-progress' }, 'items.question': questionId }),
+    AptitudeDailyAttempt.exists({ user: userId, submittedAt: { $ne: null }, 'answers.question': questionId }),
+  ]);
+  return seen.some(Boolean);
+}
+
 // POST /api/aptitude/questions/:id/reveal: show the solution without answering.
-// Revealing before a correct answer means that question earns no XP later.
+// Revealing it for the first time means that question earns no XP later.
 router.post('/questions/:id/reveal', protect, async (req, res) => {
   const q = await findPublished(req.params.id);
   if (!q) return res.status(404).json({ message: 'Question not found.' });
-  const solved = await AptitudeAttempt.exists({ user: req.user._id, question: q._id, correct: true });
-  if (!solved) {
+  const seen = await solutionSeen(req.user._id, q._id);
+  if (!seen) {
     await AptitudeProgress.updateOne({ user: req.user._id }, { $addToSet: { revealed: q._id } }, { upsert: true });
   }
-  res.json({ ...solutionOf(q), xpForfeited: !solved });
+  res.json({ ...solutionOf(q), xpForfeited: !seen });
 });
 
 // POST /api/aptitude/questions/:id/bookmark: toggle.
@@ -396,15 +410,10 @@ async function recordAnswer(userId, q, selected, time) {
   const correct = selected === q.answer;
   const today = dateInIndia();
 
-  // XP only for the first correct answer, and not after peeking at the solution.
-  let xp = 0;
-  if (correct) {
-    const [alreadySolved, progress] = await Promise.all([
-      AptitudeAttempt.exists({ user: userId, question: q._id, correct: true }),
-      AptitudeProgress.findOne({ user: userId, revealed: q._id }).select('_id').lean(),
-    ]);
-    if (!alreadySolved && !progress) xp = XP_BY_DIFFICULTY[q.difficulty] || 0;
-  }
+  // XP only for getting it right before seeing the solution, which every answer shows.
+  // XP already earned under earlier rules is kept.
+  const seen = await solutionSeen(userId, q._id);
+  let xp = correct && !seen ? XP_BY_DIFFICULTY[q.difficulty] || 0 : 0;
   const record = { user: userId, question: q._id, category: q.category, topic: q.topic, difficulty: q.difficulty, ...(selected === null ? {} : { selected }), correct, seconds, mode: 'practice', day: today };
   try {
     await AptitudeAttempt.create({ ...record, xp });
@@ -424,8 +433,10 @@ async function recordAnswer(userId, q, selected, time) {
     selected,
     seconds,
     xp,
+    seen, // the solution had been shown before, so no XP
     rewards: after.rewards,
     streak: after.streak,
+    gain: await xpGain(userId, 'aptitude', xp + after.rewards.reduce((sum, r) => sum + r.xp, 0)),
     answeredToday: after.answeredToday,
     goals: DAILY_GOALS.map((g) => ({ ...g, done: after.answeredToday >= g.count })),
     badges: correct ? await newBadgesFor(userId) : [],

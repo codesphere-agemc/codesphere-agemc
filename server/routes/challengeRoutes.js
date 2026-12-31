@@ -4,6 +4,7 @@ const { protect } = require('../middleware/authMiddleware');
 const { CHALLENGES } = require('../data/codingChallenges');
 const { runCode, isConfigured, SUPPORTED_LANGUAGES } = require('../config/codeRunner');
 const { challengeXpTotal } = require('../utils/progress');
+const { xpGain } = require('../utils/periodXp');
 const { syncBadgesQuietly } = require('../utils/badges');
 
 const router = express.Router();
@@ -123,6 +124,7 @@ router.post('/:id/check', protect, async (req, res) => {
       output: run.stdout.slice(0, 4000),
       error: run.error ? run.error.slice(0, 4000) : '',
       xp: passed ? challenge.xp : 0,
+      gain: passed && !alreadySolved ? await xpGain(req.user._id, 'challenge', challenge.xp) : null,
     });
   } catch (error) {
     console.error('Challenge check error:', error);
@@ -161,12 +163,13 @@ router.post('/:id/done', protect, manualModeOnly, async (req, res) => {
       { $setOnInsert: { user: req.user._id } },
       { new: true, upsert: true },
     );
-    if (!progress.solved.some((s) => s.challengeId === req.params.id)) {
+    const isNew = !progress.solved.some((s) => s.challengeId === req.params.id);
+    if (isNew) {
       progress.solved.push({ challengeId: req.params.id, language });
       await progress.save();
     }
     const newBadges = await syncBadgesQuietly(req.user._id);
-    return res.json({ solved: progress.solved, xp: challengeXpTotal(progress), newBadges });
+    return res.json({ solved: progress.solved, xp: challengeXpTotal(progress), gain: isNew ? await xpGain(req.user._id, 'challenge', challengesById.get(req.params.id).xp) : null, newBadges });
   } catch (error) {
     console.error('Challenge done error:', error);
     return res.status(500).json({ message: 'Could not save your progress.' });

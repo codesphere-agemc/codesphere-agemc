@@ -38,8 +38,11 @@ function shiftDate(dateString, days) {
   return dateInIndia(date);
 }
 
+/** The moment a day (YYYY-MM-DD) starts in India. */
+const midnight = (day) => new Date(`${day}T00:00:00${UTC_OFFSET}`);
+
 function nextUnlockAt(today) {
-  return new Date(`${shiftDate(today, 1)}T00:00:00${UTC_OFFSET}`).toISOString();
+  return midnight(shiftDate(today, 1)).toISOString();
 }
 
 // XP for one correctly fixed daily bug, given the streak it brings you to.
@@ -108,6 +111,7 @@ module.exports = {
   FREEZER_MILESTONES,
   dateInIndia,
   shiftDate,
+  midnight,
   nextUnlockAt,
   bugXp,
   highestFreezerMilestone,

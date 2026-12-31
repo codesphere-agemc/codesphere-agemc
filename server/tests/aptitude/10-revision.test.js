@@ -61,7 +61,8 @@ const check = (label, ok, extra = '') => { if (!ok) fails += 1; console.log(`${o
   r = twice.find((x) => x.status === 200);
   check('a double tap counts once', twice.map((x) => x.status).sort().join() === '200,409', twice.map((x) => x.status));
   check('right: back in 3 days, with the solution', r.correct && r.revision.due === shiftDate(today, 3) && r.revision.step === 1 && r.explanation === a.explanation, r.revision);
-  check('it counts as practice today', r.streak === 1 && r.answeredToday === 2 && r.xp > 0, r);
+  check('it counts as practice today', r.streak === 1 && r.answeredToday === 2, r);
+  check('without XP, because the solution was already shown', r.xp === 0 && r.seen === true, r);
   check('step by step to understood', await (async () => {
     const second = await saveRevision(asha._id, a._id, true, shiftDate(today, 3));
     const early = await saveRevision(asha._id, a._id, true, shiftDate(today, 9));

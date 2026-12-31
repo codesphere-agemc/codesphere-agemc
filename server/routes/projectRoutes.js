@@ -12,6 +12,7 @@ const { handleImageUpload, storeImage, deleteImages } = require('../utils/forumM
 const { fetchRepoPreview, ImportError } = require('../utils/githubImport');
 const { track } = require('../utils/projectEvents');
 const { adminIds } = require('../utils/accounts');
+const { recountBirthday } = require('../utils/birthday');
 const { activityFor, activitySummary, listBuilders } = require('../utils/guidedActivity');
 
 const router = express.Router();
@@ -316,6 +317,7 @@ router.post('/admin/:id/review', protect, async (req, res) => {
       project.status = 'published';
       if (!project.publishedAt) track('project_published', { user: project.owner, project: project._id, meta: { hoursToPublish: project.submittedAt ? Math.round((now - project.submittedAt) / 36e5) : null } });
       project.publishedAt = project.publishedAt || now;
+      project.fixXpDate();
       title = `Your project "${project.title}" is live in the Showcase 🎉`;
       break;
     case 'changes':
@@ -346,6 +348,7 @@ router.post('/admin/:id/review', protect, async (req, res) => {
   project.reviewedBy = req.user._id;
   project.reviewedAt = now;
   await project.save();
+  if (decision === 'approve' && project.guided) await recountBirthday(project.owner, project.xpAt).catch((error) => console.error('Birthday recount error:', error.message));
   if (title) {
     await notify(project.owner, { type: 'project', title, body: note, link: `/projects/${project.slug}` });
   }
@@ -615,6 +618,7 @@ router.put('/:id', protect, writeLimiter, async (req, res) => {
   Object.assign(project, data);
   if (project.status === 'published' || project.status === 'pending_review') {
     project.status = 'pending_review';
+    project.fixXpDate();
     project.submittedAt = new Date();
   }
   await project.save();
@@ -635,6 +639,7 @@ router.post('/:id/submit', protect, writeLimiter, async (req, res) => {
   if (problems.length) return res.status(400).json({ message: 'A few things are missing before review.', problems });
   if (requestedVisibility) project.visibility = requestedVisibility;
   project.status = 'pending_review';
+  project.fixXpDate();
   project.submittedAt = new Date();
   if (applyingForHub) project.featured = false;
   await project.save();

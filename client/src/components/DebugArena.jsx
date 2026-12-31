@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../lib/api';
 import { celebrateBadges } from '../lib/badges';
+import { addedXp, limitNote } from '../lib/xp';
 import '../css/DebugArena.css';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -108,15 +109,16 @@ function Options({ bug, picked, onPick, revealed }) {
   );
 }
 
-function Feedback({ result }) {
+function Feedback({ result, gain }) {
   return (
     <div className={`debug-arena-feedback ${result.correct ? 'is-correct' : 'is-wrong'}`} role="status">
       <div className="debug-arena-feedback-text">
         <h4>
           {result.correct
-            ? `✅ Bug squashed! +${result.xp} XP`
+            ? `✅ Bug squashed! +${addedXp(result.xp, gain)} XP`
             : `❌ Not quite. The answer is ${LETTERS[result.answer]}.`}
         </h4>
+        {limitNote(gain) && <p>{limitNote(gain)}</p>}
         <p>{result.explanation}</p>
       </div>
 
@@ -384,7 +386,7 @@ const DebugArena = () => {
             </div>
           </div>
 
-          <Feedback result={data.result} />
+          <Feedback result={data.result} gain={data.gain} />
           <Countdown target={data.nextUnlockAt} onExpire={load} />
         </div>
       )}

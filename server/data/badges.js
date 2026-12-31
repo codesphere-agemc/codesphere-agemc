@@ -135,7 +135,7 @@ const BADGES = [
   { id: 'first-commit-2027-gold', group: 'limited', emoji: '✨', name: 'First Commit 2027: First Ten', tier: 'gold', type: 'award', limited: true, how: 'Among the first ten to restore the lost commit.' },
 ];
 
-// Developer levels by total XP. Levels never go down (XP never decreases).
+// Developer levels by total XP. Earning more XP never lowers a level.
 const LEVELS = [
   { name: 'Newbie', emoji: '🥚', minXp: 0 },
   { name: 'Explorer', emoji: '🧭', minXp: 50 },

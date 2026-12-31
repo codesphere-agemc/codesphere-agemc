@@ -11,9 +11,8 @@ const ChallengeProgress = require('../models/ChallengeProgress');
 const Attendance = require('../models/Attendance');
 const { BUGS } = require('../data/debugBugs');
 const { BADGES, BADGE_GROUPS, LEVELS, MAX_SHOWCASE } = require('../data/badges');
-const { debugXpTotal, challengeXpTotal } = require('./progress');
-const { reverseSummary, forumSummary, aptitudeSummary, projectSummary, huntXp } = require('./activity');
-const { openSourceXp } = require('./openSource');
+const { reverseSummary, forumSummary, aptitudeSummary, projectSummary } = require('./activity');
+const { NO_XP, memberXp, xpOf } = require('./periodXp');
 const { birthdayXp, birthdayCount } = require('./birthday');
 const { teamMemberIds } = require('./teamMembers');
 
@@ -42,12 +41,12 @@ function levelFor(xp) {
 /**
  * debug: DebugProgress doc (or null), challenge: ChallengeProgress doc (or
  * null), attendance: [{ category }] for events attended, user: { profileComplete },
- * reverse: { xp, solved } (Reverse Coding), forum: { posts, acceptedAnswers }.
+ * reverse: { solved } (Reverse Coding), forum: { posts, acceptedAnswers },
+ * xp: the member's XP from utils/periodXp.js.
  */
-function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}, forum = {}, aptitude = {}, projects = {}, openSource = {}, hunt = 0, birthday = 0, birthdays = 0 }) {
+function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}, forum = {}, aptitude = {}, projects = {}, xp = NO_XP, birthday = 0, birthdays = 0 }) {
   const completed = debug?.completed || [];
   const fixed = completed.filter((e) => e.correct);
-  const levelOf = (bugId) => bugsById.get(bugId)?.level;
 
   const fixedByCategory = {};
   fixed.forEach((e) => {
@@ -80,32 +79,27 @@ function buildStats({ debug, challenge, attendance = [], user = {}, reverse = {}
   const solved = challenge?.solved || [];
   const languages = new Set(solved.map((s) => s.language).filter((l) => l && l !== 'any'));
 
-  const debugXp = debugXpTotal(debug, levelOf);
-  const challengeXp = challengeXpTotal(challenge);
-
-  const reverseXp = reverse.xp || 0;
-
   return {
-    xp: debugXp + challengeXp + reverseXp + (aptitude.xp || 0) + (projects.xp || 0) + (openSource.xp || 0) + hunt + birthday,
+    xp: xp.xp + xp.github + birthday,
     birthdayXp: birthday,
     birthdays,
-    huntXp: hunt,
-    githubXp: openSource.xp || 0,
-    mergedPRs: openSource.mergedPRs || 0,
-    projectXp: projects.xp || 0,
+    huntXp: xp.sections.hunt,
+    githubXp: xp.github,
+    mergedPRs: xp.mergedPRs,
+    projectXp: xp.sections.project,
     buildsPassed: projects.passed || 0,
     debugBuildsPassed: projects.debugging || 0,
     designBuildsPassed: projects.systemDesign || 0,
     guidedApproved: projects.guided || 0,
-    aptitudeXp: aptitude.xp || 0,
+    aptitudeXp: xp.sections.aptitude,
     aptitudeSolved: aptitude.solved || 0,
     aptitudeBestStreak: aptitude.bestStreak || 0,
     aptitudeTests: aptitude.tests || 0,
     aptitudeDailies: aptitude.dailies || 0,
     aptitudePerfectDailies: aptitude.perfectDailies || 0,
-    debugXp,
-    challengeXp,
-    reverseXp,
+    debugXp: xp.sections.debug,
+    challengeXp: xp.sections.challenge,
+    reverseXp: xp.sections.reverse,
     reverseSolved: reverse.solved || 0,
     forumPosts: forum.posts || 0,
     acceptedAnswers: forum.acceptedAnswers || 0,
@@ -166,7 +160,7 @@ function evaluateBadges(stats, savedBadges) {
 
 async function loadStats(userId) {
   const id = new mongoose.Types.ObjectId(String(userId));
-  const [debug, challenge, attendance, user, reverse, forum, aptitude, projects, openSource, hunt, birthday, birthdays] = await Promise.all([
+  const [debug, challenge, attendance, user, reverse, forum, aptitude, projects, xp, birthday, birthdays] = await Promise.all([
     DebugProgress.findOne({ user: id }).lean(),
     ChallengeProgress.findOne({ user: id }).lean(),
     Attendance.find({ user: id, status: 'present' }).populate('event', 'category').lean(),
@@ -175,8 +169,7 @@ async function loadStats(userId) {
     forumSummary([id]),
     aptitudeSummary([id]),
     projectSummary([id]),
-    openSourceXp({ userIds: [id] }).catch(() => new Map()),
-    huntXp({ userIds: [id] }),
+    xpOf(id),
     birthdayXp({ userIds: [id] }),
     birthdayCount(id),
   ]);
@@ -189,8 +182,7 @@ async function loadStats(userId) {
     forum: forum.get(String(id)) || {},
     aptitude: aptitude.get(String(id)) || {},
     projects: projects.get(String(id)) || {},
-    openSource: openSource.get(String(id)) || {},
-    hunt: hunt.get(String(id)) || 0,
+    xp,
     birthday: birthday.get(String(id)) || 0,
     birthdays,
   });
@@ -237,18 +229,8 @@ async function badgeLeaderboard(currentUserId, limit = 10) {
     return { leaderboard: [], currentUser: null, totalUsers: 0 };
   }
 
-  const [debugProgress, challengeProgress, reverse, aptitude, projects, github, hunt, birthdays, badgeCounts] = await Promise.all([
-    DebugProgress.find({ user: { $in: userIds } })
-      .select('user completed.bugId completed.correct completed.xp')
-      .lean(),
-    ChallengeProgress.find({ user: { $in: userIds } })
-      .select('user solved.challengeId')
-      .lean(),
-    reverseSummary(userIds),
-    aptitudeSummary(userIds),
-    projectSummary(userIds),
-    openSourceXp({ userIds }).catch(() => new Map()),
-    huntXp({ userIds }),
+  const [xpByUser, birthdays, badgeCounts] = await Promise.all([
+    memberXp({ userIds }),
     birthdayXp({ userIds }),
     UserBadge.aggregate([
       { $match: { user: { $in: userIds }, badgeId: { $in: [...badgesById.keys()] } } },
@@ -256,20 +238,11 @@ async function badgeLeaderboard(currentUserId, limit = 10) {
     ]),
   ]);
 
-  const debugByUser = new Map(debugProgress.map((progress) => [String(progress.user), progress]));
-  const challengeByUser = new Map(challengeProgress.map((progress) => [String(progress.user), progress]));
   const badgeCountByUser = new Map(badgeCounts.map((entry) => [String(entry._id), entry.count]));
   const ranked = users.map((user) => {
     const id = String(user._id);
-    const xp =
-      debugXpTotal(debugByUser.get(id), (bugId) => bugsById.get(bugId)?.level) +
-      challengeXpTotal(challengeByUser.get(id)) +
-      (reverse.get(id)?.xp || 0) +
-      (aptitude.get(id)?.xp || 0) +
-      (projects.get(id)?.xp || 0) +
-      (github.get(id)?.xp || 0) +
-      (hunt.get(id) || 0) +
-      (birthdays.get(id) || 0);
+    const earned = xpByUser.get(id) || NO_XP;
+    const xp = earned.xp + earned.github + (birthdays.get(id) || 0);
 
     return {
       id,
