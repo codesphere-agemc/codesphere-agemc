@@ -13,57 +13,23 @@ import { useBirthday } from '../context/BirthdayContext';
 import { isBusyPage } from '../lib/birthday';
 import ProfileAvatar from './ProfileAvatar';
 import { lazyPage } from '../lib/lazyPage';
+import { useHunt } from '../lib/useHunt';
 import '../css/Navbar.css';
 import { isStaffAdmin } from '../lib/roles';
-import { APP_COMING_SOON } from '../lib/appStatus';
+import { navItems } from '../lib/navItems';
 import { APP_SECURITY_EVENT, isApp } from '../lib/platform';
 
 // Loaded the first time someone searches.
 const SearchDialog = lazyPage(() => import('./SearchDialog'));
 
-// Top-level links and grouped sections (Learn / Discover / Community).
-const navItems = [
-  { label: 'Home', path: '/' },
-  {
-    label: 'Learn',
-    children: [
-      { label: 'Coding Playground', path: '/playground', icon: 'bi-terminal', description: 'Code in 70+ languages in your browser' },
-      { label: 'Reverse Coding', path: '/reverse-coding', icon: 'bi-arrow-repeat', description: 'See the output, rebuild the code' },
-      { label: 'Materials', path: '/materials', icon: 'bi-journal-bookmark', description: 'Study guides and resources' },
-      { label: 'Aptitude', path: '/aptitude', icon: 'bi-calculator', description: 'Placement aptitude: practice, mock tests, progress' },
-      { label: 'Interview Experiences', path: '/interviews', icon: 'bi-chat-square-quote', description: 'What students were asked, round by round' },
-    ],
-  },
-  {
-    label: 'Discover',
-    children: [
-      { label: 'Project Hub', path: '/projects', icon: 'bi-rocket-takeoff', description: 'Build, import from GitHub and showcase' },
-      { label: 'Hackathons', path: '/hackathons', icon: 'bi-trophy', description: 'Club hackathons + live ones from the web' },
-      { label: 'Events', path: '/events', icon: 'bi-calendar-event', description: 'Workshops, talks and meetups' },
-      { label: 'Tech News', path: '/news', icon: 'bi-newspaper', description: 'The weekly CodeSphere Tech Brief' },
-      { label: 'Open Source', path: '/open-source', icon: 'bi-github', description: 'Contribute and find programs' },
-      { label: 'Android App', path: '/app', icon: 'bi-phone', description: APP_COMING_SOON ? 'Coming soon' : 'Get CodeSphere on your phone' },
-    ],
-  },
-  {
-    label: 'Community',
-    children: [
-      { label: 'Discussion Forum', path: '/forum', icon: 'bi-chat-dots', description: 'Ask, share and discuss anything' },
-      { label: 'Leaderboard', path: '/leaderboard', icon: 'bi-trophy', description: 'XP, streaks and badges' },
-      { label: 'Results', path: '/results', icon: 'bi-clipboard-data', description: 'Hackathon, interview and contest scorecards' },
-      { label: 'Recruitment & Interviews', path: '/recruitments', icon: 'bi-person-badge', description: 'Join a club or team: apply in one click' },
-      { label: 'Team', path: '/team', icon: 'bi-people', description: 'The people behind CodeSphere' },
-    ],
-  },
-  { label: 'Contact Us', path: '/contact' },
-];
+// While the Lost Commit is on it has a place of its own, right after Home.
+const HUNT_ITEM = { label: 'Treasure Hunt', path: '/hunt', icon: 'bi-search-heart', description: 'The Lost Commit: five clues hidden on this site', isNew: true };
+const withHunt = [navItems[0], HUNT_ITEM, ...navItems.slice(1)];
 
 // Mobile drawer: group headings followed by their links.
-const mobileEntries = navItems.flatMap((item) => (item.children
+const entriesOf = (items) => items.flatMap((item) => (item.children
   ? [{ heading: item.label }, ...item.children]
   : [item]));
-
-const searchPages = mobileEntries.filter((entry) => entry.path);
 
 function SearchButton({ onClick, compact = false }) {
   return (
@@ -146,6 +112,9 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { birthday } = useBirthday();
+  const { hunt } = useHunt();
+  const items = hunt ? withHunt : navItems;
+  const mobileEntries = entriesOf(items);
 
   const isAdminPage = location.pathname.startsWith('/admin') || location.pathname.startsWith('/user');
 
@@ -513,12 +482,12 @@ const Navbar = () => {
 
           <div className="desktop-navigation d-none d-lg-flex">
             <ul className="navbar-nav align-items-center gap-4">
-              {navItems.map((item) => (item.children ? (
+              {items.map((item) => (item.children ? (
                 <NavGroup key={`${item.label}-${location.pathname}`} item={item} pathname={location.pathname} />
               ) : (
                 <li className="nav-item" key={item.label}>
                   <NavLink
-                    className="nav-link"
+                    className={`nav-link ${item.isNew ? 'nav-hunt' : ''}`}
                     to={item.path}
                     end={item.path === '/'}
                   >
@@ -555,7 +524,7 @@ const Navbar = () => {
 
       {isSearchOpen && isAuthenticated && (
         <Suspense fallback={null}>
-          <SearchDialog pages={searchPages} onClose={() => setIsSearchOpen(false)} />
+          <SearchDialog pages={mobileEntries.filter((entry) => entry.path)} onClose={() => setIsSearchOpen(false)} />
         </Suspense>
       )}
 

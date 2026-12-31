@@ -25,6 +25,11 @@ export const certificateDate = (at) => part(at, { day: 'numeric', month: 'long',
 // As git prints it: Tue Jan 5 19:21:07 2027 +0530
 const gitDate = (at) => `${part(at, { weekday: 'short' })} ${part(at, { month: 'short' })} ${part(at, { day: 'numeric' })} ${part(at, { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })} ${part(at, { year: 'numeric' })} +0530`;
 
+// What a certificate looks like, for /certificate/sample and the hunt page.
+export const sampleCertificate = (place) => ({
+  sample: true, code: 'sample', name: 'Your Name', place: Math.min(10, Math.max(1, Math.round(Number(place)) || 1)), finishedAt: '2027-01-05T19:20:27+05:30', commit: '2027c0de01',
+});
+
 export { certificatePath };
 export const nth = (place) => ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'][place - 1] || `number ${place}`;
 
