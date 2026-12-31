@@ -1,22 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import HuntClue from '../components/HuntClue';
+import HuntPages from '../components/HuntPages';
+import HuntPractice from '../components/HuntPractice';
+import HuntRewards from '../components/HuntRewards';
 import Medal3D from '../components/Medal3D';
 import { useAuth } from '../context/AuthContext';
-import { getHunt, huntPreview, huntTime } from '../lib/hunt';
+import { currentClue, getHunt, huntPreview, huntTime, until } from '../lib/hunt';
 import { medalImage, MEDALS } from '../lib/medal';
 import { isAdminUser } from '../lib/roles';
 import { useSeo } from '../lib/seo';
 import { shareLink } from '../lib/share';
 import '../css/Hunt.css';
-
-function until(ms) {
-  const minutes = Math.max(1, Math.ceil(ms / 60000));
-  const days = Math.floor(minutes / 1440);
-  const hours = Math.floor((minutes % 1440) / 60);
-  if (days) return `${days}d ${hours}h`;
-  return hours ? `${hours}h ${minutes % 60}m` : `${minutes}m`;
-}
 
 // The commit, as git would print it. What is still lost is blacked out.
 function Commit({ days, finished }) {
@@ -40,11 +35,63 @@ function Commit({ days, finished }) {
   );
 }
 
-function Day({ day, signedIn, now, ended, onOpen }) {
+// The one thing to do now.
+function NextStep({ hunt, now, onOpen, onLook, onPractice }) {
+  if (hunt.ended || hunt.finishedAt) return null;
+  const clue = currentClue(hunt);
+  const next = hunt.days.find((d) => !d.open);
+  const clock = next ? `Clue ${next.day} opens in ${until(next.opensAt - now)}, on ${huntTime(next.opensAt)}.` : '';
+  let step;
+  if (!hunt.signedIn) {
+    step = { title: 'Sign in to play', text: clue ? 'A clue is open now.' : clock, act: <><Link className="hu-btn is-main" to="/login">Sign in</Link><Link className="hu-btn" to="/register">Join CodeSphere</Link></> };
+  } else if (clue?.found) {
+    step = { title: `You found clue ${clue.day}`, text: 'Solve its puzzle to get the piece.', act: <button type="button" className="hu-btn is-main" onClick={() => onOpen(clue.day)}>Solve it</button> };
+  } else if (clue) {
+    step = { title: clue.riddle, text: `That is the riddle for clue ${clue.day}. Which page does it mean?`, act: <button type="button" className="hu-btn is-main" onClick={() => onLook(clue)}>Go looking</button> };
+  } else if (now < hunt.startsAt) {
+    step = { title: `The first clue opens in ${until(hunt.startsAt - now)}`, text: `${huntTime(hunt.startsAt)}. You will get a notification. Until then, try the practice clue.`, act: <button type="button" className="hu-btn is-main" onClick={onPractice}>Try the practice clue</button> };
+  } else {
+    step = { title: 'Every open clue is solved', text: clock };
+  }
+  return (
+    <section className="hu-next" aria-label="What to do now">
+      <div><h2>{step.title}</h2><p>{step.text}</p></div>
+      {step.act && <div className="hu-actions">{step.act}</div>}
+    </section>
+  );
+}
+
+function HowToPlay({ on, setOn }) {
+  return (
+    <section aria-labelledby="hu-how">
+      <h2 id="hu-how">How to play</h2>
+      <ol className="hu-steps">
+        <li>
+          <div className="hu-pic" aria-hidden="true"><span className="hu-pic-riddle">“I am on the<br />page you are<br />reading…”</span></div>
+          <h3>Read the riddle</h3>
+          <p>A new one opens every evening at 7. It points to a page of this site.</p>
+        </li>
+        <li>
+          <div className="hu-pic" aria-hidden="true"><span className="hu-pic-page"><i /><i /><i /><b>{'{ ? }'}</b></span></div>
+          <h3>Find the page</h3>
+          <p>Go there and look for <span className="hu-mono">{'{ ? }'}</span> at the right edge. Tap it.</p>
+        </li>
+        <li>
+          <div className="hu-pic" aria-hidden="true"><span className="hu-pic-piece">a3</span></div>
+          <h3>Solve the puzzle</h3>
+          <p>A right answer gives you a piece of the commit. Five pieces finish the hunt.</p>
+        </li>
+      </ol>
+      <HuntPractice on={on} setOn={setOn} />
+    </section>
+  );
+}
+
+function Day({ day, signedIn, now, ended, onOpen, onLook }) {
   const state = day.solved ? 'solved' : day.open ? 'open' : 'closed';
   return (
     <li className={`hu-day is-${state}`}>
-      <span className="hu-sign" aria-hidden="true">{day.solved ? '+' : day.open ? '-' : ' '}</span>
+      <span className="hu-sign" aria-hidden="true">{day.solved ? '+' : day.open ? '-' : <i className="bi bi-lock" />}</span>
       <div>
         <h3>{day.open ? day.title : `Clue ${day.day}`}</h3>
         {day.solved && <p>Found. Piece {day.day} is <b className="hu-mono">{day.piece}</b>.</p>}
@@ -55,6 +102,9 @@ function Day({ day, signedIn, now, ended, onOpen }) {
       </div>
       {day.open && day.found && signedIn && (
         <button type="button" className="hu-btn" onClick={() => onOpen(day.day)}>{day.solved ? 'Look again' : 'Solve it'}</button>
+      )}
+      {day.open && !day.found && !day.needs?.length && signedIn && !ended && (
+        <button type="button" className="hu-btn" onClick={() => onLook(day)}>Go looking</button>
       )}
     </li>
   );
@@ -83,6 +133,8 @@ export default function Hunt() {
   const [now, setNow] = useState(() => Date.now());
   const [clue, setClue] = useState(null);
   const [copied, setCopied] = useState('');
+  const [practising, setPractising] = useState(false);
+  const [looking, setLooking] = useState(null); // the clue whose page they are after
   const [preview, setPreview] = useState(() => {
     if (params.get('preview') === '1' && admin) return huntPreview(true);
     return admin ? huntPreview() : huntPreview(false);
@@ -109,7 +161,10 @@ export default function Hunt() {
 
   const finished = Boolean(hunt?.finishedAt);
   const started = hunt && now >= hunt.startsAt;
-  const prize = Boolean(hunt) && !finished && !hunt.ended;
+  const practise = () => {
+    setPractising(true);
+    document.getElementById('practice')?.scrollIntoView({ block: 'center' });
+  };
   const share = async () => {
     const done = await shareLink({ title: 'The Lost Commit', text: `I restored the lost commit${hunt.place ? ` as no. ${hunt.place}` : ''}. Your turn:`, path: '/hunt' });
     if (done === 'copied') setCopied('Link copied.');
@@ -139,9 +194,6 @@ export default function Hunt() {
             </p>
           )}
           {finished && MEDALS[hunt.place] && <Medal3D place={hunt.place} line={hunt.days.map((d) => d.piece).join('')} />}
-          {hunt && !hunt.signedIn && !hunt.ended && (
-            <p className="hu-actions"><Link className="hu-btn is-main" to="/register">Join to play</Link><Link className="hu-btn" to="/login">Sign in</Link></p>
-          )}
         </div>
 
         {error && !hunt && <p role="alert">{error} <button type="button" className="hu-btn" onClick={load}>Try again</button></p>}
@@ -149,34 +201,47 @@ export default function Hunt() {
 
         {hunt && (
           <>
+            <NextStep hunt={hunt} now={now} onOpen={setClue} onLook={setLooking} onPractice={practise} />
             <Commit days={hunt.days} finished={finished} />
+            {!hunt.ended && !finished && <HowToPlay on={practising} setOn={setPractising} />}
 
             <section aria-labelledby="hu-clues">
               <h2 id="hu-clues">Clues</h2>
               {hunt.ended && !finished && <p className="hu-quiet">The hunt ended on 10 January. Thank you for looking.</p>}
               {!hunt.ended && !finished && (
-                <p className="hu-quiet">{started
-                  ? 'Read the riddle, go to the page it means, and look for the scrap of code at the edge of the screen.'
-                  : 'One clue opens every evening at 7. Each riddle leads you to a page.'} Older clues stay open until 10 January.</p>
+                <p className="hu-quiet">{started ? 'Start with any open clue.' : 'The riddles appear here.'} Older clues stay open until 10 January.</p>
               )}
               <ol className="hu-days">
-                {hunt.days.map((d) => <Day key={d.day} day={d} signedIn={hunt.signedIn} now={now} ended={hunt.ended} onOpen={setClue} />)}
+                {hunt.days.map((d) => <Day key={d.day} day={d} signedIn={hunt.signedIn} now={now} ended={hunt.ended} onOpen={setClue} onLook={setLooking} />)}
               </ol>
             </section>
 
-            <section aria-labelledby="hu-first" className={prize ? 'hu-prizes' : ''}>
+            <HuntRewards xp={hunt.xp} />
+
+            <section aria-labelledby="hu-rules">
+              <h2 id="hu-rules">Rules</h2>
+              <ul className="hu-rules">
+                <li>Clues open at 7 PM on 1 to 5 January. You can start late: the hunt closes at the end of 10 January.</li>
+                <li>The hint for a clue opens a day later, together with the next clue.</li>
+                <li>After 3 wrong answers you wait 30 seconds. The wait grows, up to 5 minutes.</li>
+                <li>Everyone gets different numbers, so a friend’s answer won’t work for you.</li>
+                <li>Clue 5 needs the pieces from the first four.</li>
+                <li>Places go to the first members who finish. The CodeSphere team can play, but takes no place.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="hu-first">
               <h2 id="hu-first">First to restore it</h2>
               {hunt.first.length ? (
                 <ol className="hu-first">
                   {hunt.first.map((f) => <Finisher key={f.place} {...f} />)}
                 </ol>
               ) : <p className="hu-quiet">Nobody yet. The last clue opens {huntTime(hunt.days[4].opensAt)}.</p>}
-              <p className="hu-quiet">Everyone who finishes gets {hunt.xp} XP and a badge. The first {hunt.goldPlaces} also get a gold badge and a certificate with their name on it, and the first 3 a digital medal with their commit id on the back.</p>
-              {prize && <Medal3D place={1} caption="For the first to finish" />}
             </section>
           </>
         )}
       </div>
+      {looking && <HuntPages day={looking} onClose={() => setLooking(null)} />}
       {clue && <HuntClue day={clue} onClose={() => { setClue(null); load(); }} />}
     </main>
   );

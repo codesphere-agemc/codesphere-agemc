@@ -1419,3 +1419,17 @@
 body:has(.codesphere-mobile-menu.active) :is(.winter-music-btn, .xm-music-btn) {
   display: none;
 }
+
+/* The treasure hunt, while it is on. */
+.desktop-navigation .nav-link.nav-hunt::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #f05a36; vertical-align: 1px; }
+.desktop-navigation .navbar-nav.gap-4:has(.nav-hunt) { gap: 12px !important; margin-inline: 14px; }
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .desktop-navigation .navbar-nav.gap-4:has(.nav-hunt) .nav-link { font-size: .84rem; }
+}
+/* No room for all seven here: the logo leads home, and the footer has Contact Us. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-nav:has(.nav-hunt) > .nav-item:is(:first-child, :last-child) { display: none; }
+}
+@media (min-width: 1400px) {
+  .desktop-navigation .navbar-nav.gap-4:has(.nav-hunt) { gap: 22px !important; }
+}

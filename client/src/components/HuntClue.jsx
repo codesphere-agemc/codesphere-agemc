@@ -15,11 +15,12 @@ function ClueText({ text }) {
 
 // One clue in a window: read it, answer it, get the piece.
 // path: the page it was found on (not needed for a clue found before).
-export default function HuntClue({ day, path, onClose, onSolved }) {
+// practice: a clue from practiceClue(), answered here instead of on the server.
+export default function HuntClue({ day, path, practice, onClose, onSolved }) {
   const dialog = useRef(null);
   const input = useRef(null);
   const id = useId();
-  const [clue, setClue] = useState(null);
+  const [clue, setClue] = useState(practice?.clue || null);
   const [answer, setAnswer] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -30,6 +31,7 @@ export default function HuntClue({ day, path, onClose, onSolved }) {
   useEffect(() => {
     dialog.current?.showModal();
     dialog.current?.focus(); // not the close button
+    if (practice) return undefined;
     let alive = true;
     openClue(day, path).then((c) => {
       if (!alive) return;
@@ -41,7 +43,7 @@ export default function HuntClue({ day, path, onClose, onSolved }) {
       }
     }).catch((e) => { if (alive) setMessage(e.message); });
     return () => { alive = false; };
-  }, [day, path]);
+  }, [day, path, practice]);
 
   const wait = Math.max(0, Math.ceil((waitUntil - now) / 1000));
   const waiting = wait > 0;
@@ -62,6 +64,16 @@ export default function HuntClue({ day, path, onClose, onSolved }) {
     if (!answer.trim()) {
       setMessage('Type your answer first.');
       input.current?.focus();
+      return;
+    }
+    if (practice) {
+      if (Number(answer.trim()) === practice.answer) {
+        setFound(practice.found);
+        onSolved?.(practice.found);
+      } else {
+        setMessage('Not it. Try again, or open the hint.');
+        input.current?.select();
+      }
       return;
     }
     setBusy(true);
@@ -89,7 +101,7 @@ export default function HuntClue({ day, path, onClose, onSolved }) {
     <dialog ref={dialog} tabIndex={-1} className="hu-dialog" aria-labelledby={`${id}-title`} onClose={onClose} onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}>
       <div className="hu-dialog-body">
         <header>
-          <span>Clue {day} of 5</span>
+          <span>{practice ? 'Practice clue' : `Clue ${day} of 5`}</span>
           <button type="button" className="hu-close" onClick={() => dialog.current.close()} aria-label="Close"><i className="bi bi-x-lg" aria-hidden="true" /></button>
         </header>
         {!clue && !message && <p className="hu-quiet">Opening…</p>}
@@ -116,7 +128,7 @@ export default function HuntClue({ day, path, onClose, onSolved }) {
               </div>
               <p id={`${id}-message`} className="hu-message" role="status">{message}</p>
             </form>
-            <p className="hu-quiet">Your numbers are only yours, so a friend’s answer won’t work.{!clue.hint && ` A hint opens on ${huntTime(clue.hintAt)}.`}</p>
+            <p className="hu-quiet">{practice ? 'In the hunt, everyone gets different numbers and the hint opens a day later.' : `Your numbers are only yours, so a friend’s answer won’t work.${clue.hint ? '' : ` A hint opens on ${huntTime(clue.hintAt)}.`}`}</p>
           </>
         )}
 
@@ -124,7 +136,9 @@ export default function HuntClue({ day, path, onClose, onSolved }) {
           <div className="hu-found" role="status">
             <b className="hu-piece">{found.piece}</b>
             <p>{found.after}</p>
-            <Link className="hu-btn is-main" to="/hunt" onClick={() => dialog.current.close()}>{found.finished ? 'See the restored commit' : 'See your pieces'}</Link>
+            {practice
+              ? <button type="button" className="hu-btn is-main" onClick={() => dialog.current.close()}>Back to the hunt</button>
+              : <Link className="hu-btn is-main" to="/hunt" onClick={() => dialog.current.close()}>{found.finished ? 'See the restored commit' : 'See your pieces'}</Link>}
           </div>
         )}
       </div>

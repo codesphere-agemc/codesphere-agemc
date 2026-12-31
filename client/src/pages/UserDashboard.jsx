@@ -10,6 +10,7 @@ import CodingStats from '../components/CodingStats';
 import BirthdayPanel from '../components/BirthdayPanel';
 import BirthdaysToday from '../components/BirthdaysToday';
 import DashboardProfileSidebar from '../components/DashboardProfileSidebar';
+import HuntCard from '../components/HuntCard';
 import ProfileBadges from '../components/ProfileBadges';
 import DashboardDiscover from '../components/DashboardDiscover';
 import MyResults from '../components/MyResults';
@@ -126,6 +127,7 @@ function DashboardOverviewSection({ user }) {
       </header>
 
       <BirthdayPanel />
+      <HuntCard />
       <BirthdaysToday />
 
       {error ? (

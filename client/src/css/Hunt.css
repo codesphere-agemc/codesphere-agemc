@@ -1,7 +1,7 @@
 /* The Lost Commit treasure hunt: the page (/hunt), the scrap that hides a clue
    on other pages, and the clue window. Night colours, as on /2027. */
 
-.hu-page, .hu-dialog, .hu-scrap {
+.hu-page, .hu-dialog, .hu-scrap, .hu-card, .hu-carry {
   --hu-ink: #eef2ff;
   --hu-soft: #aab5d8;
   --hu-gold: #ffc861;
@@ -120,13 +120,96 @@
 .hu-profile-medal > p { margin: 10px 0 0; color: #aab5d8; font-size: .88rem; }
 
 /* The medal (Medal3D.jsx) beside the words on wide screens, below them on phones. */
-.hu-intro .md, .hu-prizes .md { justify-self: center; width: min(400px, 100%); }
+.hu-intro .md { justify-self: center; width: min(400px, 100%); }
 @media (min-width: 760px) {
-  .hu-intro.has-medal, .hu-prizes { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; align-content: center; }
+  .hu-intro.has-medal { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; align-content: center; }
   .hu-intro.has-medal { grid-template-rows: 1fr auto auto 1fr; }
   .hu-intro.has-medal > h1 { align-self: end; }
   .hu-intro.has-medal > .hu-actions { align-self: start; }
-  .hu-intro.has-medal .md, .hu-prizes .md { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
+  .hu-intro.has-medal .md { grid-column: 2; grid-row: 1 / span 6; align-self: center; }
+}
+
+/* ---------- what to do now, how to play, rewards and rules ---------- */
+
+.hu-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: clamp(18px, 4vw, 28px); border-radius: 14px; background: var(--hu-gold); color: #241a02; }
+.hu-next > div:first-child { flex: 1 1 300px; min-width: 0; }
+.hu-page .hu-next h2 { margin: 0 0 4px; color: #241a02; overflow-wrap: anywhere; }
+.hu-next .hu-btn { border-color: #241a02; color: #241a02; }
+.hu-next .hu-btn.is-main { background: #0a1033; border-color: #0a1033; color: #fff; }
+.hu-next .hu-btn:hover { background: #1a2460; border-color: #1a2460; color: #fff; }
+.hu-next :focus-visible { outline-color: #0a1033 !important; }
+
+.hu-body h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 700; }
+.hu-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 18px 0 0; padding: 0; list-style: none; }
+.hu-steps p { color: var(--hu-soft); }
+.hu-pic { display: grid; place-items: center; height: 148px; margin-bottom: 14px; border-radius: 12px; background: #1a2460; overflow: hidden; }
+.hu-pic-riddle { padding: 12px 16px; background: #fff7e2; color: #33270a; font-weight: 600; line-height: 1.35; transform: rotate(-3deg); }
+.hu-pic-page { position: relative; display: grid; align-content: start; gap: 9px; width: 74%; height: 106px; padding: 16px; border-radius: 8px; background: #eef2ff; }
+.hu-pic-page i { width: 62%; height: 9px; border-radius: 3px; background: #b9c4e6; }
+.hu-pic-page i:first-child { width: 40%; background: #5f6fa8; }
+.hu-pic-page b { position: absolute; right: 0; bottom: 16px; padding: 5px 9px 5px 12px; background: var(--hu-gold); color: #241a02; font: 700 1rem var(--hu-mono); }
+.hu-pic-piece { color: var(--hu-gold); font: 700 4.4rem/1 var(--hu-mono); }
+.hu-practice { display: grid; justify-items: start; gap: 8px; margin-top: 28px; padding: 20px clamp(16px, 4vw, 26px); border: 1px dashed rgba(255, 200, 97, .6); border-radius: 14px; }
+.hu-practice h3 { margin: 0; }
+
+.hu-reward { padding: 26px 0; border-top: 1px solid var(--hu-line); }
+.hu-reward p { color: var(--hu-soft); }
+.hu-reward .hu-btn { margin-top: 14px; }
+.hu-reward.is-medal, .hu-reward.is-certificate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px 44px; }
+.hu-reward .md { width: min(320px, 100%); margin: 0; justify-self: center; }
+.hu-medals { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hu-medals button { display: grid; justify-items: center; gap: 4px; min-width: 84px; padding: 10px 8px 8px; border: 1px solid var(--hu-line); border-radius: 12px; background: none; color: var(--hu-ink); font-weight: 600; }
+.hu-medals button:hover, .hu-medals [aria-pressed=true] { border-color: var(--hu-gold); }
+.hu-medals [aria-pressed=true] { background: rgba(255, 200, 97, .12); }
+.hu-sheet canvas { display: block; width: 100%; height: auto; border-radius: 6px; }
+.hu-badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 18px 28px; margin: 14px 0 0; padding: 0; list-style: none; }
+.hu-badges li { display: flex; gap: 14px; align-items: center; }
+.hu-badges li > span { flex: none; font-size: 2.1rem; line-height: 1; }
+.hu-rules { display: grid; gap: 10px; max-width: 70ch; margin: 14px 0 0; padding-left: 1.2em; }
+.hu-rules li::marker { color: var(--hu-gold); }
+
+.hu-pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 18px 24px; margin-top: 20px; }
+.hu-pages h3 { margin: 0 0 2px; color: var(--hu-gold); font-size: 1rem; font-weight: 700; }
+.hu-pages ul { margin: 0; padding: 0; list-style: none; }
+.hu-pages a { display: flex; align-items: center; min-height: 44px; color: var(--hu-ink); text-decoration: underline; text-decoration-color: rgba(203, 212, 242, .4); text-underline-offset: 4px; }
+.hu-pages a:hover { text-decoration-color: var(--hu-gold); }
+
+@media (max-width: 720px) {
+  .hu-steps { grid-template-columns: minmax(0, 1fr); }
+  .hu-steps li { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 16px; align-content: center; }
+  .hu-steps .hu-pic { grid-row: 1 / span 2; height: 112px; margin: 0; }
+  .hu-steps h3 { align-self: end; }
+  .hu-pic-riddle { padding: 8px; font-size: .74rem; }
+  .hu-pic-page { width: 84%; height: 82px; padding: 11px; gap: 7px; }
+  .hu-pic-piece { font-size: 3rem; }
+  .hu-reward.is-medal, .hu-reward.is-certificate { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- the way in, on the home page and the dashboard ---------- */
+
+.hu-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-bottom: 24px; padding: clamp(20px, 3.4vw, 32px); border-radius: 18px; background: linear-gradient(120deg, #0a1033, #1f2360); color: var(--hu-ink); }
+.hu-card > div:first-child { flex: 1 1 320px; min-width: 0; }
+.hu-card h2 { margin: 0 0 6px; color: var(--hu-soft); font-size: 1rem; font-weight: 700; }
+.hu-card p { margin: 0; color: #cbd4f2; }
+.hu-card .hu-card-now { margin-bottom: 4px; color: var(--hu-ink); font: 800 1.5rem/1.2 'Manrope', system-ui, sans-serif; letter-spacing: -.02em; }
+.hu-card.is-home .hu-card-now { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+.hu-card-side { display: grid; justify-items: start; gap: 14px; }
+.hu-card .hu-slots { font: 700 clamp(1.5rem, 5vw, 2rem)/1.1 var(--hu-mono); }
+.hu-card :focus-visible { outline: 3px solid var(--hu-gold); outline-offset: 3px; }
+.hu-card-wrap { position: relative; z-index: 2; padding-block: 32px 8px; }
+
+/* The riddle they took along (HuntCarry.jsx). */
+.hu-carry { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 1031; display: flex; align-items: flex-start; width: max-content; max-width: min(620px, 100vw - 24px); padding: 12px 4px 12px 18px; border: 1px solid rgba(255, 200, 97, .5); border-radius: 14px; background: #0a1033; box-shadow: 0 14px 40px rgba(4, 7, 26, .45); color: var(--hu-ink); transform: translateX(-50%); }
+.hu-carry p { margin: 0; line-height: 1.45; }
+.hu-carry b { margin-right: 4px; color: var(--hu-gold); }
+.hu-carry span { color: var(--hu-soft); }
+.hu-carry button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -8px 0; border: 0; background: none; color: var(--hu-soft); }
+.hu-carry button:hover { color: #fff; }
+.hu-carry button:focus-visible { outline: 3px solid var(--hu-gold); }
+body:has(.hu-carry) .ln-invite, body:has(.codesphere-mobile-menu.active) .hu-carry { visibility: hidden; }
+@media (max-width: 640px) {
+  .hu-carry { left: 70px; right: 12px; width: auto; max-width: none; padding-left: 14px; font-size: .92rem; transform: none; }
+  body:has(.getapp-banner) .hu-carry { bottom: 88px; }
 }
 
 /* ---------- the scrap, on other pages ---------- */
@@ -136,19 +219,21 @@
   right: 0;
   top: 46%;
   z-index: 1035;
-  min-width: 58px;
-  min-height: 48px;
-  padding: 0 10px 0 14px;
+  min-width: 78px;
+  min-height: 62px;
+  padding: 0 12px 0 18px;
   border: 0;
-  background: #0a1033;
-  color: var(--hu-gold);
-  font: 700 1.02rem var(--hu-mono);
+  background: var(--hu-gold);
+  color: #241a02;
+  font: 700 1.3rem var(--hu-mono);
   /* A torn left edge. */
   clip-path: polygon(9px 0, 100% 0, 100% 100%, 6px 100%, 0 84%, 8px 68%, 2px 50%, 9px 34%, 3px 16%);
-  animation: hu-peek .7s 1.6s cubic-bezier(.16, 1, .3, 1) both;
+  animation: hu-peek .7s 1.6s cubic-bezier(.16, 1, .3, 1) both, hu-nudge 5s 4s ease-in-out infinite;
 }
-.hu-scrap:hover { background: #1a2460; }
+.hu-scrap:hover { background: #ffd98f; }
 @keyframes hu-peek { from { transform: translateX(100%); } }
+@keyframes hu-nudge { 0%, 88%, 100% { translate: 0; } 92% { translate: -7px; } 96% { translate: 2px; } }
+.hu-practice .hu-scrap { animation-delay: .5s, 3s; }
 body:has(.codesphere-mobile-menu.active) .hu-scrap { visibility: hidden; }
 
 /* ---------- the clue window ---------- */

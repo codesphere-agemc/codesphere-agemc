@@ -38,6 +38,8 @@ import GetAppBanner from './components/GetAppBanner';
 import DetailsPopup from './components/DetailsPopup';
 import PushPrompt from './components/PushPrompt';
 import LaunchBanner from './components/LaunchBanner';
+import HuntCard from './components/HuntCard';
+import HuntCarry from './components/HuntCarry';
 import HuntSpot from './components/HuntSpot';
 import VisitTracker from './components/VisitTracker';
 
@@ -150,6 +152,7 @@ function HomePage() {
 
       <main>
         <Hero />
+        <HuntCard home />
         <SeasonRace />
         <RecentUpdates />
         <ExplorePlatform />
@@ -484,6 +487,7 @@ export default function App() {
               <VisitTracker />
               <AppRoutes />
               <HuntSpot />
+              <HuntCarry />
               <FloatingThemeToggle />
               <BadgeCelebration />
               <GetAppBanner />

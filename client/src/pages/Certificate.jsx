@@ -4,18 +4,14 @@ import CertificateShare from '../components/CertificateShare';
 import CertificateSheet from '../components/CertificateSheet';
 import Medal3D from '../components/Medal3D';
 import { apiRequest } from '../lib/api';
-import { certificateDate, certificateFile, certificatePath, nth } from '../lib/certificate';
+import { certificateDate, certificateFile, certificatePath, nth, sampleCertificate as sample } from '../lib/certificate';
 import { MEDALS } from '../lib/medal';
 import { useSeo } from '../lib/seo';
 import '../css/Hunt.css';
 
-// Shows what a certificate looks like: /certificate/sample?place=2
-const sample = (place) => ({
-  sample: true, code: 'sample', name: 'Your Name', place: Math.min(10, Math.max(1, Math.round(Number(place)) || 1)), finishedAt: '2027-01-05T19:20:27+05:30', commit: '2027c0de01',
-});
-
 // /certificate/:code: a First Commit 2027 certificate. Anyone with the link can
 // open it, so it also shows that a printed certificate is real.
+// /certificate/sample?place=2 shows what one looks like.
 export default function Certificate() {
   const { code } = useParams();
   const [params] = useSearchParams();
@@ -41,7 +37,7 @@ export default function Certificate() {
   return (
     <main className="hu-page">
       <header className="hu-top">
-        <Link to="/"><i className="bi bi-arrow-left" aria-hidden="true" /> CodeSphere</Link>
+        <Link to={isSample ? '/hunt' : '/'}><i className="bi bi-arrow-left" aria-hidden="true" /> {isSample ? 'The Lost Commit' : 'CodeSphere'}</Link>
       </header>
       <div className="hu-body ct-body">
         {!cert && !current?.error && <p className="hu-quiet" role="status">Looking for the certificate…</p>}
