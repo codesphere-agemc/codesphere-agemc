@@ -187,7 +187,8 @@ export function AuthProvider({ children }) {
     yearOfStudy,
     graduationYear,
     department,
-    dateOfBirth
+    dateOfBirth,
+    about
   ) {
     const data = await apiRequest('/auth/register', {
       method: 'POST',
@@ -200,6 +201,7 @@ export function AuthProvider({ children }) {
         graduationYear,
         department,
         dateOfBirth,
+        about, // past members only: how they were part of the club
         app: isApp(),
       }),
     });

@@ -423,7 +423,7 @@ export default function MemberProfile({
                     <div className="member-profile-fact">
                       <i className="bi bi-calendar-check" aria-hidden="true" />
                       <div>
-                        <span>Year of study</span>
+                        <span>{['Alumni', 'Graduated'].includes(member.yearOfStudy) ? 'Member' : 'Year of study'}</span>
                         <strong>{member.yearOfStudy || 'Not added'}</strong>
                       </div>
                     </div>
@@ -431,7 +431,7 @@ export default function MemberProfile({
                     <div className="member-profile-fact">
                       <i className="bi bi-award" aria-hidden="true" />
                       <div>
-                        <span>Expected graduation</span>
+                        <span>{['Alumni', 'Graduated'].includes(member.yearOfStudy) ? 'Graduated' : 'Expected graduation'}</span>
                         <strong>{member.graduationYear || 'Not added'}</strong>
                       </div>
                     </div>

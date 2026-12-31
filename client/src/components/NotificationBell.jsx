@@ -14,6 +14,7 @@ import { isAdminUser } from '../lib/roles';
 
 const TYPE_ICONS = {
   announcement: 'bi-megaphone',
+  alumni: 'bi-mortarboard',
   'forum-reply': 'bi-chat-dots',
   'forum-mention': 'bi-at',
   'forum-moderation': 'bi-shield-exclamation',

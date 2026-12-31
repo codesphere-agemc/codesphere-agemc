@@ -55,6 +55,7 @@ import { isEventCertificate } from './lib/certificateLink';
 // Each page is downloaded only when someone opens it. A page has to import every
 // style file it uses: styles from other pages may not be there.
 const Admin = lazyPage(() => import('./pages/Admin'));
+const AdminAlumni = lazyPage(() => import('./pages/AdminAlumni'));
 const AdminAnalytics = lazyPage(() => import('./pages/AdminAnalytics'));
 const AdminAptitude = lazyPage(() => import('./pages/AdminAptitude'));
 const AdminEventAfter = lazyPage(() => import('./pages/AdminEventAfter'));
@@ -71,6 +72,7 @@ const AdminResults = lazyPage(() => import('./pages/AdminResults'));
 const AdminReverse = lazyPage(() => import('./pages/AdminReverse'));
 const AdminReview = lazyPage(() => import('./pages/AdminReview'));
 const AdminSiteVersions = lazyPage(() => import('./pages/AdminSiteVersions'));
+const Alumni = lazyPage(() => import('./pages/Alumni'));
 const Aptitude = lazyPage(() => import('./pages/Aptitude'));
 const AptitudeDaily = lazyPage(() => import('./pages/AptitudeDaily'));
 const AptitudeExam = lazyPage(() => import('./pages/AptitudeExam'));
@@ -329,6 +331,10 @@ function AppRoutes() {
       <Route path="/recruitments/:id/edit" element={<ProtectedRoute anyRole><RecruitmentEditor /></ProtectedRoute>} />
       <Route path="/recruitments/:slug" element={<RecruitmentDetail />} />
       <Route path="/admin/recruitments" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminRecruitments /></AdminToolLayout></ProtectedRoute>} />
+
+      {/* Past members */}
+      <Route path="/alumni" element={<ProtectedRoute anyRole><Alumni /></ProtectedRoute>} />
+      <Route path="/admin/alumni" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminAlumni /></AdminToolLayout></ProtectedRoute>} />
 
       {/* Interview experiences written by members */}
       <Route path="/interviews" element={<ProtectedRoute anyRole><Interviews /></ProtectedRoute>} />

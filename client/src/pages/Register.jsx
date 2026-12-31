@@ -23,6 +23,10 @@ const GRADUATION_YEARS = Array.from(
   (_, index) => String(new Date().getFullYear() + index)
 );
 
+// "I've graduated": past members give the year they left instead, and an admin confirms them.
+const GRADUATED = 'Graduated';
+const PAST_YEARS = Array.from({ length: 40 }, (_, index) => String(new Date().getFullYear() - index));
+
 export default function Register() {
   useSeo({ title: 'Join CodeSphere', description: 'Create your free CodeSphere account to join events, hackathons, coding challenges, aptitude practice and projects.', path: '/register' });
   const { user, sendOtp, verifyOtp, register } = useAuth();
@@ -38,6 +42,9 @@ export default function Register() {
   const [collegeName, setCollegeName] = useState(DEFAULT_COLLEGE);
   const [yearOfStudy, setYearOfStudy] = useState('');
   const [graduationYear, setGraduationYear] = useState('');
+  const [about, setAbout] = useState('');
+  const graduated = yearOfStudy === GRADUATED;
+  const afterJoining = graduated ? '/alumni' : '/user';
   const [department, setDepartment] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [email, setEmail] = useState('');
@@ -50,7 +57,7 @@ export default function Register() {
   if (user) {
     return (
       <Navigate
-        to={returnPath(location.state?.from) || (user.role === 'admin' ? '/admin' : '/user')}
+        to={returnPath(location.state?.from) || (user.role === 'admin' ? '/admin' : afterJoining)}
         replace
       />
     );
@@ -66,6 +73,11 @@ export default function Register() {
         title: 'Complete your details',
         message: 'Please fill in your name, college, department, year of study and graduation year.',
       });
+      return;
+    }
+
+    if (graduated && about.trim().length < 10) {
+      showNotice({ tone: 'error', kicker: 'Missing details', title: 'How were you part of the club?', message: 'Write your role, the years you were active, or a member who knows you.' });
       return;
     }
 
@@ -192,11 +204,12 @@ export default function Register() {
         yearOfStudy,
         graduationYear,
         department,
-        dateOfBirth
+        dateOfBirth,
+        graduated ? about.trim() : undefined
       );
 
       // Back to the page they were on (e.g. an event), else the dashboard.
-      navigate(returnPath(location.state?.from) || '/user', { replace: true });
+      navigate(returnPath(location.state?.from) || afterJoining, { replace: true });
     } catch (err) {
       showNotice({
         tone: 'error',
@@ -307,7 +320,10 @@ export default function Register() {
             <select
               id="register-year"
               value={yearOfStudy}
-              onChange={(event) => setYearOfStudy(event.target.value)}
+              onChange={(event) => {
+                setYearOfStudy(event.target.value);
+                if ((event.target.value === GRADUATED) !== graduated) setGraduationYear('');
+              }}
               required
             >
               <option value="">Select current study year</option>
@@ -316,22 +332,40 @@ export default function Register() {
                   {year}
                 </option>
               ))}
+              <option value={GRADUATED}>I’ve graduated</option>
             </select>
 
-            <label htmlFor="register-graduation-year">Expected graduation year</label>
+            <label htmlFor="register-graduation-year">{graduated ? 'The year you graduated' : 'Expected graduation year'}</label>
             <select
               id="register-graduation-year"
               value={graduationYear}
               onChange={(event) => setGraduationYear(event.target.value)}
               required
             >
-              <option value="">Select expected graduation year</option>
-              {GRADUATION_YEARS.map((year) => (
+              <option value="">{graduated ? 'Select the year' : 'Select expected graduation year'}</option>
+              {(graduated ? PAST_YEARS : GRADUATION_YEARS).map((year) => (
                 <option key={year} value={year}>
                   {year}
                 </option>
               ))}
             </select>
+
+            {graduated && (
+              <>
+                <label htmlFor="register-about">How were you part of the club?</label>
+                <textarea
+                  id="register-about"
+                  rows={3}
+                  maxLength={300}
+                  value={about}
+                  onChange={(event) => setAbout(event.target.value)}
+                  placeholder="Your role, the years you were active, or a member who knows you"
+                  aria-describedby="register-about-hint"
+                  required
+                />
+                <small id="register-about-hint">An admin checks this before you appear on the alumni page. You can use the site straight away.</small>
+              </>
+            )}
 
             <label htmlFor="register-email">Email address (college email preferred)</label>
             <input

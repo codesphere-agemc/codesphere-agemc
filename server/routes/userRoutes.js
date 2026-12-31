@@ -500,6 +500,18 @@ router.patch('/profile', protect, async (req, res) => {
       });
     }
 
+    // Only an admin makes someone alumni, or takes it back (utils/alumni.js).
+    if (updates.yearOfStudy === req.user.yearOfStudy) delete updates.yearOfStudy;
+    if (
+      req.user.yearOfStudy === 'Alumni' &&
+      (updates.yearOfStudy !== undefined || (updates.graduationYear !== undefined && updates.graduationYear !== req.user.graduationYear))
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: 'An admin confirmed your graduation. Ask an admin to change it.',
+      });
+    }
+
     if (
       updates.yearOfStudy !== undefined &&
       !['1st Year', '2nd Year', '3rd Year', '4th Year'].includes(
@@ -1054,6 +1066,7 @@ const deleteSelfAccount = async (req, res) => {
         require('../utils/snow').forget(userId),
         require('../utils/birthday').forget(userId),
         require('../utils/portfolio').forget(userId),
+        require('../utils/alumni').forget(userId),
         require('../utils/interviews').forget(userId),
         require('../utils/teammates').forget(userId),
         require('../utils/friendChallenges').forget(userId),

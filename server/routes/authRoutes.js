@@ -13,6 +13,7 @@ const { findAccountByEmail } = require('../utils/accounts');
 const { renderOtpEmail } = require('../utils/emailTemplates');
 const { sendEmail } = require('../utils/mailer');
 const { needsDetails, newMemberProblem } = require('../utils/memberDetails');
+const { GRADUATED, readRequest, request: requestAlumni } = require('../utils/alumni');
 
 const router = express.Router();
 
@@ -301,6 +302,7 @@ router.post('/verify-otp', async (req, res) => {
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password, collegeName, yearOfStudy, graduationYear, department, dateOfBirth } = req.body;
+    const graduated = yearOfStudy === GRADUATED; // a past member, joining as alumni
 
     if (
       typeof name !== 'string' ||
@@ -312,8 +314,7 @@ router.post('/register', async (req, res) => {
       !collegeName.trim() ||
       password.length < 8 ||
       password.length > 128 ||
-      !STUDY_YEARS.includes(yearOfStudy) ||
-      !isValidGraduationYear(graduationYear)
+      !(graduated || (STUDY_YEARS.includes(yearOfStudy) && isValidGraduationYear(graduationYear)))
     ) {
       return res.status(400).json({
         message:
@@ -323,6 +324,9 @@ router.post('/register', async (req, res) => {
 
     const detailsProblem = newMemberProblem({ department, dateOfBirth });
     if (detailsProblem) return res.status(400).json({ message: detailsProblem.message });
+    const joining = { graduationYear, about: req.body.about };
+    const joinProblem = graduated && readRequest(joining).message;
+    if (joinProblem) return res.status(400).json({ message: joinProblem });
 
     const normalizedEmail = normalizeEmail(email);
 
@@ -380,7 +384,7 @@ router.post('/register', async (req, res) => {
           birthDateFixed: false,
           degree: '',
           department,
-          graduationYear: graduationYear.trim(),
+          graduationYear: String(graduationYear).trim(),
           github: '',
           linkedin: '',
           portfolio: '',
@@ -446,6 +450,9 @@ router.post('/register', async (req, res) => {
 
     // Consume the verification record after successful registration.
     await EmailOtp.deleteOne({ _id: verification._id });
+
+    // The account is there either way: they can ask again on the alumni page.
+    if (graduated) await requestAlumni(joining, user).catch((error) => console.error('Alumni request error:', error.message));
 
     const token = createToken(user, { app: req.body.app === true });
 

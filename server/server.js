@@ -136,6 +136,7 @@ app.use('/api/birthday', require('./routes/birthdayRoutes')); // triple XP, gift
 app.use('/api/snow', require('./routes/snowRoutes')); // Snow builds on the boxes of a page
 app.use('/api/aptitude-challenges', require('./routes/friendChallengeRoutes')); // five aptitude questions against a friend
 app.use('/api/teammates', require('./routes/teammateRoutes')); // find a teammate, on hackathons and in Project Hub
+app.use('/api/alumni', require('./routes/alumniRoutes')); // past members, and questions to them
 app.use('/api/interviews', require('./routes/interviewRoutes')); // interview experiences written by members
 app.use('/api/search', require('./routes/searchRoutes')); // the search in the top bar
 app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
@@ -170,6 +171,8 @@ async function startServer() {
     require('./utils/huntReminders').startHuntReminders();
     // Asks attendees for feedback when an event ends, live server only.
     require('./utils/eventFeedback').startEventFeedback();
+    // Asks members whose graduation year has passed if they've graduated, live server only (GRADUATION_CHECK=off).
+    require('./utils/alumni').startGraduationCheck();
     // Weekly section spotlight email, a different section each week (SECTION_SPOTLIGHT=off, SPOTLIGHT_DAY, SPOTLIGHT_HOUR).
     startSectionSpotlight();
     // Starts birthdays at midnight IST, live server only (BIRTHDAYS=off).

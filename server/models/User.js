@@ -58,7 +58,8 @@ const userSchema = new mongoose.Schema(
     yearOfStudy: {
       type: String,
       required: true,
-      enum: ['1st Year', '2nd Year', '3rd Year', '4th Year'],
+      // Graduated: signed up as a past member. Alumni: confirmed by an admin (utils/alumni.js).
+      enum: ['1st Year', '2nd Year', '3rd Year', '4th Year', 'Graduated', 'Alumni'],
     },
 
     // Developer profile information
@@ -227,6 +228,8 @@ const userSchema = new mongoose.Schema(
     practiceEmailsOptOut: { type: Boolean, default: false },
     // Birthday email (utils/birthdayJob.js): on unless turned off.
     birthdayEmailsOptOut: { type: Boolean, default: false },
+    // When they were asked if they've graduated (utils/alumni.js), once only.
+    graduationAskedAt: Date,
     // Last time the Android app was used or checked for notifications (kept to about 12 hours).
     appSeenAt: Date,
     // Notification types the student has muted (see utils/notify.js).
