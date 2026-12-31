@@ -7,8 +7,8 @@ import { DEPARTMENTS, birthDateProblem } from '../lib/memberDetails';
 import BirthDateInput from './BirthDateInput';
 import '../css/MemberDetails.css';
 
-// Pages where it waits: a timed test, and the queue at an event's door.
-const BUSY_PAGE = /^\/(aptitude\/exam|check-in)\//;
+// Pages where it waits: a timed test, the queue at an event's door, and the New Year show.
+const BUSY_PAGE = /^\/((aptitude\/exam|check-in)\/|2027\/?$)/;
 
 // Asks members who joined before department and date of birth were required.
 // It can't be closed: they fill it in or sign out.
