@@ -84,6 +84,9 @@
   color: var(--ln-ink);
   font-size: 1.15rem;
 }
+/* Says what it is for while the page is silent. */
+.ln-round.is-off { display: inline-flex; align-items: center; gap: 7px; width: auto; padding: 0 14px 0 12px; border-color: var(--ln-gold); border-radius: 22px; color: var(--ln-gold); font-weight: 700; font-size: .92rem; white-space: nowrap; }
+@media (max-width: 370px) { .ln-here:has(+ .is-off) { display: none; } }
 .ln-round:hover, .ln-round[aria-pressed='true'] { color: var(--ln-gold); }
 
 .ln-stage :is(a, button):focus-visible,
