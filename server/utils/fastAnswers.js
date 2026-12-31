@@ -218,23 +218,47 @@ async function fastAnswers({ days = 30, today = dateInIndia() } = {}) {
   return { items, waiting: items.filter((x) => x.status === 'waiting').length };
 }
 
+const SECTION_NAMES = { aptitude: 'Aptitude', reverse: 'Reverse Coding' };
+
+/** Tells a member that XP was removed or given back. before and after: the sections removed for that day. */
+async function tellMember(userId, day, before = [], after = []) {
+  const names = (sections) => sections.map((key) => SECTION_NAMES[key]).join(' and ');
+  const date = new Date(`${day}T12:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+  const taken = names(after.filter((key) => !before.includes(key)));
+  const returned = names(before.filter((key) => !after.includes(key)));
+  if (taken) {
+    await notify(userId, {
+      type: 'system',
+      title: `Your ${taken} XP from ${date} was removed`,
+      body: 'An admin checked that day because answers came in much faster than expected. XP from your other sections and days still counts. If this is a mistake, contact us and we’ll look at it again.',
+      link: '/contact',
+    });
+  }
+  if (returned) {
+    await notify(userId, { type: 'system', title: `Your ${returned} XP from ${date} is back`, body: 'An admin looked at that day again, and the XP counts as before.', link: '/leaderboard' });
+  }
+}
+
 /** Saves a decision, or takes it back when outcome is ''. Returns { status, message } if it can't. */
 async function review({ userId, day, outcome, note = '', admin }) {
   if (!mongoose.isValidObjectId(userId) || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !['fine', 'suspicious', ''].includes(outcome)) return { status: 400, message: 'Choose what you decided.' };
   if (String(userId) === String(admin._id)) return { status: 403, message: 'Another admin has to check your own answers.' };
   if (!outcome) {
-    await AnswerReview.deleteOne({ user: userId, day });
+    const undone = await AnswerReview.findOneAndDelete({ user: userId, day }).lean();
     await recountBirthday(userId, midnight(day));
+    await tellMember(userId, day, undone?.removed);
     return {};
   }
   const [found] = await findFlags(day, day, userId);
   if (!found) return { status: 404, message: 'Nothing is flagged for this member on that day.' };
-  await AnswerReview.updateOne(
+  const removed = outcome === 'suspicious' ? sectionsOf(found.flags) : [];
+  const before = await AnswerReview.findOneAndUpdate( // the old one
     { user: userId, day },
-    { $set: { outcome, removed: outcome === 'suspicious' ? sectionsOf(found.flags) : [], flags: found.flags, note: String(note).trim().slice(0, 300), seen: flagged(found.flags), by: admin._id, byName: admin.name || '' } },
+    { $set: { outcome, removed, flags: found.flags, note: String(note).trim().slice(0, 300), seen: flagged(found.flags), by: admin._id, byName: admin.name || '' } },
     { upsert: true },
-  );
+  ).lean();
   await recountBirthday(userId, midnight(day)); // a birthday's triple XP follows the day's XP
+  await tellMember(userId, day, before?.removed, removed);
   return {};
 }
 

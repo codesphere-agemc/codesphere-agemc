@@ -114,7 +114,7 @@ export default function AdminFastAnswers() {
           <header className="rec-admin-head">
             <div>
               <h1>Fast answers</h1>
-              <p className="rec-muted">Members whose right answers came in much faster than expected. This is a reason to look, not proof: someone who solves a few questions first and submits them together can show up here too. Marking a day as suspicious removes that day’s XP in the flagged section only, and undo gives it back. No message is sent to the member.</p>
+              <p className="rec-muted">Members whose right answers came in much faster than expected. This is a reason to look, not proof: someone who solves a few questions first and submits them together can show up here too. Marking a day as suspicious removes that day’s XP in the flagged section only, and undo gives it back. The member gets a notification both times, without your name or note.</p>
             </div>
             <label className="rec-label">Show{' '}
               <select className="form-select" value={days} onChange={(e) => setDays(Number(e.target.value))}>

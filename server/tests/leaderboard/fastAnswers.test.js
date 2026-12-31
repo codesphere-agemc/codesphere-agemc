@@ -124,9 +124,10 @@ run(async () => {
   const fullBirthday = await birthday();
   check('while it waits, everything still counts', full.earned === 60 + 490 + 27 && full.sections.debug < 60 && fullBirthday > 500, [full, fullBirthday]);
   check('the page says which section would lose its XP', same((await of('cheat')).sections, ['aptitude']) && same((await of('coder')).sections, ['reverse']));
+  const inbox = async (key) => (await Notification.find({ user: ids[key] }).sort({ _id: 1 }).lean());
   await decide('cheat', { outcome: 'fine' });
-  check('fine removes nothing', same(await xp('cheat'), full));
-  await decide('cheat', { outcome: 'suspicious' });
+  check('fine removes nothing, and sends nothing', same(await xp('cheat'), full) && (await inbox('cheat')).length === 0);
+  await decide('cheat', { outcome: 'suspicious', note: 'Secret note' });
   const cut = await xp('cheat');
   check('suspicious removes that day’s aptitude XP, goals included, and no other day’s', cut.sections.aptitude === 27, cut);
   check('the other sections of the day then count in full', cut.sections.debug === 60 && cut.xp === 87, cut);
@@ -139,17 +140,28 @@ run(async () => {
   const other = await xpGain(ids.cheat, 'debug', 60, yesterday);
   check('another answer that day adds nothing and says so; other sections still add', more.xp === 0 && more.removed === true && other.xp === 60 && !other.removed, [more, other]);
   const cutCard = await of('cheat');
+  const removedNote = await inbox('cheat');
+  check('the member is told once: which section, which day and how to reach us', removedNote.length === 1 && removedNote[0].title.startsWith('Your Aptitude XP from ') && removedNote[0].title.includes(yesterday.slice(0, 4)) && removedNote[0].link === '/contact', removedNote);
+  check('but not who decided, or the note', !/Boss|Secret/.test(JSON.stringify(removedNote)));
+  await decide('cheat', { outcome: 'suspicious' });
+  check('marking it again doesn’t tell them again', (await inbox('cheat')).length === 1);
   check('the page shows what was removed', cutCard.status === 'suspicious' && same(cutCard.review.removed, ['aptitude']));
   await insert(AptitudeAttempt, [{ user: O(ids.cheat), question: questions[30]._id, mode: 'practice', correct: true, xp: 40, createdAt: at(48) }]);
   check('waiting again after more fast answers: the XP stays removed until someone decides', (await of('cheat')).status === 'waiting' && (await xp('cheat')).xp === 87);
   await AptitudeAttempt.deleteOne({ user: ids.cheat, question: questions[30]._id });
   await Birthday.updateOne({ user: ids.cheat }, { $set: { bonusXp: 120, limited: true } }); // counted for good meanwhile
-  await decide('cheat', { outcome: '' });
+  await Promise.all([decide('cheat', { outcome: '' }), decide('cheat', { outcome: '' })]); // a double click
   check('undo gives back exactly what was there, the birthday too', same(await xp('cheat'), full) && await birthday() === fullBirthday, await birthday());
+
+  const backNote = await inbox('cheat');
+  check('and tells the member once that it’s back', backNote.length === 2 && /^Your Aptitude XP from .* is back$/.test(backNote[1].title), backNote.map((n) => n.title));
+  await decide('cheat', { outcome: 'suspicious' }); await decide('cheat', { outcome: 'fine' });
+  check('changing it to fine tells them too', (await inbox('cheat')).slice(2).map((n) => / was removed$/.test(n.title)).join() === 'true,false');
 
   await insert(AptitudeAttempt, [{ user: O(ids.coder), question: questions[0]._id, mode: 'practice', correct: true, xp: 10, createdAt: at(0) }]);
   await decide('coder', { outcome: 'suspicious' });
   const coder = await xp('coder');
+  check('the message names Reverse Coding', (await inbox('coder'))[0]?.title.startsWith('Your Reverse Coding XP from '));
   check('Reverse Coding only loses Reverse Coding XP', coder.sections.reverse === 0 && coder.sections.aptitude === 10, coder);
   await insert(ReverseAttempt, [{ user: O(ids.coder), challenge: puzzles[0]._id, kind: 'submit', verdict: 'accepted', score: 50, createdAt: at(0, today) }]);
   check('and solving the same puzzle again doesn’t bring it back', (await xp('coder')).sections.reverse === 0);
@@ -174,13 +186,15 @@ run(async () => {
 
   // ---------- the morning message ----------
   await person('older'); await practice('older', 12, 3, {}, shiftDate(today, -5));
+  await Notification.deleteMany({});
   check('not before 9 AM', await tellAdmins(new Date(`${today}T08:50:00+05:30`)) === 0 && await Notification.countDocuments() === 0);
   await decide('coder', { outcome: 'fine' });
+  await Notification.deleteMany({});
   await tellAdmins(new Date(`${today}T09:05:00+05:30`));
   await tellAdmins(new Date(`${today}T09:15:00+05:30`));
   const told = await Notification.find().lean();
   check('every admin is told once, about yesterday’s open ones only', told.length === 2 && told.every((n) => n.link === '/admin/fast-answers' && n.title.startsWith('5 members')), told.map((n) => n.title));
-  check('members are not told', told.every((n) => [ids.boss, ids.helper].includes(String(n.user))));
+  check('members don’t get the admins’ message', told.every((n) => [ids.boss, ids.helper].includes(String(n.user))));
   await JobRun.deleteMany({}); await Notification.deleteMany({});
   await tellAdmins(new Date(`${shiftDate(today, -8)}T10:00:00+05:30`));
   check('nothing to check, no message', await Notification.countDocuments() === 0);
