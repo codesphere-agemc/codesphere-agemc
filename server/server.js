@@ -99,6 +99,7 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/debug', debugRoutes);
 app.use('/api/challenges', challengeRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/fast-answers', require('./routes/fastAnswerRoutes'));
 app.use('/api/badges', badgeRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/announcements', announcementRoutes);
@@ -174,6 +175,8 @@ async function startServer() {
     startSectionSpotlight();
     // Starts birthdays at midnight IST, live server only (BIRTHDAYS=off).
     require('./utils/birthdayJob').startBirthdays();
+    // Tells admins at 9 AM IST about answers that came in too fast, live server only (FAST_ANSWERS=off).
+    require('./utils/fastAnswers').startFastAnswers();
     // Gives the time capsule letters back on 31 December 2027, live server only.
     require('./utils/capsule').startCapsule();
 

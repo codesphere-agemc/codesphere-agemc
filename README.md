@@ -201,6 +201,7 @@ cp client/.env.example client/.env
 | `GITHUB_TOKEN` | Optional server-side token for a higher GitHub API rate limit |
 | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` | Optional GitHub OAuth app credentials |
 | `PROJECT_SYNC` | Set to `off` to disable daily Project Hub GitHub refresh |
+| `FAST_ANSWERS` | Set to `off` to stop the morning notification about answers that came in too fast |
 | `DAILY_NEWS` | Set to `off` to disable daily tech-news ingestion |
 | `DAILY_NEWS_SYNC_HOURS` | Daily-news refresh interval in hours |
 | `DAILY_BRIEF_HOUR` | Hour (IST) for the daily tech briefing |
@@ -500,6 +501,8 @@ All three use your normal CodeSphere account, send in-app notifications (bell ic
 Students earn **XP** from the daily Debugging Arena bug, the coding challenges and Reverse Coding, which decides their **level** (🥚 Newbie to 👑 CodeSphere Legend) and their place on the Leaderboard.
 
 The first 250 XP of each day (India time, all sections together) count in full. After that extra XP counts for less, so a day never counts for more than 283 XP. XP from merged GitHub pull requests isn't limited. The formula is in `server/utils/xpLimit.js`; totals are worked out from the records each time, so changing it changes past days too.
+
+Right answers that come in much faster than expected are listed at `/admin/fast-answers` for an admin to check, and admins get a notification at 9 AM IST if there were any the day before. It covers aptitude practice, mock tests, the daily challenge and Reverse Coding. A flag is a reason to look, not proof, and marking a day as suspicious doesn't change XP. The limits are `RULES` in `server/utils/fastAnswers.js`.
 
 **Badges** (46 in 10 groups) reward progress. They are saved the moment they're earned and are never taken away, so missing a day never costs a student anything.
 

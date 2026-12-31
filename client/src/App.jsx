@@ -58,6 +58,7 @@ const Admin = lazyPage(() => import('./pages/Admin'));
 const AdminAnalytics = lazyPage(() => import('./pages/AdminAnalytics'));
 const AdminAptitude = lazyPage(() => import('./pages/AdminAptitude'));
 const AdminEventAfter = lazyPage(() => import('./pages/AdminEventAfter'));
+const AdminFastAnswers = lazyPage(() => import('./pages/AdminFastAnswers'));
 const AdminForum = lazyPage(() => import('./pages/AdminForum'));
 const AdminHackathons = lazyPage(() => import('./pages/AdminHackathons'));
 const AdminInterviews = lazyPage(() => import('./pages/AdminInterviews'));
@@ -337,6 +338,7 @@ function AppRoutes() {
       <Route path="/interviews/:id/edit" element={<ProtectedRoute><InterviewEditor /></ProtectedRoute>} />
       <Route path="/admin/interviews" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminInterviews /></AdminToolLayout></ProtectedRoute>} />
 
+      <Route path="/admin/fast-answers" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminFastAnswers /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/analytics" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminAnalytics /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/site-versions" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminSiteVersions /></AdminToolLayout></ProtectedRoute>} />
       <Route path="/admin/new-year" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminNewYear /></AdminToolLayout></ProtectedRoute>} />
