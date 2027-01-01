@@ -31,6 +31,7 @@ export const navItems = [
       { label: 'Leaderboard', path: '/leaderboard', icon: 'bi-trophy', description: 'XP, streaks and badges' },
       { label: 'Results', path: '/results', icon: 'bi-clipboard-data', description: 'Hackathon, interview and contest scorecards' },
       { label: 'Recruitment & Interviews', path: '/recruitments', icon: 'bi-person-badge', description: 'Join a club or team: apply in one click' },
+      { label: 'Internships & Professors', path: '/internships-professors', icon: 'bi-briefcase', description: 'Open internships, and who researches what' },
       { label: 'Alumni', path: '/alumni', icon: 'bi-mortarboard', description: 'Where past members are now, and questions to them' },
       { label: 'Team', path: '/team', icon: 'bi-people', description: 'The people behind CodeSphere' },
     ],

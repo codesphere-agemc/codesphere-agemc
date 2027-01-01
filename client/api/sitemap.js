@@ -13,6 +13,7 @@ const STATIC = [
   { path: '/aptitude/daily', changefreq: 'daily', priority: '0.7' },
   { path: '/aptitude/leaderboard', changefreq: 'daily', priority: '0.6' },
   { path: '/recruitments', changefreq: 'daily', priority: '0.8' },
+  { path: '/internships-professors', changefreq: 'daily', priority: '0.8' },
   { path: '/contact', changefreq: 'monthly', priority: '0.5' },
 ];
 

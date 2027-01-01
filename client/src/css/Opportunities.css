@@ -1,0 +1,28 @@
+/* Internships & Professors. Most of the look comes from Recruitments.css. */
+.op-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 18px 0 12px; }
+.op-control { display: grid; gap: 5px; min-width: 0; color: var(--rec-muted); font-size: .84rem; font-weight: 700; }
+.op-control :is(input, select) { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--rec-line); border-radius: 12px; background: #fff; color: var(--rec-navy); font: inherit; font-size: .92rem; }
+.op-count { margin: 18px 0 12px; font-weight: 700; }
+.op-page .rec-seg button { min-height: 40px; }
+.op-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.op-card:hover { transform: none; }
+.op-card h2, .op-card p, .op-facts dd { overflow-wrap: anywhere; }
+.op-card .rec-org { color: #2875a8; font-size: .84rem; }
+.op-facts { display: grid; gap: 7px; margin: 4px 0; font-size: .88rem; }
+.op-facts > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
+.op-facts dt { color: var(--rec-muted); font-weight: 600; }
+.op-facts dd { margin: 0; line-height: 1.45; }
+.op-facts dd::first-letter { text-transform: uppercase; }
+.op-urgent { color: #b91c1c; }
+.op-label { margin: 4px 0; color: var(--rec-muted); font-size: .84rem; font-weight: 700; }
+.op-interests { margin: 0; padding-left: 18px; font-size: .9rem; line-height: 1.5; }
+.rec-card-body .op-stale { font-size: .8rem; }
+.op-link { align-self: flex-start; min-height: 44px; margin-top: auto; }
+.op-more { display: flex; min-height: 44px; margin: 22px auto 0; }
+.op-page .rec-empty .rec-btn { margin-top: 8px; }
+.op-page :is(button, a, input, select):focus-visible { outline: 2px solid #2875a8; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .op-filters { grid-template-columns: 1fr 1fr; }
+  .op-search { grid-column: 1 / -1; }
+}

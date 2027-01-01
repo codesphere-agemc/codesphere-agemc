@@ -118,6 +118,7 @@ const Materials = lazyPage(() => import('./pages/Materials'));
 const MyHosting = lazyPage(() => import('./pages/MyHosting'));
 const News = lazyPage(() => import('./pages/News'));
 const OpenSource = lazyPage(() => import('./pages/OpenSource'));
+const Opportunities = lazyPage(() => import('./pages/Opportunities'));
 const Playground = lazyPage(() => import('./pages/Playground'));
 const ProjectDetail = lazyPage(() => import('./pages/ProjectDetail'));
 const ProjectEditor = lazyPage(() => import('./pages/ProjectEditor'));
@@ -332,6 +333,9 @@ function AppRoutes() {
       <Route path="/recruitments/:id/edit" element={<ProtectedRoute anyRole><RecruitmentEditor /></ProtectedRoute>} />
       <Route path="/recruitments/:slug" element={<RecruitmentDetail />} />
       <Route path="/admin/recruitments" element={<ProtectedRoute adminOnly><AdminToolLayout><AdminRecruitments /></AdminToolLayout></ProtectedRoute>} />
+
+      {/* Internships and professors' research interests: public information, open to read and share. */}
+      <Route path="/internships-professors" element={<Opportunities />} />
 
       {/* Past members */}
       <Route path="/alumni" element={<ProtectedRoute anyRole><Alumni /></ProtectedRoute>} />
