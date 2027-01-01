@@ -28,6 +28,7 @@ const MOST_BALLS = 60;
 const QUIET = 450; // A build is looked at once nothing has moved on it for this long, ms.
 const GRAVITY = 1500; // px per second²
 const LIFT = 30; // A dragged ball floats this far above the finger, which would hide it.
+const LOOK_AGAIN = 300; // How often builds are checked for covering a button, ms.
 const HARD = 950; // Balls this fast burst, and knock snowmen down (px per second).
 
 // Where snow can't be touched. Not every <header>: pages use it for their top section.
@@ -53,6 +54,7 @@ let tapped = null; // a finger on the snow: { id, bank, x, y, at, swiping }
 let layer = null;
 let raf = 0;
 let idle = 0;
+let checkedAt = 0; // when builds were last checked for covering a button
 let movedAt = 0; // when the cursor last moved
 let last = 0;
 let queued = false;
@@ -347,6 +349,49 @@ function groundOf(bank) {
   return p;
 }
 
+/* ---------- Builds keep clear of buttons and links ---------- */
+
+const floats = new WeakMap(); // control -> does it float above the snow (navbar, pop-ups)?
+function isFloating(el) {
+  if (!floats.has(el)) {
+    let at = el;
+    while (at && at !== document.body && !/fixed|sticky/.test(getComputedStyle(at).position)) at = at.parentElement;
+    floats.set(el, Boolean(at) && at !== document.body);
+  }
+  return floats.get(el);
+}
+
+// The buttons and links near a stretch of the screen. Not whole cards that are links.
+function controlsNear(left, right, top, bottom) {
+  const found = [];
+  for (const el of document.querySelectorAll('a[href], button, input, select, textarea')) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || r.height > 90 || r.right < left || r.left > right || r.bottom < top || r.top > bottom) continue;
+    if (!el.closest('.snow-play') && !isFloating(el)) found.push({ el, r });
+  }
+  return found;
+}
+
+// Do balls lying like this cover a button or link? The top ones may wear a hat.
+const covers = (bank, balls, p, controls) => controls.some(({ el, r }) => !el.contains(bank.box) && balls.some((b) => {
+  const x = p.left + b.lx;
+  const y = p.ground - b.h;
+  return x + b.r + 4 > r.left && x - b.r - 4 < r.right && y + b.r * 0.8 > r.top && y - b.r * 1.7 < r.bottom;
+}));
+
+// Someone else's build steps aside while it is over a button, as when a row of cards is swiped.
+function keepClear(places) {
+  for (const build of builds) {
+    const { bank, balls, shared, fig } = build;
+    const p = places.get(bank);
+    if (!p || !balls.length) continue;
+    const aside = Boolean(shared && !shared.mine)
+      && covers(bank, balls, p, controlsNear(p.left, p.left + p.width, p.ground - tallestOn(bank) - 30, p.ground));
+    balls.forEach((ball) => ball.el.classList.toggle('is-aside', aside));
+    fig?.el.classList.toggle('is-aside', aside);
+  }
+}
+
 function placeBall(ball, p) {
   // It rolls from where it came down to where it lies.
   ball.ex *= 0.8;
@@ -415,7 +460,7 @@ function fitTo(bank, ball) {
 
 function letFly(ball, vx, vy) {
   Object.assign(ball.el.dataset, { head: '', body: '' });
-  ball.el.classList.remove('is-wobbling');
+  ball.el.classList.remove('is-wobbling', 'is-aside');
   ball.el.style.visibility = '';
   Object.assign(ball, { vx, vy });
   flying.push(ball);
@@ -535,6 +580,10 @@ function step(now) {
   if (tag) {
     const p = places.get(tag.build.bank);
     if (p) moveTo(tag.el, clamp(p.left + middleOf(tag.build.balls), 120, Math.max(120, root().clientWidth - 120)), p.ground + 9);
+  }
+  if (now - checkedAt > LOOK_AGAIN) {
+    checkedAt = now;
+    keepClear(places);
   }
   let crawling = false;
   for (const build of builds) {
@@ -934,8 +983,12 @@ export function showBuild(bank, { id, rev, mine, name, at, balls: saved }) {
   const half = Math.max(...saved.map((b) => Math.abs(b.x) + b.r));
   // On a narrower screen, or where something else stands: as near as it fits.
   const shifts = Array.from({ length: Math.ceil(width / 8) }, (_, i) => (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 16);
-  const shift = half * 2 > width + 40 ? undefined : shifts.find((s) => fits(lay(s), there, width));
-  if (shift === undefined) return;
+  const free = half * 2 > width + 40 ? [] : shifts.filter((s) => fits(lay(s), there, width));
+  if (!free.length) return;
+  // Best where it covers no button or link.
+  const p = groundOf(bank);
+  const controls = controlsNear(p.left, p.left + p.width, p.ground - tallestOn(bank) - 30, p.ground);
+  const shift = free.find((s) => !covers(bank, lay(s), p, controls)) ?? free[0];
   const balls = lay(shift).map((spot, i) => Object.assign(newBall(spot.r), spot, { bank, off: saved[i].x, foreign: !mine, fallsAt: 0, ex: 0, ey: 0 }));
   restack(balls).forEach((ball) => { ball.el.style.zIndex = Math.round(ball.h); });
   resting.push(...balls);
@@ -943,6 +996,7 @@ export function showBuild(bank, { id, rev, mine, name, at, balls: saved }) {
   build.shared = { id, rev, mine, name, size: balls.length };
   balls.forEach((ball) => { ball.build = build; });
   dress(build);
+  checkedAt = 0;
   wake();
 }
 
