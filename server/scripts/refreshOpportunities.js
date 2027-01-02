@@ -4,7 +4,7 @@
 //   npm run refresh:opportunities -- professors   only professors, even if checked recently
 require('dotenv').config();
 const mongoose = require('mongoose');
-const { PARTS, isDue, refresh, report } = require('../utils/opportunities');
+const { PARTS, isDue, refresh, report, verify } = require('../utils/opportunities');
 
 async function main() {
   const asked = process.argv.slice(2);
@@ -18,7 +18,7 @@ async function main() {
   let worked = true;
   await Promise.all(parts.map(async (part) => {
     const sources = await refresh(part);
-    console.log(report(part, sources));
+    console.log(`${report(part, sources)}\n${(await verify(part)).text}`);
     worked &&= sources.some((source) => source.ok);
   }));
   if (!worked) process.exitCode = 1;

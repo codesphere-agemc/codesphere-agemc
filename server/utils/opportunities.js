@@ -6,11 +6,13 @@ const { OpportunityRefresh } = require('../models/Opportunity');
 const { createReader } = require('./politeFetch');
 const { listInternships, syncInternships } = require('./internships');
 const { checkProfessors, listProfessors } = require('./professors');
+const { checkInternships, checkProfessorList, describe } = require('./opportunityChecks');
+const { search } = require('./opportunitySearch');
 
 const DAY = 86400000;
 const PARTS = {
-  internships: { every: DAY, refresh: syncInternships, list: listInternships },
-  professors: { every: 30 * DAY, refresh: checkProfessors, list: listProfessors },
+  internships: { every: DAY, refresh: syncInternships, list: listInternships, check: checkInternships },
+  professors: { every: 30 * DAY, refresh: checkProfessors, list: listProfessors, check: checkProfessorList },
 };
 const running = new Map();
 
@@ -25,7 +27,10 @@ function refresh(part, { reader = createReader(), ...options } = {}) {
       const worked = sources.some((source) => source.ok);
       await OpportunityRefresh.updateOne({ _id: part }, { $set: { finishedAt, sources, ...(worked ? { updatedAt: finishedAt } : {}) } });
       return sources;
-    })().finally(() => running.delete(part)));
+    })().finally(() => {
+      running.delete(part);
+      kept.delete(part);
+    }));
   }
   return running.get(part);
 }
@@ -46,11 +51,31 @@ const report = (part, sources) => {
   ].join('\n');
 };
 
-async function list(part) {
-  const [items, last] = await Promise.all([PARTS[part].list(), OpportunityRefresh.findById(part).select('updatedAt').lean()]);
-  // Before the first check, the date the professors' file was last checked.
-  const updatedAt = last?.updatedAt || (part === 'professors' ? items.reduce((newest, item) => (item.checkedAt > newest ? item.checkedAt : newest), new Date(0)) : null);
-  return { items, updatedAt };
+// The last list of each part, so typing in the search box doesn't read the
+// database each time.
+const KEEP_MS = 60 * 1000;
+const kept = new Map();
+
+async function everything(part) {
+  const last = kept.get(part);
+  if (last && Date.now() - last.at < KEEP_MS) return last;
+  const [items, record] = await Promise.all([PARTS[part].list(), OpportunityRefresh.findById(part).select('updatedAt').lean()]);
+  // Before the first check, the day the professors' files were collected.
+  const updatedAt = record?.updatedAt || (part === 'professors' ? items.reduce((newest, item) => (item.checkedAt > newest ? item.checkedAt : newest), new Date(0)) : null);
+  const now = { items, updatedAt, at: Date.now() };
+  kept.set(part, now);
+  return now;
+}
+
+async function list(part, query) {
+  const { items, updatedAt } = await everything(part);
+  return { ...search(part, items, query), updatedAt };
+}
+
+// The automatic checks, in words. Problems are logged, never hidden.
+async function verify(part) {
+  const checks = PARTS[part].check(await PARTS[part].list());
+  return { ok: checks.every(({ bad }) => !bad.length), text: describe(checks) };
 }
 
 function startOpportunities() {
@@ -58,7 +83,8 @@ function startOpportunities() {
   const tick = async () => {
     for (const part of Object.keys(PARTS)) {
       try {
-        if (await isDue(part)) console.log(`Opportunities ${report(part, await refresh(part))}`);
+        if (!await isDue(part)) continue;
+        console.log(`Opportunities ${report(part, await refresh(part))}\n${(await verify(part)).text}`);
       } catch (error) {
         console.error(`Opportunities ${part} failed:`, error.message);
       }
@@ -68,4 +94,4 @@ function startOpportunities() {
   setInterval(tick, 30 * 60 * 1000).unref();
 }
 
-module.exports = { PARTS, isDue, list, refresh, report, startOpportunities };
+module.exports = { PARTS, isDue, list, refresh, report, startOpportunities, verify };

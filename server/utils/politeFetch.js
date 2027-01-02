@@ -1,6 +1,9 @@
 // Reads other websites slowly and by their rules: robots.txt is checked first,
 // and requests to one site run one at a time with a pause between them.
 
+const tls = require('tls');
+const { X509Certificate } = require('crypto');
+
 const AGENT = 'StudentOpportunitiesBot';
 const USER_AGENT = `Mozilla/5.0 (compatible; ${AGENT}/1.0)`;
 const TIMEOUT_MS = 30000;
@@ -49,13 +52,56 @@ function isAllowed(rules, path) {
   return hits[0]?.allow ?? true;
 }
 
+// Some official sites forget to send the certificate between theirs and the
+// root. Like a browser, get it from the address in the site's certificate, and
+// use it only if a root we already trust signed it. Checks stay on.
+const completed = new Map();
+function completeChain(host) {
+  if (!completed.has(host)) completed.set(host, findIntermediate(host).catch(() => false));
+  return completed.get(host);
+}
+
+async function findIntermediate(host) {
+  if (!tls.setDefaultCACertificates) return false; // needs Node 22.19 or 24.5
+  const leaf = await new Promise((resolve, reject) => {
+    const socket = tls.connect({ host, port: 443, servername: host, rejectUnauthorized: false, timeout: TIMEOUT_MS }, () => {
+      resolve(socket.getPeerX509Certificate());
+      socket.destroy();
+    });
+    socket.on('error', reject);
+    socket.on('timeout', () => socket.destroy(new Error('timeout')));
+  });
+  const signed = (child, parent) => child.checkIssued(parent) && child.verify(parent.publicKey);
+  const trusted = tls.getCACertificates('default');
+  const roots = trusted.map((pem) => new X509Certificate(pem));
+  const missing = [];
+  let last = leaf;
+  while (!roots.some((root) => signed(last, root))) {
+    const from = last.infoAccess?.match(/CA Issuers - URI:(http\S+)/)?.[1];
+    if (!from || missing.length === 3) return false;
+    const response = await fetch(from, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const issuer = new X509Certificate(Buffer.from(await response.arrayBuffer()));
+    if (!issuer.ca || !signed(last, issuer)) return false;
+    missing.push(issuer.toString());
+    last = issuer;
+  }
+  tls.setDefaultCACertificates([...trusted, ...missing]);
+  return true;
+}
+
 // One reader per refresh, so robots.txt is read again each time.
 function createReader({ fetchImpl = fetch, pause = PAUSE_MS, retryAfter = 5000 } = {}) {
   const sites = new Map();
 
-  const request = (url, accept) => fetchImpl(url, {
-    headers: { 'User-Agent': USER_AGENT, Accept: accept },
+  // body: some job boards take their search as a small JSON question (POST).
+  const ask = (url, accept, body) => fetchImpl(url, {
+    headers: { 'User-Agent': USER_AGENT, Accept: accept, ...(body && { 'Content-Type': 'application/json' }) },
+    ...(body && { method: 'POST', body: JSON.stringify(body) }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  const request = (url, accept, body) => ask(url, accept, body).catch(async (error) => {
+    if (error.cause?.code !== 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' || !await completeChain(new URL(url).hostname)) throw error;
+    return ask(url, accept, body);
   });
 
   const siteOf = (origin) => {
@@ -79,8 +125,8 @@ function createReader({ fetchImpl = fetch, pause = PAUSE_MS, retryAfter = 5000 }
     return delay;
   }
 
-  async function read(url, accept) {
-    const response = await request(url, accept);
+  async function read(url, accept, body) {
+    const response = await request(url, accept, body);
     // Sent on to another site: its rules count too.
     if (response.url && new URL(response.url).origin !== new URL(url).origin) await checkAllowed(response.url);
     if (!response.ok) {
@@ -94,27 +140,32 @@ function createReader({ fetchImpl = fetch, pause = PAUSE_MS, retryAfter = 5000 }
     return text;
   }
 
-  async function visit(url, accept) {
+  async function visit(url, accept, body) {
     const delay = await checkAllowed(url);
     const wait = Math.min(Math.max(pause, delay), MAX_PAUSE_MS);
     await sleep(wait);
     try {
-      return await read(url, accept);
+      return await read(url, accept, body);
     } catch (error) {
       if (error.retry === false || /robots\.txt|too large/.test(error.message)) throw error;
       await sleep(Math.max(wait, retryAfter));
-      return read(url, accept);
+      return read(url, accept, body);
     }
   }
 
-  function get(url, accept = 'text/html') {
+  function get(url, accept = 'text/html', body = null) {
     const site = siteOf(new URL(url).origin);
-    const result = site.queue.then(() => visit(url, accept));
+    const result = site.queue.then(() => visit(url, accept, body));
     site.queue = result.catch(() => {});
     return result;
   }
 
-  return { getText: get, getJson: async (url) => JSON.parse(await get(url, 'application/json')) };
+  return {
+    // For a site whose data has another address than its pages: the rule for the pages counts too.
+    checkAllowed,
+    getText: (url) => get(url),
+    getJson: async (url, body) => JSON.parse(await get(url, 'application/json', body)),
+  };
 }
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…', bull: '•', rupee: '₹', euro: '€', pound: '£' };

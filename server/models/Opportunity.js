@@ -5,13 +5,15 @@ const mongoose = require('mongoose');
 const internshipSchema = new mongoose.Schema({
   _id: String, // source + the listing's own id
   source: { type: String, required: true, index: true },
-  kind: { type: String, enum: ['company', 'programme'], required: true },
+  kind: { type: String, enum: ['company', 'programme', 'portal'], required: true }, // portal: AICTE's
   title: { type: String, required: true },
   organisation: { type: String, required: true },
   fields: [String],
   location: String,
   india: Boolean,
-  remote: Boolean,
+  mode: { type: String, enum: ['remote', 'hybrid', 'onsite'] },
+  years: [Number], // years of study the listing names
+  batches: [Number], // graduation years the listing names
   pay: String,
   eligibility: String,
   postedAt: Date,
@@ -28,7 +30,10 @@ const professorCheckSchema = new mongoose.Schema({
   _id: String,
   title: String,
   checkedAt: Date,
-  missing: Boolean,
+  missing: Boolean, // no longer on the official page
+  missingAt: Date,
+  btechGone: Boolean, // their page no longer has the sentence behind the BTech label
+  btechCheckedAt: Date,
 }, { versionKey: false });
 
 // The latest refresh: 'internships' and 'professors'.

@@ -1,20 +1,51 @@
-// Companies whose job boards are read for internships. Each has engineering
-// roles in India or hires remotely, in AI, CSE, ECE or EE.
+// Employers that hire in India and whose job boards are read for internships.
 //
 // To add one, open its careers page and look at where a job's link goes:
-//   boards.greenhouse.io/<board>/...  -> greenhouse
-//   jobs.lever.co/<board>/...         -> lever
-//   jobs.ashbyhq.com/<board>/...      -> ashby
+//   boards.greenhouse.io/<board>/...             -> greenhouse
+//   jobs.lever.co/<board>/...                    -> lever
+//   jobs.ashbyhq.com/<board>/...                 -> ashby
+//   <host>.myworkdayjobs.com/(en-US/)<site>/...  -> workday, as '<host>/<site>'
 // Add [board, name] to that list, then run: npm run refresh:opportunities
-// A third value (AI, CSE, ECE or EE) is the field of a company's research
-// internships when their titles don't say.
+// A third value (a field from utils/internshipRules.js) is the field of a
+// company's research internships when their titles don't say.
+//
+// SmartRecruiters, LinkedIn and Internshala don't allow automated reading.
 module.exports = {
+  amazon: [['india', 'Amazon']],
+  workday: [
+    ['adobe.wd5/external_experienced', 'Adobe'],
+    ['ag.wd3/Airbus', 'Airbus'],
+    ['amat.wd1/External', 'Applied Materials'],
+    ['analogdevices.wd1/External', 'Analog Devices'],
+    ['autodesk.wd1/Ext', 'Autodesk'],
+    ['cadence.wd1/External_Careers', 'Cadence'],
+    ['ciena.wd5/Careers', 'Ciena'],
+    ['crowdstrike.wd5/crowdstrikecareers', 'CrowdStrike'],
+    ['globalfoundries.wd1/External', 'GlobalFoundries'],
+    ['hitachi.wd1/hitachi', 'Hitachi'],
+    ['hp.wd5/ExternalCareerSite', 'HP'],
+    ['kla.wd1/Search', 'KLA'],
+    ['logitech.wd5/Logitech', 'Logitech'],
+    ['marvell.wd1/MarvellCareers', 'Marvell'],
+    ['microchiphr.wd5/External', 'Microchip'],
+    ['motorolasolutions.wd5/Careers', 'Motorola Solutions'],
+    ['ms.wd5/External', 'Morgan Stanley'],
+    ['nvidia.wd5/NVIDIAExternalCareerSite', 'NVIDIA'],
+    ['philips.wd3/jobs-and-careers', 'Philips'],
+    ['redhat.wd5/jobs', 'Red Hat'],
+    ['rockwellautomation.wd1/External_Rockwell_Automation', 'Rockwell Automation'],
+    ['rollsroyce.wd3/professional', 'Rolls-Royce'],
+    ['salesforce.wd12/External_Career_Site', 'Salesforce'],
+    ['silabs.wd1/SiliconlabsCareers', 'Silicon Labs'],
+    ['unisys.wd5/External', 'Unisys'],
+  ],
   greenhouse: [
     ['alphagrepsecurities', 'AlphaGrep'],
     ['anthropic', 'Anthropic'],
     ['arcesiumllc', 'Arcesium'],
     ['asteralabs', 'Astera Labs'],
     ['chargepoint', 'ChargePoint'],
+    ['cloudsek', 'CloudSEK'],
     ['coinbase', 'Coinbase'],
     ['commvault', 'Commvault'],
     ['databricks', 'Databricks'],
@@ -31,14 +62,14 @@ module.exports = {
     ['groww', 'Groww'],
     ['hackerrank', 'HackerRank'],
     ['harnessinc', 'Harness'],
+    ['highradius', 'HighRadius'],
     ['imc', 'IMC Trading'],
     ['inmobi', 'InMobi'],
-    ['instacart', 'Instacart'],
     ['mongodb', 'MongoDB'],
     ['nebius', 'Nebius'],
     ['netskope', 'Netskope'],
+    ['observeai', 'Observe.AI'],
     ['okta', 'Okta'],
-    ['psiquantum', 'PsiQuantum'],
     ['purestorage', 'Pure Storage'],
     ['razorpaysoftwareprivatelimited', 'Razorpay'],
     ['roblox', 'Roblox'],
@@ -57,7 +88,7 @@ module.exports = {
     ['zscaler', 'Zscaler'],
   ],
   lever: [
-    ['certik', 'CertiK'],
+    ['coupa', 'Coupa'],
     ['cred', 'CRED'],
     ['fampay', 'FamPay'],
     ['hevodata', 'Hevo Data'],
@@ -67,25 +98,24 @@ module.exports = {
     ['netomi', 'Netomi'],
     ['paytm', 'Paytm'],
     ['saviynt', 'Saviynt'],
-    ['waabi', 'Waabi', 'AI'],
     ['zeta', 'Zeta'],
   ],
   ashby: [
     ['atlan', 'Atlan'],
+    ['atlys', 'Atlys'],
     ['bolna', 'Bolna'],
     ['cerebras', 'Cerebras'],
     ['clickhouse', 'ClickHouse'],
     ['cognition', 'Cognition'],
-    ['cohere', 'Cohere'],
+    ['composio', 'Composio'],
     ['d-matrix', 'd-Matrix'],
     ['ema', 'Ema'],
     ['lyzr', 'Lyzr'],
     ['notion', 'Notion'],
-    ['perplexity', 'Perplexity'],
+    ['openai', 'OpenAI'],
     ['sarvam', 'Sarvam AI'],
     ['smallest', 'Smallest.ai'],
     ['snowflake', 'Snowflake'],
     ['span', 'SPAN'],
-    ['supabase', 'Supabase'],
   ],
 };

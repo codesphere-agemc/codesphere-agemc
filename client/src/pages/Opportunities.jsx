@@ -1,29 +1,42 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { apiRequest } from '../lib/api';
-import { FIELDS, deadlineDay, findInternships, findProfessors } from '../lib/opportunities';
+import { BTECH, FIELDS, FIELD_TAGS, MODES, YEARS, deadlineDay, yearsText } from '../lib/opportunities';
 import { useSeo } from '../lib/seo';
 import { formatDate, timeAgo } from '../lib/time';
 import '../css/Recruitments.css';
 import '../css/Opportunities.css';
 
-const EACH = 24;
 const STALE_MS = 3 * 24 * 60 * 60 * 1000;
+const TYPING_MS = 300;
 
-// Loads one of the two lists, with a way to try again.
-function useList(part) {
-  const [state, setState] = useState({ data: null, error: '' });
-  const load = useCallback(() => apiRequest(`/opportunities/${part}`)
-    .then((data) => setState({ data, error: '' }))
-    .catch((e) => setState({ data: null, error: e.status ? e.message : 'No connection. Check your internet and try again.' })), [part]);
-  useEffect(() => { load(); }, [load]);
-  const retry = () => {
-    setState({ data: null, error: '' });
-    load();
-  };
-  return { ...state, retry };
+// What the server finds for these filters, a page at a time.
+function useSearch(part, filter) {
+  const [state, setState] = useState({ data: null, error: '', busy: true });
+  const [tries, setTries] = useState(0);
+  const latest = useRef(0);
+  const query = new URLSearchParams(Object.entries(filter).filter(([, value]) => value)).toString();
+
+  const ask = useCallback(async (page) => {
+    const id = ++latest.current; // an older answer that arrives late is dropped
+    setState((s) => ({ ...s, error: '', busy: true }));
+    try {
+      const answer = await apiRequest(`/opportunities/${part}?${query}${query ? '&' : ''}page=${page}`);
+      if (id !== latest.current) return;
+      setState((s) => ({ data: { ...answer, page, items: page > 1 ? [...s.data.items, ...answer.items] : answer.items }, error: '', busy: false }));
+    } catch (e) {
+      if (id === latest.current) setState((s) => ({ ...s, error: e.status ? e.message : 'No connection. Check your internet and try again.', busy: false }));
+    }
+  }, [part, query]);
+
+  useEffect(() => {
+    const wait = setTimeout(() => ask(1), latest.current ? TYPING_MS : 0);
+    return () => clearTimeout(wait);
+  }, [ask, tries]);
+
+  return { ...state, more: () => ask(state.data.page + 1), retry: () => setTries((n) => n + 1) };
 }
 
 function Choice({ label, value, onChange, options }) {
@@ -58,10 +71,11 @@ function Original({ href, children, title }) {
 function InternshipCard({ x, now }) {
   const closing = deadlineDay(x.deadline, now);
   const facts = [
-    ['Location', x.remote && !/remote/i.test(x.location) ? `Remote: ${x.location}` : x.location || 'Not stated'],
+    ['Location', x.location],
+    ['Year', yearsText(x.years)],
     x.pay && ['Pay', x.pay],
-    ['Eligibility', x.eligibility || 'Check eligibility'],
-    x.postedAt ? ['Posted', formatDate(x.postedAt)] : ['Added here', formatDate(x.firstSeenAt)],
+    ['Eligibility', x.eligibility || 'Not stated. Check the original listing.'],
+    x.postedAt && ['Posted', formatDate(x.postedAt)],
     closing && ['Deadline', <strong key="d" className={closing.soon ? 'op-urgent' : ''}>{closing.date} ({closing.left})</strong>],
     !closing && x.note && ['Status', x.note],
   ].filter(Boolean);
@@ -71,15 +85,27 @@ function InternshipCard({ x, now }) {
         <p className="rec-org">{x.organisation}</p>
         <h2>{x.title}</h2>
         <div className="rec-chips">
-          {x.fields.map((field) => <span key={field}>{field}</span>)}
-          {x.remote && <span>Remote</span>}
+          <span className={`op-mode ${x.mode}`}>{MODES[x.mode]}</span>
+          {x.fields.map((field) => <span key={field}>{FIELD_TAGS[field]}</span>)}
           {x.kind === 'programme' && <span>Official programme</span>}
         </div>
         <dl className="op-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         {now - new Date(x.confirmedAt) > STALE_MS && <p className="op-stale">The source couldn’t be read lately. Last confirmed {formatDate(x.confirmedAt)}.</p>}
-        <Original href={x.url} title={`${x.title} at ${x.organisation}`}>{x.kind === 'programme' ? 'Official page' : 'Original listing'}</Original>
+        <Original href={x.url} title={`${x.title} at ${x.organisation}`}>{{ programme: 'Official page', portal: 'View on AICTE portal' }[x.kind] || 'Original listing'}</Original>
       </div>
     </article>
+  );
+}
+
+const BTECH_ICONS = { open: 'bi-check-circle-fill', guided: 'bi-journal-check', none: 'bi-question-circle' };
+
+// The label, and the words on the professor's own page that it rests on.
+function BtechLabel({ btech, name }) {
+  return (
+    <div className={`op-btech ${btech.label}`}>
+      <p><i className={`bi ${BTECH_ICONS[btech.label]}`} aria-hidden="true" /> {BTECH[btech.label]}</p>
+      {btech.quote && <blockquote>“{btech.quote}” <a href={btech.url} target="_blank" rel="noopener noreferrer">Source<span className="visually-hidden"> for {name} (opens another website)</span></a></blockquote>}
+    </div>
   );
 }
 
@@ -87,14 +113,21 @@ function ProfessorCard({ x }) {
   return (
     <article className="rec-card op-card">
       <div className="rec-card-body">
-        <p className="rec-org">{x.university}</p>
+        <p className="rec-org">{x.institute}</p>
         <h2>{x.name}</h2>
-        <p>{x.title}, {x.department}</p>
-        <div className="rec-chips"><span>{x.field}</span></div>
+        <p>{[x.title, x.department].filter(Boolean).join(', ')}</p>
+        <div className="rec-chips">{x.fields.map((field) => <span key={field}>{FIELD_TAGS[field]}</span>)}</div>
+        <BtechLabel btech={x.btech} name={x.name} />
         <div>
           <h3 className="op-label">Research interests</h3>
-          <ul className="op-interests">{x.interests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
+          {x.interests.length ? <ul className="op-interests">{x.interests.slice(0, 6).map((interest) => <li key={interest}>{interest}</li>)}</ul> : <p>Not stated on the pages checked</p>}
         </div>
+        <dl className="op-facts">
+          {x.email && <div><dt>Email</dt><dd className="op-as-written">{x.email.includes('@') ? <a href={`mailto:${x.email}`}>{x.email}</a> : x.email}</dd></div>}
+          {x.phone && <div><dt>Office</dt><dd>{x.phone}</dd></div>}
+          {!x.email && !x.phone && <div><dt>Contact</dt><dd>See the official page</dd></div>}
+          {x.linkedin && <div><dt>LinkedIn</dt><dd><a href={x.linkedin} target="_blank" rel="noopener noreferrer">Linked from their official page<span className="visually-hidden">: {x.name} (opens another website)</span></a></dd></div>}
+        </dl>
         <p className="op-stale">Checked on the official page {formatDate(x.checkedAt)}</p>
         <Original href={x.url} title={x.name}>Official profile</Original>
       </div>
@@ -103,10 +136,16 @@ function ProfessorCard({ x }) {
 }
 
 // The count, the cards and "Show more", or why there are none.
-function Results({ list, found, noun, onClear, children }) {
-  const [shown, setShown] = useState(EACH);
+function Results({ list, noun, onClear, children }) {
   const grid = useRef(null);
-  const { data, error, retry } = list;
+  const { data, error, busy, more, retry } = list;
+  const shown = data?.items.length || 0;
+  const focusAt = useRef(0);
+  useEffect(() => {
+    // After "Show more", keep keyboard users where the new cards start.
+    if (focusAt.current && shown > focusAt.current) grid.current?.children[focusAt.current]?.querySelector('a')?.focus({ preventScroll: true });
+    focusAt.current = 0;
+  }, [shown]);
   if (error) {
     return (
       <div className="rec-empty" role="alert">
@@ -117,72 +156,79 @@ function Results({ list, found, noun, onClear, children }) {
     );
   }
   if (!data) return <p className="rec-muted" role="status">Loading {noun}s…</p>;
-  const more = () => {
-    setShown(shown + EACH);
-    // Keep keyboard users where the new cards start.
-    setTimeout(() => grid.current?.children[shown]?.querySelector('a')?.focus({ preventScroll: true }));
-  };
+  const number = (n) => n.toLocaleString('en-IN');
   return (
     <>
       <p className="op-count" role="status">
-        {found.length === data.items.length ? `${found.length} ${noun}${found.length === 1 ? '' : 's'}` : `${found.length} of ${data.items.length} ${noun}s`}
+        {data.found === data.all ? `${number(data.all)} ${noun}${data.all === 1 ? '' : 's'}` : `${number(data.found)} of ${number(data.all)} ${noun}s`}
         {data.updatedAt && <>. Last updated <time dateTime={data.updatedAt} title={new Date(data.updatedAt).toLocaleString('en-IN')}>{timeAgo(data.updatedAt)}</time></>}
       </p>
-      {!found.length && (
+      {!data.found && (
         <div className="rec-empty">
-          <h2>{data.items.length ? `No ${noun}s match` : `No ${noun}s right now`}</h2>
-          <p className="rec-muted">{data.items.length ? 'Try another word or fewer filters.' : 'This list is checked regularly. Come back soon.'}</p>
-          {data.items.length > 0 && <button type="button" className="rec-btn" onClick={onClear}>Clear search and filters</button>}
+          <h2>{data.all ? `No ${noun}s match` : `No ${noun}s right now`}</h2>
+          <p className="rec-muted">{data.all ? 'Try another word or fewer filters.' : 'This list is checked regularly. Come back soon.'}</p>
+          {data.all > 0 && <button type="button" className="rec-btn" onClick={onClear}>Clear search and filters</button>}
         </div>
       )}
-      <div className="rec-grid op-grid" ref={grid}>{found.slice(0, shown).map(children)}</div>
-      {found.length > shown && <button type="button" className="rec-btn op-more" onClick={more}>Show more ({found.length - shown} left)</button>}
+      <div className="rec-grid op-grid" ref={grid} aria-busy={busy}>{data.items.map(children)}</div>
+      {data.more && <button type="button" className="rec-btn op-more" disabled={busy} onClick={() => { focusAt.current = shown; more(); }}>{busy ? 'Loading…' : `Show more (${number(data.found - shown)} left)`}</button>}
     </>
   );
 }
 
 const ANY_FIELD = [['', 'All fields'], ...Object.entries(FIELDS)];
-const NO_INTERNSHIP_FILTER = { q: '', field: '', place: '', remote: '', sort: 'deadline' };
-const NO_PROFESSOR_FILTER = { q: '', field: '', university: '' };
+const NO_INTERNSHIP_FILTER = { q: '', field: '', year: '', mode: '', sort: '' };
+const NO_PROFESSOR_FILTER = { q: '', field: '', institute: '', btech: '' };
 
 function Internships() {
-  const list = useList('internships');
   const [filter, setFilter] = useState(NO_INTERNSHIP_FILTER);
+  const list = useSearch('internships', filter);
   const [now] = useState(() => Date.now());
   const set = (key) => (value) => setFilter((f) => ({ ...f, [key]: value }));
-  const found = useMemo(() => findInternships(list.data?.items || [], filter), [list.data, filter]);
   return (
     <>
       <div className="op-filters" role="search" aria-label="Internships">
         <Search value={filter.q} onChange={set('q')} placeholder="Role, company or city" />
         <Choice label="Field" value={filter.field} onChange={set('field')} options={ANY_FIELD} />
-        <Choice label="Location" value={filter.place} onChange={set('place')} options={[['', 'Anywhere'], ['india', 'India'], ['abroad', 'Outside India']]} />
-        <Choice label="Remote" value={filter.remote} onChange={set('remote')} options={[['', 'Remote or on site'], ['yes', 'Remote only'], ['no', 'On site only']]} />
-        <Choice label="Sort by" value={filter.sort} onChange={set('sort')} options={[['deadline', 'Deadline'], ['newest', 'Newest']]} />
+        <Choice label="Work mode" value={filter.mode} onChange={set('mode')} options={[['', 'All'], ...Object.entries(MODES)]} />
+        <Choice label="Year of study" value={filter.year} onChange={set('year')} options={[['', 'All years'], ...Object.entries(YEARS), ['none', 'Year not stated']]} />
+        <Choice label="Sort by" value={filter.sort} onChange={set('sort')} options={[['', 'Remote first'], ['deadline', 'Deadline'], ['newest', 'Newest']]} />
       </div>
-      <p className="rec-muted small">Jobs outside India usually need a visa or local work rights, and some remote jobs are limited to one country. Check the original listing before you apply.</p>
-      <Results key={JSON.stringify(filter)} list={list} found={found} noun="internship" onClear={() => setFilter(NO_INTERNSHIP_FILTER)}>
+      <p className="rec-muted small">Undergraduate internships in India. On AICTE’s portal, employers write their own listings, so check the employer first. Don’t pay anyone for an internship.</p>
+      <Results list={list} noun="internship" onClear={() => setFilter(NO_INTERNSHIP_FILTER)}>
         {(x) => <InternshipCard key={x.id} x={x} now={now} />}
       </Results>
     </>
   );
 }
 
+const GROUPS = { IIT: 'IITs', NIT: 'NITs', IISc: 'IISc', IIIT: 'IIITs' };
+
 function Professors() {
-  const list = useList('professors');
   const [filter, setFilter] = useState(NO_PROFESSOR_FILTER);
+  const list = useSearch('professors', filter);
   const set = (key) => (value) => setFilter((f) => ({ ...f, [key]: value }));
-  const found = useMemo(() => findProfessors(list.data?.items || [], filter), [list.data, filter]);
-  const universities = useMemo(() => [...new Set((list.data?.items || []).map((x) => x.university))].sort(), [list.data]);
+  const institutes = list.data?.institutes || [];
   return (
     <>
       <div className="op-filters" role="search" aria-label="Professors">
-        <Search value={filter.q} onChange={set('q')} placeholder="Name or research topic" />
+        <Search value={filter.q} onChange={set('q')} placeholder="Name or research interest" />
         <Choice label="Field" value={filter.field} onChange={set('field')} options={ANY_FIELD} />
-        <Choice label="University" value={filter.university} onChange={set('university')} options={[['', 'All universities'], ...universities.map((name) => [name, name])]} />
+        <label className="op-control">
+          <span>Institute</span>
+          <select value={filter.institute} onChange={(e) => set('institute')(e.target.value)}>
+            <option value="">All institutes</option>
+            {Object.entries(GROUPS).map(([group, label]) => (
+              <optgroup key={group} label={label}>
+                {institutes.filter((x) => x.group === group).map((x) => <option key={x.name} value={x.name}>{x.name} ({x.count})</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <Choice label="BTech students" value={filter.btech} onChange={set('btech')} options={[['', 'All'], ...Object.entries(BTECH)]} />
       </div>
-      <p className="rec-muted small">Details come from each university’s own pages. Read a professor’s recent work before you write to them.</p>
-      <Results key={JSON.stringify(filter)} list={list} found={found} noun="professor" onClear={() => setFilter(NO_PROFESSOR_FILTER)}>
+      <p className="rec-muted small">Details come from each institute’s own pages. “Not confirmed” means those pages don’t mention BTech students, not that the professor says no. Read a professor’s recent work before you write to them.</p>
+      <Results list={list} noun="professor" onClear={() => setFilter(NO_PROFESSOR_FILTER)}>
         {(x) => <ProfessorCard key={x.id} x={x} />}
       </Results>
     </>
@@ -195,7 +241,7 @@ const TABS = [['internships', 'Internships', Internships], ['professors', 'Profe
 export default function Opportunities() {
   useSeo({
     title: 'Internships & Professors',
-    description: 'Open internships in AI, CSE, ECE and EE from company job boards and official research programmes, and professors with their research interests.',
+    description: 'Undergraduate engineering internships in India, remote first, and professors at IITs, NITs, IISc and IIITs with their research interests and whether they guide BTech students.',
     path: '/internships-professors',
   });
   const [params, setParams] = useSearchParams();
@@ -220,7 +266,7 @@ export default function Opportunities() {
           <div className="container rec-hero-inner">
             <div>
               <h1>Internships &amp; Professors</h1>
-              <p>Open internships, and professors with their research interests, in AI, computer science, electronics and electrical engineering.</p>
+              <p>Undergraduate engineering internships in India, and professors at IITs, NITs, IISc and IIITs with their research interests.</p>
             </div>
           </div>
         </header>

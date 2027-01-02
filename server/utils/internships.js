@@ -1,71 +1,38 @@
-// Collects open internships in AI, CSE, ECE and EE from company job boards
-// (data/internshipCompanies.js) and official programme pages
-// (data/internshipProgrammes.js). Only what a source states is stored.
+// Collects open undergraduate engineering internships in India from AICTE's
+// National Internship Portal, company job boards (data/internshipCompanies.js)
+// and official programme pages (data/internshipProgrammes.js). What counts is
+// decided in internshipRules.js. Only what a source states is stored.
 
 const COMPANIES = require('../data/internshipCompanies');
 const PROGRAMMES = require('../data/internshipProgrammes');
 const { Internship } = require('../models/Opportunity');
+const groupBy = require('./groupBy');
 const { htmlToText } = require('./politeFetch');
+const rules = require('./internshipRules');
 
+const { clean } = rules;
 const DAY = 86400000;
 const KEEP_DAYS = 30; // how long listings of a failing source stay
 // Raise this after changing how listings are read, so unchanged ones are read again.
-const RULES = 1;
+const RULES = 2;
 
-const clean = (value, max = 200) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 const date = (value) => {
   const parsed = value ? new Date(value) : null;
   return parsed && !Number.isNaN(parsed.getTime()) ? parsed : undefined;
 };
 const webUrl = (value) => (/^https:\/\//i.test(value || '') ? String(value) : '');
 
-// ---------- Is it an internship, and in which field? ----------
-
-const INTERNSHIP = /\b(?:intern|interns|internship|internships|co-?op)\b/i;
-// Jobs in other departments, even at an engineering company.
-const OTHER_WORK = /\b(?:sales|marketing|talent|recruit\w*|hr|people|human resources|finance|financial|account(?:ing|ant|s)?|audit|tax|legal|counsel|policy|communications|content|brand|community|customer|support|success|operations manager|business|strategy|strategic|partnerships?|procurement|sourcing|supply chain|product manage\w*|product design\w*|ux|ui|graphic|artist|editorial|copywriter|trad(?:er|ing)|compliance|collections|events?|administrative|knowledge management|workplace|facilities|mechanical|civil|chemical|biolog\w*|manufacturing)\b/i;
-// Engineering wins over the words above ("Software Engineer, Trading Systems").
-const ENGINEERING = /\b(?:software|hardware|firmware|machine learning|data scien\w*|developer|electrical|embedded|fpga|asic|security engineer\w*|forward deployed|research scientist)\b/i;
-const FIELDS = {
-  AI: /\b(?:ai|a\.i\.|artificial intelligence|machine learning|ml|deep learning|llms?|nlp|natural language|computer vision|reinforcement learning|data scien\w*|robotics|perception|generative|gen.?ai|applied scien\w*)\b/i,
-  CSE: /\b(?:software|swe|sde|developer|back-?end|front-?end|full-?stack|infrastructure|platform|cloud|devops|sre|site reliability|systems? (?:engineer\w*|architect\w*)|security|cyber\w*|data engineer\w*|databases?|compilers?|kernel|web|mobile|ios|android|algorithms?|computer science|blockchain|technology|quantitative dev\w*|quantum (?:algorithms|applications|architecture)|forward deployed|member of technical staff|qa engineer\w*|solutions? engineer\w*)\b/i,
-  ECE: /\b(?:hardware|asic|fpga|rtl|vlsi|soc|silicon|chips?|semiconductors?|design verification|physical design|dft|analog|mixed.signal|rf|wireless|firmware|embedded|signal processing|signal integrity|photonics?|optical|optics|pcb|antennas?|(?<!power )electronics?|telecom\w*|interconnect|serdes)\b/i,
-  EE: /\b(?:electrical|power (?:electronics|systems?|engineer\w*|delivery|integrity)|batter(?:y|ies)|energy|grid|high voltage|motor (?:control|drive)s?|ev charg\w*|inverters?)\b/i,
-};
-
-// known: the company's field, for research internships that don't name one.
-function fieldsOf(title, team = '', known = '') {
-  if (OTHER_WORK.test(title) && !ENGINEERING.test(title)) return [];
-  const inTitle = Object.keys(FIELDS).filter((field) => FIELDS[field].test(title));
-  if (inTitle.length) return inTitle;
-  if (known && /\bresearch\b/i.test(title)) return [known];
-  // "Intern" or "Research Intern" says little: look at the team.
-  if (OTHER_WORK.test(team)) return [];
-  const inTeam = Object.keys(FIELDS).filter((field) => FIELDS[field].test(team));
-  return inTeam.length || !/\bengineer(?:ing)?\b/i.test(`${title} ${team}`) ? inTeam : ['CSE'];
-}
-
-const FOR_SCHOOLS = /\bhigh.?school\b/i;
-
-// "Summer 2026 Intern" is over once 2027 starts.
-function isPastRound(title, now) {
-  const years = (title.match(/\b20\d\d\b/g) || []).map(Number);
-  return years.length > 0 && Math.max(...years) < now.getFullYear();
-}
-
-// ---------- What a listing states ----------
-
-const INDIA = /\b(?:india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurgaon|gurugram|noida|new delhi|delhi|kolkata|ahmedabad|gift city|kochi)\b/i;
-const isIndia = (location) => INDIA.test(location);
-
 // Some boards give an office code: "US-CA-Campbell-254" is Campbell, US.
-const placeOf = (location) => clean(location, 160).replace(/(^|; )([A-Z]{2})-(?:[A-Z]{2}-)?([A-Z][a-z][A-Za-z ]*)-[^;]*/g, '$1$3, $2');
+// Old city names are written the official way, so one search finds both.
+const placeOf = (location) => clean(location, 400)
+  .replace(/(^|; )([A-Z]{2})-(?:[A-Z]{2}-)?([A-Z][a-z][A-Za-z ]*)-[^;]*/g, '$1$3, $2')
+  .replace(/\bBangalore\b/gi, 'Bengaluru').replace(/\bGurgaon\b/gi, 'Gurugram').replace(/\bIND\b/g, 'India').slice(0, 160);
 
 // The first line or sentence that fits, or nothing. "e.g." and "Ph.D." don't end one.
 function quote(text, patterns, max = 220) {
   const parts = text.split(/\n|(?<=[.!?;])(?<!\b\w{1,2}\.\w\.)\s+(?=[A-Z•])/).map((part) => part.replace(/^[\s•*·–-]+/, '').trim());
   for (const pattern of patterns) {
-    const found = parts.find((part) => part.length >= 12 && part.length <= max && pattern.test(part));
+    const found = parts.find((part) => part.length >= 12 && part.length <= max && pattern.test(part) && !/\b(?:in|of|or|and|the|a|to|for)$/i.test(part));
     if (found) return clean(found, max);
   }
   return '';
@@ -75,7 +42,8 @@ const PHD = /\bph\.?d\b/i;
 function eligibilityOf(title, text) {
   // "Co-ops are only for…" is about another kind of placement.
   const found = quote(text.replace(/^.*\bco-?ops? are\b.*$/gim, ''), ELIGIBILITY);
-  return PHD.test(title) && !PHD.test(found) ? 'PhD students' : found;
+  // "inElectronics": the space was lost where the bold text ended.
+  return PHD.test(title) && !PHD.test(found) ? 'PhD students' : found.replace(/\b(in|of)(?=[A-Z][a-z]{3})/g, '$1 ');
 }
 const ELIGIBILITY = [
   /\b(?:currently|must be|you are|you're)\b.{0,40}\b(?:pursuing|enrolled|working towards?|studying)\b/i,
@@ -104,7 +72,7 @@ const BOARDS = {
       id: String(job.id),
       title: job.title,
       location: job.location?.name,
-      remote: /\bremote\b/i.test(job.location?.name || ''),
+      mode: rules.modeOf(job.location?.name),
       postedAt: job.first_published,
       deadline: job.application_deadline,
       url: job.absolute_url,
@@ -129,7 +97,7 @@ const BOARDS = {
       intern: /^intern/i.test(job.categories?.commitment || ''),
       team: [job.categories?.department, job.categories?.team].filter(Boolean).join(' '),
       location: (job.categories?.allLocations?.length ? job.categories.allLocations : [job.categories?.location]).filter(Boolean).join('; '),
-      remote: job.workplaceType === 'remote' || /\bremote\b/i.test(job.categories?.allLocations?.join(' ') || job.categories?.location || ''),
+      mode: rules.modeOf(job.workplaceType, job.categories?.location),
       postedAt: job.createdAt,
       url: job.hostedUrl,
       text: [job.descriptionPlain, ...(job.lists || []).map((list) => htmlToText(list.content)), job.additionalPlain].filter(Boolean).join('\n'),
@@ -145,48 +113,212 @@ const BOARDS = {
       team: [job.department, job.team].filter(Boolean).join(' '),
       location: [job.location, ...(job.secondaryLocations || []).map((place) => place.location)].filter(Boolean).join('; '),
       // Ashby also sets isRemote on office jobs with some days at home.
-      remote: job.workplaceType === 'Remote' || (!job.workplaceType && job.isRemote === true),
+      mode: rules.modeOf(job.workplaceType || (job.isRemote ? 'remote' : ''), job.location),
       postedAt: job.publishedAt,
       url: job.jobUrl,
       text: job.descriptionPlain || '',
       pay: job.shouldDisplayCompensationOnJobPostings === false ? '' : job.compensation?.compensationTierSummary,
     })),
   },
+  amazon: {
+    url: () => 'https://www.amazon.jobs/en/search.json?normalized_country_code%5B%5D=IND&base_query=intern&result_limit=100',
+    mayBeEmpty: true, // the search itself is for internships in India
+    jobs: (data) => data.jobs.map((job) => ({
+      id: String(job.id_icims),
+      title: job.title,
+      team: job.job_category,
+      location: job.normalized_location,
+      mode: rules.modeOf(job.normalized_location),
+      postedAt: job.posted_date && `${job.posted_date} UTC`,
+      url: `https://www.amazon.jobs${job.job_path}`,
+      text: [job.basic_qualifications, job.preferred_qualifications, job.description].map(htmlToText).join('\n'),
+    })),
+  },
+  // Career sites on Workday: <host>.myworkdayjobs.com/<site>.
+  workday: {
+    url: (board) => `https://${board.split('/')[0]}.myworkdayjobs.com/wday/cxs/${board.split('.')[0]}/${board.split('/')[1]}/jobs`,
+    mayBeEmpty: true,
+    // Its filter for India has another name on each site, so look it up first.
+    load: async (reader, url, board) => {
+      await reader.checkAllowed(`https://${board.split('/')[0]}.myworkdayjobs.com/${board.split('/')[1]}/`);
+      const ask = (appliedFacets, offset = 0) => reader.getJson(url, { appliedFacets, limit: 20, offset, searchText: 'intern' });
+      const india = (facets) => {
+        for (const facet of facets || []) {
+          for (const value of facet.values || []) {
+            if (value.id && /^india$/i.test(value.descriptor)) return { [value.facetParameter || facet.facetParameter]: [value.id] };
+            const inside = value.values && india([value]);
+            if (inside) return inside;
+          }
+        }
+        return null;
+      };
+      const all = await ask({});
+      if (!Array.isArray(all.jobPostings)) throw new Error('The site answered in another form');
+      const filter = india(all.facets);
+      if (!filter) return [];
+      const jobs = [];
+      for (let total = 1; jobs.length < Math.min(total, 100);) {
+        const page = await ask(filter, jobs.length);
+        total = page.total || total;
+        if (!page.jobPostings?.length) break;
+        jobs.push(...page.jobPostings);
+      }
+      return jobs;
+    },
+    jobs: (list, board) => list.filter((job) => job.externalPath).map((job) => ({
+      id: job.externalPath.split('_').at(-1),
+      title: job.title,
+      location: 'India',
+      mode: 'onsite',
+      url: `https://${board.split('/')[0]}.myworkdayjobs.com/${board.split('/')[1]}${job.externalPath}`,
+      details: async (reader) => {
+        const full = (await reader.getJson(`${BOARDS.workday.url(board).replace(/\/jobs$/, '')}${job.externalPath}`)).jobPostingInfo;
+        return {
+          location: [full.location, ...(full.additionalLocations || [])].map((place) => (rules.isIndia(place) ? place : `${place}, ${full.country?.descriptor || ''}`)).join('; '),
+          mode: rules.modeOf(full.remoteType, full.location),
+          text: htmlToText(full.jobDescription),
+          postedAt: full.startDate,
+        };
+      },
+    })),
+  },
 };
 
-async function readBoard({ type, board, organisation, known: companyField, name }, reader, { now }) {
-  const jobs = BOARDS[type].jobs(await reader.getJson(BOARDS[type].url(board)));
-  if (!jobs.length) throw new Error('The board lists no jobs at all');
-  const internships = jobs.filter((job) => (INTERNSHIP.test(job.title) || job.intern) && webUrl(job.url)
-    && !FOR_SCHOOLS.test(job.title) && !isPastRound(job.title, now) && !(OTHER_WORK.test(job.title) && !ENGINEERING.test(job.title)));
-  const known = new Map((await Internship.find({ source: name }).lean()).map((row) => [row._id, row]));
+// A listing that passes the rules, or the reason it doesn't.
+function judge({ title, team, text, location, mode, degrees = [], skills = [], known }, now) {
+  if (rules.isOtherWork(title)) return { out: 'not engineering work' };
+  if (rules.isPastRound(title, now)) return { out: 'a past round' };
+  const india = rules.isIndia(location);
+  if (!india && (mode !== 'remote' || !rules.acceptsIndia(location, text))) return { out: 'outside India' };
+  const fields = rules.fieldsOf(title, team, known, skills);
+  if (!fields.length) return { out: 'not engineering work' };
+  const barred = rules.notForUndergraduates(title, text, degrees);
+  if (barred) return { out: barred };
+  if (rules.chargesFee(text)) return { out: 'from an employer that charges students a fee' };
+  return { india, fields, ...rules.yearsIn(`${title}\n${text}`) };
+}
+
+// "732 read, 250 kept. Left out: 210 not engineering work, 12 …"
+const tally = (read, kept, reasons) => {
+  const counts = [...groupBy(reasons, (reason) => reason)].map(([reason, list]) => `${list.length} ${reason}`);
+  return `${read} read, ${kept} kept${counts.length ? `. Left out: ${counts.join(', ')}` : ''}`;
+};
+
+async function readBoard({ type, board, organisation, known, name }, reader, { now }) {
+  const from = BOARDS[type];
+  const jobs = from.jobs(await (from.load ? from.load(reader, from.url(board), board) : reader.getJson(from.url(board))), board);
+  if (!jobs.length && !from.mayBeEmpty) throw new Error('The board lists no jobs at all');
+  const stored = new Map((await Internship.find({ source: name }).lean()).map((row) => [row._id, row]));
+  const near = jobs.filter((job) => (rules.INTERNSHIP.test(job.title) || job.intern) && webUrl(job.url)
+    && !rules.isOtherWork(job.title) && !rules.isPastRound(job.title, now) && (rules.isIndia(job.location || '') || job.mode === 'remote'));
 
   const rows = [];
-  for (const job of internships) {
+  for (const job of near) {
     const _id = `${name}:${job.id}`;
-    const before = known.get(_id);
-    const unchanged = job.version && before?.version === job.version;
-    const more = unchanged ? null : { ...job, ...(job.details && await job.details(reader, board)) };
-    const fields = unchanged ? before.fields : fieldsOf(job.title, more.team, companyField);
-    if (!fields.length) continue;
+    const before = stored.get(_id);
+    if (job.version && before?.version === job.version) {
+      const { firstSeenAt, confirmedAt, source, ...same } = before;
+      rows.push(same);
+      continue;
+    }
+    const full = { text: '', team: '', ...job, ...(job.details && await job.details(reader, board)) };
+    const { out, ...facts } = judge({ ...full, location: full.location || '', known }, now);
+    if (out) continue;
     rows.push({
       _id,
       kind: 'company',
       title: clean(job.title, 160),
       organisation,
-      fields,
-      location: placeOf(job.location),
-      india: isIndia(job.location || ''),
-      remote: Boolean(job.remote),
-      pay: unchanged ? before.pay : clean(more.pay || payOf(more.text), 160),
-      eligibility: unchanged ? before.eligibility : eligibilityOf(job.title, more.text),
-      postedAt: date(job.postedAt),
-      deadline: date(job.deadline),
+      ...facts,
+      mode: full.mode === 'onsite' && rules.saysHybrid(full.text) ? 'hybrid' : full.mode,
+      location: placeOf(facts.india ? rules.placeInIndia(full.location) : full.location),
+      pay: clean(full.pay || payOf(full.text), 160),
+      eligibility: eligibilityOf(job.title, full.text),
+      postedAt: date(full.postedAt),
+      deadline: date(full.deadline),
       url: job.url,
       version: job.version,
     });
   }
   return rows;
+}
+
+// ---------- AICTE's National Internship Portal ----------
+
+const PORTAL = 'https://internship.aicte-india.org';
+const PORTAL_PAGE = 60; // the most it gives at once
+const PER_EMPLOYER = 5; // a few employers post hundreds of near-identical listings
+const MODES = { Remote: 'remote', Hybrid: 'hybrid', Onsite: 'onsite' };
+// "B.Tech., B.E., Equivalent, Computer Science…" in full words, cut between two of them.
+const DEGREE_LIST = /\bb\.?\s?(?:tech|e)\b/i;
+function degreesAsText(degrees, max = 160) {
+  const list = clean(degrees.join(', '), 2000).replace(/B\.Tech\.?, B\.E\.?, Equivalent/i, 'B.Tech / B.E. or equivalent').replace(/\bBa\b/g, 'BA').split(', ');
+  const shown = [];
+  for (const item of list) if (shown.join(', ').length + item.length < max) shown.push(item); else break;
+  return shown.join(', ') + (shown.length < list.length ? ' and others' : '');
+}
+const endOfDay = (day) => (/^\d{4}-\d\d-\d\d/.test(day || '') ? date(`${day.slice(0, 10)}T23:59:59Z`) : undefined);
+
+async function readPortal({ name }, reader, { now }) {
+  const items = [];
+  for (let page = 1, pages = 1; page <= pages; page += 1) {
+    const data = await reader.getJson(`${PORTAL}/api/v1/catalogue/internships?sort=newest&pageSize=${PORTAL_PAGE}&page=${page}`);
+    if (!data.items?.length || !data.total) throw new Error('The portal lists nothing');
+    pages = Math.min(Math.ceil(data.total / PORTAL_PAGE), 60);
+    items.push(...data.items);
+  }
+
+  const reasons = [];
+  const rows = [];
+  const textOf = (item) => [item.description, ...(item.responsibilities || []), ...(item.perks || [])].filter(Boolean).join('\n');
+  const employer = (item) => clean(item.organization).toLowerCase();
+  const sellers = new Set(items.filter((item) => rules.chargesFee(textOf(item))).map(employer));
+  for (const item of new Map(items.map((one) => [one.id, one])).values()) {
+    const text = textOf(item);
+    const degrees = item.eligibility || [];
+    const mode = MODES[item.mode];
+    const { out, ...facts } = judge({ title: item.title, text, degrees, skills: item.skills || [], location: `${item.location}, India`, mode }, now);
+    const deadline = endOfDay(item.deadline);
+    const reason = out || (sellers.has(employer(item)) && 'from an employer that charges students a fee')
+      || ((!mode || item.isOpen === false || (deadline && deadline < now)) && 'closed');
+    if (reason) {
+      reasons.push(reason);
+      continue;
+    }
+    const nationwide = /\bpan india\b/i.test(item.location);
+    rows.push({
+      _id: `${name}:${item.id}`,
+      kind: 'portal',
+      title: clean(String(item.title).replace(/[\s–-]*https?:\/\/\S+/g, ''), 160),
+      organisation: clean(item.organization, 120),
+      ...facts,
+      mode,
+      location: mode === 'remote' || (nationwide && !item.state) ? 'Anywhere in India' : placeOf(nationwide ? item.state : item.location),
+      // "₹1 / month" is a blank form, not a stipend.
+      pay: item.stipend > 0 && item.stipend < 500 ? '' : clean(item.stipendDisplay, 60),
+      // Without BTech on its list of degrees, the sentence that lets undergraduates in says more.
+      eligibility: (!DEGREE_LIST.test(degrees.join()) && clean(rules.sentences(text).find((line) => /\bundergraduate|\bb\.?\s?tech\b/i.test(line)), 200)) || degreesAsText(degrees) || eligibilityOf(item.title, text),
+      postedAt: endOfDay(item.postedDate),
+      // Some closing dates are years or centuries away: not real ones.
+      deadline: deadline - now < 366 * DAY ? deadline : undefined,
+      url: `${PORTAL}/internships/${item.id}`,
+      paid: item.stipend >= 500,
+    });
+  }
+
+  // For one employer: paid ones first, then one of each kind of work, then the newest.
+  const kept = [];
+  for (const group of groupBy(withoutDuplicates(rows), (row) => row.organisation.toLowerCase()).values()) {
+    const seen = new Map();
+    const nth = new Map(group.map((row) => {
+      const field = row.fields.join();
+      seen.set(field, (seen.get(field) || 0) + 1);
+      return [row, seen.get(field)];
+    }));
+    kept.push(...group.sort((a, b) => b.paid - a.paid || nth.get(a) - nth.get(b)).slice(0, PER_EMPLOYER));
+  }
+  for (let n = rows.length - kept.length; n > 0; n -= 1) reasons.push(`more than ${PER_EMPLOYER} from one employer, or repeated`);
+  return Object.assign(kept.map(({ paid, ...row }) => row), { note: tally(items.length, kept.length, reasons) });
 }
 
 // ---------- Official programme pages ----------
@@ -232,8 +364,9 @@ function readProgrammeText(programme, text, now) {
     organisation: programme.organisation,
     fields: programme.fields,
     location: programme.location,
-    india: isIndia(programme.location),
-    remote: false,
+    india: rules.isIndia(programme.location),
+    mode: programme.mode || 'onsite',
+    ...rules.yearsIn(words(programme.eligibility)),
     pay: programme.unpaid?.test(text) ? 'No stipend' : clean(programme.pay && text.match(programme.pay)?.[1], 160),
     eligibility: words(programme.eligibility),
     deadline,
@@ -250,7 +383,8 @@ async function readProgramme({ programme }, reader, { now }) {
 
 // ---------- Sync ----------
 
-const sourcesOf = (companies, programmes) => [
+const sourcesOf = (companies, programmes, portal) => [
+  ...(portal ? [{ name: 'portal:aicte', url: PORTAL, read: readPortal }] : []),
   ...Object.entries(companies).flatMap(([type, list]) => list.map(([board, organisation, known]) => ({
     name: `${type}:${board}`, url: BOARDS[type].url(board), type, board, organisation, known, read: readBoard,
   }))),
@@ -258,8 +392,8 @@ const sourcesOf = (companies, programmes) => [
 ];
 
 // A source that fails keeps the listings it had.
-async function syncInternships(reader, { companies = COMPANIES, programmes = PROGRAMMES, now = new Date() } = {}) {
-  const sources = sourcesOf(companies, programmes);
+async function syncInternships(reader, { companies = COMPANIES, programmes = PROGRAMMES, portal = true, now = new Date() } = {}) {
+  const sources = sourcesOf(companies, programmes, portal);
   const results = await Promise.all(sources.map(async (source) => {
     const result = { name: source.name, url: source.url, ok: true, count: 0 };
     try {
@@ -271,6 +405,7 @@ async function syncInternships(reader, { companies = COMPANIES, programmes = PRO
       }
       await Internship.deleteMany({ source: source.name, _id: { $nin: rows.map((row) => row._id) } });
       result.count = rows.length;
+      if (rows.note) result.notes = [rows.note];
     } catch (error) {
       Object.assign(result, { ok: false, error: String(error.cause?.code || error.message).slice(0, 200) });
     }
@@ -293,14 +428,22 @@ function withoutDuplicates(rows) {
   });
 }
 
+// At least 9 in 10 are for India. The rest are remote jobs abroad whose own
+// listing accepts people in India, so an office job abroad is never shown.
+function forIndia(rows) {
+  const india = rows.filter((row) => row.india);
+  const abroad = rows.filter((row) => !row.india && row.mode === 'remote');
+  return [...india, ...abroad.slice(0, Math.floor(india.length / 9))];
+}
+
 async function listInternships({ now = new Date() } = {}) {
   const rows = await Internship.find({
     confirmedAt: { $gte: new Date(now - KEEP_DAYS * DAY) },
     $or: [{ deadline: null }, { deadline: { $gte: now } }],
   }).lean();
-  return withoutDuplicates(rows).map(({ _id, kind, title, organisation, fields, location, india, remote, pay, eligibility, postedAt, deadline, note, url, firstSeenAt, confirmedAt }) => ({
-    id: _id, kind, title, organisation, fields, location, india, remote, pay, eligibility, postedAt, deadline, note, url, firstSeenAt, confirmedAt,
+  return forIndia(withoutDuplicates(rows)).map(({ _id, kind, title, organisation, fields, location, india, mode, years, batches, pay, eligibility, postedAt, deadline, note, url, firstSeenAt, confirmedAt }) => ({
+    id: _id, kind, title, organisation, fields, location, india, mode, years: rules.yearsOfStudy({ years, batches }, now), pay, eligibility, postedAt, deadline, note, url, firstSeenAt, confirmedAt,
   }));
 }
 
-module.exports = { fieldsOf, isPastRound, listInternships, parseDay, readProgrammeText, syncInternships, withoutDuplicates };
+module.exports = { forIndia, judge, listInternships, parseDay, readProgrammeText, syncInternships, withoutDuplicates };
