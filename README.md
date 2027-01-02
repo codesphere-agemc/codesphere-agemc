@@ -198,6 +198,7 @@ cp client/.env.example client/.env
 | `NEWS_FETCH_HOURS` | Active news-feed refresh interval in hours (default `24`) |
 | `NEWS_SCHEDULER` | Set to `off` to disable scheduled feed fetching and digest announcements |
 | `HACKATHON_SYNC` | Set to `off` to disable live hackathon synchronisation |
+| `OPPORTUNITY_SYNC` | Set to `off` to stop refreshing the Internships & Professors page |
 | `GITHUB_TOKEN` | Optional server-side token for a higher GitHub API rate limit |
 | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` | Optional GitHub OAuth app credentials |
 | `PROJECT_SYNC` | Set to `off` to disable daily Project Hub GitHub refresh |
@@ -266,6 +267,9 @@ It asks for a name, email and password (8–12 characters).
 | `server` | `node scripts/generateDebugBugs.js` | Rebuild the Debugging Arena question bank (`server/data/debugBugsGenerated.json`) |
 | `server` | `node scripts/syncBadges.js` | Award existing students the badges they already qualify for (safe to re-run) |
 | `server` | `node scripts/seedReverseChallenges.js` | Load the 12 starter Reverse Coding challenges (add `--draft` to keep them unpublished) |
+| `server` | `npm run refresh:opportunities` | Refresh the Internships & Professors page now |
+| `server` | `npm run check:opportunities` | Check that page's lists and print their totals |
+| `server` | `npm run collect:professors` | Collect professors from official institute pages |
 | `server` | `node scripts/seedNewsSources.js` | Add the suggested Tech News sources (inactive until an editor tests and enables them) |
 
 ### Troubleshooting
@@ -486,8 +490,9 @@ CodeSphere/
 | **Reverse Coding** (`/reverse-coding`) | Read a program's behaviour, write code that reproduces it, Run on samples, Submit against hidden tests | `/admin/reverse-coding`: author challenges, validate the reference solution, publish or schedule |
 | **Weekly Tech News** (`/news`) | A curated weekly digest with original summaries and links to sources; search, archive, save | `/admin/news`: sources, review queue, approve stories, build and publish digests |
 | **Alumni** (`/alumni`) | See where past members work now, read their advice and shared answers, and ask up to 3 questions a week each to those who are open to them | `/admin/alumni`: confirm or decline each request, take someone off the page |
+| **Internships & Professors** (`/internships-professors`) | Search engineering internships in India and professors at IITs, NITs, IISc and IIITs, including who guides BTech students. No sign-in needed | None: see [docs/opportunities.md](docs/opportunities.md) |
 
-All of them use your normal CodeSphere account, and send in-app notifications (bell icon). The first three also feed XP and badges, and students can mute their notifications.
+The others use your normal CodeSphere account, and send in-app notifications (bell icon). The first three also feed XP and badges, and students can mute their notifications.
 
 **Good to know**
 - **Reverse Coding needs Judge0.** Student code only ever runs in the Judge0 sandbox, never on the web server. Until `JUDGE0_API_KEY` (or a self-hosted `JUDGE0_URL`) is set, students can read challenges and draft code, but Run, Submit and Validate are disabled.

@@ -139,6 +139,7 @@ app.use('/api/aptitude-challenges', require('./routes/friendChallengeRoutes')); 
 app.use('/api/teammates', require('./routes/teammateRoutes')); // find a teammate, on hackathons and in Project Hub
 app.use('/api/alumni', require('./routes/alumniRoutes')); // past members, and questions to them
 app.use('/api/interviews', require('./routes/interviewRoutes')); // interview experiences written by members
+app.use('/api/opportunities', require('./routes/opportunityRoutes')); // internships and professors
 app.use('/api/search', require('./routes/searchRoutes')); // the search in the top bar
 app.use('/api/site', siteRoutes); // site versions (navbar switch) and other admin site settings
 
@@ -162,6 +163,8 @@ async function startServer() {
     startDailyNews();
     // Live hackathons from Devpost, Devfolio, Unstop, Hack2Skill, HackerEarth (HACKATHON_SYNC=off to disable).
     startHackathonSync();
+    // Internships every day, professors every month (OPPORTUNITY_SYNC=off to disable).
+    require('./utils/opportunities').startOpportunities();
     // Daily refresh of published projects' GitHub details (PROJECT_SYNC=off to disable).
     startProjectSync();
     // Daily practice email (aptitude, bug, project, coding problem), 8 AM IST, live server only (DAILY_PRACTICE_EMAIL=off, DAILY_PRACTICE_HOUR=0-23).
